@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+*.log
+*.tmp
+# Keep lightweight processed datasets & manifests, ignore multi-MB raw downloads (reproducible via scripts/fetch_data.py)
+data/raw/*.dta
+data/raw/*.xlsx
+data/raw/*.zip
+data/raw/*.csv
+!data/raw/manifest.json

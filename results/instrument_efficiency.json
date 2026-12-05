@@ -1,0 +1,372 @@
+{
+  "direct_vs_indirect": {
+    "direct": {
+      "1": {
+        "avg_gdp_pct_q50": -0.33271032908480225,
+        "avg_gdp_pct_q05": -0.7986555920579457,
+        "avg_gdp_pct_q95": 0.11885366406825171,
+        "avg_rev_pct_q50": 1.4818953080026227,
+        "avg_rev_pct_q05": 0.7560473758609919,
+        "avg_rev_pct_q95": 2.199826524420579,
+        "avg_passthrough_pp_q50": 0.7117502736184036,
+        "avg_passthrough_pp_q05": 0.5102417888966214,
+        "avg_passthrough_pp_q95": 0.9147387001157634,
+        "sfr_exante_q50": 0.5334823108809442,
+        "sfr_exante_q05": 0.2721770553099571,
+        "sfr_exante_q95": 0.7919375487914084,
+        "prob_rev_positive": 0.9995,
+        "avg_tfp_pct_q50": -0.24231584774178005,
+        "avg_cap_pct_q50": 0.1983758067907198,
+        "avg_hrs_pct_q50": -0.4658288453179936
+      },
+      "3": {
+        "avg_gdp_pct_q50": -0.5432743916948226,
+        "avg_gdp_pct_q05": -1.2200561981767652,
+        "avg_gdp_pct_q95": 0.13490778462303843,
+        "avg_rev_pct_q50": 0.9108337149696264,
+        "avg_rev_pct_q05": -0.11677261426519063,
+        "avg_rev_pct_q95": 1.932186275790586,
+        "avg_passthrough_pp_q50": 0.6003265295850224,
+        "avg_passthrough_pp_q05": 0.3081986021843214,
+        "avg_passthrough_pp_q95": 0.9007805384200688,
+        "sfr_exante_q50": 0.3279001373890655,
+        "sfr_exante_q05": -0.04203814113546863,
+        "sfr_exante_q95": 0.6955870592846111,
+        "prob_rev_positive": 0.93025,
+        "avg_tfp_pct_q50": -0.3828736695207209,
+        "avg_cap_pct_q50": 0.2531344500774119,
+        "avg_hrs_pct_q50": -0.6833872508052323
+      },
+      "5": {
+        "avg_gdp_pct_q50": -0.6758465682677838,
+        "avg_gdp_pct_q05": -1.433281962773142,
+        "avg_gdp_pct_q95": 0.08262720442472657,
+        "avg_rev_pct_q50": 0.7437817224267751,
+        "avg_rev_pct_q05": -0.37586492306213987,
+        "avg_rev_pct_q95": 1.90212219647165,
+        "avg_passthrough_pp_q50": 0.5934637754032037,
+        "avg_passthrough_pp_q05": 0.26106426236303193,
+        "avg_passthrough_pp_q95": 0.930290305708563,
+        "sfr_exante_q50": 0.26776142007363907,
+        "sfr_exante_q05": -0.13531137230237034,
+        "sfr_exante_q95": 0.684763990729794,
+        "prob_rev_positive": 0.863,
+        "avg_tfp_pct_q50": -0.46421819319905067,
+        "avg_cap_pct_q50": 0.25706959289117615,
+        "avg_hrs_pct_q50": -0.7638057755969646
+      },
+      "10": {
+        "avg_gdp_pct_q50": -1.0139726439824743,
+        "avg_gdp_pct_q05": -1.9036150384706667,
+        "avg_gdp_pct_q95": -0.09658787594854482,
+        "avg_rev_pct_q50": 0.8273795632982027,
+        "avg_rev_pct_q05": -0.40514575380366835,
+        "avg_rev_pct_q95": 2.0940703680348416,
+        "avg_passthrough_pp_q50": 0.7197071459867029,
+        "avg_passthrough_pp_q05": 0.3714428123802481,
+        "avg_passthrough_pp_q95": 1.0754797465598216,
+        "sfr_exante_q50": 0.297856642787353,
+        "sfr_exante_q05": -0.14585247136932059,
+        "sfr_exante_q95": 0.7538653324925431,
+        "prob_rev_positive": 0.86525,
+        "avg_tfp_pct_q50": -0.42025643773233534,
+        "avg_cap_pct_q50": 0.20004342619026322,
+        "avg_hrs_pct_q50": -1.2211127928652181
+      }
+    },
+    "indirect": {
+      "1": {
+        "avg_gdp_pct_q50": -2.061278504591021,
+        "avg_gdp_pct_q05": -2.7393266460588137,
+        "avg_gdp_pct_q95": -1.333243227968287,
+        "avg_rev_pct_q50": -0.2834825766607262,
+        "avg_rev_pct_q05": -1.5092426795970024,
+        "avg_rev_pct_q95": 0.9528117446041987,
+        "avg_passthrough_pp_q50": 0.6437468321185771,
+        "avg_passthrough_pp_q05": 0.33764535331577067,
+        "avg_passthrough_pp_q95": 0.9706383727487639,
+        "sfr_exante_q50": -0.10205372759786141,
+        "sfr_exante_q05": -0.5433273646549209,
+        "sfr_exante_q95": 0.3430122280575115,
+        "prob_rev_positive": 0.349,
+        "avg_tfp_pct_q50": -0.9683449763705457,
+        "avg_cap_pct_q50": -0.23351683573403118,
+        "avg_hrs_pct_q50": -1.1635495138018106
+      },
+      "3": {
+        "avg_gdp_pct_q50": -2.926130000161712,
+        "avg_gdp_pct_q05": -3.9196755422226635,
+        "avg_gdp_pct_q95": -1.9224667068656687,
+        "avg_rev_pct_q50": -1.1362874300626173,
+        "avg_rev_pct_q05": -2.7014312367400963,
+        "avg_rev_pct_q95": 0.36717593652465363,
+        "avg_passthrough_pp_q50": 0.6313938447793053,
+        "avg_passthrough_pp_q05": 0.29537209930080915,
+        "avg_passthrough_pp_q95": 0.9833450319334573,
+        "sfr_exante_q50": -0.4090634748225423,
+        "sfr_exante_q05": -0.9725152452264347,
+        "sfr_exante_q95": 0.1321833371488753,
+        "prob_rev_positive": 0.11,
+        "avg_tfp_pct_q50": -0.9033437390599033,
+        "avg_cap_pct_q50": -0.7391290307412959,
+        "avg_hrs_pct_q50": -1.98232905784834
+      },
+      "5": {
+        "avg_gdp_pct_q50": -3.496052267005527,
+        "avg_gdp_pct_q05": -4.768003303794459,
+        "avg_gdp_pct_q95": -2.2054518580159383,
+        "avg_rev_pct_q50": -1.9668169898020045,
+        "avg_rev_pct_q05": -3.7203977063891696,
+        "avg_rev_pct_q95": -0.17684586927087104,
+        "avg_passthrough_pp_q50": 0.5408737332911346,
+        "avg_passthrough_pp_q05": 0.14581016093804886,
+        "avg_passthrough_pp_q95": 0.94479933035729,
+        "sfr_exante_q50": -0.7080541163287216,
+        "sfr_exante_q05": -1.3393431743001012,
+        "sfr_exante_q95": -0.06366451293751357,
+        "prob_rev_positive": 0.0335,
+        "avg_tfp_pct_q50": -0.9899470303912343,
+        "avg_cap_pct_q50": -1.1894894050406535,
+        "avg_hrs_pct_q50": -2.2204638837526454
+      },
+      "10": {
+        "avg_gdp_pct_q50": -3.6914579951521924,
+        "avg_gdp_pct_q05": -5.356746462176775,
+        "avg_gdp_pct_q95": -2.06510882381225,
+        "avg_rev_pct_q50": -2.4544805901183704,
+        "avg_rev_pct_q05": -4.349282135062432,
+        "avg_rev_pct_q95": -0.4937785524271796,
+        "avg_passthrough_pp_q50": 0.4557941988571417,
+        "avg_passthrough_pp_q05": 0.03247931653720429,
+        "avg_passthrough_pp_q95": 0.8877585386755271,
+        "sfr_exante_q50": -0.8836130124426134,
+        "sfr_exante_q05": -1.5657415686224756,
+        "sfr_exante_q95": -0.17776027887378465,
+        "prob_rev_positive": 0.01975,
+        "avg_tfp_pct_q50": -0.5842135831931434,
+        "avg_cap_pct_q50": -2.1701993272278335,
+        "avg_hrs_pct_q50": -2.054265336777874
+      }
+    }
+  },
+  "granular": {
+    "personal_income": {
+      "oecd16_mean_2023_pct_gdp": 10.940177625,
+      "horizons": {
+        "1": {
+          "own_passthrough_q50": 0.4470519243012935,
+          "own_passthrough_q05": 0.26000548357708547,
+          "own_passthrough_q95": 0.6313916299801938,
+          "avg_gdp_pct_q50": -0.22276522683296032,
+          "avg_gdp_pct_q05": -0.9299072102295982,
+          "avg_gdp_pct_q95": 0.4647884866248983,
+          "avg_rev_pct_q50": 1.152450884472468,
+          "avg_rev_pct_q05": 0.2670899496417198,
+          "avg_rev_pct_q95": 2.0634715822511063,
+          "prob_own_leakage_gt_50pct": 0.6895
+        },
+        "3": {
+          "own_passthrough_q50": 0.5315041421660522,
+          "own_passthrough_q05": 0.33853170480640044,
+          "own_passthrough_q95": 0.7273767778987786,
+          "avg_gdp_pct_q50": -0.48947416269750416,
+          "avg_gdp_pct_q05": -1.4161010925442887,
+          "avg_gdp_pct_q95": 0.46531107853699716,
+          "avg_rev_pct_q50": 0.8459627443144856,
+          "avg_rev_pct_q05": -0.47495153838619714,
+          "avg_rev_pct_q95": 2.1819047916840866,
+          "prob_own_leakage_gt_50pct": 0.39475
+        },
+        "5": {
+          "own_passthrough_q50": 0.6225925015020932,
+          "own_passthrough_q05": 0.4079577616604995,
+          "own_passthrough_q95": 0.850184488333957,
+          "avg_gdp_pct_q50": -0.7020639343403727,
+          "avg_gdp_pct_q05": -1.7674418619691445,
+          "avg_gdp_pct_q95": 0.38538072347097024,
+          "avg_rev_pct_q50": 1.02984886508106,
+          "avg_rev_pct_q05": -0.5358333993974927,
+          "avg_rev_pct_q95": 2.6526211992113757,
+          "prob_own_leakage_gt_50pct": 0.1735
+        },
+        "10": {
+          "own_passthrough_q50": 0.79351960008699,
+          "own_passthrough_q05": 0.5368259886636375,
+          "own_passthrough_q95": 1.0481984267042146,
+          "avg_gdp_pct_q50": -0.810915193652108,
+          "avg_gdp_pct_q05": -2.029167091784315,
+          "avg_gdp_pct_q95": 0.4635465450777228,
+          "avg_rev_pct_q50": 1.545669507795258,
+          "avg_rev_pct_q05": -0.05640316361555772,
+          "avg_rev_pct_q95": 3.159729260696601,
+          "prob_own_leakage_gt_50pct": 0.027
+        }
+      }
+    },
+    "corporate_income": {
+      "oecd16_mean_2023_pct_gdp": 3.5241254375,
+      "horizons": {
+        "1": {
+          "own_passthrough_q50": 0.22535900824301017,
+          "own_passthrough_q05": 0.032579502987071365,
+          "own_passthrough_q95": 0.4182783918750879,
+          "avg_gdp_pct_q50": -0.12689764355080665,
+          "avg_gdp_pct_q05": -1.366091332684116,
+          "avg_gdp_pct_q95": 1.1209039006791917,
+          "avg_rev_pct_q50": 3.3306438906335307,
+          "avg_rev_pct_q05": 0.8197826762129344,
+          "avg_rev_pct_q95": 5.71726853769489,
+          "prob_own_leakage_gt_50pct": 0.989
+        },
+        "3": {
+          "own_passthrough_q50": 0.11094044384803602,
+          "own_passthrough_q05": -0.1139129068254734,
+          "own_passthrough_q95": 0.3444061792854062,
+          "avg_gdp_pct_q50": -0.1410222196586531,
+          "avg_gdp_pct_q05": -1.8359280283773487,
+          "avg_gdp_pct_q95": 1.5626285611126636,
+          "avg_rev_pct_q50": 3.2018224407876708,
+          "avg_rev_pct_q05": 0.3787113522569,
+          "avg_rev_pct_q95": 6.016563276631098,
+          "prob_own_leakage_gt_50pct": 0.99875
+        },
+        "5": {
+          "own_passthrough_q50": 0.10253759306241922,
+          "own_passthrough_q05": -0.1550687078026691,
+          "own_passthrough_q95": 0.34918340868268505,
+          "avg_gdp_pct_q50": -0.36196364325791297,
+          "avg_gdp_pct_q05": -2.2996999456045275,
+          "avg_gdp_pct_q95": 1.5965408825580862,
+          "avg_rev_pct_q50": 3.0331624737724185,
+          "avg_rev_pct_q05": 0.04055230593393577,
+          "avg_rev_pct_q95": 6.038017181399132,
+          "prob_own_leakage_gt_50pct": 0.995
+        },
+        "10": {
+          "own_passthrough_q50": 0.12800139877442912,
+          "own_passthrough_q05": -0.11573784309256611,
+          "own_passthrough_q95": 0.3727758794792477,
+          "avg_gdp_pct_q50": -0.8200265314428967,
+          "avg_gdp_pct_q05": -3.232405802689533,
+          "avg_gdp_pct_q95": 1.6167686807350605,
+          "avg_rev_pct_q50": 2.708508205297295,
+          "avg_rev_pct_q05": -1.0472333598284367,
+          "avg_rev_pct_q95": 6.461180326134134,
+          "prob_own_leakage_gt_50pct": 0.994
+        }
+      }
+    },
+    "goods_services": {
+      "oecd16_mean_2023_pct_gdp": 9.796378625,
+      "horizons": {
+        "1": {
+          "own_passthrough_q50": 0.45206768993834334,
+          "own_passthrough_q05": 0.31368809725197555,
+          "own_passthrough_q95": 0.5816932283798434,
+          "avg_gdp_pct_q50": -2.0906177093626788,
+          "avg_gdp_pct_q05": -2.829772161080361,
+          "avg_gdp_pct_q95": -1.3821057452197858,
+          "avg_rev_pct_q50": -0.15711197125203058,
+          "avg_rev_pct_q05": -1.2480151826691923,
+          "avg_rev_pct_q95": 0.9387020041912557,
+          "prob_own_leakage_gt_50pct": 0.72275
+        },
+        "3": {
+          "own_passthrough_q50": 0.4684737920860352,
+          "own_passthrough_q05": 0.3063854212979561,
+          "own_passthrough_q95": 0.6263642509476841,
+          "avg_gdp_pct_q50": -3.0040417282128793,
+          "avg_gdp_pct_q05": -4.0326843038021485,
+          "avg_gdp_pct_q95": -2.007535891883607,
+          "avg_rev_pct_q50": -1.0388502426141626,
+          "avg_rev_pct_q05": -2.5852123287604187,
+          "avg_rev_pct_q95": 0.38472723941622416,
+          "prob_own_leakage_gt_50pct": 0.6295
+        },
+        "5": {
+          "own_passthrough_q50": 0.4356383344359153,
+          "own_passthrough_q05": 0.27779235226813187,
+          "own_passthrough_q95": 0.593503962169781,
+          "avg_gdp_pct_q50": -3.612071858278223,
+          "avg_gdp_pct_q05": -4.947054838625002,
+          "avg_gdp_pct_q95": -2.314278265227011,
+          "avg_rev_pct_q50": -1.831601281907461,
+          "avg_rev_pct_q05": -3.5972277525147023,
+          "avg_rev_pct_q95": -0.14079708837134788,
+          "prob_own_leakage_gt_50pct": 0.73925
+        },
+        "10": {
+          "own_passthrough_q50": 0.3343111791758898,
+          "own_passthrough_q05": 0.18522272803526235,
+          "own_passthrough_q95": 0.47767901855470213,
+          "avg_gdp_pct_q50": -3.8702989180414926,
+          "avg_gdp_pct_q05": -5.574806334857018,
+          "avg_gdp_pct_q95": -2.144885162231874,
+          "avg_rev_pct_q50": -2.3458111154272943,
+          "avg_rev_pct_q05": -4.215016433877204,
+          "avg_rev_pct_q95": -0.46756055785496536,
+          "prob_own_leakage_gt_50pct": 0.97275
+        }
+      }
+    },
+    "property": {
+      "oecd16_mean_2023_pct_gdp": 2.149605125,
+      "horizons": {
+        "1": {
+          "own_passthrough_q50": 0.35973553410680403,
+          "own_passthrough_q05": 0.1226745659640804,
+          "own_passthrough_q95": 0.6064095154153388,
+          "avg_gdp_pct_q50": -0.23565929996345478,
+          "avg_gdp_pct_q05": -1.3865298415078589,
+          "avg_gdp_pct_q95": 0.9213669804446692,
+          "avg_rev_pct_q50": 2.494844284302661,
+          "avg_rev_pct_q05": 0.32476818989878087,
+          "avg_rev_pct_q95": 4.445004131922201,
+          "prob_own_leakage_gt_50pct": 0.82175
+        },
+        "3": {
+          "own_passthrough_q50": 0.4598305455997733,
+          "own_passthrough_q05": 0.22992271661782257,
+          "own_passthrough_q95": 0.6763021670819072,
+          "avg_gdp_pct_q50": -0.5958268891205017,
+          "avg_gdp_pct_q05": -2.1747183086755846,
+          "avg_gdp_pct_q95": 0.9791429330550379,
+          "avg_rev_pct_q50": 1.112992333995508,
+          "avg_rev_pct_q05": -1.9088630161912767,
+          "avg_rev_pct_q95": 3.8904752517099612,
+          "prob_own_leakage_gt_50pct": 0.619
+        },
+        "5": {
+          "own_passthrough_q50": 0.4881999967646139,
+          "own_passthrough_q05": 0.2730343604940912,
+          "own_passthrough_q95": 0.6994930375097245,
+          "avg_gdp_pct_q50": -0.38434845984752,
+          "avg_gdp_pct_q05": -2.0745036881650183,
+          "avg_gdp_pct_q95": 1.2690536985354859,
+          "avg_rev_pct_q50": 0.6582721205237816,
+          "avg_rev_pct_q05": -2.5293696531258987,
+          "avg_rev_pct_q95": 3.6731537882457452,
+          "prob_own_leakage_gt_50pct": 0.539
+        },
+        "10": {
+          "own_passthrough_q50": 0.4687671701984759,
+          "own_passthrough_q05": 0.28687891226046563,
+          "own_passthrough_q95": 0.6541186324752949,
+          "avg_gdp_pct_q50": -1.0062287071288338,
+          "avg_gdp_pct_q05": -3.2201602609359377,
+          "avg_gdp_pct_q95": 1.314044541637625,
+          "avg_rev_pct_q50": -0.15861136336325138,
+          "avg_rev_pct_q05": -3.4601504458438606,
+          "avg_rev_pct_q95": 3.16132573392813,
+          "prob_own_leakage_gt_50pct": 0.61325
+        }
+      }
+    }
+  },
+  "rebalancing_counterfactual": {
+    "shift_1pp_indirect_to_direct_gdp_5y_q50": 2.8064535945733535,
+    "shift_1pp_indirect_to_direct_gdp_5y_q05": 1.2873530518937695,
+    "shift_1pp_indirect_to_direct_gdp_5y_q95": 4.334558637265125,
+    "prob_direct_less_contractionary_5y": 0.99825
+  }
+}
