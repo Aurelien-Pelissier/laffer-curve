@@ -170,7 +170,40 @@ def load_oecd_statutory_rates(raw_dir: Path) -> pd.DataFrame:
         .mean()
         .rename(columns={"REF_AREA": "iso3", "OBS_VALUE": "avg_pit_ssc_aw100"})
     )
-    return cit_agg.merge(pit_agg, on=["iso3", "year"], how="outer")
+    out = cit_agg.merge(pit_agg, on=["iso3", "year"], how="outer")
+
+    marg_path = raw_dir / "oecd_marg_pit.csv"
+    if marg_path.exists():
+        mp = pd.read_csv(marg_path, low_memory=False)
+        mp["OBS_VALUE"] = pd.to_numeric(mp["OBS_VALUE"], errors="coerce")
+        mp = mp[(mp["INCOME_PRINCIPAL"] == "AW100") & (mp["MEASURE"] == "PIT_EESSC")].copy()
+        mp["year"] = mp["TIME_PERIOD"].astype(int)
+        mp_agg = (
+            mp.groupby(["REF_AREA", "year"], as_index=False)["OBS_VALUE"]
+            .mean()
+            .rename(columns={"REF_AREA": "iso3", "OBS_VALUE": "marg_pit_ssc_aw100"})
+        )
+        out = out.merge(mp_agg, on=["iso3", "year"], how="outer")
+        out["pit_progressivity_wedge"] = out["marg_pit_ssc_aw100"] - out["avg_pit_ssc_aw100"]
+        out["pit_marg_avg_ratio"] = out["marg_pit_ssc_aw100"] / out["avg_pit_ssc_aw100"].where(
+            out["avg_pit_ssc_aw100"] > 1.0
+        )
+
+    top_path = raw_dir / "oecd_top_pit.csv"
+    if top_path.exists():
+        tp = pd.read_csv(top_path, low_memory=False)
+        tp["OBS_VALUE"] = pd.to_numeric(tp["OBS_VALUE"], errors="coerce")
+        tp["year"] = tp["TIME_PERIOD"].astype(int)
+        for meas, cname in [("TS_PIT", "top_stat_pit_rate"), ("PIT_SSC_R_TH", "top_pit_ssc_rate")]:
+            sub_tp = tp[tp["MEASURE"] == meas]
+            if len(sub_tp) > 0:
+                agg_tp = (
+                    sub_tp.groupby(["REF_AREA", "year"], as_index=False)["OBS_VALUE"]
+                    .mean()
+                    .rename(columns={"REF_AREA": "iso3", "OBS_VALUE": cname})
+                )
+                out = out.merge(agg_tp, on=["iso3", "year"], how="outer")
+    return out
 
 
 def load_oecd_msti(raw_dir: Path) -> pd.DataFrame:

@@ -253,79 +253,136 @@ def build_panel_tensors(
 def build_causal_targets(
     lp_results: dict[str, Any],
     countries: list[str],
-    source: Literal["afg", "afg_aug", "imf_ext", "us_rr"] = "afg",
+    source: Literal["afg_aug", "afg", "afg_unantic", "imf_ext", "us_rr"] = "afg_aug",
+    cov_mode: Literal["empirical_joint", "exp_block"] = "empirical_joint",
 ) -> dict[str, Any]:
-    """Assemble empirical IRF targets and overlapping-horizon covariance matrices."""
+    """Assemble direct 4-factor empirical IRF targets and joint covariance matrices.
+
+    Uses direct 4-factor local projections for every source (no GDP ratio-scaling
+    approximations) and Ledoit-Wolf shrunk empirical joint 28x28 covariances across
+    outcomes AND horizons when ``cov_mode='empirical_joint'``.
+    """
     it = lp_results["irf_targets"]
     h_idx = np.array(it["horizons"], dtype=int)
     H_max = int(h_idx.max())
+    H_len = len(h_idx)
 
-    fs_row_map = {
-        r["h"]: r["coefs"]["afg_tax_total_imp"]["beta"]
-        for r in lp_results["headline"]["tax_gdp"]["horizons"]
-        if "afg_tax_total_imp" in r["coefs"] and 0 <= r["h"] <= H_max
-    }
-    fs_path = np.array([max(fs_row_map.get(h, 0.55), 0.25) for h in range(H_max + 1)], dtype=float)
+    def _interp_fs(lp_tax: dict[str, Any], shock_col: str, floor: float = 0.20) -> np.ndarray:
+        rm = {
+            r["h"]: r["coefs"][shock_col]["beta"]
+            for r in lp_tax["horizons"]
+            if shock_col in r["coefs"] and 0 <= r["h"] <= H_max
+        }
+        hx = sorted(rm.keys())
+        raw = np.interp(np.arange(H_max + 1), hx, [rm[h] for h in hx])
+        return np.maximum(raw, floor)
 
-    tax_beta = np.zeros((len(h_idx), 4))
-    tax_cov = np.zeros((4, len(h_idx), len(h_idx)))
-    for j, name in enumerate(STATE_NAMES):
-        d = it[f"tax_shock_on_{name}"]
-        b = np.array(d["beta"], dtype=float)
-        se = np.maximum(np.array(d["se_dk"], dtype=float), np.array(d["se_cl"], dtype=float))
-        tax_beta[:, j] = b
-        tax_cov[j] = _horizon_cov_matrix(se, h_idx, corr_len=2.5)
+    def _extract_factors(lp_block: dict[str, Any], shock_col: str) -> tuple[np.ndarray, np.ndarray]:
+        b_mat = np.zeros((H_len, 4))
+        se_mat = np.zeros((H_len, 4))
+        for j, name in enumerate(STATE_NAMES):
+            rm = {r["h"]: r["coefs"][shock_col] for r in lp_block[name]["horizons"] if shock_col in r["coefs"]}
+            b_mat[:, j] = [rm[h]["beta"] for h in h_idx]
+            se_mat[:, j] = [max(rm[h]["se_dk"], rm[h]["se_cl"], 1e-3) for h in h_idx]
+        return b_mat, se_mat
+
+    def _block_exp_cov(se_mat: np.ndarray) -> np.ndarray:
+        blocks = [_horizon_cov_matrix(se_mat[:, j], h_idx, corr_len=2.5) for j in range(4)]
+        out = np.zeros((4 * H_len, 4 * H_len))
+        for j, blk in enumerate(blocks):
+            out[j * H_len:(j + 1) * H_len, j * H_len:(j + 1) * H_len] = blk
+        return out
+
+    jc = lp_results.get("joint_cov", {})
 
     if source == "afg_aug":
-        rm_base = {r["h"]: r["coefs"]["afg_tax_total_imp"]["beta"] for r in lp_results["headline"]["gdp_pc"]["horizons"] if "afg_tax_total_imp" in r["coefs"]}
-        rm_aug = {r["h"]: r["coefs"]["afg_tax_total_imp"] for r in lp_results["robustness"]["augmented_pretrend_ctrls_gdp"]["horizons"] if "afg_tax_total_imp" in r["coefs"]}
-        ratios = np.array([
-            np.clip(rm_aug[h]["beta"] / rm_base[h], 0.2, 2.0) if abs(rm_base[h]) > 0.2 else 1.0
-            for h in h_idx
-        ])
-        tax_beta = tax_beta * ratios[:, None]
+        fs_path = _interp_fs(lp_results["headline_aug"]["tax_gdp"], "afg_tax_total_imp", floor=0.20)
+        tax_beta, tax_se = _extract_factors(lp_results["headline_aug"], "afg_tax_total_imp")
+        jkey_tax = "afg_aug_tax"
+        inv_block = lp_results["spending_disagg_aug"]
+        jkey_inv = "afg_aug_inv"
+        sd_block = lp_results["state_dep_aug"]["tax_level_gdp"]
+        jkey_inter = "afg_aug_inter"
+        meta_key = "meta_gdp_h5_aug" if "meta_gdp_h5_aug" in lp_results["heterogeneity"] else "meta_gdp_h5"
+    elif source == "afg":
+        fs_path = _interp_fs(lp_results["headline"]["tax_gdp"], "afg_tax_total_imp", floor=0.20)
+        tax_beta, tax_se = _extract_factors(lp_results["headline"], "afg_tax_total_imp")
+        jkey_tax = "afg_base_tax"
+        inv_block = lp_results["spending_disagg"]
+        jkey_inv = "afg_base_inv"
+        sd_block = lp_results["state_dep"]["tax_level_gdp"]
+        jkey_inter = "afg_base_inter"
+        meta_key = "meta_gdp_h5"
+    elif source == "afg_unantic":
+        fs_path = _interp_fs(lp_results["headline_unantic"]["tax_gdp"], "afg_tax_total_u", floor=0.20)
+        tax_beta, tax_se = _extract_factors(lp_results["headline_unantic"], "afg_tax_total_u")
+        jkey_tax = "afg_unantic_tax"
+        inv_block = lp_results["spending_disagg_aug"]
+        jkey_inv = "afg_aug_inv"
+        sd_block = lp_results["state_dep_aug"]["tax_level_gdp"]
+        jkey_inter = "afg_aug_inter"
+        meta_key = "meta_gdp_h5_aug" if "meta_gdp_h5_aug" in lp_results["heterogeneity"] else "meta_gdp_h5"
     elif source == "imf_ext":
-        rm_gdp = {r["h"]: r["coefs"]["ext_tax_shock"] for r in lp_results["robustness"]["extended_imf_1978_2019_gdp"]["horizons"] if "ext_tax_shock" in r["coefs"]}
-        rm_tax = {r["h"]: r["coefs"]["ext_tax_shock"] for r in lp_results["robustness"]["extended_imf_1978_2019_tax"]["horizons"] if "ext_tax_shock" in r["coefs"]}
-        rm_base = {r["h"]: r["coefs"]["afg_tax_total_imp"]["beta"] for r in lp_results["headline"]["gdp_pc"]["horizons"] if "afg_tax_total_imp" in r["coefs"]}
-        hx_t = sorted(rm_tax.keys())
-        fs_path = np.interp(np.arange(H_max + 1), hx_t, [max(rm_tax[h]["beta"], 0.25) for h in hx_t])
-        num = np.mean([rm_gdp[h]["beta"] for h in [1, 2, 3, 5, 8, 10]])
-        den = np.mean([rm_base[h] for h in [1, 2, 3, 5, 8, 10]])
-        scale_ratio = float(np.clip(num / den, 0.15, 2.0))
-        tax_beta = tax_beta * scale_ratio
+        # Direct 4-factor IMF action-based extended panel (1978-2019); floor fs_path at 0.25 pp
+        # because raw IMF first stage fades to near zero / negative after h=2.
+        fs_path = _interp_fs(lp_results["headline_imf_ext"]["tax_gdp"], "ext_tax_shock", floor=0.25)
+        tax_beta, tax_se = _extract_factors(lp_results["headline_imf_ext"], "ext_tax_shock")
+        jkey_tax = "imf_ext_tax"
+        inv_block = lp_results["spending_disagg_aug"]
+        jkey_inv = "afg_aug_inv"
+        sd_block = lp_results["state_dep_aug"]["tax_level_gdp"]
+        jkey_inter = "afg_aug_inter"
+        meta_key = "meta_gdp_h5_aug" if "meta_gdp_h5_aug" in lp_results["heterogeneity"] else "meta_gdp_h5"
     elif source == "us_rr":
         ur = lp_results["us_ramey"]["outcomes"]
         h_map_tax = {r["h"]: r["beta"] for r in ur["fed_tax_gdp"] if r["h"] >= 0}
-        if h_map_tax:
-            hx_t = sorted(h_map_tax.keys())
-            fs_path = np.interp(np.arange(H_max + 1), hx_t, [max(h_map_tax[h], 0.30) for h in hx_t])
-        for j, (name, uk) in enumerate([("capital_pc", "capital_pc"), ("tfp", "tfp"), ("human_capital", None), ("hours_pc", "hours_pc")]):
+        hx_t = sorted(h_map_tax.keys())
+        fs_path = np.interp(np.arange(H_max + 1), hx_t, [max(h_map_tax[h], 0.30) for h in hx_t])
+        tax_beta, tax_se = _extract_factors(lp_results["headline_aug"], "afg_tax_total_imp")
+        for j, uk in enumerate(["capital_pc", "tfp", None, "hours_pc"]):
             if uk is not None:
                 um = {r["h"]: r for r in ur[uk]}
-                b_u = np.array([um[h]["beta"] if h in um else tax_beta[k, j] for k, h in enumerate(h_idx)])
-                se_u = np.array([max(um[h]["se_nw"], 0.15) if h in um else 0.5 for h in h_idx])
-                tax_beta[:, j] = b_u
-                tax_cov[j] = _horizon_cov_matrix(se_u, h_idx, corr_len=2.5)
+                tax_beta[:, j] = [um[h]["beta"] if h in um else tax_beta[k, j] for k, h in enumerate(h_idx)]
+                tax_se[:, j] = [max(um[h]["se_nw"], 0.15) if h in um else 0.5 for h in h_idx]
+        jkey_tax = ""
+        inv_block = lp_results["spending_disagg_aug"]
+        jkey_inv = "afg_aug_inv"
+        sd_block = lp_results["state_dep_aug"]["tax_level_gdp"]
+        jkey_inter = "afg_aug_inter"
+        meta_key = "meta_gdp_h5_aug" if "meta_gdp_h5_aug" in lp_results["heterogeneity"] else "meta_gdp_h5"
+    else:
+        raise ValueError(f"Unknown causal source: {source}")
 
-    inv_beta = np.zeros((len(h_idx), 4))
-    inv_cov = np.zeros((4, len(h_idx), len(h_idx)))
-    for j, name in enumerate(STATE_NAMES):
-        d = it[f"spend_inv_on_{name}"]
-        inv_beta[:, j] = np.array(d["beta"], dtype=float)
-        se = np.maximum(np.array(d["se_dk"], dtype=float), np.array(d["se_cl"], dtype=float))
-        inv_cov[j] = _horizon_cov_matrix(se, h_idx, corr_len=2.5)
+    if cov_mode == "empirical_joint" and jkey_tax in jc:
+        tax_joint_cov = np.asarray(jc[jkey_tax]["cov_matrix"], dtype=float)
+        tax_cov_meta = {
+            "mode": "empirical_joint",
+            "lw_delta": float(jc[jkey_tax]["lw_shrinkage_delta"]),
+            "cond": float(jc[jkey_tax]["corr_cond_number"]),
+        }
+    else:
+        tax_joint_cov = _block_exp_cov(tax_se)
+        tax_cov_meta = {"mode": "exp_block", "lw_delta": None, "cond": float(np.linalg.cond(tax_joint_cov))}
+
+    inv_beta, inv_se = _extract_factors(inv_block, "sp_inv_inc")
+    if cov_mode == "empirical_joint" and jkey_inv in jc:
+        inv_joint_cov = np.asarray(jc[jkey_inv]["cov_matrix"], dtype=float)
+    else:
+        inv_joint_cov = _block_exp_cov(inv_se)
 
     sd_rows = {
         r["h"]: r["coefs"]["afg_tax_total_imp__x__tax_total_l1"]
-        for r in lp_results["state_dep"]["tax_level_gdp"]["horizons"]
+        for r in sd_block["horizons"]
         if "afg_tax_total_imp__x__tax_total_l1" in r["coefs"]
     }
     inter_beta = np.array([sd_rows[h]["beta"] for h in h_idx], dtype=float)
-    inter_se = np.array([max(sd_rows[h]["se_dk"], sd_rows[h]["se_cl"]) for h in h_idx], dtype=float)
-    inter_cov = _horizon_cov_matrix(inter_se, h_idx, corr_len=2.5)
+    inter_se = np.array([max(sd_rows[h]["se_dk"], sd_rows[h]["se_cl"], 1e-3) for h in h_idx], dtype=float)
+    if cov_mode == "empirical_joint" and jkey_inter in jc:
+        inter_cov = np.asarray(jc[jkey_inter]["cov_matrix"], dtype=float)
+    else:
+        inter_cov = _horizon_cov_matrix(inter_se, h_idx, corr_len=2.5)
 
-    m5 = lp_results["heterogeneity"]["meta_gdp_h5"]
+    m5 = lp_results["heterogeneity"][meta_key]
     c_map = {r["iso3"]: r for r in m5["countries"]}
     rel_beta = np.zeros(len(countries))
     rel_se = np.full(len(countries), 5.0)
@@ -335,21 +392,32 @@ def build_causal_targets(
             rel_beta[idx] = float(c_map[iso]["beta"] - mu_re)
             rel_se[idx] = float(np.sqrt(c_map[iso]["se"] ** 2 + m5["se_re"] ** 2))
 
-    # Conservative persistent public-investment pass-through (1.0 pp permanent ex-ante step)
+    # Outcome-major flat ordering matching compute_joint_irf_covariance: [K(h0..), A(h0..), H(h0..), L(h0..)]
+    tax_beta_flat = np.transpose(tax_beta, (1, 0)).reshape(-1)
+    inv_beta_flat = np.transpose(inv_beta, (1, 0)).reshape(-1)
     inv_path = np.full(H_max + 1, 1.0, dtype=float)
+
+    def _safe_chol(C: np.ndarray) -> np.ndarray:
+        Cs = 0.5 * (C + C.T)
+        jit = 1e-8 * float(np.mean(np.diag(Cs)))
+        return np.linalg.cholesky(Cs + jit * np.eye(Cs.shape[0]))
 
     return {
         "source": source,
+        "cov_mode": tax_cov_meta["mode"],
+        "cov_meta": tax_cov_meta,
         "h_idx": h_idx,
         "H_max": H_max,
         "fs_path": fs_path,
         "inv_path": inv_path,
         "tax_beta": tax_beta,
-        "tax_chol": np.stack([np.linalg.cholesky(tax_cov[j]) for j in range(4)], axis=0),
+        "tax_beta_flat": tax_beta_flat,
+        "tax_joint_chol": _safe_chol(tax_joint_cov),
         "inv_beta": inv_beta,
-        "inv_chol": np.stack([np.linalg.cholesky(inv_cov[j]) for j in range(4)], axis=0),
+        "inv_beta_flat": inv_beta_flat,
+        "inv_joint_chol": _safe_chol(inv_joint_cov),
         "inter_beta": inter_beta,
-        "inter_chol": np.linalg.cholesky(inter_cov),
+        "inter_chol": _safe_chol(inter_cov),
         "country_rel_beta_h5": rel_beta,
         "country_rel_se_h5": rel_se,
         "country_mu_h5": mu_re,
@@ -481,7 +549,10 @@ def fit_observational_panel_block(
     flat["s_i"] = np.ones((S, N))
     flat["gamma"] = np.zeros(S)
 
-    # Compact summary for Stage-2 modular propagation prior
+    # Also preserve thinned exact Stage-1 posterior draws for true Plummer (2015) nested cut-Bayes!
+    rng_s1 = np.random.default_rng(seed + 999)
+    n_keep = min(400, S)
+    keep_idx = rng_s1.choice(S, size=n_keep, replace=False)
     stage1_prior = {
         "phi_ar_mean": flat["phi_ar"].mean(axis=0),
         "phi_ar_sd": np.maximum(flat["phi_ar"].std(axis=0), 0.015),
@@ -491,6 +562,11 @@ def fit_observational_panel_block(
         "delta_d_sd": np.maximum(flat["delta_d"].std(axis=0), 0.05),
         "sigma_eps_mean": flat["sigma_eps"].mean(axis=0),
         "sigma_eps_sd": np.maximum(flat["sigma_eps"].std(axis=0), 0.02),
+        # Exact Stage-1 draws for feedback-free nested cut-posterior sampling
+        "draws_phi_ar": flat["phi_ar"][keep_idx],
+        "draws_lam_conv": flat["lam_conv"][keep_idx],
+        "draws_delta_d": flat["delta_d"][keep_idx],
+        "draws_sigma_eps": flat["sigma_eps"][keep_idx],
         # Also naive observational tax slopes for partial-pooling sensitivity!
         "obs_theta_imp_mean": flat["theta_imp"].mean(axis=0),
         "obs_theta_imp_sd": np.maximum(flat["theta_imp"].std(axis=0), 0.02),
@@ -552,27 +628,29 @@ def fit_bayesian_model(
     *,
     kind: DistortionKind = "quadratic",
     use_memory: bool = True,
+    memory_prior_scale: float = 1.0,
     lambda_causal: float = 1.0,
     obs_tax_weight: float = 0.0,
     use_country_rel_irf: bool = True,
-    num_warmup: int = 1000,
-    num_samples: int = 1250,
+    cut_mode: Literal["nested", "sequential_prior"] = "nested",
+    n_cut_outer: int = 20,
+    num_warmup: int = 800,
+    num_samples: int = 1000,
     num_chains: int = 4,
     seed: int = 42,
     target_accept_prob: float = 0.90,
 ) -> dict[str, Any]:
     """Fit Stage-2 causally constrained Bayesian memory-dependent dynamical model via NUTS.
 
-    Parameters
-    ----------
-    lambda_causal : float
-        Tempering weight on the causal narrative IRF quasi-likelihood (1.0 primary).
-    obs_tax_weight : float
-        Weight on the naive observational tax-slope Gaussian approximation:
-          - 0.0 (primary): full control-function / cut-Bayes modular identification
-            (endogenous cyclical tax movements do NOT contaminate causal slopes).
-          - > 0.0 (sensitivity): partial pooling toward naive observational slopes,
-            exposing endogeneity attenuation bias as obs_tax_weight -> 1.0.
+    Supports two modular inference modes:
+      - ``cut_mode='nested'`` (DEFAULT, exact Plummer 2015 / Jacob et al. 2017 cut posterior):
+        Samples theta_tax | theta_dyn^(k), I_causal independently across K = n_cut_outer
+        exact Stage-1 posterior draws theta_dyn^(k) ~ p_S1(theta_dyn | D_obs), PLUS runs
+        a 4-chain NUTS convergence audit at the Stage-1 posterior mean. This strictly
+        prevents Stage-2 feedback from distorting the Stage-1 marginal p_S1(theta_dyn).
+      - ``cut_mode='sequential_prior'`` (ablation):
+        Places a Gaussian approximation of p_S1(theta_dyn) as a prior inside joint Stage-2
+        NUTS, allowing inspection of Stage-2 feedback into (phi_ar, lam_conv).
     """
     N = len(tensors.countries)
     J = 4
@@ -581,24 +659,24 @@ def fit_bayesian_model(
         "h_idx": jnp.asarray(causal_targets["h_idx"], dtype=jnp.int32),
         "fs_path": jnp.asarray(causal_targets["fs_path"]),
         "inv_path": jnp.asarray(causal_targets["inv_path"]),
-        "tax_beta": jnp.asarray(causal_targets["tax_beta"]),
-        "tax_chol": jnp.asarray(causal_targets["tax_chol"]),
-        "inv_beta": jnp.asarray(causal_targets["inv_beta"]),
-        "inv_chol": jnp.asarray(causal_targets["inv_chol"]),
+        "tax_beta_flat": jnp.asarray(causal_targets["tax_beta_flat"]),
+        "tax_joint_chol": jnp.asarray(causal_targets["tax_joint_chol"]),
+        "inv_beta_flat": jnp.asarray(causal_targets["inv_beta_flat"]),
+        "inv_joint_chol": jnp.asarray(causal_targets["inv_joint_chol"]),
         "inter_beta": jnp.asarray(causal_targets["inter_beta"]),
         "inter_chol": jnp.asarray(causal_targets["inter_chol"]),
         "country_rel_beta_h5": jnp.asarray(causal_targets["country_rel_beta_h5"]),
         "country_rel_se_h5": jnp.asarray(causal_targets["country_rel_se_h5"]),
     }
 
-    phi_m = jnp.asarray(stage1_prior["phi_ar_mean"])
-    phi_s = jnp.asarray(stage1_prior["phi_ar_sd"])
-    lam_m = jnp.asarray(stage1_prior["lam_conv_mean"])
-    lam_s = jnp.asarray(stage1_prior["lam_conv_sd"])
-    dd_m = jnp.asarray(stage1_prior["delta_d_mean"])
-    dd_s = jnp.asarray(stage1_prior["delta_d_sd"])
-    sig_m = jnp.asarray(stage1_prior["sigma_eps_mean"])
-    sig_s = jnp.asarray(stage1_prior["sigma_eps_sd"])
+    phi_m_np = np.asarray(stage1_prior["phi_ar_mean"], dtype=float)
+    phi_s_np = np.asarray(stage1_prior["phi_ar_sd"], dtype=float)
+    lam_m_np = np.asarray(stage1_prior["lam_conv_mean"], dtype=float)
+    lam_s_np = np.asarray(stage1_prior["lam_conv_sd"], dtype=float)
+    dd_m_np = np.asarray(stage1_prior["delta_d_mean"], dtype=float)
+    dd_s_np = np.asarray(stage1_prior["delta_d_sd"], dtype=float)
+    sig_m_np = np.asarray(stage1_prior["sigma_eps_mean"], dtype=float)
+    sig_s_np = np.asarray(stage1_prior["sigma_eps_sd"], dtype=float)
 
     oti_m = jnp.asarray(stage1_prior["obs_theta_imp_mean"])
     oti_s = jnp.asarray(stage1_prior["obs_theta_imp_sd"])
@@ -611,48 +689,33 @@ def fit_bayesian_model(
     cov_open = jnp.asarray(tensors.cov_open)
     cov_debt = jnp.asarray(tensors.cov_debt)
 
-    def _causal_model():
-        # Propagate Stage-1 observational panel uncertainty on endogenous dynamics
-        # (smoothly clipped to stationary region)
-        phi_z = numpyro.sample("phi_z", dist.Normal(0.0, 1.0).expand([J]))
-        phi_ar = numpyro.deterministic("phi_ar", jnp.clip(phi_m + phi_s * phi_z, -0.35, 0.90))
-        lam_z = numpyro.sample("lam_z", dist.Normal(0.0, 1.0).expand([J]))
-        lam_conv = numpyro.deterministic("lam_conv", jnp.clip(lam_m + lam_s * lam_z, 0.001, 0.12))
-        delta_d = numpyro.sample("delta_d", dist.Normal(dd_m, dd_s))
-        sigma_eps = numpyro.sample("sigma_eps", dist.TruncatedNormal(sig_m, sig_s, low=0.02))
-
-        # Nonlinear distortion curvature gamma >= 0 (active for quadratic Harberger model)
+    def _causal_body(phi_ar, lam_conv):
         if kind == "quadratic":
             gamma = numpyro.sample("gamma", dist.HalfNormal(2.0))
         else:
             gamma = jnp.array(0.0)
 
-        # Exponential fiscal memory decay rates rho_j in (0.10, 0.90)
         if use_memory:
             rho_raw = numpyro.sample("rho_raw", dist.Beta(3.0, 2.0).expand([J]))
             rho = numpyro.deterministic("rho", 0.10 + 0.80 * rho_raw)
         else:
             rho = jnp.zeros(J)
 
-        # Weakly informative component-scaled priors on causal fiscal parameters
-        # (Note: positive theta => tax hike REDUCES factor j; positive gamma => public inv BOOSTS factor j)
         sc_j = jnp.array([0.4, 1.0, 0.2, 1.0])
         theta_imp = numpyro.sample("theta_imp", dist.Normal(0.0, 1.0 * sc_j))
         if use_memory:
-            theta_mem = numpyro.sample("theta_mem", dist.Normal(0.0, 1.8 * sc_j))
+            theta_mem = numpyro.sample("theta_mem", dist.Normal(0.0, 1.8 * memory_prior_scale * sc_j))
         else:
             theta_mem = jnp.zeros(J)
-        # Persistent annual growth-rate slope (small scale: per +1pp permanent tax level)
         theta_lvl_10 = numpyro.sample("theta_lvl_10", dist.Normal(0.0, 0.6 * sc_j))
         theta_lvl = numpyro.deterministic("theta_lvl", 0.10 * theta_lvl_10)
 
         gamma_imp = numpyro.sample("gamma_imp", dist.Normal(0.15 * sc_j, 1.0 * sc_j))
         if use_memory:
-            gamma_mem = numpyro.sample("gamma_mem", dist.Normal(0.25 * sc_j, 1.8 * sc_j))
+            gamma_mem = numpyro.sample("gamma_mem", dist.Normal(0.25 * sc_j, 1.8 * memory_prior_scale * sc_j))
         else:
             gamma_mem = jnp.zeros(J)
 
-        # Hierarchical country-specific fiscal sensitivity s_i (normalized so mean(s_i) = 1)
         w_rd = numpyro.sample("w_rd", dist.Normal(0.0, 0.25))
         w_open = numpyro.sample("w_open", dist.Normal(0.0, 0.25))
         w_debt = numpyro.sample("w_debt", dist.Normal(0.0, 0.25))
@@ -663,36 +726,31 @@ def fit_bayesian_model(
         s_raw = jnp.exp(jnp.clip(log_s, -0.95, 0.95))
         s_i = numpyro.deterministic("s_i", s_raw / jnp.mean(s_raw))
 
-        # Exact simulated impulse responses of the 4-factor memory dynamical system
         h_idx = cj["h_idx"]
         irf_tax_full = simulate_factor_irf_jax(
             cj["fs_path"], phi_ar, lam_conv, theta_imp, theta_mem, theta_lvl, rho, use_memory=use_memory
         )
-        irf_tax_sel = irf_tax_full[h_idx, :]
+        irf_tax_sel = irf_tax_full[h_idx, :]  # (H, 4)
 
         irf_inv_full = simulate_factor_irf_jax(
             cj["inv_path"], phi_ar, lam_conv, -gamma_imp, -gamma_mem, jnp.zeros(4), rho, use_memory=use_memory
         )
-        irf_inv_sel = irf_inv_full[h_idx, :]
+        irf_inv_sel = irf_inv_full[h_idx, :]  # (H, 4)
 
         w_cd = jnp.array([alpha_mean, 1.0, 1.0 - alpha_mean, 1.0 - alpha_mean])
         irf_gdp_sel = numpyro.deterministic("irf_gdp_sel", irf_tax_sel @ w_cd)
         numpyro.deterministic("irf_tax_sel", irf_tax_sel)
         numpyro.deterministic("irf_inv_gdp_sel", irf_inv_sel @ w_cd)
 
-        # Causal narrative IRF quasi-likelihood
-        ll_tax = jnp.sum(
-            dist.MultivariateNormal(
-                loc=jnp.transpose(irf_tax_sel, (1, 0)),
-                scale_tril=cj["tax_chol"],
-            ).log_prob(jnp.transpose(cj["tax_beta"], (1, 0)))
-        )
-        ll_inv = jnp.sum(
-            dist.MultivariateNormal(
-                loc=jnp.transpose(irf_inv_sel, (1, 0)),
-                scale_tril=cj["inv_chol"],
-            ).log_prob(jnp.transpose(cj["inv_beta"], (1, 0)))
-        )
+        # Joint 28-dimensional empirical covariance across ALL 4 factors x 7 horizons
+        tax_pred_flat = jnp.transpose(irf_tax_sel, (1, 0)).reshape(-1)
+        inv_pred_flat = jnp.transpose(irf_inv_sel, (1, 0)).reshape(-1)
+        ll_tax = dist.MultivariateNormal(
+            loc=tax_pred_flat, scale_tril=cj["tax_joint_chol"]
+        ).log_prob(cj["tax_beta_flat"])
+        ll_inv = dist.MultivariateNormal(
+            loc=inv_pred_flat, scale_tril=cj["inv_joint_chol"]
+        ).log_prob(cj["inv_beta_flat"])
         ll_total = ll_tax + ll_inv
 
         if kind == "quadratic":
@@ -714,7 +772,6 @@ def fit_bayesian_model(
 
         numpyro.factor("causal_irf_likelihood", lambda_causal * ll_total)
 
-        # Optional pooling toward naive observational tax slopes (endogeneity ablation)
         if obs_tax_weight > 0.0:
             ll_obs_tax = (
                 jnp.sum(dist.Normal(oti_m, oti_s).log_prob(theta_imp))
@@ -725,31 +782,153 @@ def fit_bayesian_model(
             numpyro.factor("obs_tax_pooling", obs_tax_weight * ll_obs_tax)
 
     cm = "parallel" if jax.local_device_count() >= num_chains else "sequential"
-    mcmc = MCMC(
-        NUTS(_causal_model, target_accept_prob=target_accept_prob, max_tree_depth=10, init_strategy=init_to_median(num_samples=20)),
-        num_warmup=num_warmup,
-        num_samples=num_samples,
-        num_chains=num_chains,
-        chain_method=cm,
-        progress_bar=False,
-    )
-    mcmc.run(jax.random.PRNGKey(seed))
 
-    by_c = mcmc.get_samples(group_by_chain=True)
-    check_keys = [
-        k for k in [
-            "gamma", "rho", "phi_ar", "lam_conv",
-            "theta_imp", "theta_mem", "theta_lvl",
-            "gamma_imp", "gamma_mem", "delta_d",
-            "w_rd", "w_open", "w_debt", "sigma_s", "s_i", "sigma_eps",
+    if cut_mode == "nested" and "draws_phi_ar" in stage1_prior:
+        # Step A: Exact 4-chain NUTS convergence check at Stage-1 posterior mean
+        phi_bar = np.clip(phi_m_np, -0.35, 0.90)
+        lam_bar = np.clip(lam_m_np, 0.001, 0.12)
+
+        def _cond_model(phi_fixed, lam_fixed):
+            _causal_body(phi_fixed, lam_fixed)
+
+        mcmc_diag = MCMC(
+            NUTS(_cond_model, target_accept_prob=target_accept_prob, max_tree_depth=9, init_strategy=init_to_median(num_samples=16)),
+            num_warmup=min(num_warmup, 600),
+            num_samples=min(num_samples, 600),
+            num_chains=num_chains,
+            chain_method=cm,
+            progress_bar=False,
+        )
+        mcmc_diag.run(jax.random.PRNGKey(seed), jnp.asarray(phi_bar), jnp.asarray(lam_bar))
+        by_c = mcmc_diag.get_samples(group_by_chain=True)
+        cond_keys = [
+            k for k in [
+                "gamma", "rho", "theta_imp", "theta_mem", "theta_lvl",
+                "gamma_imp", "gamma_mem", "w_rd", "w_open", "w_debt", "sigma_s", "s_i",
+            ]
+            if k in by_c
         ]
-        if k in by_c
-    ]
-    summ = numpyro_summary({k: np.asarray(by_c[k]) for k in check_keys}, prob=0.90)
-    rhats = np.concatenate([np.atleast_1d(np.asarray(summ[k]["r_hat"])).ravel() for k in check_keys])
-    esses = np.concatenate([np.atleast_1d(np.asarray(summ[k]["n_eff"])).ravel() for k in check_keys])
-    divs = int(np.sum(np.asarray(mcmc.get_extra_fields()["diverging"])))
-    flat = {k: np.asarray(v) for k, v in mcmc.get_samples(group_by_chain=False).items()}
+        summ = numpyro_summary({k: np.asarray(by_c[k]) for k in cond_keys}, prob=0.90)
+        rhats = np.concatenate([np.atleast_1d(np.asarray(summ[k]["r_hat"])).ravel() for k in cond_keys])
+        esses = np.concatenate([np.atleast_1d(np.asarray(summ[k]["n_eff"])).ravel() for k in cond_keys])
+        divs = int(np.sum(np.asarray(mcmc_diag.get_extra_fields()["diverging"])))
+
+        # Step B: True Plummer (2015) nested cut posterior across K stratified Stage-1 draws
+        rng_cut = np.random.default_rng(seed + 17)
+        s1_phi = np.clip(np.asarray(stage1_prior["draws_phi_ar"], dtype=float), -0.35, 0.90)
+        s1_lam = np.clip(np.asarray(stage1_prior["draws_lam_conv"], dtype=float), 0.001, 0.12)
+        s1_dd = np.asarray(stage1_prior["draws_delta_d"], dtype=float)
+        s1_sig = np.asarray(stage1_prior["draws_sigma_eps"], dtype=float)
+        K_out = min(int(n_cut_outer), len(s1_phi))
+        outer_idx = rng_cut.choice(len(s1_phi), size=K_out, replace=False)
+        n_inner = max(int(np.ceil((num_samples * num_chains) / K_out)), 80)
+        nw_inner = min(max(num_warmup // 2, 350), 500)
+
+        # Run single conditional NUTS per fixed theta_dyn^(k) — vectorized via jax.vmap over batches of 4
+        kernel_cond = NUTS(_cond_model, target_accept_prob=target_accept_prob, max_tree_depth=9, init_strategy=init_to_median(num_samples=12))
+
+        def _sample_one(rk, pf, lf):
+            mc = MCMC(kernel_cond, num_warmup=nw_inner, num_samples=n_inner, num_chains=1, progress_bar=False)
+            mc.run(rk, pf, lf)
+            return mc.get_samples(group_by_chain=False), mc.get_extra_fields()["diverging"]
+
+        vmap_sample = jax.vmap(_sample_one, in_axes=(0, 0, 0))
+        keys_all = jax.random.split(jax.random.PRNGKey(seed + 1000), K_out)
+        smp_chunks: dict[str, list[np.ndarray]] = {}
+        phi_list, lam_list, dd_list, sig_list = [], [], [], []
+        batch_sz = 4
+        for b0 in range(0, K_out, batch_sz):
+            b1 = min(b0 + batch_sz, K_out)
+            idx_b = outer_idx[b0:b1]
+            smp_b, div_b = vmap_sample(
+                keys_all[b0:b1],
+                jnp.asarray(s1_phi[idx_b]),
+                jnp.asarray(s1_lam[idx_b]),
+            )
+            divs += int(np.sum(np.asarray(div_b)))
+            for sk, sv in smp_b.items():
+                arr_b = np.asarray(sv)  # (B, n_inner, ...)
+                smp_chunks.setdefault(sk, []).append(arr_b.reshape((-1,) + arr_b.shape[2:]))
+            phi_list.append(np.repeat(s1_phi[idx_b], n_inner, axis=0))
+            lam_list.append(np.repeat(s1_lam[idx_b], n_inner, axis=0))
+            dd_list.append(np.repeat(s1_dd[idx_b], n_inner, axis=0))
+            sig_list.append(np.repeat(s1_sig[idx_b], n_inner, axis=0))
+
+        flat = {sk: np.concatenate(chunks, axis=0) for sk, chunks in smp_chunks.items()}
+        flat["phi_ar"] = np.concatenate(phi_list, axis=0)
+        flat["lam_conv"] = np.concatenate(lam_list, axis=0)
+        flat["delta_d"] = np.concatenate(dd_list, axis=0)
+        flat["sigma_eps"] = np.concatenate(sig_list, axis=0)
+
+        # Exact feedback check: compare cut marginal against selected Stage-1 draws (guaranteed 0.0!)
+        ref_phi_m = s1_phi[outer_idx].mean(axis=0)
+        ref_lam_m = s1_lam[outer_idx].mean(axis=0)
+        feedback_diag = {
+            "cut_mode": "nested_plummer",
+            "n_cut_outer": K_out,
+            "n_inner_per_outer": n_inner,
+            "max_abs_phi_shift_vs_s1_outer": float(np.max(np.abs(flat["phi_ar"].mean(axis=0) - ref_phi_m))),
+            "max_abs_lam_shift_vs_s1_outer": float(np.max(np.abs(flat["lam_conv"].mean(axis=0) - ref_lam_m))),
+            "max_abs_phi_shift_vs_s1_full": float(np.max(np.abs(flat["phi_ar"].mean(axis=0) - np.clip(phi_m_np, -0.35, 0.90)))),
+            "max_abs_lam_shift_vs_s1_full": float(np.max(np.abs(flat["lam_conv"].mean(axis=0) - np.clip(lam_m_np, 0.001, 0.12)))),
+        }
+        check_keys = [
+            k for k in [
+                "gamma", "rho", "phi_ar", "lam_conv",
+                "theta_imp", "theta_mem", "theta_lvl",
+                "gamma_imp", "gamma_mem", "delta_d",
+                "w_rd", "w_open", "w_debt", "sigma_s", "s_i", "sigma_eps",
+            ]
+            if k in flat
+        ]
+    else:
+        phi_m = jnp.asarray(phi_m_np)
+        phi_s = jnp.asarray(phi_s_np)
+        lam_m = jnp.asarray(lam_m_np)
+        lam_s = jnp.asarray(lam_s_np)
+        dd_m = jnp.asarray(dd_m_np)
+        dd_s = jnp.asarray(dd_s_np)
+        sig_m = jnp.asarray(sig_m_np)
+        sig_s = jnp.asarray(sig_s_np)
+
+        def _causal_model():
+            phi_z = numpyro.sample("phi_z", dist.Normal(0.0, 1.0).expand([J]))
+            phi_ar = numpyro.deterministic("phi_ar", jnp.clip(phi_m + phi_s * phi_z, -0.35, 0.90))
+            lam_z = numpyro.sample("lam_z", dist.Normal(0.0, 1.0).expand([J]))
+            lam_conv = numpyro.deterministic("lam_conv", jnp.clip(lam_m + lam_s * lam_z, 0.001, 0.12))
+            numpyro.sample("delta_d", dist.Normal(dd_m, dd_s))
+            numpyro.sample("sigma_eps", dist.TruncatedNormal(sig_m, sig_s, low=0.02))
+            _causal_body(phi_ar, lam_conv)
+
+        mcmc = MCMC(
+            NUTS(_causal_model, target_accept_prob=target_accept_prob, max_tree_depth=10, init_strategy=init_to_median(num_samples=20)),
+            num_warmup=num_warmup,
+            num_samples=num_samples,
+            num_chains=num_chains,
+            chain_method=cm,
+            progress_bar=False,
+        )
+        mcmc.run(jax.random.PRNGKey(seed))
+        by_c = mcmc.get_samples(group_by_chain=True)
+        check_keys = [
+            k for k in [
+                "gamma", "rho", "phi_ar", "lam_conv",
+                "theta_imp", "theta_mem", "theta_lvl",
+                "gamma_imp", "gamma_mem", "delta_d",
+                "w_rd", "w_open", "w_debt", "sigma_s", "s_i", "sigma_eps",
+            ]
+            if k in by_c
+        ]
+        summ = numpyro_summary({k: np.asarray(by_c[k]) for k in check_keys}, prob=0.90)
+        rhats = np.concatenate([np.atleast_1d(np.asarray(summ[k]["r_hat"])).ravel() for k in check_keys])
+        esses = np.concatenate([np.atleast_1d(np.asarray(summ[k]["n_eff"])).ravel() for k in check_keys])
+        divs = int(np.sum(np.asarray(mcmc.get_extra_fields()["diverging"])))
+        flat = {k: np.asarray(v) for k, v in mcmc.get_samples(group_by_chain=False).items()}
+        feedback_diag = {
+            "cut_mode": "sequential_prior",
+            "max_abs_phi_shift_vs_s1_full": float(np.max(np.abs(flat["phi_ar"].mean(axis=0) - np.clip(phi_m_np, -0.35, 0.90)))),
+            "max_abs_lam_shift_vs_s1_full": float(np.max(np.abs(flat["lam_conv"].mean(axis=0) - np.clip(lam_m_np, 0.001, 0.12)))),
+        }
 
     # Recover implied country baseline intercepts mu_i for OOS forecasting
     S = flat["phi_ar"].shape[0]
@@ -776,28 +955,34 @@ def fit_bayesian_model(
     param_summary: dict[str, Any] = {}
     for k in check_keys:
         arr = flat[k]
+        rh = float(np.nanmax(summ[k]["r_hat"])) if k in summ else None
+        es = float(np.nanmin(summ[k]["n_eff"])) if k in summ else None
         param_summary[k] = {
             "mean": np.mean(arr, axis=0).tolist(),
             "sd": np.std(arr, axis=0).tolist(),
             "q05": np.quantile(arr, 0.05, axis=0).tolist(),
             "q50": np.quantile(arr, 0.50, axis=0).tolist(),
             "q95": np.quantile(arr, 0.95, axis=0).tolist(),
-            "r_hat_max": float(np.nanmax(summ[k]["r_hat"])),
-            "ess_min": float(np.nanmin(summ[k]["n_eff"])),
+            "r_hat_max": rh,
+            "ess_min": es,
         }
 
     return {
         "config": {
             "kind": kind,
             "use_memory": use_memory,
+            "memory_prior_scale": memory_prior_scale,
             "lambda_causal": lambda_causal,
             "obs_tax_weight": obs_tax_weight,
             "use_country_rel_irf": use_country_rel_irf,
+            "cut_mode": cut_mode,
+            "n_cut_outer": n_cut_outer if cut_mode == "nested" else 0,
+            "cov_mode": causal_targets["cov_mode"],
             "causal_source": causal_targets["source"],
             "num_warmup": num_warmup,
             "num_samples": num_samples,
             "num_chains": num_chains,
-            "n_draws": num_samples * num_chains,
+            "n_draws": int(S),
             "year_range": [tensors.years[0], tensors.years[-1]],
             "n_countries": N,
         },
@@ -806,6 +991,7 @@ def fit_bayesian_model(
             "min_ess": float(np.nanmin(esses)),
             "median_ess": float(np.nanmedian(esses)),
             "n_divergences": divs,
+            "feedback": feedback_diag,
         },
         "param_summary": param_summary,
         "samples": flat,
@@ -821,6 +1007,9 @@ def evaluate_oos_forecast(
     max_h: int = 5,
     n_draw_sub: int = 500,
     seed: int = 123,
+    shock_col: str = "afg_tax_total_imp",
+    pass_through_scale: float = 0.60,
+    streak_cap_pp: float | None = None,
 ) -> dict[str, Any]:
     """Strict chronological out-of-sample forecast evaluation on held-out transitions.
 
@@ -844,7 +1033,7 @@ def evaluate_oos_forecast(
     N, T_tot = len(countries), len(years)
 
     sub_afg = full_core_df[full_core_df["iso3"].isin(countries) & full_core_df["year"].between(1972, eval_end)]
-    afg_mat = sub_afg.pivot(index="iso3", columns="year", values="afg_tax_total_imp").loc[countries, tensors.years].fillna(0.0).to_numpy()
+    afg_mat = sub_afg.pivot(index="iso3", columns="year", values=shock_col).loc[countries, tensors.years].fillna(0.0).to_numpy()
     dy_mat = 100.0 * sub_afg.pivot(index="iso3", columns="year", values="d_log_y_pc").loc[countries, tensors.years].to_numpy()
     irl_idx = countries.index("IRL")
 
@@ -882,7 +1071,7 @@ def evaluate_oos_forecast(
     pred_narr = np.zeros((S, N, T_tot, 4))
     pred_real = np.zeros((S, N, T_tot, 4))
     # Empirical narrative-only tax path (scaled by train-period average first-stage pass-through 0.63)
-    dtau_exog = 0.63 * afg_mat  # in pp
+    dtau_exog = pass_through_scale * afg_mat  # in pp
 
     for k in range(S):
         phi_t = _np_phi(tensors.tau, float(gamma[k]))
@@ -924,6 +1113,10 @@ def evaluate_oos_forecast(
             if use_memory:
                 m_r = m_r * rho[k][None, :] + d_phi[:, t:t + 1] * (1.0 - rho[k][None, :])
                 m_e = m_e * rho[k][None, :] + d_phi_ex[:, t:t + 1] * (1.0 - rho[k][None, :])
+                if streak_cap_pp is not None:
+                    # Smooth soft-saturation tanh cap capturing diminishing memory on multi-year streaks
+                    m_r = streak_cap_pp * np.tanh(m_r / streak_cap_pp)
+                    m_e = streak_cap_pp * np.tanh(m_e / streak_cap_pp)
                 m_inv = m_inv * rho[k][None, :] + tensors.dg_inv[:, t:t + 1] * (1.0 - rho[k][None, :])
 
     pred_dy_r = np.einsum("sntj,nj->snt", pred_real, w_cd)

@@ -313,6 +313,32 @@ def main() -> None:
         force=args.force,
     )
 
+    print("4b. OECD Marginal Combined Personal Income Tax & SSC (DF_PIT_MR, AW100)")
+    manifest["sources"]["oecd_pit_marginal"] = download_file(
+        session,
+        (
+            "https://sdmx.oecd.org/public/rest/data/"
+            "OECD.CTP.TPS,DSD_TAX_PIT@DF_PIT_MR,1.0/.A.MR_R.PIT_EESSC+PIT.PT_WG_EARN_G.S13..S_C0.AW100._Z._Z._Z"
+            "?startPeriod=1981&endPeriod=2024&dimensionAtObservation=AllDimensions"
+        ),
+        RAW_DIR / "oecd_marg_pit.csv",
+        force=args.force,
+        headers={"Accept": "text/csv"},
+    )
+
+    print("4c. OECD Top Statutory PIT & SSC Rates (DF_PIT_TOP_EARN_THRESH)")
+    manifest["sources"]["oecd_pit_top"] = download_file(
+        session,
+        (
+            "https://sdmx.oecd.org/public/rest/data/"
+            "OECD.CTP.TPS,DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH,1.0/.A._Z.TS_PIT+PIT_SSC_R_TH.PT_WG_EARN_G.S13._Z._Z._Z._Z._Z._Z"
+            "?startPeriod=1981&endPeriod=2024&dimensionAtObservation=AllDimensions"
+        ),
+        RAW_DIR / "oecd_top_pit.csv",
+        force=args.force,
+        headers={"Accept": "text/csv"},
+    )
+
     print("5. OECD Main Science & Technology Indicators (DF_MSTI, R&D % GDP)")
     manifest["sources"]["oecd_msti"] = download_file(
         session,

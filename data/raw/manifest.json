@@ -1,13 +1,12 @@
 {
-  "generated_utc": "2026-12-05T20:31:21.751924+00:00",
+  "generated_utc": "2026-12-06T05:04:52.859376+00:00",
   "sources": {
     "pwt110": {
       "file": "data/raw/pwt110.dta",
       "url": "https://dataverse.nl/api/access/datafile/554030",
       "bytes": 3739965,
       "sha256": "2a0d214958dd46ad6cb9966f5dfa2fc8ad546475c79ed70564caf7383777aaa1",
-      "fetched_utc": "2026-12-05T20:31:24.227679+00:00",
-      "status": "downloaded",
+      "status": "cached",
       "citation": "Feenstra, Inklaar & Timmer (2015), AER; Penn World Table version 11.0, DOI:10.34894/FABVLR"
     },
     "oecd_revenue": {
@@ -15,84 +14,70 @@
       "url": "https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_OECD@DF_RSOECD,/AUS+AUT+BEL+CAN+CHL+COL+CRI+CZE+DNK+EST+FIN+FRA+DEU+GRC+HUN+ISL+IRL+ISR+ITA+JPN+KOR+LVA+LTU+LUX+MEX+NLD+NZL+NOR+POL+PRT+SVK+SVN+ESP+SWE+CHE+TUR+GBR+USA.TAX_REV.S13._T+T_1000+T_1100+T_1200+T_2000+T_3000+T_4000+T_5000+T_6000._T.PT_B1GQ.A?startPeriod=1960&endPeriod=2024&format=csvfile",
       "bytes": 1982124,
       "sha256": "e4de90ee22ead65c605bc75f20ba6bdd606f8a6a6de01cf79b4ecadf31f60cda",
-      "fetched_utc": "2026-12-05T20:31:25.804585+00:00",
-      "status": "downloaded"
+      "status": "cached"
     },
     "oecd_cit": {
       "file": "data/raw/oecd_statutory_cit.csv",
       "url": "https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_TAX_CIT@DF_CIT,/AUS+AUT+BEL+CAN+CHL+COL+CRI+CZE+DNK+EST+FIN+FRA+DEU+GRC+HUN+ISL+IRL+ISR+ITA+JPN+KOR+LVA+LTU+LUX+MEX+NLD+NZL+NOR+POL+PRT+SVK+SVN+ESP+SWE+CHE+TUR+GBR+USA.A.CIT_C+CIT_CG.ST.PT_INC_TAX.S13+S1311._Z._Z._Z?startPeriod=1980&endPeriod=2025&format=csvfile",
       "bytes": 91347,
       "sha256": "33bf10bee32d9affa41737c1f2328457138ca646dedd15ef5c29b38ed242a018",
-      "fetched_utc": "2026-12-05T20:31:26.713549+00:00",
-      "status": "downloaded"
+      "status": "cached"
     },
     "oecd_pit": {
       "file": "data/raw/oecd_avg_pit.csv",
       "url": "https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_TAX_PIT@DF_PIT_AV_COMB,/AUS+AUT+BEL+CAN+CHL+COL+CRI+CZE+DNK+EST+FIN+FRA+DEU+GRC+HUN+ISL+IRL+ISR+ITA+JPN+KOR+LVA+LTU+LUX+MEX+NLD+NZL+NOR+POL+PRT+SVK+SVN+ESP+SWE+CHE+TUR+GBR+USA.A.AVG_R.PIT_EESSC.PT_WG_EARN_G.S13._Z.S_C0.AW100+AW167._Z._Z._Z?startPeriod=1990&endPeriod=2024&format=csvfile",
       "bytes": 122165,
       "sha256": "2a6e36e34e45ce0003ce47ac1d24f8f41527be2a2ec460e8225b8bae610e688a",
-      "fetched_utc": "2026-12-05T20:31:27.686640+00:00",
-      "status": "downloaded"
+      "status": "cached"
+    },
+    "oecd_pit_marginal": {
+      "file": "data/raw/oecd_marg_pit.csv",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_TAX_PIT@DF_PIT_MR,1.0/.A.MR_R.PIT_EESSC+PIT.PT_WG_EARN_G.S13..S_C0.AW100._Z._Z._Z?startPeriod=1981&endPeriod=2024&dimensionAtObservation=AllDimensions",
+      "bytes": 220427,
+      "sha256": "cc24c82d6633272bfdc21bc614766551533de3c5ef729fbf935b5a6b6ce8c4db",
+      "status": "cached"
+    },
+    "oecd_pit_top": {
+      "file": "data/raw/oecd_top_pit.csv",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH,1.0/.A._Z.TS_PIT+PIT_SSC_R_TH.PT_WG_EARN_G.S13._Z._Z._Z._Z._Z._Z?startPeriod=1981&endPeriod=2024&dimensionAtObservation=AllDimensions",
+      "bytes": 236986,
+      "sha256": "ef5fb47d82149d4b5b0806569498de67e5def93824eab73fd31237596821022b",
+      "status": "cached"
     },
     "oecd_msti": {
       "file": "data/raw/oecd_msti_rd.csv",
       "url": "https://sdmx.oecd.org/public/rest/data/OECD.STI.STP,DSD_MSTI@DF_MSTI,/AUS+AUT+BEL+CAN+CHL+COL+CRI+CZE+DNK+EST+FIN+FRA+DEU+GRC+HUN+ISL+IRL+ISR+ITA+JPN+KOR+LVA+LTU+LUX+MEX+NLD+NZL+NOR+POL+PRT+SVK+SVN+ESP+SWE+CHE+TUR+GBR+USA.A.G+B+H+GV+G_FG+G_FB.PT_B1GQ.._Z?startPeriod=1980&endPeriod=2024&format=csvfile",
       "bytes": 655400,
       "sha256": "49f15212b5666fbce6ee685c21fea316c13fa99e5b14473f9f8d6f1ff05bcb10",
-      "fetched_utc": "2026-12-05T20:31:28.985846+00:00",
-      "status": "downloaded"
+      "status": "cached"
     },
     "oecd_cofog": {
       "file": "data/raw/oecd_cofog_spending.csv",
       "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE11,/A.AUS+AUT+BEL+CAN+CHL+COL+CRI+CZE+DNK+EST+FIN+FRA+DEU+GRC+HUN+ISL+IRL+ISR+ITA+JPN+KOR+LVA+LTU+LUX+MEX+NLD+NZL+NOR+POL+PRT+SVK+SVN+ESP+SWE+CHE+TUR+GBR+USA.S13..D.OTE+P51G.._T+GF01+GF02+GF03+GF04+GF05+GF06+GF07+GF08+GF09+GF10.XDC.S.V.N.T1100?startPeriod=1970&endPeriod=2024&format=csvfile",
       "bytes": 2495754,
       "sha256": "ad8bf6ee258e2dfd7ea575360fbf2748a762dbeada6192c3b6f30ee2eebf3d0c",
-      "fetched_utc": "2026-12-05T20:31:31.848615+00:00",
-      "status": "downloaded"
+      "status": "cached"
     },
     "imf_datamapper": {
       "file": "data/raw/imf_fiscal.csv",
-      "urls": {
-        "GGXWDG_NGDP": "https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP",
-        "d": "https://www.imf.org/external/datamapper/api/v1/d",
-        "rev": "https://www.imf.org/external/datamapper/api/v1/rev",
-        "exp": "https://www.imf.org/external/datamapper/api/v1/exp",
-        "prim_exp": "https://www.imf.org/external/datamapper/api/v1/prim_exp",
-        "ie": "https://www.imf.org/external/datamapper/api/v1/ie",
-        "pb": "https://www.imf.org/external/datamapper/api/v1/pb"
-      },
+      "url": "https://www.imf.org/external/datamapper/api/v1/{indicator}",
       "bytes": 509561,
       "sha256": "9686b6d3603d18457e83c924cc0d2b94d4d751e23f280bbe50ce94969506d723",
-      "n_rows": 15586,
-      "fetched_utc": "2026-12-05T20:31:37.115422+00:00",
-      "status": "downloaded"
+      "status": "cached"
     },
     "world_bank_wdi": {
       "file": "data/raw/world_bank_wdi.csv",
-      "urls": {
-        "wb_rd_pct_gdp": "https://api.worldbank.org/v2/country/AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/GB.XPD.RSDV.GD.ZS?date=1960:2024&format=json&per_page=20000",
-        "wb_patents_res": "https://api.worldbank.org/v2/country/AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/IP.PAT.RESD?date=1960:2024&format=json&per_page=20000",
-        "wb_patents_nres": "https://api.worldbank.org/v2/country/AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/IP.PAT.NRES?date=1960:2024&format=json&per_page=20000",
-        "wb_old_dep_ratio": "https://api.worldbank.org/v2/country/AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SP.POP.DPND.OL?date=1960:2024&format=json&per_page=20000",
-        "wb_trade_pct_gdp": "https://api.worldbank.org/v2/country/AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/NE.TRD.GNFS.ZS?date=1960:2024&format=json&per_page=20000",
-        "wb_inflation_cpi": "https://api.worldbank.org/v2/country/AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/FP.CPI.TOTL.ZG?date=1960:2024&format=json&per_page=20000",
-        "wb_unemployment": "https://api.worldbank.org/v2/country/AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SL.UEM.TOTL.ZS?date=1960:2024&format=json&per_page=20000",
-        "wb_pop_total": "https://api.worldbank.org/v2/country/AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SP.POP.TOTL?date=1960:2024&format=json&per_page=20000",
-        "wb_gdp_pc_const": "https://api.worldbank.org/v2/country/AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/NY.GDP.PCAP.KD?date=1960:2024&format=json&per_page=20000"
-      },
+      "url": "https://api.worldbank.org/v2/country/{iso3}/indicator/{code}?format=json",
       "bytes": 872583,
       "sha256": "cb67c793fbfcb9bceb048004dd4e7d932b4560ad1106d2e19edf1d45c99070df",
-      "n_rows": 16901,
-      "fetched_utc": "2026-12-05T20:31:45.523230+00:00",
-      "status": "downloaded"
+      "status": "cached"
     },
     "afg2019_narrative": {
       "file": "data/raw/afg2019_replication_package.zip",
       "url": "https://dataverse.harvard.edu/api/access/datafile/12053905",
       "bytes": 3277972,
       "sha256": "d1e1ae5b6487d1f6a26cd4f5d552945fc31112fcc5b0c3a07b5fd88174751bd0",
-      "fetched_utc": "2026-12-05T20:31:46.740708+00:00",
-      "status": "downloaded",
+      "status": "cached",
       "extracted": [
         "NewComponents1978-2014_final.xlsx",
         "README.txt",
@@ -106,16 +91,14 @@
       "url": "https://raw.githubusercontent.com/kvasilopoulos/econdata/master/docs/data/r2016_tax.csv",
       "bytes": 77880,
       "sha256": "43443015d7709f0626a7b27031c11e1017140728f565f267574a3bd91883187c",
-      "fetched_utc": "2026-12-05T20:31:46.890866+00:00",
-      "status": "downloaded"
+      "status": "cached"
     },
     "imf_action_based_ext": {
       "file": "data/raw/imf_consolidation_ext.dta",
       "url": "https://raw.githubusercontent.com/heimbergecon/conspolitical/main/Version%20July%202026%20Final/data/Data_PoliticalStability_Consolidation.dta",
       "bytes": 111400,
       "sha256": "5a360f1ff5d2cb39f7fb67ac0c24e113dca5a31f569b27285a8045c20d5def6d",
-      "fetched_utc": "2026-12-05T20:31:47.042243+00:00",
-      "status": "downloaded"
+      "status": "cached"
     }
   }
 }

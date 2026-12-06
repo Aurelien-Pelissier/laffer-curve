@@ -8,14 +8,17 @@ import pandas as pd
 import pytest
 
 from laffer_curve.theory import (
+    check_log_rev_single_crossing,
     critical_phi_g_horizon_invariant,
     cumulative_pv_revenue,
     dynamic_sfr,
+    endogenous_public_capital_path,
     exponential_memory_kernel,
     memory_reversal_witness,
+    rate_decay_memory_kernel,
     solve_optimal_tau,
 )
-from laffer_curve.local_projections import _demean_twoway, _ols_with_dk_and_cluster
+from laffer_curve.local_projections import _demean_twoway, _ledoit_wolf_corr_shrinkage, _ols_with_dk_and_cluster
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -130,3 +133,52 @@ def test_processed_core_panel_integrity() -> None:
     afg = df[df["in_afg_window"] == 1]
     assert np.allclose(afg["afg_tax_total_u"], afg["afg_eh_tax_u"], atol=1e-10)
     assert np.allclose(afg["afg_tax_total_a"], afg["afg_eh_tax_a"], atol=1e-10)
+    assert "marg_pit_ssc_aw100" in df.columns
+    assert "pit_progressivity_wedge" in df.columns
+
+
+def test_pure_decay_witness_isolates_rho_only() -> None:
+    w = memory_reversal_witness()
+    assert w.rho_fast < w.rho_slow
+    kf = rate_decay_memory_kernel(30, impact=w.impact, drag_amp=w.drag_amp, rho=w.rho_fast)
+    ks = rate_decay_memory_kernel(30, impact=w.impact, drag_amp=w.drag_amp, rho=w.rho_slow)
+    assert np.isclose(kf[0], ks[0], atol=1e-12)
+    assert np.isclose(kf[1], ks[1], atol=1e-12)  # identical c_0 + c_1 at t=1!
+    assert ks[-1] > kf[-1]
+
+
+def test_milgrom_shannon_strict_single_crossing() -> None:
+    grid = np.linspace(0.05, 0.90, 50)
+    k_inc = rate_decay_memory_kernel(15, impact=0.8, drag_amp=0.25, rho=0.80)
+    diffs_inc = check_log_rev_single_crossing(grid, k_inc, np.zeros(16), kind="wedge")
+    assert np.all(diffs_inc < 0.0)
+    k_dec = np.linspace(2.2, 0.8, 16)
+    diffs_dec = check_log_rev_single_crossing(grid, k_dec, np.zeros(16), kind="wedge")
+    assert np.all(diffs_dec > 0.0)
+
+
+def test_endogenous_public_capital_diminishing_returns() -> None:
+    k_tau = rate_decay_memory_kernel(20, impact=0.6, drag_amp=0.15, rho=0.70)
+    y0, r0, kg0 = endogenous_public_capital_path(0.36, 0.36, k_tau, phi_inv=0.25)
+    assert np.allclose(y0, np.exp(0.015 * np.arange(21)), atol=1e-9)
+    # Increasing phi_inv from 0 -> 0.5 -> 1.0 raises Y_20 with strictly concave marginal log-output per unit I^G
+    k_mild = rate_decay_memory_kernel(20, impact=0.3, drag_amp=0.05, rho=0.60)
+    y_a, _, kg_a = endogenous_public_capital_path(0.46, 0.36, k_mild, phi_inv=0.0, eta_g=0.08)
+    y_b, _, kg_b = endogenous_public_capital_path(0.46, 0.36, k_mild, phi_inv=0.5, eta_g=0.08)
+    y_c, _, kg_c = endogenous_public_capital_path(0.46, 0.36, k_mild, phi_inv=1.0, eta_g=0.08)
+    assert y_b[-1] > y_a[-1] and y_c[-1] > y_b[-1]
+    mpk_ab = (np.log(y_b[-1]) - np.log(y_a[-1])) / (kg_b[-1] - kg_a[-1])
+    mpk_bc = (np.log(y_c[-1]) - np.log(y_b[-1])) / (kg_c[-1] - kg_b[-1])
+    assert mpk_bc < mpk_ab
+
+
+def test_ledoit_wolf_corr_shrinkage_well_conditioned() -> None:
+    rng = np.random.default_rng(123)
+    # T < p regime where raw sample correlation is rank-deficient
+    Z = rng.normal(size=(20, 28))
+    R, delta = _ledoit_wolf_corr_shrinkage(Z)
+    assert R.shape == (28, 28)
+    assert 0.0 < delta <= 1.0
+    assert np.allclose(R, R.T, atol=1e-12)
+    assert np.allclose(np.diag(R), 1.0, atol=1e-12)
+    assert np.linalg.eigvalsh(R).min() >= 0.019
