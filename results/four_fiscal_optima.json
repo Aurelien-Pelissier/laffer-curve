@@ -4,10 +4,10 @@
     "phi_inv_0074_hist": {
       "1": {
         "revenue_laffer": {
-          "median_pct": 80.0,
-          "q05_pct": 60.50000000000001,
+          "median_pct": 76.0,
+          "q05_pct": 53.97500000000001,
           "q95_pct": 80.0,
-          "frac_censored_80": 0.5314285714285715
+          "frac_censored_80": 0.4185714285714286
         },
         "output_growth": {
           "median_pct": 5.0,
@@ -16,10 +16,10 @@
           "frac_censored_80": 0.0
         },
         "debt_fixed_real": {
-          "median_pct": 31.0,
-          "q05_pct": 11.0,
+          "median_pct": 26.5,
+          "q05_pct": 8.975000000000001,
           "q95_pct": 80.0,
-          "frac_censored_80": 0.12285714285714286
+          "frac_censored_80": 0.09
         },
         "debt_gdp_share": {
           "median_pct": 80.0,
@@ -29,77 +29,77 @@
         },
         "welfare": {
           "psi_0.10": {
-            "median_pct": 12.5,
-            "q05_pct": 11.0,
+            "median_pct": 12.000000000000002,
+            "q05_pct": 10.500000000000002,
             "q95_pct": 14.500000000000002,
             "frac_censored_80": 0.0
           },
           "psi_0.25": {
-            "median_pct": 20.0,
-            "q05_pct": 17.5,
+            "median_pct": 19.5,
+            "q05_pct": 16.5,
             "q95_pct": 23.0,
             "frac_censored_80": 0.0
           },
           "psi_0.50": {
-            "median_pct": 27.500000000000004,
-            "q05_pct": 24.0,
-            "q95_pct": 31.5,
+            "median_pct": 26.5,
+            "q05_pct": 22.500000000000004,
+            "q95_pct": 31.0,
             "frac_censored_80": 0.0
           }
         }
       },
       "5": {
         "revenue_laffer": {
-          "median_pct": 50.0,
-          "q05_pct": 36.475,
-          "q95_pct": 80.0,
-          "frac_censored_80": 0.06571428571428571
+          "median_pct": 46.5,
+          "q05_pct": 35.475,
+          "q95_pct": 73.50000000000001,
+          "frac_censored_80": 0.032857142857142856
         },
         "output_growth": {
           "median_pct": 5.0,
           "q05_pct": 5.0,
           "q95_pct": 5.0,
-          "frac_censored_80": 0.0
+          "frac_censored_80": 0.0014285714285714286
         },
         "debt_fixed_real": {
-          "median_pct": 27.0,
-          "q05_pct": 16.5,
-          "q95_pct": 63.52499999999998,
-          "frac_censored_80": 0.012857142857142857
+          "median_pct": 25.5,
+          "q05_pct": 17.0,
+          "q95_pct": 57.00000000000001,
+          "frac_censored_80": 0.008571428571428572
         },
         "debt_gdp_share": {
           "median_pct": 61.50000000000001,
-          "q05_pct": 55.00000000000001,
+          "q05_pct": 55.50000000000001,
           "q95_pct": 64.0,
           "frac_censored_80": 0.0
         },
         "welfare": {
           "psi_0.10": {
-            "median_pct": 10.500000000000002,
+            "median_pct": 10.0,
             "q05_pct": 8.5,
-            "q95_pct": 13.0,
+            "q95_pct": 12.5,
             "frac_censored_80": 0.0
           },
           "psi_0.25": {
-            "median_pct": 16.5,
+            "median_pct": 16.0,
             "q05_pct": 13.5,
-            "q95_pct": 20.5,
+            "q95_pct": 19.5,
             "frac_censored_80": 0.0
           },
           "psi_0.50": {
-            "median_pct": 22.000000000000004,
+            "median_pct": 21.000000000000004,
             "q05_pct": 18.0,
-            "q95_pct": 28.000000000000004,
+            "q95_pct": 26.5,
             "frac_censored_80": 0.0
           }
         }
       },
       "10": {
         "revenue_laffer": {
-          "median_pct": 41.0,
-          "q05_pct": 28.000000000000004,
-          "q95_pct": 72.02499999999998,
-          "frac_censored_80": 0.02857142857142857
+          "median_pct": 39.0,
+          "q05_pct": 29.975,
+          "q95_pct": 60.524999999999984,
+          "frac_censored_80": 0.02142857142857143
         },
         "output_growth": {
           "median_pct": 5.0,
@@ -108,44 +108,44 @@
           "frac_censored_80": 0.0014285714285714286
         },
         "debt_fixed_real": {
-          "median_pct": 28.000000000000004,
-          "q05_pct": 20.0,
-          "q95_pct": 54.02499999999998,
+          "median_pct": 27.0,
+          "q05_pct": 20.5,
+          "q95_pct": 47.52499999999997,
           "frac_censored_80": 0.0
         },
         "debt_gdp_share": {
-          "median_pct": 46.5,
-          "q05_pct": 45.0,
-          "q95_pct": 49.5,
+          "median_pct": 47.0,
+          "q05_pct": 45.5,
+          "q95_pct": 49.0,
           "frac_censored_80": 0.0
         },
         "welfare": {
           "psi_0.10": {
             "median_pct": 9.5,
-            "q05_pct": 8.0,
-            "q95_pct": 12.5,
+            "q05_pct": 7.500000000000001,
+            "q95_pct": 12.000000000000002,
             "frac_censored_80": 0.0
           },
           "psi_0.25": {
-            "median_pct": 15.000000000000002,
+            "median_pct": 14.500000000000002,
             "q05_pct": 12.000000000000002,
-            "q95_pct": 19.5,
+            "q95_pct": 18.5,
             "frac_censored_80": 0.0
           },
           "psi_0.50": {
-            "median_pct": 19.75,
+            "median_pct": 19.5,
             "q05_pct": 16.0,
-            "q95_pct": 26.5,
+            "q95_pct": 24.5,
             "frac_censored_80": 0.0
           }
         }
       },
       "20": {
         "revenue_laffer": {
-          "median_pct": 38.0,
-          "q05_pct": 25.5,
-          "q95_pct": 70.02499999999998,
-          "frac_censored_80": 0.027142857142857142
+          "median_pct": 37.0,
+          "q05_pct": 26.5,
+          "q95_pct": 60.50000000000001,
+          "frac_censored_80": 0.02
         },
         "output_growth": {
           "median_pct": 5.0,
@@ -154,10 +154,10 @@
           "frac_censored_80": 0.0014285714285714286
         },
         "debt_fixed_real": {
-          "median_pct": 29.5,
-          "q05_pct": 11.975000000000001,
-          "q95_pct": 48.5,
-          "frac_censored_80": 0.0
+          "median_pct": 28.999999999999996,
+          "q05_pct": 14.500000000000002,
+          "q95_pct": 47.0,
+          "frac_censored_80": 0.004285714285714286
         },
         "debt_gdp_share": {
           "median_pct": 41.0,
@@ -169,41 +169,41 @@
           "psi_0.10": {
             "median_pct": 9.5,
             "q05_pct": 7.500000000000001,
-            "q95_pct": 12.5,
+            "q95_pct": 12.000000000000002,
             "frac_censored_80": 0.0
           },
           "psi_0.25": {
             "median_pct": 14.500000000000002,
             "q05_pct": 11.5,
-            "q95_pct": 19.5,
+            "q95_pct": 18.5,
             "frac_censored_80": 0.0
           },
           "psi_0.50": {
             "median_pct": 19.0,
             "q05_pct": 15.000000000000002,
-            "q95_pct": 26.0,
+            "q95_pct": 24.5,
             "frac_censored_80": 0.0
           }
         }
       },
       "30": {
         "revenue_laffer": {
-          "median_pct": 37.5,
-          "q05_pct": 24.5,
+          "median_pct": 37.0,
+          "q05_pct": 26.0,
           "q95_pct": 80.0,
-          "frac_censored_80": 0.07285714285714286
+          "frac_censored_80": 0.06428571428571428
         },
         "output_growth": {
           "median_pct": 5.0,
           "q05_pct": 5.0,
           "q95_pct": 5.0,
-          "frac_censored_80": 0.004285714285714286
+          "frac_censored_80": 0.002857142857142857
         },
         "debt_fixed_real": {
-          "median_pct": 31.0,
-          "q05_pct": 9.475000000000001,
-          "q95_pct": 47.0,
-          "frac_censored_80": 0.007142857142857143
+          "median_pct": 30.5,
+          "q05_pct": 10.500000000000002,
+          "q95_pct": 48.02499999999997,
+          "frac_censored_80": 0.011428571428571429
         },
         "debt_gdp_share": {
           "median_pct": 39.0,
@@ -214,20 +214,20 @@
         "welfare": {
           "psi_0.10": {
             "median_pct": 9.5,
-            "q05_pct": 7.000000000000001,
-            "q95_pct": 13.024999999999979,
+            "q05_pct": 7.500000000000001,
+            "q95_pct": 13.0,
             "frac_censored_80": 0.0
           },
           "psi_0.25": {
             "median_pct": 14.500000000000002,
-            "q05_pct": 11.0,
-            "q95_pct": 20.5,
+            "q05_pct": 11.475000000000001,
+            "q95_pct": 19.524999999999977,
             "frac_censored_80": 0.0
           },
           "psi_0.50": {
             "median_pct": 19.0,
-            "q05_pct": 14.500000000000002,
-            "q95_pct": 27.500000000000004,
+            "q05_pct": 15.000000000000002,
+            "q95_pct": 26.0,
             "frac_censored_80": 0.0
           }
         }
@@ -236,22 +236,22 @@
     "phi_inv_025_mod": {
       "1": {
         "revenue_laffer": {
-          "median_pct": 80.0,
-          "q05_pct": 60.50000000000001,
+          "median_pct": 76.25,
+          "q05_pct": 54.0,
           "q95_pct": 80.0,
-          "frac_censored_80": 0.5357142857142857
+          "frac_censored_80": 0.4228571428571429
         },
         "output_growth": {
           "median_pct": 5.0,
           "q05_pct": 5.0,
           "q95_pct": 5.0,
-          "frac_censored_80": 0.0
+          "frac_censored_80": 0.0014285714285714286
         },
         "debt_fixed_real": {
-          "median_pct": 33.25,
-          "q05_pct": 8.5,
+          "median_pct": 29.25,
+          "q05_pct": 6.5,
           "q95_pct": 80.0,
-          "frac_censored_80": 0.13
+          "frac_censored_80": 0.09857142857142857
         },
         "debt_gdp_share": {
           "median_pct": 80.0,
@@ -261,20 +261,20 @@
         },
         "welfare": {
           "psi_0.10": {
-            "median_pct": 12.5,
-            "q05_pct": 11.0,
+            "median_pct": 12.000000000000002,
+            "q05_pct": 10.0,
             "q95_pct": 14.000000000000002,
             "frac_censored_80": 0.0
           },
           "psi_0.25": {
-            "median_pct": 20.0,
-            "q05_pct": 17.5,
+            "median_pct": 19.0,
+            "q05_pct": 16.5,
             "q95_pct": 23.5,
             "frac_censored_80": 0.0
           },
           "psi_0.50": {
-            "median_pct": 28.000000000000004,
-            "q05_pct": 24.5,
+            "median_pct": 27.0,
+            "q05_pct": 23.0,
             "q95_pct": 32.0,
             "frac_censored_80": 0.0
           }
@@ -282,56 +282,10 @@
       },
       "5": {
         "revenue_laffer": {
-          "median_pct": 50.5,
-          "q05_pct": 36.5,
-          "q95_pct": 80.0,
-          "frac_censored_80": 0.07
-        },
-        "output_growth": {
-          "median_pct": 5.0,
-          "q05_pct": 5.0,
-          "q95_pct": 5.0,
-          "frac_censored_80": 0.0
-        },
-        "debt_fixed_real": {
-          "median_pct": 28.999999999999996,
-          "q05_pct": 17.0,
-          "q95_pct": 64.52499999999998,
-          "frac_censored_80": 0.005714285714285714
-        },
-        "debt_gdp_share": {
-          "median_pct": 61.50000000000001,
-          "q05_pct": 54.97500000000001,
-          "q95_pct": 64.0,
-          "frac_censored_80": 0.0
-        },
-        "welfare": {
-          "psi_0.10": {
-            "median_pct": 10.0,
-            "q05_pct": 8.5,
-            "q95_pct": 12.5,
-            "frac_censored_80": 0.0
-          },
-          "psi_0.25": {
-            "median_pct": 16.0,
-            "q05_pct": 13.5,
-            "q95_pct": 20.0,
-            "frac_censored_80": 0.0
-          },
-          "psi_0.50": {
-            "median_pct": 22.500000000000004,
-            "q05_pct": 18.5,
-            "q95_pct": 28.999999999999996,
-            "frac_censored_80": 0.0
-          }
-        }
-      },
-      "10": {
-        "revenue_laffer": {
-          "median_pct": 41.0,
-          "q05_pct": 28.500000000000004,
-          "q95_pct": 72.04999999999995,
-          "frac_censored_80": 0.02857142857142857
+          "median_pct": 47.0,
+          "q05_pct": 35.5,
+          "q95_pct": 74.00000000000001,
+          "frac_censored_80": 0.032857142857142856
         },
         "output_growth": {
           "median_pct": 5.0,
@@ -340,44 +294,90 @@
           "frac_censored_80": 0.0014285714285714286
         },
         "debt_fixed_real": {
-          "median_pct": 30.0,
-          "q05_pct": 20.975000000000005,
-          "q95_pct": 53.52499999999998,
+          "median_pct": 27.500000000000004,
+          "q05_pct": 17.5,
+          "q95_pct": 57.024999999999984,
+          "frac_censored_80": 0.007142857142857143
+        },
+        "debt_gdp_share": {
+          "median_pct": 62.000000000000014,
+          "q05_pct": 55.00000000000001,
+          "q95_pct": 64.0,
+          "frac_censored_80": 0.0
+        },
+        "welfare": {
+          "psi_0.10": {
+            "median_pct": 10.0,
+            "q05_pct": 8.0,
+            "q95_pct": 12.000000000000002,
+            "frac_censored_80": 0.0
+          },
+          "psi_0.25": {
+            "median_pct": 15.5,
+            "q05_pct": 13.5,
+            "q95_pct": 19.0,
+            "frac_censored_80": 0.0
+          },
+          "psi_0.50": {
+            "median_pct": 21.500000000000004,
+            "q05_pct": 18.0,
+            "q95_pct": 28.000000000000004,
+            "frac_censored_80": 0.0
+          }
+        }
+      },
+      "10": {
+        "revenue_laffer": {
+          "median_pct": 39.5,
+          "q05_pct": 30.0,
+          "q95_pct": 61.50000000000001,
+          "frac_censored_80": 0.024285714285714285
+        },
+        "output_growth": {
+          "median_pct": 5.0,
+          "q05_pct": 5.0,
+          "q95_pct": 5.0,
+          "frac_censored_80": 0.0014285714285714286
+        },
+        "debt_fixed_real": {
+          "median_pct": 28.500000000000004,
+          "q05_pct": 21.000000000000004,
+          "q95_pct": 48.5,
           "frac_censored_80": 0.0
         },
         "debt_gdp_share": {
-          "median_pct": 46.5,
-          "q05_pct": 45.0,
-          "q95_pct": 50.0,
+          "median_pct": 47.0,
+          "q05_pct": 45.5,
+          "q95_pct": 49.0,
           "frac_censored_80": 0.0
         },
         "welfare": {
           "psi_0.10": {
             "median_pct": 9.0,
             "q05_pct": 7.500000000000001,
-            "q95_pct": 12.000000000000002,
+            "q95_pct": 11.0,
             "frac_censored_80": 0.0
           },
           "psi_0.25": {
-            "median_pct": 15.000000000000002,
+            "median_pct": 14.500000000000002,
             "q05_pct": 12.5,
-            "q95_pct": 19.0,
+            "q95_pct": 18.0,
             "frac_censored_80": 0.0
           },
           "psi_0.50": {
-            "median_pct": 20.5,
+            "median_pct": 20.25,
             "q05_pct": 16.5,
-            "q95_pct": 28.500000000000004,
+            "q95_pct": 27.0,
             "frac_censored_80": 0.0
           }
         }
       },
       "20": {
         "revenue_laffer": {
-          "median_pct": 38.0,
-          "q05_pct": 26.0,
-          "q95_pct": 70.52499999999998,
-          "frac_censored_80": 0.027142857142857142
+          "median_pct": 37.0,
+          "q05_pct": 27.0,
+          "q95_pct": 60.50000000000001,
+          "frac_censored_80": 0.02
         },
         "output_growth": {
           "median_pct": 5.0,
@@ -387,9 +387,9 @@
         },
         "debt_fixed_real": {
           "median_pct": 30.5,
-          "q05_pct": 13.0,
-          "q95_pct": 48.0,
-          "frac_censored_80": 0.0
+          "q05_pct": 15.975000000000003,
+          "q95_pct": 46.0,
+          "frac_censored_80": 0.004285714285714286
         },
         "debt_gdp_share": {
           "median_pct": 41.0,
@@ -399,43 +399,43 @@
         },
         "welfare": {
           "psi_0.10": {
-            "median_pct": 9.0,
+            "median_pct": 8.5,
             "q05_pct": 7.000000000000001,
-            "q95_pct": 11.5,
+            "q95_pct": 11.0,
             "frac_censored_80": 0.0
           },
           "psi_0.25": {
-            "median_pct": 15.5,
+            "median_pct": 15.000000000000002,
             "q05_pct": 12.000000000000002,
-            "q95_pct": 21.52499999999998,
+            "q95_pct": 20.5,
             "frac_censored_80": 0.0
           },
           "psi_0.50": {
             "median_pct": 20.5,
             "q05_pct": 15.5,
-            "q95_pct": 30.0,
+            "q95_pct": 28.024999999999977,
             "frac_censored_80": 0.0
           }
         }
       },
       "30": {
         "revenue_laffer": {
-          "median_pct": 38.0,
-          "q05_pct": 24.5,
+          "median_pct": 37.0,
+          "q05_pct": 26.0,
           "q95_pct": 80.0,
-          "frac_censored_80": 0.07142857142857142
+          "frac_censored_80": 0.06571428571428571
         },
         "output_growth": {
           "median_pct": 5.0,
           "q05_pct": 5.0,
           "q95_pct": 5.0,
-          "frac_censored_80": 0.005714285714285714
+          "frac_censored_80": 0.002857142857142857
         },
         "debt_fixed_real": {
           "median_pct": 32.0,
-          "q05_pct": 10.975000000000001,
-          "q95_pct": 46.02499999999998,
-          "frac_censored_80": 0.002857142857142857
+          "q05_pct": 12.475000000000001,
+          "q95_pct": 47.5,
+          "frac_censored_80": 0.01
         },
         "debt_gdp_share": {
           "median_pct": 39.0,
@@ -447,19 +447,19 @@
           "psi_0.10": {
             "median_pct": 9.0,
             "q05_pct": 7.000000000000001,
-            "q95_pct": 12.5,
+            "q95_pct": 12.000000000000002,
             "frac_censored_80": 0.0
           },
           "psi_0.25": {
             "median_pct": 16.0,
             "q05_pct": 12.000000000000002,
-            "q95_pct": 26.5,
+            "q95_pct": 25.5,
             "frac_censored_80": 0.0
           },
           "psi_0.50": {
             "median_pct": 21.000000000000004,
-            "q05_pct": 15.000000000000002,
-            "q95_pct": 31.024999999999974,
+            "q05_pct": 15.5,
+            "q95_pct": 30.024999999999974,
             "frac_censored_80": 0.0
           }
         }
@@ -468,10 +468,10 @@
     "phi_inv_000_none": {
       "1": {
         "revenue_laffer": {
-          "median_pct": 80.0,
-          "q05_pct": 60.50000000000001,
+          "median_pct": 76.0,
+          "q05_pct": 53.97500000000001,
           "q95_pct": 80.0,
-          "frac_censored_80": 0.5314285714285715
+          "frac_censored_80": 0.4157142857142857
         },
         "output_growth": {
           "median_pct": 5.0,
@@ -480,10 +480,10 @@
           "frac_censored_80": 0.0
         },
         "debt_fixed_real": {
-          "median_pct": 30.0,
-          "q05_pct": 10.0,
+          "median_pct": 25.0,
+          "q05_pct": 7.500000000000001,
           "q95_pct": 80.0,
-          "frac_censored_80": 0.11142857142857143
+          "frac_censored_80": 0.08857142857142856
         },
         "debt_gdp_share": {
           "median_pct": 80.0,
@@ -493,20 +493,20 @@
         },
         "welfare": {
           "psi_0.10": {
-            "median_pct": 12.5,
-            "q05_pct": 11.0,
+            "median_pct": 12.000000000000002,
+            "q05_pct": 10.0,
             "q95_pct": 14.000000000000002,
             "frac_censored_80": 0.0
           },
           "psi_0.25": {
-            "median_pct": 20.0,
-            "q05_pct": 17.5,
+            "median_pct": 19.0,
+            "q05_pct": 16.5,
             "q95_pct": 22.500000000000004,
             "frac_censored_80": 0.0
           },
           "psi_0.50": {
-            "median_pct": 27.0,
-            "q05_pct": 24.0,
+            "median_pct": 26.0,
+            "q05_pct": 22.500000000000004,
             "q95_pct": 31.0,
             "frac_censored_80": 0.0
           }
@@ -514,10 +514,10 @@
       },
       "5": {
         "revenue_laffer": {
-          "median_pct": 49.5,
-          "q05_pct": 36.0,
-          "q95_pct": 80.0,
-          "frac_censored_80": 0.06285714285714286
+          "median_pct": 46.5,
+          "q05_pct": 35.0,
+          "q95_pct": 73.50000000000001,
+          "frac_censored_80": 0.032857142857142856
         },
         "output_growth": {
           "median_pct": 5.0,
@@ -526,136 +526,136 @@
           "frac_censored_80": 0.0
         },
         "debt_fixed_real": {
-          "median_pct": 26.0,
-          "q05_pct": 15.5,
-          "q95_pct": 63.5,
-          "frac_censored_80": 0.015714285714285715
+          "median_pct": 24.5,
+          "q05_pct": 16.0,
+          "q95_pct": 56.50000000000001,
+          "frac_censored_80": 0.011428571428571429
         },
         "debt_gdp_share": {
           "median_pct": 61.50000000000001,
-          "q05_pct": 55.00000000000001,
+          "q05_pct": 55.50000000000001,
           "q95_pct": 64.0,
           "frac_censored_80": 0.0
         },
         "welfare": {
           "psi_0.10": {
             "median_pct": 10.0,
-            "q05_pct": 8.5,
-            "q95_pct": 12.5,
+            "q05_pct": 8.0,
+            "q95_pct": 12.000000000000002,
             "frac_censored_80": 0.0
           },
           "psi_0.25": {
-            "median_pct": 16.0,
-            "q05_pct": 13.5,
-            "q95_pct": 20.0,
+            "median_pct": 15.5,
+            "q05_pct": 13.0,
+            "q95_pct": 19.0,
             "frac_censored_80": 0.0
           },
           "psi_0.50": {
-            "median_pct": 21.500000000000004,
-            "q05_pct": 18.0,
-            "q95_pct": 27.500000000000004,
+            "median_pct": 21.000000000000004,
+            "q05_pct": 17.5,
+            "q95_pct": 26.0,
             "frac_censored_80": 0.0
           }
         }
       },
       "10": {
         "revenue_laffer": {
-          "median_pct": 40.5,
-          "q05_pct": 28.000000000000004,
-          "q95_pct": 72.00000000000001,
-          "frac_censored_80": 0.02857142857142857
+          "median_pct": 39.0,
+          "q05_pct": 29.5,
+          "q95_pct": 60.024999999999984,
+          "frac_censored_80": 0.02142857142857143
         },
         "output_growth": {
           "median_pct": 5.0,
           "q05_pct": 5.0,
           "q95_pct": 5.0,
-          "frac_censored_80": 0.0
+          "frac_censored_80": 0.0014285714285714286
         },
         "debt_fixed_real": {
-          "median_pct": 27.0,
-          "q05_pct": 19.5,
-          "q95_pct": 54.50000000000001,
+          "median_pct": 26.5,
+          "q05_pct": 20.0,
+          "q95_pct": 47.02499999999997,
           "frac_censored_80": 0.0
         },
         "debt_gdp_share": {
-          "median_pct": 46.5,
+          "median_pct": 47.0,
           "q05_pct": 45.5,
-          "q95_pct": 49.5,
+          "q95_pct": 48.52499999999998,
           "frac_censored_80": 0.0
         },
         "welfare": {
           "psi_0.10": {
             "median_pct": 9.0,
             "q05_pct": 7.500000000000001,
-            "q95_pct": 12.000000000000002,
+            "q95_pct": 11.024999999999977,
             "frac_censored_80": 0.0
           },
           "psi_0.25": {
-            "median_pct": 14.500000000000002,
-            "q05_pct": 12.000000000000002,
-            "q95_pct": 19.0,
+            "median_pct": 14.000000000000002,
+            "q05_pct": 11.5,
+            "q95_pct": 17.524999999999977,
             "frac_censored_80": 0.0
           },
           "psi_0.50": {
-            "median_pct": 19.5,
+            "median_pct": 19.0,
             "q05_pct": 15.5,
-            "q95_pct": 25.5,
+            "q95_pct": 24.0,
             "frac_censored_80": 0.0
           }
         }
       },
       "20": {
         "revenue_laffer": {
-          "median_pct": 37.5,
-          "q05_pct": 25.5,
-          "q95_pct": 69.52499999999998,
-          "frac_censored_80": 0.027142857142857142
+          "median_pct": 36.5,
+          "q05_pct": 26.5,
+          "q95_pct": 61.00000000000001,
+          "frac_censored_80": 0.02
         },
         "output_growth": {
           "median_pct": 5.0,
           "q05_pct": 5.0,
           "q95_pct": 5.0,
-          "frac_censored_80": 0.0
+          "frac_censored_80": 0.0014285714285714286
         },
         "debt_fixed_real": {
-          "median_pct": 28.999999999999996,
-          "q05_pct": 10.975000000000001,
-          "q95_pct": 48.52499999999998,
-          "frac_censored_80": 0.0
+          "median_pct": 28.500000000000004,
+          "q05_pct": 13.5,
+          "q95_pct": 47.5,
+          "frac_censored_80": 0.004285714285714286
         },
         "debt_gdp_share": {
           "median_pct": 41.0,
           "q05_pct": 40.5,
-          "q95_pct": 41.5,
+          "q95_pct": 41.02499999999997,
           "frac_censored_80": 0.0
         },
         "welfare": {
           "psi_0.10": {
-            "median_pct": 9.0,
+            "median_pct": 8.5,
             "q05_pct": 7.000000000000001,
-            "q95_pct": 11.5,
+            "q95_pct": 11.0,
             "frac_censored_80": 0.0
           },
           "psi_0.25": {
-            "median_pct": 14.000000000000002,
+            "median_pct": 13.5,
             "q05_pct": 11.0,
-            "q95_pct": 18.5,
+            "q95_pct": 17.5,
             "frac_censored_80": 0.0
           },
           "psi_0.50": {
-            "median_pct": 18.5,
-            "q05_pct": 14.500000000000002,
-            "q95_pct": 25.0,
+            "median_pct": 18.0,
+            "q05_pct": 15.000000000000002,
+            "q95_pct": 23.5,
             "frac_censored_80": 0.0
           }
         }
       },
       "30": {
         "revenue_laffer": {
-          "median_pct": 37.5,
-          "q05_pct": 24.5,
+          "median_pct": 37.0,
+          "q05_pct": 26.0,
           "q95_pct": 80.0,
-          "frac_censored_80": 0.07285714285714286
+          "frac_censored_80": 0.06428571428571428
         },
         "output_growth": {
           "median_pct": 5.0,
@@ -664,10 +664,10 @@
           "frac_censored_80": 0.002857142857142857
         },
         "debt_fixed_real": {
-          "median_pct": 30.5,
-          "q05_pct": 8.0,
-          "q95_pct": 48.0,
-          "frac_censored_80": 0.008571428571428572
+          "median_pct": 30.0,
+          "q05_pct": 9.975000000000001,
+          "q95_pct": 48.52499999999998,
+          "frac_censored_80": 0.012857142857142857
         },
         "debt_gdp_share": {
           "median_pct": 39.0,
@@ -679,19 +679,19 @@
           "psi_0.10": {
             "median_pct": 9.0,
             "q05_pct": 7.000000000000001,
-            "q95_pct": 12.000000000000002,
+            "q95_pct": 11.5,
             "frac_censored_80": 0.0
           },
           "psi_0.25": {
-            "median_pct": 14.000000000000002,
-            "q05_pct": 10.975000000000001,
-            "q95_pct": 19.5,
+            "median_pct": 13.5,
+            "q05_pct": 11.0,
+            "q95_pct": 18.5,
             "frac_censored_80": 0.0
           },
           "psi_0.50": {
-            "median_pct": 18.5,
-            "q05_pct": 14.475000000000005,
-            "q95_pct": 26.0,
+            "median_pct": 18.0,
+            "q05_pct": 14.500000000000002,
+            "q95_pct": 25.0,
             "frac_censored_80": 0.0
           }
         }
@@ -702,25 +702,25 @@
     {
       "kappa_ext": 0.0,
       "tau_welf_pct": 7.000000000000001,
-      "tau_rev_pct": 37.5,
+      "tau_rev_pct": 37.0,
       "exceeds_rev": false
     },
     {
       "kappa_ext": 0.8,
       "tau_welf_pct": 23.0,
-      "tau_rev_pct": 37.5,
+      "tau_rev_pct": 37.0,
       "exceeds_rev": false
     },
     {
       "kappa_ext": 1.8,
       "tau_welf_pct": 39.0,
-      "tau_rev_pct": 37.5,
+      "tau_rev_pct": 37.0,
       "exceeds_rev": true
     },
     {
       "kappa_ext": 3.0,
-      "tau_welf_pct": 49.5,
-      "tau_rev_pct": 37.5,
+      "tau_welf_pct": 49.0,
+      "tau_rev_pct": 37.0,
       "exceeds_rev": true
     }
   ],
@@ -730,33 +730,33 @@
       "debt_2023_pct": 120.0,
       "phi_inv": 0.10825933378786116,
       "revenue_laffer_T20": {
-        "median_pct": 51.5,
-        "q05_pct": 23.5,
+        "median_pct": 50.5,
+        "q05_pct": 24.0,
         "q95_pct": 80.0,
-        "frac_censored_80": 0.16142857142857142
+        "frac_censored_80": 0.12857142857142856
       },
       "output_growth_T20": {
         "median_pct": 5.0,
         "q05_pct": 5.0,
-        "q95_pct": 5.524999999999977,
+        "q95_pct": 5.0,
         "frac_censored_80": 0.0014285714285714286
       },
       "debt_fixed_real_T20": {
-        "median_pct": 37.0,
-        "q05_pct": 14.975000000000005,
-        "q95_pct": 50.5,
-        "frac_censored_80": 0.002857142857142857
+        "median_pct": 37.5,
+        "q05_pct": 15.5,
+        "q95_pct": 53.0,
+        "frac_censored_80": 0.007142857142857143
       },
       "debt_gdp_share_T20": {
         "median_pct": 35.5,
         "q05_pct": 35.0,
-        "q95_pct": 40.0,
+        "q95_pct": 39.0,
         "frac_censored_80": 0.0
       },
       "welfare_psi025_T20": {
         "median_pct": 17.0,
-        "q05_pct": 10.500000000000002,
-        "q95_pct": 24.0,
+        "q05_pct": 10.975000000000001,
+        "q95_pct": 23.0,
         "frac_censored_80": 0.0
       }
     },
@@ -765,8 +765,8 @@
       "debt_2023_pct": 109.5,
       "phi_inv": 0.07749527070765937,
       "revenue_laffer_T20": {
-        "median_pct": 52.5,
-        "q05_pct": 30.5,
+        "median_pct": 51.5,
+        "q05_pct": 31.0,
         "q95_pct": 80.0,
         "frac_censored_80": 0.13285714285714287
       },
@@ -777,21 +777,21 @@
         "frac_censored_80": 0.0014285714285714286
       },
       "debt_fixed_real_T20": {
-        "median_pct": 39.5,
-        "q05_pct": 11.5,
-        "q95_pct": 65.5,
-        "frac_censored_80": 0.0014285714285714286
+        "median_pct": 38.0,
+        "q05_pct": 12.000000000000002,
+        "q95_pct": 67.0,
+        "frac_censored_80": 0.004285714285714286
       },
       "debt_gdp_share_T20": {
         "median_pct": 52.0,
         "q05_pct": 51.5,
-        "q95_pct": 53.5,
+        "q95_pct": 53.0,
         "frac_censored_80": 0.0
       },
       "welfare_psi025_T20": {
         "median_pct": 17.5,
         "q05_pct": 13.0,
-        "q95_pct": 23.5,
+        "q95_pct": 23.0,
         "frac_censored_80": 0.0
       }
     },
@@ -800,10 +800,10 @@
       "debt_2023_pct": 133.9,
       "phi_inv": 0.05644310111764886,
       "revenue_laffer_T20": {
-        "median_pct": 52.5,
-        "q05_pct": 24.975,
+        "median_pct": 52.0,
+        "q05_pct": 27.475000000000005,
         "q95_pct": 80.0,
-        "frac_censored_80": 0.17285714285714285
+        "frac_censored_80": 0.15285714285714286
       },
       "output_growth_T20": {
         "median_pct": 5.0,
@@ -812,21 +812,21 @@
         "frac_censored_80": 0.0014285714285714286
       },
       "debt_fixed_real_T20": {
-        "median_pct": 43.0,
-        "q05_pct": 9.5,
-        "q95_pct": 63.02499999999998,
-        "frac_censored_80": 0.0014285714285714286
+        "median_pct": 42.0,
+        "q05_pct": 14.000000000000002,
+        "q95_pct": 62.000000000000014,
+        "frac_censored_80": 0.0
       },
       "debt_gdp_share_T20": {
         "median_pct": 48.5,
         "q05_pct": 48.0,
-        "q95_pct": 51.5,
+        "q95_pct": 50.5,
         "frac_censored_80": 0.0
       },
       "welfare_psi025_T20": {
-        "median_pct": 17.5,
-        "q05_pct": 11.5,
-        "q95_pct": 23.0,
+        "median_pct": 17.0,
+        "q05_pct": 12.000000000000002,
+        "q95_pct": 22.500000000000004,
         "frac_censored_80": 0.0
       }
     },
@@ -836,9 +836,9 @@
       "phi_inv": 0.05316259643696131,
       "revenue_laffer_T20": {
         "median_pct": 43.5,
-        "q05_pct": 19.5,
+        "q05_pct": 20.475000000000005,
         "q95_pct": 80.0,
-        "frac_censored_80": 0.08857142857142856
+        "frac_censored_80": 0.08714285714285715
       },
       "output_growth_T20": {
         "median_pct": 5.0,
@@ -849,7 +849,7 @@
       "debt_fixed_real_T20": {
         "median_pct": 34.75,
         "q05_pct": 5.0,
-        "q95_pct": 43.0,
+        "q95_pct": 44.0,
         "frac_censored_80": 0.0
       },
       "debt_gdp_share_T20": {
@@ -860,7 +860,7 @@
       },
       "welfare_psi025_T20": {
         "median_pct": 15.5,
-        "q05_pct": 9.975000000000001,
+        "q05_pct": 10.0,
         "q95_pct": 21.500000000000004,
         "frac_censored_80": 0.0
       }
@@ -870,10 +870,10 @@
       "debt_2023_pct": 32.2,
       "phi_inv": 0.08434028649790296,
       "revenue_laffer_T20": {
-        "median_pct": 38.5,
-        "q05_pct": 17.5,
+        "median_pct": 37.75,
+        "q05_pct": 16.975,
         "q95_pct": 80.0,
-        "frac_censored_80": 0.08571428571428572
+        "frac_censored_80": 0.08428571428571428
       },
       "output_growth_T20": {
         "median_pct": 5.0,
@@ -884,7 +884,7 @@
       "debt_fixed_real_T20": {
         "median_pct": 27.0,
         "q05_pct": 5.0,
-        "q95_pct": 44.0,
+        "q95_pct": 44.5,
         "frac_censored_80": 0.0
       },
       "debt_gdp_share_T20": {
@@ -896,7 +896,7 @@
       "welfare_psi025_T20": {
         "median_pct": 15.000000000000002,
         "q05_pct": 9.5,
-        "q95_pct": 23.0,
+        "q95_pct": 22.500000000000004,
         "frac_censored_80": 0.0
       }
     },
@@ -905,10 +905,10 @@
       "debt_2023_pct": 33.0,
       "phi_inv": 0.05821760498919982,
       "revenue_laffer_T20": {
-        "median_pct": 39.5,
+        "median_pct": 38.5,
         "q05_pct": 20.5,
         "q95_pct": 80.0,
-        "frac_censored_80": 0.06571428571428571
+        "frac_censored_80": 0.06428571428571428
       },
       "output_growth_T20": {
         "median_pct": 5.0,
@@ -917,7 +917,7 @@
         "frac_censored_80": 0.0014285714285714286
       },
       "debt_fixed_real_T20": {
-        "median_pct": 22.250000000000004,
+        "median_pct": 21.500000000000004,
         "q05_pct": 5.0,
         "q95_pct": 40.0,
         "frac_censored_80": 0.0
@@ -931,7 +931,7 @@
       "welfare_psi025_T20": {
         "median_pct": 15.000000000000002,
         "q05_pct": 10.500000000000002,
-        "q95_pct": 21.500000000000004,
+        "q95_pct": 21.000000000000004,
         "frac_censored_80": 0.0
       }
     }

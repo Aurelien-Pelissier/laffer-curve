@@ -414,6 +414,39 @@ def main() -> None:
     except Exception as exc:  # noqa: BLE001
         print(f"  [info] Optional robustness dataset skipped: {exc}")
 
+    print("12. Tax Foundation Historical Statutory Corporate Tax Rates (1980-2023)")
+    manifest["sources"]["taxfoundation_cit_hist"] = download_file(
+        session,
+        "https://raw.githubusercontent.com/TaxFoundation/worldwide-corporate-tax-rates/master/final_data/final_data_long.csv",
+        RAW_DIR / "taxfoundation_cit_hist.csv",
+        force=args.force,
+    )
+    manifest["sources"]["taxfoundation_cit_hist"]["citation"] = (
+        "Tax Foundation (2023), Corporate Tax Rates Around the World, 1980-2023 (GitHub: TaxFoundation/worldwide-corporate-tax-rates)"
+    )
+
+    print("13. Mertens & Ravn (2013, AER) U.S. Quarterly Personal & Corporate Narrative Tax Shocks (1950Q1-2006Q4)")
+    manifest["sources"]["mertens_ravn_2013"] = download_file(
+        session,
+        "https://raw.githubusercontent.com/kvasilopoulos/econdata/master/docs/data/mr2013.csv",
+        RAW_DIR / "mr2013_us_pcit.csv",
+        force=args.force,
+    )
+    manifest["sources"]["mertens_ravn_2013"]["citation"] = (
+        "Mertens & Ravn (2013), AER 103(4): 1212-1247, DOI:10.1257/aer.103.4.1212"
+    )
+
+    print("14. Mertens & Montiel Olea (2018, QJE) U.S. Annual Marginal-Rate vs. Base Narrative Tax Shocks (1946-2012)")
+    manifest["sources"]["mertens_montiel_olea_2018"] = download_file(
+        session,
+        "https://raw.githubusercontent.com/kvasilopoulos/econdata/master/docs/data/mmo2018.csv",
+        RAW_DIR / "mmo2018_us_mtr.csv",
+        force=args.force,
+    )
+    manifest["sources"]["mertens_montiel_olea_2018"]["citation"] = (
+        "Mertens & Montiel Olea (2018), QJE 133(4): 1803-1884, DOI:10.1093/qje/qjy008"
+    )
+
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"\nManifest written to {MANIFEST_PATH}")
 

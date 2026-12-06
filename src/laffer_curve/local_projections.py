@@ -1433,6 +1433,28 @@ def run_full_causal_suite(core_df: pd.DataFrame, us_df: pd.DataFrame) -> dict[st
             shock_year_min=1978, shock_year_max=2019, outcome_year_max=2019,
         )
 
+    # Full 35x35 joint empirical covariances: [tax_gdp (pp), K, A, H, L (%)] x 7 horizons
+    # Enables unrestricted joint first-stage + 4-factor inference WITHOUT deterministic floors!
+    fs5_specs = [("tax_total", 1.0, "tax_gdp")] + factor_specs
+    joint_cov["afg_aug_tax_fs5"] = compute_joint_irf_covariance(
+        df, fs5_specs, base_shocks, "afg_tax_total_imp",
+        horizons=h_match, control_cols=aug_ctrls, outcome_year_max=2019,
+    )
+    joint_cov["afg_base_tax_fs5"] = compute_joint_irf_covariance(
+        df, fs5_specs, base_shocks, "afg_tax_total_imp",
+        horizons=h_match, control_cols=base_ctrls, outcome_year_max=2019,
+    )
+    joint_cov["afg_unantic_tax_fs5"] = compute_joint_irf_covariance(
+        df, fs5_specs, ["afg_tax_total_u", "afg_spend_total_u"], "afg_tax_total_u",
+        horizons=h_match, control_cols=unantic_ctrls, outcome_year_max=2019,
+    )
+    if "ext_tax_shock" in df.columns:
+        joint_cov["imf_ext_tax_fs5"] = compute_joint_irf_covariance(
+            df, fs5_specs, ["ext_tax_shock", "ext_spend_shock"], "ext_tax_shock",
+            horizons=h_match, control_cols=imf_ctrls,
+            shock_year_min=1978, shock_year_max=2019, outcome_year_max=2019,
+        )
+
     # Joint (gdp_pc, tax_total, real_rev_pc) x horizons covariance for legislated instruments
     inst_outcomes = [
         ("log_y_pc", 100.0, "gdp_pc"),

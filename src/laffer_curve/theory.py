@@ -292,10 +292,43 @@ def endogenous_public_capital_path(
 
     y_path = y0_path * np.exp(np.clip(-tax_drag, -4.0, 4.0))
     kg_path = kg0_path.copy()
+    has_cur = (abs(phi_cons) > 1e-12) or (abs(phi_trans) > 1e-12)
+    if abs(phi_inv) <= 1e-12 and not has_cur:
+        return y_path, tau * y_path, kg_path
+
+    # Exact causal period-by-period fixed-point solve (each period t depends only on kg_{t-1} and y_t!)
+    if not has_cur and n_iter >= 20:
+        kg_prev = kg0_init
+        for t in range(T + 1):
+            y_bar = y0_path[t] * float(np.exp(np.clip(-tax_drag[t], -4.0, 4.0)))
+            ig_floor = 0.10 * ig0_path[t]
+            kg_floor = 0.15 * kg0_path[t]
+            base_k = (kg0_init - ig0_path[0]) if t == 0 else ((1.0 - delta_g) * kg_prev)
+
+            def _resid(u: float) -> float:
+                yt = float(np.exp(u))
+                ig_t = max(ig0_path[t] + phi_inv * (tau * yt - r0_path[t]), ig_floor)
+                kg_t = max(base_k + ig_t, kg_floor)
+                return u - (float(np.log(max(y_bar, 1e-30))) + eta_g * float(np.log(kg_t / kg0_path[t])))
+
+            u_lo = float(np.log(max(y_bar, 1e-30))) - 4.0
+            u_hi = float(np.log(max(y_bar, 1e-30))) + 4.0
+            if _resid(u_lo) <= 0.0 <= _resid(u_hi):
+                u_star = float(brentq(_resid, u_lo, u_hi, xtol=1e-13, rtol=1e-13, maxiter=200))
+            else:
+                u_star = float(np.log(max(y_bar, 1e-30)))
+            yt = float(np.exp(u_star))
+            ig_t = max(ig0_path[t] + phi_inv * (tau * yt - r0_path[t]), ig_floor)
+            kg_cur = max(base_k + ig_t, kg_floor)
+            y_path[t] = yt
+            kg_path[t] = kg_cur
+            kg_prev = kg_cur
+        return y_path, tau * y_path, kg_path
+
     for _ in range(n_iter):
         r_path = tau * y_path
         dr_path = r_path - r0_path  # realized marginal revenue
-        # Accumulate public capital stock (floored at 20% of baseline investment)
+        # Accumulate public capital stock (floored at 10% of baseline investment)
         kg_new = np.zeros(T + 1)
         kg_prev = kg0_init
         for t in range(T + 1):
@@ -380,3 +413,286 @@ def memory_reversal_witness(
         rho_fast=rho_fast,
         rho_slow=rho_slow,
     )
+
+
+def unit_area_memory_kernel(
+    T: int,
+    impact: float,
+    total_delayed_drag: float,
+    rho: float,
+) -> np.ndarray:
+    """Cumulative log-output semi-elasticity under the EMPIRICAL unit-area normalization.
+
+    Matches the exact state-space filter used in ``bayesian_model.py``:
+      m_t = rho * m_{t-1} + (1 - rho) * delta Phi_t,   m_{-1} = 0,
+      delta log Y_t = -impact * delta Phi_t - total_delayed_drag * m_{t-1}.
+    For a unit permanent step at t = 0, sum_{t=0}^infty m_t = 1 strictly for ALL rho in [0, 1),
+    and the cumulative kernel is:
+      K(0) = impact,
+      K(t) = impact + total_delayed_drag * (1 - rho^t)   for t >= 1,
+    so BOTH the static impact K(0) = impact AND the asymptotic steady-state loss
+    K(infty) = impact + total_delayed_drag are STRICTLY IDENTICAL across rho!
+    Varying rho isolates pure temporal redistribution (front-loaded vs. back-loaded drag).
+    """
+    t = np.arange(T + 1, dtype=float)
+    return impact + total_delayed_drag * (1.0 - (rho ** t))
+
+
+def unit_area_memory_reversal_witness(
+    tau0: float = 0.38,
+    impact: float = 0.80,
+    total_delayed_drag: float = 2.00,
+    rho_front: float = 0.25,
+    rho_back: float = 0.88,
+    horizons: tuple[int, ...] = (0, 1, 3, 5, 10, 20, 30, 50, 100),
+    beta: float = 0.96,
+    g0: float = 0.015,
+) -> dict[str, object]:
+    """Proposition 2b: Pure timing memory reversal under empirical unit-area normalization.
+
+    Two economies have IDENTICAL:
+      - initial state (Y_0, tau_0 = 38%),
+      - static peak tau*_0 = 1 / (1 + c_0) = 55.56% (SFR_0 > 0),
+      - cumulative impulse area sum_{t=0}^infty m_t = 1,
+      - asymptotic output loss K_infty = c_0 + c_1 = 2.80,
+      - asymptotic steady-state peak tau*_infty = 1 / (1 + c_0 + c_1) = 26.32% (SFR_infty < 0),
+    differing SOLELY in the temporal distribution parameter rho (0.25 front-loaded vs. 0.88 back-loaded).
+    At intermediate horizons (e.g. T = 10), front-loaded drag yields SFR_10 < 0 (right of peak)
+    while back-loaded drag yields SFR_10 > 0 (left of peak), reversing the policy sign purely via timing.
+    """
+    max_t = max(horizons)
+    k_front = unit_area_memory_kernel(max_t, impact, total_delayed_drag, rho_front)
+    k_back = unit_area_memory_kernel(max_t, impact, total_delayed_drag, rho_back)
+    k_zero = np.zeros(max_t + 1)
+
+    ts_f, ts_b, sfr_f, sfr_b = [], [], [], []
+    for H in horizons:
+        tf, _ = solve_optimal_tau(k_front[: H + 1], k_zero[: H + 1], beta=beta, g0=g0, kind="wedge")
+        tb, _ = solve_optimal_tau(k_back[: H + 1], k_zero[: H + 1], beta=beta, g0=g0, kind="wedge")
+        ts_f.append(float(tf))
+        ts_b.append(float(tb))
+        sfr_f.append(float(dynamic_sfr(tau0, k_front[: H + 1], k_zero[: H + 1], beta=beta, g0=g0, kind="wedge")))
+        sfr_b.append(float(dynamic_sfr(tau0, k_back[: H + 1], k_zero[: H + 1], beta=beta, g0=g0, kind="wedge")))
+
+    return {
+        "normalization": "unit_area_m_t = rho*m_{t-1} + (1-rho)*dPhi_t",
+        "tau0": float(tau0),
+        "impact": float(impact),
+        "total_delayed_drag": float(total_delayed_drag),
+        "k_infty_both": float(impact + total_delayed_drag),
+        "tau_star_static_both": float(1.0 / (1.0 + impact)),
+        "tau_star_asymp_both": float(1.0 / (1.0 + impact + total_delayed_drag)),
+        "rho_front": float(rho_front),
+        "rho_back": float(rho_back),
+        "horizons": [int(h) for h in horizons],
+        "tau_star_front": ts_f,
+        "tau_star_back": ts_b,
+        "sfr_front": sfr_f,
+        "sfr_back": sfr_b,
+        "delayed_shift_10_to_50_front_pp": float(100.0 * (ts_f[horizons.index(50)] - ts_f[horizons.index(10)])) if (10 in horizons and 50 in horizons) else None,
+        "delayed_shift_10_to_50_back_pp": float(100.0 * (ts_b[horizons.index(50)] - ts_b[horizons.index(10)])) if (10 in horizons and 50 in horizons) else None,
+    }
+
+
+def check_public_capital_contraction(
+    tau_grid: np.ndarray,
+    tau0: float,
+    k_tau: np.ndarray,
+    *,
+    phi_inv: float = 1.0,
+    inv0_share: float = 0.0324,
+    delta_g: float = 0.05,
+    eta_g: float = 0.156,
+    g0: float = 0.015,
+    kind: DistortionKind = "quadratic",
+    gamma: float = 1.0,
+) -> dict[str, float | bool]:
+    """Verify exact Banach contraction constant L = max_{tau, t} [eta_G * phi * tau * Y_t / K^G_t].
+
+    In log-output coordinates u_t = log Y_t, the period-t coupled fixed-point map
+      g_t(u) = log Y_bar_t(tau) + eta_G * log(K^G_t(e^u) / K^G_{t,0})
+    has derivative 0 <= g_t'(u) = eta_G * phi * tau * Y_t / K^G_t (zero when investment floor binds).
+    Whenever max L_t < 1, g_t is a strict Banach contraction guaranteeing existence,
+    uniqueness, and global exponential convergence of (Y_t, R_t, K^G_t) for every t = 0..T.
+    """
+    max_L = 0.0
+    max_resid = 0.0
+    for tv in tau_grid:
+        y_p, r_p, kg_p = endogenous_public_capital_path(
+            float(tv), tau0, k_tau, phi_inv=phi_inv, inv0_share=inv0_share,
+            delta_g=delta_g, eta_g=eta_g, g0=g0, kind=kind, gamma=gamma, n_iter=40,
+        )
+        L_t = eta_g * phi_inv * r_p / np.maximum(kg_p, 1e-12)
+        max_L = max(max_L, float(np.max(L_t)))
+        # Verify fixed-point residual directly
+        T = len(k_tau) - 1
+        t_arr = np.arange(T + 1, dtype=float)
+        y0_p = np.exp(g0 * t_arr)
+        eg = float(np.exp(g0))
+        kg0_init = inv0_share * eg / max(eg - 1.0 + delta_g, 1e-4)
+        kg0_p = kg0_init * y0_p
+        dphi = float(distortion_phi(float(tv), kind=kind, gamma=gamma) - distortion_phi(tau0, kind=kind, gamma=gamma))
+        y_chk = y0_p * np.exp(np.clip(-dphi * k_tau + eta_g * np.log(kg_p / kg0_p), -4.0, 4.0))
+        max_resid = max(max_resid, float(np.max(np.abs(y_chk - y_p) / y0_p)))
+    return {
+        "max_lipschitz_L": max_L,
+        "is_strict_contraction": bool(max_L < 1.0),
+        "max_rel_fixed_point_residual": max_resid,
+        "phi_inv": float(phi_inv),
+        "eta_g": float(eta_g),
+        "delta_g": float(delta_g),
+        "inv0_share": float(inv0_share),
+    }
+
+
+def dynamic_envelope_sensitivity_bound(
+    tau0: float,
+    k_tau: np.ndarray,
+    *,
+    phi_inv: float = 1.0,
+    inv0_share: float = 0.0324,
+    delta_g: float = 0.05,
+    eta_g: float = 0.156,
+    beta: float = 0.96,
+    g0: float = 0.015,
+    kind: DistortionKind = "quadratic",
+    gamma: float = 1.0,
+    eps: float = 1e-4,
+) -> dict[str, float | bool]:
+    """Verify Proposition 1b: Dynamic revenue-recycling sensitivity bound.
+
+    Computes exact optimal peaks tau*_T(0) and tau*_T(phi), curvature lower bound
+    m_T(phi) = min_{tau in [lo, hi]} (-d^2 R_T / dtau^2), the exact first-order score
+    shift |dR_T/dtau(tau*_0, phi)|, its decomposition into:
+      - the exact timing-covariance term sum_s beta^s * phi * (mu_{s,T} - mu_bar_T) * (dR_s/dtau),
+      - the baseline-level weighting term Delta^lvl_T (arising because Delta R_t = R_t - R_{t,0} != 0
+        at tau*_0 even when sum beta^t dR_t/dtau = 0!),
+    and both the exact MVT bound B_mvt = |F(tau*_0, phi)| / m_T and the Cauchy-Schwarz
+    structural bound B_cs(phi, K^G, K_tau) >= B_mvt >= |tau*_T(phi) - tau*_T(0)|.
+    """
+    T = len(k_tau) - 1
+    disc = beta ** np.arange(T + 1, dtype=float)
+    t_arr = np.arange(T + 1, dtype=float)
+    y0_p = np.exp(g0 * t_arr)
+    eg = float(np.exp(g0))
+    kg0_init = inv0_share * eg / max(eg - 1.0 + delta_g, 1e-4)
+    kg0_p = kg0_init * y0_p
+
+    def _pv_rev(tv: float, pv: float) -> float:
+        _, r_p, _ = endogenous_public_capital_path(
+            tv, tau0, k_tau, phi_inv=pv, inv0_share=inv0_share,
+            delta_g=delta_g, eta_g=eta_g, g0=g0, kind=kind, gamma=gamma, n_iter=60,
+        )
+        return float(np.dot(disc, r_p))
+
+    def _drev(tv: float, pv: float) -> float:
+        return (_pv_rev(tv + eps, pv) - _pv_rev(tv - eps, pv)) / (2.0 * eps)
+
+    def _d2rev(tv: float, pv: float) -> float:
+        return (_pv_rev(tv + eps, pv) - 2.0 * _pv_rev(tv, pv) + _pv_rev(tv - eps, pv)) / (eps ** 2)
+
+    grid = np.linspace(0.05, 0.85, 321)
+    r0_vals = np.array([_pv_rev(float(tv), 0.0) for tv in grid])
+    rp_vals = np.array([_pv_rev(float(tv), phi_inv) for tv in grid])
+    i0 = int(np.argmax(r0_vals))
+    ip = int(np.argmax(rp_vals))
+    # Refine interior peaks with brentq
+    def _refine(idx: int, pv: float) -> float:
+        lo_g = float(grid[max(idx - 2, 0)])
+        hi_g = float(grid[min(idx + 2, len(grid) - 1)])
+        flo, fhi = _drev(lo_g, pv), _drev(hi_g, pv)
+        if flo > 0.0 and fhi < 0.0:
+            return float(brentq(lambda x: _drev(x, pv), lo_g, hi_g, xtol=1e-9))
+        return float(grid[idx])
+
+    tau_star_0 = _refine(i0, 0.0)
+    tau_star_p = _refine(ip, phi_inv)
+    actual_shift = abs(tau_star_p - tau_star_0)
+
+    # Curvature lower bound m_T on [min(tau_star_0, tau_star_p), max(tau_star_0, tau_star_p)]
+    seg = np.linspace(min(tau_star_0, tau_star_p) - 0.002, max(tau_star_0, tau_star_p) + 0.002, 25)
+    curvs = np.array([-_d2rev(float(x), phi_inv) for x in seg])
+    m_T = float(np.min(curvs))
+
+    # Evaluate exact score F(tau*_0, phi) and its Cauchy-Schwarz decomposition!
+    F_at_0 = _drev(tau_star_0, phi_inv)
+    y_p, r_p, kg_p = endogenous_public_capital_path(
+        tau_star_0, tau0, k_tau, phi_inv=phi_inv, inv0_share=inv0_share,
+        delta_g=delta_g, eta_g=eta_g, g0=g0, kind=kind, gamma=gamma, n_iter=60,
+    )
+    _, r_hi, _ = endogenous_public_capital_path(
+        tau_star_0 + eps, tau0, k_tau, phi_inv=phi_inv, inv0_share=inv0_share,
+        delta_g=delta_g, eta_g=eta_g, g0=g0, kind=kind, gamma=gamma, n_iter=60,
+    )
+    _, r_lo, _ = endogenous_public_capital_path(
+        tau_star_0 - eps, tau0, k_tau, phi_inv=phi_inv, inv0_share=inv0_share,
+        delta_g=delta_g, eta_g=eta_g, g0=g0, kind=kind, gamma=gamma, n_iter=60,
+    )
+    dr_dtau = (r_hi - r_lo) / (2.0 * eps)  # period-by-period marginal revenue dR_s/dtau
+
+    # Dynamic multiplier weight mu_{s,T} = active_s * eta_G * sum_{t=s}^T beta^{t-s} (1-delta_G)^{t-s} (R_t / K^G_t)
+    # (zero in any period where the 10% investment floor binds, so dI^G_s/dR_s = 0)
+    ig0_p = inv0_share * y0_p
+    r_base = tau0 * y0_p
+    active_ig = (ig0_p + phi_inv * (r_p - r_base) > 0.10 * ig0_p).astype(float)
+    mu_s = np.zeros(T + 1)
+    rk_ratio = r_p / np.maximum(kg_p, 1e-12)
+    for s in range(T + 1):
+        dt = np.arange(T + 1 - s, dtype=float)
+        mu_s[s] = active_ig[s] * eta_g * float(np.sum((beta * (1.0 - delta_g)) ** dt * rk_ratio[s:]))
+
+    w_norm = disc / np.sum(disc)
+    mu_bar = float(np.dot(w_norm, mu_s))
+    # Direct fixed-K^G term sum beta^t [(K^G_t/K^G_{t,0})^eta_G - 1] * dR_t^(0)/dtau
+    _, r0_hi, _ = endogenous_public_capital_path(tau_star_0 + eps, tau0, k_tau, phi_inv=0.0, inv0_share=inv0_share, delta_g=delta_g, eta_g=eta_g, g0=g0, kind=kind, gamma=gamma, n_iter=5)
+    _, r0_lo, _ = endogenous_public_capital_path(tau_star_0 - eps, tau0, k_tau, phi_inv=0.0, inv0_share=inv0_share, delta_g=delta_g, eta_g=eta_g, g0=g0, kind=kind, gamma=gamma, n_iter=5)
+    dr0_dtau = (r0_hi - r0_lo) / (2.0 * eps)
+    kg_fac = (kg_p / kg0_p) ** eta_g - 1.0
+    delta_lvl = float(np.dot(disc, kg_fac * dr0_dtau))
+
+    # Timing covariance term: phi * sum_s beta^s * (mu_s - mu_bar) * dr_dtau_s
+    # Note: sum_s beta^s * mu_bar * dr_dtau_s = mu_bar * F_at_0!
+    # Rearranging exact identity F = delta_lvl + phi * sum_s beta^s mu_s dr_dtau_s:
+    #   (1 - phi * mu_bar) * F = delta_lvl + phi * sum_s beta^s (mu_s - mu_bar) dr_dtau_s
+    # Wait: even cleaner without inverting (1 - phi*mu_bar), since sum beta^s dr0_dtau_s = 0:
+    cov_exact = float(phi_inv * np.dot(disc, (mu_s - mu_bar) * dr_dtau))
+    # Cauchy-Schwarz upper bound on |sum_s beta^s (mu_s - mu_bar) dr_dtau_s|
+    mu_sd_w = float(np.sqrt(np.dot(disc, (mu_s - mu_bar) ** 2)))
+    dr_norm_w = float(np.sqrt(np.dot(disc, dr_dtau ** 2)))
+    cs_cov_bound = float(phi_inv * mu_sd_w * dr_norm_w)
+    denom_env = max(1.0 - phi_inv * mu_bar, 1e-6)
+    score_exact_rhs = (delta_lvl + cov_exact) / denom_env if (1.0 - phi_inv * mu_bar) > 0 else F_at_0
+
+    b_mvt = float(abs(F_at_0) / m_T) if m_T > 0 else float("inf")
+    b_cs = float((abs(delta_lvl) + cs_cov_bound) / (denom_env * m_T)) if (m_T > 0 and (1.0 - phi_inv * mu_bar) > 0) else float("inf")
+    # Also compute Delta R_t = R_t - R_{t,0} at tau*_0 to contrast with dR_t/dtau = 0!
+    pv_delta_r_at_star = float(np.dot(disc, r_p - r_base))
+    min_ig_ratio = float(np.min((ig0_p + phi_inv * (r_p - r_base)) / np.maximum(ig0_p, 1e-12)))
+
+    return {
+        "T": int(T),
+        "tau0": float(tau0),
+        "phi_inv": float(phi_inv),
+        "eta_g": float(eta_g),
+        "delta_g": float(delta_g),
+        "inv0_share": float(inv0_share),
+        "tau_star_0_pct": float(100.0 * tau_star_0),
+        "tau_star_phi_pct": float(100.0 * tau_star_p),
+        "signed_shift_pp": float(100.0 * (tau_star_p - tau_star_0)),
+        "actual_abs_shift_pp": float(100.0 * actual_shift),
+        "curvature_m_T": m_T,
+        "F_score_at_star0": float(F_at_0),
+        "F_identity_check_rhs": float(score_exact_rhs),
+        "mu_0_T": float(mu_s[0]),
+        "mu_T_T": float(mu_s[-1]),
+        "mu_bar_T": mu_bar,
+        "one_minus_phi_mubar": float(1.0 - phi_inv * mu_bar),
+        "timing_cov_term": cov_exact,
+        "level_weight_term": delta_lvl,
+        "pv_incremental_rev_DeltaR_at_star0": pv_delta_r_at_star,
+        "ig_floor_binding_at_star0": bool(min_ig_ratio <= 0.10 + 1e-6),
+        "bound_mvt_pp": float(100.0 * b_mvt),
+        "bound_cs_pp": float(100.0 * b_cs),
+        "mvt_bound_holds": bool(actual_shift <= b_mvt + 1e-6),
+        "cs_bound_holds": bool(actual_shift <= b_cs + 1e-6),
+    }

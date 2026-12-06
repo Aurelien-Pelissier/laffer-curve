@@ -42,6 +42,7 @@ import pandas as pd
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
+from laffer_curve.econometric_audits import run_all_econometric_audits
 from laffer_curve.local_projections import (
     compute_joint_irf_covariance,
     country_heterogeneity_meta,
@@ -52,12 +53,17 @@ from laffer_curve.local_projections import (
 from laffer_curve.simulation import compute_instrument_efficiency
 from laffer_curve.theory import (
     check_log_rev_single_crossing,
+    check_public_capital_contraction,
     critical_phi_g_horizon_invariant,
+    dynamic_envelope_sensitivity_bound,
     exponential_memory_kernel,
     memory_reversal_witness,
     solve_optimal_tau,
+    unit_area_memory_kernel,
+    unit_area_memory_reversal_witness,
 )
 
+RAW_DIR = REPO_ROOT / "data" / "raw"
 PROC_DIR = REPO_ROOT / "data" / "processed"
 RES_DIR = REPO_ROOT / "results"
 
@@ -188,6 +194,7 @@ def _build_train_only_lp(core_df: pd.DataFrame, train_end: int) -> dict[str, Any
         ("log_hc", 100.0, "human_capital"),
         ("log_l_pc", 100.0, "hours_pc"),
     ]
+    fs5_specs = [("tax_total", 1.0, "tax_gdp")] + factor_specs
     jc = {
         "afg_aug_tax": compute_joint_irf_covariance(
             df, factor_specs, base_shocks, "afg_tax_total_imp",
@@ -196,6 +203,16 @@ def _build_train_only_lp(core_df: pd.DataFrame, train_end: int) -> dict[str, Any
         ),
         "afg_base_tax": compute_joint_irf_covariance(
             df, factor_specs, base_shocks, "afg_tax_total_imp",
+            horizons=h_match, control_cols=base_ctrls,
+            shock_year_max=min(train_end, 2014), outcome_year_max=train_end,
+        ),
+        "afg_aug_tax_fs5": compute_joint_irf_covariance(
+            df, fs5_specs, base_shocks, "afg_tax_total_imp",
+            horizons=h_match, control_cols=aug_ctrls,
+            shock_year_max=min(train_end, 2014), outcome_year_max=train_end,
+        ),
+        "afg_base_tax_fs5": compute_joint_irf_covariance(
+            df, fs5_specs, base_shocks, "afg_tax_total_imp",
             horizons=h_match, control_cols=base_ctrls,
             shock_year_max=min(train_end, 2014), outcome_year_max=train_end,
         ),
@@ -242,7 +259,8 @@ def _run_stage2_worker(job: dict[str, Any]) -> dict[str, Any]:
     lp = json.loads((RES_DIR / "local_projections.json").read_text())
     s1 = _deserialize_s1(json.loads((RES_DIR / "_stage1_full.json").read_text()))
     tensors, _ = build_panel_tensors(core_df, year_min=1972, year_max=2019)
-    tgts = build_causal_targets(lp, tensors.countries, source=job["source"], cov_mode=job["cov_mode"])
+    fs_mode = job.get("fs_mode", "joint_unrestricted")
+    tgts = build_causal_targets(lp, tensors.countries, source=job["source"], cov_mode=job["cov_mode"], fs_mode=fs_mode)
 
     fit = fit_bayesian_model(
         tensors, tgts, s1,
@@ -254,11 +272,12 @@ def _run_stage2_worker(job: dict[str, Any]) -> dict[str, Any]:
         use_country_rel_irf=job["use_country_rel_irf"],
         cut_mode=job["cut_mode"],
         n_cut_outer=job["n_cut_outer"],
+        n_diag_outer=job.get("n_diag_outer", 1),
         num_warmup=job["num_warmup"],
         num_samples=job["num_samples"],
         num_chains=4,
         seed=job["seed"],
-        target_accept_prob=0.90,
+        target_accept_prob=0.92 if fs_mode == "joint_unrestricted" else 0.90,
     )
     ls = compute_laffer_suite(
         fit, tensors, core_df,
@@ -276,10 +295,17 @@ def _run_stage2_worker(job: dict[str, Any]) -> dict[str, Any]:
         smp = fit["samples"]
         ppc = {
             "source": job["source"],
+            "fs_mode": fs_mode,
             "cov_mode": job["cov_mode"],
             "cut_mode": job["cut_mode"],
+            "fs5_cov_meta": tgts["fs5_cov_meta"],
             "horizons": tgts["h_idx"].tolist(),
-            "fs_path": tgts["fs_path"].tolist(),
+            "fs_path_raw": tgts["fs_path_raw"].tolist(),
+            "fs_beta_raw": tgts["fs_beta_raw"].tolist(),
+            "fs_se_raw": tgts["fs_se_raw"].tolist(),
+            "fs_post_q50": np.quantile(smp["fs_path_sel"], 0.50, axis=0).tolist() if "fs_path_sel" in smp else tgts["fs_beta_raw"].tolist(),
+            "fs_post_q05": np.quantile(smp["fs_path_sel"], 0.05, axis=0).tolist() if "fs_path_sel" in smp else tgts["fs_beta_raw"].tolist(),
+            "fs_post_q95": np.quantile(smp["fs_path_sel"], 0.95, axis=0).tolist() if "fs_path_sel" in smp else tgts["fs_beta_raw"].tolist(),
             "gdp_q50": np.quantile(smp["irf_gdp_sel"], 0.50, axis=0).tolist(),
             "gdp_q05": np.quantile(smp["irf_gdp_sel"], 0.05, axis=0).tolist(),
             "gdp_q95": np.quantile(smp["irf_gdp_sel"], 0.95, axis=0).tolist(),
@@ -297,7 +323,7 @@ def _run_stage2_worker(job: dict[str, Any]) -> dict[str, Any]:
             **{k: v for k, v in smp.items() if k in {
                 "gamma", "rho", "phi_ar", "lam_conv", "theta_imp", "theta_mem",
                 "theta_lvl", "gamma_imp", "gamma_mem", "delta_d", "w_rd", "w_open",
-                "w_debt", "sigma_s", "s_i", "sigma_eps",
+                "w_debt", "sigma_s", "s_i", "sigma_eps", "fs_path_sel",
             }},
         )
         # Endogenous budget + concave public capital feedback & four fiscal optima
@@ -355,7 +381,10 @@ def _run_oos_worker(job: dict[str, Any]) -> dict[str, Any]:
     lp_train = json.loads((RES_DIR / f"_lp_train_{train_end}.json").read_text())
     s1_tr = _deserialize_s1(json.loads((RES_DIR / f"_stage1_train_{train_end}.json").read_text()))
     tensors_tr, _ = build_panel_tensors(core_df, year_min=1972, year_max=train_end)
-    tgts_tr = build_causal_targets(lp_train, tensors_tr.countries, source=job["source"], cov_mode="empirical_joint")
+    tgts_tr = build_causal_targets(
+        lp_train, tensors_tr.countries, source=job["source"],
+        cov_mode="empirical_joint", fs_mode="joint_unrestricted",
+    )
 
     f_tr = fit_bayesian_model(
         tensors_tr, tgts_tr, s1_tr,
@@ -366,24 +395,28 @@ def _run_oos_worker(job: dict[str, Any]) -> dict[str, Any]:
         obs_tax_weight=0.0,
         use_country_rel_irf=True,
         cut_mode="nested",
-        n_cut_outer=12,
+        n_cut_outer=16,
         num_warmup=500,
-        num_samples=600,
+        num_samples=550,
         num_chains=4,
         seed=job["seed"],
-        target_accept_prob=0.90,
+        target_accept_prob=0.92,
     )
-    pt_scale = float(tgts_tr["fs_path"][0])
+    pt_scale = float(tgts_tr["fs_path_raw"][0])
     out: dict[str, Any] = {"train_diagnostics": f_tr["diagnostics"], "train_fs_h0": pt_scale}
     if split == "2007":
         out["eval_2008_2019"] = evaluate_oos_forecast(
             f_tr, core_df, train_end=2007, eval_start=2008, eval_end=2019,
             pass_through_scale=pt_scale, seed=job["seed"],
         )
-        out["eval_2008_2019_streak_cap"] = evaluate_oos_forecast(
-            f_tr, core_df, train_end=2007, eval_start=2008, eval_end=2019,
-            pass_through_scale=pt_scale, streak_cap_pp=0.80, seed=job["seed"],
-        )
+        out["eval_2008_2019_streak_caps"] = {
+            f"cap_{cap:.2f}": evaluate_oos_forecast(
+                f_tr, core_df, train_end=2007, eval_start=2008, eval_end=2019,
+                pass_through_scale=pt_scale, streak_cap_pp=cap, seed=job["seed"],
+            )
+            for cap in (0.60, 0.80, 1.00, 1.50)
+        }
+        out["eval_2008_2019_streak_cap"] = out["eval_2008_2019_streak_caps"]["cap_0.80"]
         out["eval_2020_2023_covid"] = evaluate_oos_forecast(
             f_tr, core_df, train_end=2007, eval_start=2020, eval_end=2023,
             max_h=3, pass_through_scale=pt_scale, seed=job["seed"],
@@ -393,19 +426,26 @@ def _run_oos_worker(job: dict[str, Any]) -> dict[str, Any]:
             f_tr, core_df, train_end=1999, eval_start=2000, eval_end=2007,
             pass_through_scale=pt_scale, seed=job["seed"],
         )
+        out["eval_2000_2007_streak_caps"] = {
+            f"cap_{cap:.2f}": evaluate_oos_forecast(
+                f_tr, core_df, train_end=1999, eval_start=2000, eval_end=2007,
+                pass_through_scale=pt_scale, streak_cap_pp=cap, seed=job["seed"],
+            )
+            for cap in (0.60, 0.80, 1.00, 1.50)
+        }
     elif split == "2014":
         # Independent cross-dataset transfer to post-AFG 2015-2019 IMF action-based shocks!
         out["eval_imf_2015_2019"] = evaluate_oos_forecast(
             f_tr, core_df, train_end=2014, eval_start=2015, eval_end=2019,
             max_h=3, shock_col="ext_tax_shock", pass_through_scale=0.41, seed=job["seed"],
         )
-        # Cross-dataset transfer to independent U.S. Romer-Romer (1951-2007) GDP IRF
+        # Cross-dataset transfer to independent U.S. Romer-Romer (1951-2007) GDP IRF (UNFLOORED!)
         lp_full = json.loads((RES_DIR / "local_projections.json").read_text())
         ur = lp_full["us_ramey"]["outcomes"]
         rm_tax = {r["h"]: r["beta"] for r in ur["fed_tax_gdp"] if r["h"] >= 0}
         rm_gdp = {r["h"]: r for r in ur["gdp_pc"] if r["h"] in {0, 1, 2, 3, 5, 8, 10}}
         hx = sorted(rm_tax.keys())
-        fs_us = np.interp(np.arange(11), hx, [max(rm_tax[h], 0.30) for h in hx])
+        fs_us = np.interp(np.arange(11), hx, [rm_tax[h] for h in hx])
         h_ev = sorted(rm_gdp.keys())
         y_us = np.array([rm_gdp[h]["beta"] for h in h_ev])
         se_us = np.array([max(rm_gdp[h]["se_nw"], 0.15) for h in h_ev])
@@ -441,30 +481,77 @@ def _run_oos_worker(job: dict[str, Any]) -> dict[str, Any]:
 
 
 def main() -> None:
+    resume_flag = "--resume" in sys.argv
     t0_all = time.time()
     RES_DIR.mkdir(parents=True, exist_ok=True)
+    cache_dir = RES_DIR / "_cache"
+    cache_dir.mkdir(exist_ok=True)
     core_df = pd.read_csv(PROC_DIR / "causal_panel_16.csv")
     us_df = pd.read_csv(PROC_DIR / "us_ramey_panel.csv")
 
-    print("=== [1/5] Phase 1: Panel Local Projections & Empirical Joint Covariances ===", flush=True)
-    lp = run_full_causal_suite(core_df, us_df)
-    (RES_DIR / "local_projections.json").write_text(json.dumps(lp, indent=2) + "\n")
-    for tend in (1999, 2007, 2014):
-        lp_tr = _build_train_only_lp(core_df, train_end=tend)
-        (RES_DIR / f"_lp_train_{tend}.json").write_text(json.dumps(lp_tr) + "\n")
+    if resume_flag and (RES_DIR / "local_projections.json").exists() and all((RES_DIR / f"_lp_train_{t}.json").exists() for t in (1999, 2007, 2014)):
+        print("=== [1/5] Phase 1: Reusing cached local_projections.json & train LPs (--resume) ===", flush=True)
+        lp = json.loads((RES_DIR / "local_projections.json").read_text())
+    else:
+        print("=== [1/5] Phase 1: Panel Local Projections & Empirical Joint Covariances ===", flush=True)
+        lp = run_full_causal_suite(core_df, us_df)
+        (RES_DIR / "local_projections.json").write_text(json.dumps(lp, indent=2) + "\n")
+        for tend in (1999, 2007, 2014):
+            lp_tr = _build_train_only_lp(core_df, train_end=tend)
+            (RES_DIR / f"_lp_train_{tend}.json").write_text(json.dumps(lp_tr) + "\n")
     psi_d = lp["debt_rate_sensitivity"]["excess60_pp_per_1pp_debt"]
     r0_mean = lp["debt_rate_sensitivity"]["mean_real_debt_rate_pct"] / 100.0
-    print(f"  Phase 1 done in {time.time()-t0_all:.1f}s | debt spread={10*psi_d:+.3f} pp/10pp", flush=True)
+    print(f"  Phase 1 ready in {time.time()-t0_all:.1f}s | debt spread={10*psi_d:+.3f} pp/10pp", flush=True)
 
-    # Instrument efficiency + Legislated instrument optimization R_T(u)
+    # Instrument efficiency + Legislated instrument optimization R_T(u) + Foundational Econometric Audits
     inst_eff = compute_instrument_efficiency(lp, core_df)
     (RES_DIR / "instrument_efficiency.json").write_text(json.dumps(inst_eff, indent=2) + "\n")
-    from laffer_curve.fiscal_capacity import compute_certified_fiscal_space, compute_legislated_instrument_optimization
+    from laffer_curve.fiscal_capacity import (
+        compute_certified_fiscal_space,
+        compute_joint_instrument_portfolios_and_asymmetry,
+        compute_legislated_instrument_optimization,
+        compute_three_tier_certification,
+    )
     inst_opt = compute_legislated_instrument_optimization(lp, core_df, n_mc=3000, seed=2026)
     (RES_DIR / "legislated_instruments.json").write_text(json.dumps(inst_opt, indent=2) + "\n")
 
-    # Pure memory-decay reversal witness (Proposition 2) & Milgrom-Shannon single-crossing check
+    print("=== [1b/5] Foundational Econometric Audits (D_T, Fieller, IPWRA, Webb, 108x108, MR2013/MMO2018) ===", flush=True)
+    t_aud = time.time()
+    df_lp = prepare_lp_controls(core_df)
+    base_ctrls = [
+        "afg_tax_total_fut", "afg_spend_total_fut",
+        "d_log_y_pc_l1", "d_log_y_pc_l2",
+        "d_tax_total_l1", "d_tax_total_l2",
+        "debt_gdp_l1",
+        "afg_tax_total_imp_l1", "afg_spend_total_imp_l1",
+    ]
+    aug_ctrls = base_ctrls + [
+        "d_log_y_pc_l3", "d_log_l_pc_l1", "d_log_l_pc_l2",
+        "d_debt_gdp_l1", "d_debt_gdp_l2", "d_log_k_pc_l1", "d_log_tfp_l1",
+    ]
+    unantic_ctrls = ["afg_tax_total_a", "afg_spend_total_a"] + aug_ctrls
+    imf_ctrls = [
+        "d_log_y_pc_l1", "d_log_y_pc_l2", "d_log_y_pc_l3",
+        "d_log_l_pc_l1", "d_tax_total_l1", "debt_gdp_l1", "d_debt_gdp_l1",
+    ]
+    audits = run_all_econometric_audits(df_lp, us_df, RAW_DIR, aug_ctrls, base_ctrls, unantic_ctrls, imf_ctrls)
+    joint_port = compute_joint_instrument_portfolios_and_asymmetry(
+        audits["joint_cross_instrument_108"], inst_opt, core_df, n_mc=1500, seed=2027,
+    )
+    (RES_DIR / "joint_instrument_portfolios.json").write_text(json.dumps(joint_port, indent=2) + "\n")
+    # Save compact audits JSON (omit raw 108x108 cov matrix & psi_e from main file to keep repo small)
+    audits_compact = {
+        k: ({sk: sv for sk, sv in v.items() if sk not in {"cov_matrix", "psi_e"}} if k == "joint_cross_instrument_108" else v)
+        for k, v in audits.items()
+    }
+    (RES_DIR / "econometric_audits.json").write_text(json.dumps(audits_compact, indent=2) + "\n")
+    print(f"  Audits done in {time.time()-t_aud:.1f}s | IPWRA AUC={audits['ipwra_jorda_taylor']['propensity_diagnostics']['roc_auc']:.3f}", flush=True)
+
+    # Analytical theory verifiers: Prop 2a (rate-decay), Prop 2b (unit-area timing!), Prop 1b (envelope bound), Corollary 1
     mw = memory_reversal_witness()
+    mw_ua = unit_area_memory_reversal_witness()
+    k_oecd_th = unit_area_memory_kernel(30, impact=0.65, total_delayed_drag=1.60, rho=0.70)
+    k_tilt_th = unit_area_memory_kernel(30, impact=0.15, total_delayed_drag=3.20, rho=0.86)
     k_t_demo = exponential_memory_kernel(30, impact=0.8, memory_weight=1.4, rho=0.82, growth_slope=0.0)
     k_g_demo = exponential_memory_kernel(30, impact=0.5, memory_weight=2.2, rho=0.78, growth_slope=0.0)
     phi_crit = critical_phi_g_horizon_invariant(k_t_demo, k_g_demo)
@@ -484,6 +571,25 @@ def main() -> None:
             "tau_star_slow": mw.tau_star_slow,
             "sfr_at_tau0_fast": mw.sfr_at_tau0_fast,
             "sfr_at_tau0_slow": mw.sfr_at_tau0_slow,
+        },
+        "unit_area_memory_witness": mw_ua,
+        "envelope_theorem_verification": {
+            "contraction_oecd_phi1": check_public_capital_contraction(
+                np.linspace(0.05, 0.80, 76), 0.36, k_oecd_th, phi_inv=1.0,
+                inv0_share=0.0324, delta_g=0.05, eta_g=0.156, kind="quadratic", gamma=1.1,
+            ),
+            "bound_oecd_phi0074": dynamic_envelope_sensitivity_bound(
+                0.36, k_oecd_th, phi_inv=0.074, inv0_share=0.0324, delta_g=0.05, eta_g=0.156, kind="quadratic", gamma=1.1,
+            ),
+            "bound_oecd_phi025": dynamic_envelope_sensitivity_bound(
+                0.36, k_oecd_th, phi_inv=0.25, inv0_share=0.0324, delta_g=0.05, eta_g=0.156, kind="quadratic", gamma=1.1,
+            ),
+            "bound_oecd_phi050": dynamic_envelope_sensitivity_bound(
+                0.36, k_oecd_th, phi_inv=0.50, inv0_share=0.0324, delta_g=0.05, eta_g=0.156, kind="quadratic", gamma=1.1,
+            ),
+            "bound_high_tilt_breakdown": dynamic_envelope_sensitivity_bound(
+                0.28, k_tilt_th, phi_inv=0.80, inv0_share=0.015, delta_g=0.02, eta_g=0.22, kind="linear", gamma=0.0,
+            ),
         },
         "single_crossing_max_diff_T10_to_11": float(np.max(sc_diffs)),
         "regime_flip_demo": {
@@ -565,39 +671,51 @@ def main() -> None:
                 "eval_imf_2015_2019": evaluate_oos_forecast(ob_sub, core_df, train_end=2014, eval_start=2015, eval_end=2019, max_h=3, shock_col="ext_tax_shock", pass_through_scale=0.41, seed=404),
             }
 
-    print("=== [3/5] Stage-2: 16 Full-Sample + 11 OOS Nested Cut-Bayes Models in Parallel ===", flush=True)
-    # (name, source, cov_mode, cut_mode, kind, use_mem, mem_scale, lam, obs_w, crel, seed, is_prim, n_out, nw, ns, cert)
+    print("=== [3/5] Stage-2: 21 Full-Sample + 15 OOS Nested Cut-Bayes Models in Parallel ===", flush=True)
+    # (name, source, cov_mode, fs_mode, cut_mode, kind, use_mem, mem_scale, lam, obs_w, crel, seed, is_prim, n_out, n_diag, nw, ns, cert)
     stage2_specs = [
-        ("causal_aug_primary",  "afg_aug",     "empirical_joint", "nested",           "quadratic", True,  1.00, 1.00, 0.00, True,  42, True,  24, 900, 1100, True),
-        ("causal_aug_linear",   "afg_aug",     "empirical_joint", "nested",           "linear",    True,  1.00, 1.00, 0.00, True,  43, False, 16, 700,  800, False),
-        ("causal_aug_wedge",    "afg_aug",     "empirical_joint", "nested",           "wedge",     True,  1.00, 1.00, 0.00, True,  44, False, 16, 700,  800, False),
-        ("causal_aug_markov",   "afg_aug",     "empirical_joint", "nested",           "quadratic", False, 1.00, 1.00, 0.00, True,  45, False, 16, 700,  800, True),
-        ("causal_aug_shrunk",   "afg_aug",     "empirical_joint", "nested",           "quadratic", True,  0.35, 1.00, 0.00, True,  46, False, 16, 700,  800, False),
-        ("causal_aug_seqprior", "afg_aug",     "empirical_joint", "sequential_prior", "quadratic", True,  1.00, 1.00, 0.00, True,  47, False,  0, 800, 1000, False),
-        ("causal_aug_expcov",   "afg_aug",     "exp_block",       "nested",           "quadratic", True,  1.00, 1.00, 0.00, True,  48, False, 16, 700,  800, False),
-        ("causal_base_afg",     "afg",         "empirical_joint", "nested",           "quadratic", True,  1.00, 1.00, 0.00, True,  49, False, 16, 700,  800, True),
-        ("causal_unantic",      "afg_unantic", "empirical_joint", "nested",           "quadratic", True,  1.00, 1.00, 0.00, True,  50, False, 16, 700,  800, True),
-        ("causal_imf_ext",      "imf_ext",     "empirical_joint", "nested",           "quadratic", True,  1.00, 1.00, 0.00, True,  51, False, 16, 700,  800, True),
-        ("causal_us_rr",        "us_rr",       "exp_block",       "nested",           "quadratic", True,  1.00, 1.00, 0.00, False, 52, False, 16, 700,  800, True),
-        ("temper_lam025",       "afg_aug",     "empirical_joint", "nested",           "quadratic", True,  1.00, 0.25, 0.00, True,  53, False, 16, 700,  800, False),
-        ("temper_lam050",       "afg_aug",     "empirical_joint", "nested",           "quadratic", True,  1.00, 0.50, 0.00, True,  54, False, 16, 700,  800, False),
-        ("temper_lam200",       "afg_aug",     "empirical_joint", "nested",           "quadratic", True,  1.00, 2.00, 0.00, True,  55, False, 16, 700,  800, False),
-        ("partial_pool_obs01",  "afg_aug",     "empirical_joint", "nested",           "quadratic", True,  1.00, 1.00, 0.10, True,  56, False, 16, 700,  800, False),
-        ("partial_pool_obs1",   "afg_aug",     "empirical_joint", "nested",           "quadratic", True,  1.00, 1.00, 1.00, True,  57, False, 16, 700,  800, False),
+        ("causal_aug_primary",  "afg_aug",     "empirical_joint", "joint_unrestricted", "nested",           "quadratic", True,  1.00, 1.00, 0.00, True,  42, True,  128, 5, 800, 1024, True),
+        ("causal_aug_floored",  "afg_aug",     "empirical_joint", "fixed_floored",      "nested",           "quadratic", True,  1.00, 1.00, 0.00, True,  62, False,  32, 1, 700,  800, False),
+        ("causal_aug_k24",      "afg_aug",     "empirical_joint", "joint_unrestricted", "nested",           "quadratic", True,  1.00, 1.00, 0.00, True,  63, False,  24, 1, 700,  800, False),
+        ("causal_aug_k64",      "afg_aug",     "empirical_joint", "joint_unrestricted", "nested",           "quadratic", True,  1.00, 1.00, 0.00, True,  64, False,  64, 1, 700,  800, False),
+        ("causal_aug_k200",     "afg_aug",     "empirical_joint", "joint_unrestricted", "nested",           "quadratic", True,  1.00, 1.00, 0.00, True,  65, False, 200, 1, 700, 1200, False),
+        ("causal_aug_linear",   "afg_aug",     "empirical_joint", "joint_unrestricted", "nested",           "linear",    True,  1.00, 1.00, 0.00, True,  43, False,  32, 1, 700,  800, False),
+        ("causal_aug_wedge",    "afg_aug",     "empirical_joint", "joint_unrestricted", "nested",           "wedge",     True,  1.00, 1.00, 0.00, True,  44, False,  32, 1, 700,  800, False),
+        ("causal_aug_markov",   "afg_aug",     "empirical_joint", "joint_unrestricted", "nested",           "quadratic", False, 1.00, 1.00, 0.00, True,  45, False,  32, 1, 700,  800, True),
+        ("causal_aug_shrunk",   "afg_aug",     "empirical_joint", "joint_unrestricted", "nested",           "quadratic", True,  0.35, 1.00, 0.00, True,  46, False,  32, 1, 700,  800, False),
+        ("causal_aug_seqprior", "afg_aug",     "empirical_joint", "joint_unrestricted", "sequential_prior", "quadratic", True,  1.00, 1.00, 0.00, True,  47, False,   0, 1, 800,  900, False),
+        ("causal_aug_expcov",   "afg_aug",     "exp_block",       "joint_unrestricted", "nested",           "quadratic", True,  1.00, 1.00, 0.00, True,  48, False,  32, 1, 700,  800, False),
+        ("causal_base_afg",     "afg",         "empirical_joint", "joint_unrestricted", "nested",           "quadratic", True,  1.00, 1.00, 0.00, True,  49, False,  32, 1, 700,  800, True),
+        ("causal_unantic",      "afg_unantic", "empirical_joint", "joint_unrestricted", "nested",           "quadratic", True,  1.00, 1.00, 0.00, True,  50, False,  32, 1, 700,  800, True),
+        ("causal_imf_ext",      "imf_ext",     "empirical_joint", "joint_unrestricted", "nested",           "quadratic", True,  1.00, 1.00, 0.00, True,  51, False,  32, 3, 700,  800, True),
+        ("causal_imf_floored",  "imf_ext",     "empirical_joint", "fixed_floored",      "nested",           "quadratic", True,  1.00, 1.00, 0.00, True,  66, False,  32, 1, 700,  800, True),
+        ("causal_us_rr",        "us_rr",       "exp_block",       "joint_unrestricted", "nested",           "quadratic", True,  1.00, 1.00, 0.00, False, 52, False,  32, 1, 700,  800, True),
+        ("temper_lam025",       "afg_aug",     "empirical_joint", "joint_unrestricted", "nested",           "quadratic", True,  1.00, 0.25, 0.00, True,  53, False,  24, 1, 700,  800, False),
+        ("temper_lam050",       "afg_aug",     "empirical_joint", "joint_unrestricted", "nested",           "quadratic", True,  1.00, 0.50, 0.00, True,  54, False,  24, 1, 700,  800, False),
+        ("temper_lam200",       "afg_aug",     "empirical_joint", "joint_unrestricted", "nested",           "quadratic", True,  1.00, 2.00, 0.00, True,  55, False,  24, 1, 700,  800, False),
+        ("partial_pool_obs01",  "afg_aug",     "empirical_joint", "joint_unrestricted", "nested",           "quadratic", True,  1.00, 1.00, 0.10, True,  56, False,  24, 1, 700,  800, False),
+        ("partial_pool_obs1",   "afg_aug",     "empirical_joint", "joint_unrestricted", "nested",           "quadratic", True,  1.00, 1.00, 1.00, True,  57, False,  24, 1, 700,  800, False),
     ]
     oos_specs = [
         # (split, train_end, name, source, kind, use_mem, mem_scale, seed)
-        ("2007", 2007, "causal_aug_primary", "afg_aug", "quadratic", True,  1.00, 201),
-        ("2007", 2007, "causal_aug_shrunk",  "afg_aug", "quadratic", True,  0.35, 202),
-        ("2007", 2007, "causal_aug_markov",  "afg_aug", "quadratic", False, 1.00, 203),
-        ("2007", 2007, "causal_base_afg",    "afg",     "quadratic", True,  1.00, 205),
-        ("1999", 1999, "causal_aug_primary", "afg_aug", "quadratic", True,  1.00, 301),
-        ("1999", 1999, "causal_aug_shrunk",  "afg_aug", "quadratic", True,  0.35, 302),
-        ("1999", 1999, "causal_aug_markov",  "afg_aug", "quadratic", False, 1.00, 303),
-        ("2014", 2014, "causal_aug_primary", "afg_aug", "quadratic", True,  1.00, 401),
-        ("2014", 2014, "causal_aug_shrunk",  "afg_aug", "quadratic", True,  0.35, 402),
-        ("2014", 2014, "causal_aug_markov",  "afg_aug", "quadratic", False, 1.00, 403),
-        ("2014", 2014, "causal_base_afg",    "afg",     "quadratic", True,  1.00, 405),
+        # Inner CV grid on split 1999 (<=1999 -> 2000-2007) for leakage-free hyperparameter selection!
+        ("1999", 1999, "causal_aug_primary",   "afg_aug", "quadratic", True,  1.00, 301),
+        ("1999", 1999, "causal_aug_shrunk050", "afg_aug", "quadratic", True,  0.50, 305),
+        ("1999", 1999, "causal_aug_shrunk",    "afg_aug", "quadratic", True,  0.35, 302),
+        ("1999", 1999, "causal_aug_shrunk020", "afg_aug", "quadratic", True,  0.20, 306),
+        ("1999", 1999, "causal_aug_markov",    "afg_aug", "quadratic", False, 1.00, 303),
+        # Held-out 2008-2019 evaluation (trained <= 2007)
+        ("2007", 2007, "causal_aug_primary",   "afg_aug", "quadratic", True,  1.00, 201),
+        ("2007", 2007, "causal_aug_shrunk050", "afg_aug", "quadratic", True,  0.50, 206),
+        ("2007", 2007, "causal_aug_shrunk",    "afg_aug", "quadratic", True,  0.35, 202),
+        ("2007", 2007, "causal_aug_shrunk020", "afg_aug", "quadratic", True,  0.20, 207),
+        ("2007", 2007, "causal_aug_markov",    "afg_aug", "quadratic", False, 1.00, 203),
+        ("2007", 2007, "causal_base_afg",      "afg",     "quadratic", True,  1.00, 205),
+        # Independent post-2014 cross-dataset transfer (IMF 2015-2019 & U.S. Romer-Romer)
+        ("2014", 2014, "causal_aug_primary",   "afg_aug", "quadratic", True,  1.00, 401),
+        ("2014", 2014, "causal_aug_shrunk",    "afg_aug", "quadratic", True,  0.35, 402),
+        ("2014", 2014, "causal_aug_markov",    "afg_aug", "quadratic", False, 1.00, 403),
+        ("2014", 2014, "causal_base_afg",      "afg",     "quadratic", True,  1.00, 405),
     ]
 
     model_summaries: dict[str, Any] = {"obs_only_memory": _strip_samples(obs_full)}
@@ -605,18 +723,34 @@ def main() -> None:
     cert_slices: dict[str, Any] = {}
 
     mp_ctx = multiprocessing.get_context("spawn")
-    with ProcessPoolExecutor(max_workers=16, mp_context=mp_ctx) as pool:
+    with ProcessPoolExecutor(max_workers=24, mp_context=mp_ctx) as pool:
         futs = []
-        for nm, src, cmode, cutm, kind, umem, msc, lam, ow, crel, sd, is_prim, nout, nw, ns, ecert in stage2_specs:
+        for nm, src, cmode, fsmode, cutm, kind, umem, msc, lam, ow, crel, sd, is_prim, nout, ndiag, nw, ns, ecert in stage2_specs:
+            cp = cache_dir / f"full_{nm}.json"
+            if resume_flag and cp.exists():
+                res = json.loads(cp.read_text())
+                model_summaries[nm] = res["summary"]
+                laffer_comparison[nm] = res["compact_laffer"]
+                if res.get("cert_slice") is not None:
+                    cert_slices[nm] = res["cert_slice"]
+                print(f"  [CACHED FULL {nm:20s}] loaded from _cache", flush=True)
+                continue
             futs.append(pool.submit(_run_stage2_worker, {
-                "name": nm, "source": src, "cov_mode": cmode, "cut_mode": cutm,
+                "name": nm, "source": src, "cov_mode": cmode, "fs_mode": fsmode, "cut_mode": cutm,
                 "kind": kind, "use_memory": umem, "mem_scale": msc,
                 "lambda_causal": lam, "obs_tax_weight": ow, "use_country_rel_irf": crel,
-                "seed": sd, "is_primary": is_prim, "n_cut_outer": nout,
+                "seed": sd, "is_primary": is_prim, "n_cut_outer": nout, "n_diag_outer": ndiag,
                 "num_warmup": nw, "num_samples": ns, "extract_cert": ecert,
                 "psi_d": psi_d, "r0_mean": r0_mean,
             }))
         for sp, tend, nm, src, kind, umem, msc, sd in oos_specs:
+            cp = cache_dir / f"oos_{sp}_{nm}.json"
+            if resume_flag and cp.exists():
+                res = json.loads(cp.read_text())
+                bucket = "split_2014_transfer" if sp == "2014" else f"split_{sp}"
+                oos_results[bucket][nm] = res["result"]
+                print(f"  [CACHED OOS {sp} {nm:19s}] loaded from _cache", flush=True)
+                continue
             futs.append(pool.submit(_run_oos_worker, {
                 "split": sp, "train_end": tend, "name": nm, "source": src,
                 "kind": kind, "use_memory": umem, "mem_scale": msc, "seed": sd,
@@ -626,6 +760,7 @@ def main() -> None:
             res = fut.result()
             if res["type"] == "full":
                 nm = res["name"]
+                (cache_dir / f"full_{nm}.json").write_text(json.dumps(res) + "\n")
                 model_summaries[nm] = res["summary"]
                 laffer_comparison[nm] = res["compact_laffer"]
                 if res["cert_slice"] is not None:
@@ -647,12 +782,13 @@ def main() -> None:
             else:
                 sp = res["split"]
                 nm = res["name"]
+                (cache_dir / f"oos_{sp}_{nm}.json").write_text(json.dumps(res) + "\n")
                 bucket = "split_2014_transfer" if sp == "2014" else f"split_{sp}"
                 oos_results[bucket][nm] = res["result"]
                 d = res["result"]["train_diagnostics"]
                 print(f"  [OOS {sp} {nm:19s}] {res['elapsed']:5.1f}s | Rhat={d['max_r_hat']:.4f} div={d['n_divergences']}", flush=True)
 
-    print("=== [4/5] Computing Giacomini-Kitagawa Causally Certified Fiscal Space ===", flush=True)
+    print("=== [4/5] Computing Three-Tier Fiscal-Capacity Certification & Continuation Bounds ===", flush=True)
     core_specs = ["causal_aug_primary", "causal_aug_markov", "causal_base_afg", "causal_unantic", "causal_imf_ext"]
     wide_specs = core_specs + ["causal_us_rr"]
     cert = compute_certified_fiscal_space(
@@ -661,8 +797,55 @@ def main() -> None:
         alpha_primary=0.80, alpha_strict=0.90,
     )
     (RES_DIR / "certified_fiscal_space.json").write_text(json.dumps(cert, indent=2) + "\n")
+    three_tier = compute_three_tier_certification(
+        cert_slices, audits,
+        primary_spec="causal_aug_primary",
+        core_specs=core_specs,
+        wide_specs=wide_specs,
+    )
+    # Leakage-free nested CV selection (choose mem_scale & streak_cap strictly on 2000-2007 -> evaluate on 2008-2019!)
+    s99 = oos_results["split_1999"]
+    cand_models = ["causal_aug_primary", "causal_aug_shrunk050", "causal_aug_shrunk", "causal_aug_shrunk020", "causal_aug_markov"]
+    cv_table = []
+    for cm_nm in cand_models:
+        if cm_nm in s99:
+            h3 = s99[cm_nm]["eval_2000_2007"]["consolidation_episodes_narr"]["h3"]
+            h5 = s99[cm_nm]["eval_2000_2007"]["consolidation_episodes_narr"]["h5"]
+            cv_table.append({
+                "model": cm_nm,
+                "xs_rmse_h3_2000_07": float(h3["rmse_xs_demeaned"]),
+                "ep_rmse_h3_2000_07": float(h3["rmse"]),
+                "xs_rmse_h5_2000_07": float(h5["rmse_xs_demeaned"]),
+                "ep_rmse_h5_2000_07": float(h5["rmse"]),
+            })
+    best_mem = min(cv_table, key=lambda r: r["xs_rmse_h3_2000_07"]) if cv_table else None
+    cap_table = []
+    if "causal_aug_primary" in s99 and "eval_2000_2007_streak_caps" in s99["causal_aug_primary"]:
+        for ck, cv in s99["causal_aug_primary"]["eval_2000_2007_streak_caps"].items():
+            h3c = cv["consolidation_episodes_narr"]["h3"]
+            cap_table.append({
+                "cap": ck,
+                "xs_rmse_h3_2000_07": float(h3c["rmse_xs_demeaned"]),
+                "bias_xs_h3_2000_07": float(h3c["bias_xs_demeaned"]),
+            })
+        h3u = s99["causal_aug_primary"]["eval_2000_2007"]["consolidation_episodes_narr"]["h3"]
+        cap_table.append({
+            "cap": "uncapped",
+            "xs_rmse_h3_2000_07": float(h3u["rmse_xs_demeaned"]),
+            "bias_xs_h3_2000_07": float(h3u["bias_xs_demeaned"]),
+        })
+    best_cap = min(cap_table, key=lambda r: r["xs_rmse_h3_2000_07"]) if cap_table else None
+    oos_results["nested_cv_pre2008_selection"] = {
+        "criterion": "min_episode_xs_rmse_h3_on_2000_2007_trained_le_1999",
+        "mem_scale_candidates": cv_table,
+        "selected_mem_model": best_mem,
+        "streak_cap_candidates_primary": cap_table,
+        "selected_streak_cap": best_cap,
+    }
+    (RES_DIR / "three_tier_certification.json").write_text(json.dumps(three_tier, indent=2) + "\n")
     print("  Country zone counts (core, alpha=0.80):", cert["country_zone_counts_core80"], flush=True)
-    print("  Pooled core T=30 ID bounds:", cert["pooled_id_bounds"]["core"]["horizons"]["30"], flush=True)
+    print("  Three-tier country counts T=30 (a80/a90):", {k: v for k, v in three_tier["country_counts"].items() if "T30" in k}, flush=True)
+    print("  Nested CV selected (pre-2008):", best_mem, best_cap, flush=True)
 
     print("=== [5/5] Saving merged JSON outputs & cleaning temp files ===", flush=True)
     order_full = [s[0] for s in stage2_specs] + ["obs_only_memory"]
@@ -677,6 +860,13 @@ def main() -> None:
         p = RES_DIR / tmp
         if p.exists():
             p.unlink()
+    if cache_dir.exists():
+        for cf in cache_dir.glob("*.json"):
+            cf.unlink()
+        try:
+            cache_dir.rmdir()
+        except OSError:
+            pass
     print(f"ALL DONE in {time.time() - t0_all:.1f}s!", flush=True)
 
 

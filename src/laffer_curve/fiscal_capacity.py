@@ -1020,18 +1020,107 @@ def extract_spec_certification_slice(
     pooled_h = {}
     pooled_draws = {}
     stars = {}
+    boundary_shape = {}
     for t in range(T_max + 1):
         cum_f += disc[t] * np.exp(np.clip(-dp_f * k_tau_bar[:, t:t + 1], -3.5, 3.5))
         if t in (1, 5, 10, 30):
-            ts = tau_fine[np.argmax(tau_fine[None, :] * cum_f, axis=1)]
+            rev_f = tau_fine[None, :] * cum_f
+            pk_i = np.argmax(rev_f, axis=1)
+            ts = tau_fine[pk_i]
             stars[t] = ts
             pooled_draws[str(t)] = ts.tolist()
+            # Global curve-shape audit for upper-boundary (80%) corner draws
+            at_hi = pk_i == (len(tau_fine) - 1)
+            n_hi = int(np.sum(at_hi))
+            if n_hi > 0:
+                sub_r = rev_f[at_hi]
+                diffs_r = np.diff(sub_r, axis=1)
+                idx_20 = int(np.argmin(np.abs(tau_fine - 0.20)))
+                strict_mono_all = int(np.sum(np.all(diffs_r > 0, axis=1)))
+                strict_mono_20 = int(np.sum(np.all(diffs_r[:, idx_20:] > 0, axis=1)))
+                pos_slope_end = int(np.sum(diffs_r[:, -1] > 0))
+                # Has any interior local maximum before hitting 80%
+                has_int_peak = int(np.sum(np.any((diffs_r[:, :-1] > 0) & (diffs_r[:, 1:] < 0), axis=1)))
+                boundary_shape[str(t)] = {
+                    "n_at_80": n_hi,
+                    "frac_at_80": float(n_hi / S),
+                    "frac_strict_mono_05_80": float(strict_mono_all / n_hi),
+                    "frac_strict_mono_20_80": float(strict_mono_20 / n_hi),
+                    "frac_pos_slope_at_80": float(pos_slope_end / n_hi),
+                    "frac_nonmonotone_bimodal": float(has_int_peak / n_hi),
+                }
+            else:
+                boundary_shape[str(t)] = {
+                    "n_at_80": 0, "frac_at_80": 0.0,
+                    "frac_strict_mono_05_80": 1.0, "frac_strict_mono_20_80": 1.0,
+                    "frac_pos_slope_at_80": 1.0, "frac_nonmonotone_bimodal": 0.0,
+                }
             pooled_h[str(t)] = {
                 "tau_star_median": float(np.median(ts)),
                 "tau_star_q05": float(np.quantile(ts, 0.05)),
                 "tau_star_q95": float(np.quantile(ts, 0.95)),
                 "frac_at_upper_bound": float(np.mean(ts >= tau_fine[-1] - 1e-6)),
             }
+
+    # Partially identified post-year-10 continuations (h = 11..30) anchored to h <= 10!
+    k10 = k_tau_bar[:, 10:11]
+    slope10 = 0.5 * (k_tau_bar[:, 10:11] - k_tau_bar[:, 8:9])
+    dt_post = np.arange(1, T_max - 10 + 1, dtype=float)[None, :]  # (1, 20)
+    cont_kernels: dict[str, np.ndarray] = {}
+    for cname, post in [
+        ("fast_mean_rev_hl5", k10 * (0.87055 ** dt_post)),
+        ("slow_mean_rev_hl10", k10 * (0.93303 ** dt_post)),
+        ("flat_permanent_level", np.repeat(k10, T_max - 10, axis=1)),
+        ("continued_sluggish", k10 + np.maximum(slope10, 0.05 * np.abs(k10)) * np.cumsum(0.82 ** (dt_post - 1.0), axis=1)),
+        ("parametric_model", k_tau_bar[:, 11:]),
+    ]:
+        cont_kernels[cname] = np.concatenate([k_tau_bar[:, :11], post], axis=1)
+
+    cont_pooled_30: dict[str, Any] = {}
+    cont_country_30_ppos: dict[str, dict[str, float]] = {iso: {} for iso in tensors.countries}
+    for cname, kc in cont_kernels.items():
+        cy_f = np.zeros((S, len(tau_fine)))
+        for t in range(T_max + 1):
+            cy_f += disc[t] * np.exp(np.clip(-dp_f * kc[:, t:t + 1], -3.5, 3.5))
+        ts_c = tau_fine[np.argmax(tau_fine[None, :] * cy_f, axis=1)]
+        # Pooled SFR at TAU_REF
+        i_ref = int(np.argmin(np.abs(tau_fine - TAU_REF)))
+        r_c = tau_fine[None, :] * cy_f
+        sfr_c = ((r_c[:, i_ref + 1] - r_c[:, i_ref - 1]) / (tau_fine[i_ref + 1] - tau_fine[i_ref - 1])) / np.maximum(cy_f[:, i_ref], 1e-12)
+        cont_pooled_30[cname] = {
+            "tau_star_30_median_pct": float(100.0 * np.median(ts_c)),
+            "tau_star_30_q05_pct": float(100.0 * np.quantile(ts_c, 0.05)),
+            "tau_star_30_q95_pct": float(100.0 * np.quantile(ts_c, 0.95)),
+            "frac_censored_80": float(np.mean(ts_c >= tau_fine[-1] - 1e-6)),
+            "sfr_30_at_tau0_med": float(np.median(sfr_c)),
+            "prob_sfr_30_pos": float(np.mean(sfr_c > 0.0)),
+        }
+        # Per-country local P(SFR_30 > 0) under this post-year-10 continuation!
+        for idx, iso in enumerate(tensors.countries):
+            sub = core_df[core_df["iso3"] == iso].sort_values("year")
+            t0 = float(sub["tax_total"].dropna().iloc[-1]) / 100.0
+            wi = np.array([tensors.alpha_i[idx], 1.0, 1.0 - tensors.alpha_i[idx], 1.0 - tensors.alpha_i[idx]])
+            kt_raw = (K_tau_f @ wi) * s_i[:, idx:idx + 1]
+            k10_i = kt_raw[:, 10:11]
+            sl_i = 0.5 * (kt_raw[:, 10:11] - kt_raw[:, 8:9])
+            if cname == "fast_mean_rev_hl5":
+                pi = k10_i * (0.87055 ** dt_post)
+            elif cname == "slow_mean_rev_hl10":
+                pi = k10_i * (0.93303 ** dt_post)
+            elif cname == "flat_permanent_level":
+                pi = np.repeat(k10_i, T_max - 10, axis=1)
+            elif cname == "continued_sluggish":
+                pi = k10_i + np.maximum(sl_i, 0.05 * np.abs(k10_i)) * np.cumsum(0.82 ** (dt_post - 1.0), axis=1)
+            else:
+                pi = kt_raw[:, 11:]
+            kci = np.concatenate([kt_raw[:, :11], pi], axis=1)
+            t_pair = np.array([t0 - eps, t0, t0 + eps])
+            dp_i = _np_phi_tilde(t_pair, kind, gamma) - _np_phi_tilde(np.array([t0]), kind, gamma)
+            cy0_i = np.zeros((S, 3))
+            for t in range(T_max + 1):
+                cy0_i += disc[t] * np.exp(np.clip(-dp_i * kci[:, t:t + 1], -3.5, 3.5))
+            r0_i = t_pair[None, :] * cy0_i
+            cont_country_30_ppos[iso][cname] = float(np.mean(r0_i[:, 2] > r0_i[:, 0]))
 
     # Country local SFR at observed 2023 tax-to-GDP (no extrapolation!)
     c_out: dict[str, Any] = {}
@@ -1067,5 +1156,354 @@ def extract_spec_certification_slice(
         "pooled_phi0_h": pooled_h,
         "pooled_tau_star_draws_phi0": pooled_draws,
         "prob_leftward_30_1_phi0": float(np.mean(stars[30] < stars[1] - 1e-6)),
+        "boundary_shape": boundary_shape,
+        "continuation_pooled_30": cont_pooled_30,
+        "continuation_country_30_ppos": cont_country_30_ppos,
         "countries": c_out,
+    }
+
+
+def compute_joint_instrument_portfolios_and_asymmetry(
+    joint_108: dict[str, Any],
+    inst_opt: dict[str, Any],
+    core_df: pd.DataFrame,
+    *,
+    tau0: float = 0.36,
+    beta: float = 0.96,
+    g0: float = 0.015,
+    n_mc: int = 1200,
+    seed: int = 2027,
+) -> dict[str, Any]:
+    """Optimize legislated portfolios using the FULL 108x108 cross-instrument covariance!
+
+    Captures same-package correlation between PIT, CIT, Goods/VAT, and Property shocks,
+    compares against:
+      - synchronized Webb wild-cluster bootstrap draws (from cluster scores Psi_e),
+      - 3-instrument no-CIT portfolios (u_CIT = 0),
+      - hike-only constrained portfolios (u_k >= 0, zero reliance on VAT cuts),
+      - asymmetric VAT-cut damping omega_cut in {0.0, 0.25, 0.50, 1.0} (so a VAT cut
+        delivers only omega_cut of the negative of a historical VAT hike!).
+    Also computes exact +1.0 pp realized tax-to-GDP equivalence-failure rows cleanly.
+    """
+    rng = np.random.default_rng(seed)
+    names4 = joint_108["instruments"]  # ['pit', 'cit', 'goods', 'property']
+    hs = joint_108["horizons"]         # [0,1,2,3,4,5,6,8,10]
+    H = len(hs)
+    b = np.asarray(joint_108["beta"], dtype=float)
+    C = np.asarray(joint_108["cov_matrix"], dtype=float)
+    Cs = 0.5 * (C + C.T) + 1e-8 * np.eye(len(b))
+    L = np.linalg.cholesky(Cs)
+    z = b[None, :] + rng.standard_normal((n_mc, len(b))) @ L.T  # (n_mc, 108)
+
+    # Unpack (n_mc, 4, 11) via linear interpolation of h=7, 9
+    def _unpack(draws_108: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        D = draws_108.shape[0]
+        G_m = np.empty((D, 4, 11))
+        P_m = np.empty((D, 4, 11))
+        R_m = np.empty((D, 4, 11))
+        blk = 3 * H
+        for k in range(4):
+            ga = draws_108[:, k * blk: k * blk + H]
+            ta = draws_108[:, k * blk + H: k * blk + 2 * H]
+            ra = draws_108[:, k * blk + 2 * H: k * blk + 3 * H]
+            for ain, aout in [(ga, G_m), (ta, P_m), (ra, R_m)]:
+                aout[:, k, [0, 1, 2, 3, 4, 5, 6, 8, 10]] = ain
+                aout[:, k, 7] = 0.5 * (ain[:, 6] + ain[:, 7])
+                aout[:, k, 9] = 0.5 * (ain[:, 7] + ain[:, 8])
+        return G_m / 100.0, P_m / 100.0, R_m / 100.0
+
+    G_joint, P_joint, _ = _unpack(z)
+
+    # Also build synchronized Webb 6-point wild-cluster bootstrap draws (G=16)
+    psi_e = np.asarray(joint_108["psi_e"], dtype=float)  # (16, 108)
+    G_cl = psi_e.shape[0]
+    webb_pts = np.array([-np.sqrt(1.5), -1.0, -np.sqrt(0.5), np.sqrt(0.5), 1.0, np.sqrt(1.5)])
+    W_b = rng.choice(webb_pts, size=(n_mc, G_cl))
+    z_webb = b[None, :] + (W_b @ psi_e) * np.sqrt(G_cl / max(G_cl - 1.0, 1.0))
+    G_webb, P_webb, _ = _unpack(z_webb)
+
+    disc_10 = (beta * np.exp(g0)) ** np.arange(11, dtype=float)
+    quad_pen = 0.008
+    u_bound = 2.0
+
+    def _eval(u: np.ndarray, T: int, Gm: np.ndarray, Pm: np.ndarray, vat_cut_scale: float = 1.0) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        wt = disc_10[: T + 1] / np.sum(disc_10[: T + 1])
+        u_eff = u.copy()
+        # Apply sign-asymmetry damping on negative goods/VAT shifts (index 2)
+        if u_eff[2] < 0.0:
+            u_eff_gdp = u_eff.copy()
+            u_eff_gdp[2] = vat_cut_scale * u_eff[2]
+            # First-stage mechanical revenue loss of a VAT cut remains full strength!
+        else:
+            u_eff_gdp = u_eff
+        log_y = np.einsum("k,dkt->dt", u_eff_gdp, Gm[:, :, : T + 1]) - quad_pen * float(np.sum(u ** 2))
+        y_rel = np.exp(np.clip(log_y, -1.5, 1.5))
+        tau_t = np.clip(tau0 + np.einsum("k,dkt->dt", u_eff, Pm[:, :, : T + 1]), 0.05, 0.80)
+        pv_y = y_rel @ wt
+        pv_r = (tau_t * y_rel) @ wt / tau0
+        avg_tau = tau_t @ wt
+        return pv_r, pv_y, avg_tau
+
+    def _solve_ce(T: int, bnds: list[tuple[float, float]], Gm: np.ndarray, Pm: np.ndarray, vat_cut_scale: float = 1.0) -> dict[str, Any]:
+        x0 = np.array([0.3 if hi > 0 else 0.0 for lo, hi in bnds], dtype=float)
+        x0 = np.clip(x0, [lo for lo, _ in bnds], [hi for _, hi in bnds])
+        def _obj(u):
+            r, _, _ = _eval(u, T, Gm, Pm, vat_cut_scale=vat_cut_scale)
+            return -float(np.mean(r) - 2.0 * np.var(r))
+        res = minimize(_obj, x0=x0, method="SLSQP", bounds=bnds, options={"ftol": 1e-8, "maxiter": 200})
+        r, y, tv = _eval(res.x, T, Gm, Pm, vat_cut_scale=vat_cut_scale)
+        return {
+            "u_pct_gdp": {nm: float(v) for nm, v in zip(names4, res.x)},
+            "sum_u_pct_gdp": float(np.sum(res.x)),
+            "implied_tau_pct_q50": float(100.0 * np.median(tv)),
+            "rev_chg_pct_q50": float(100.0 * (np.median(r) - 1.0)),
+            "rev_chg_pct_q05": float(100.0 * (np.quantile(r, 0.05) - 1.0)),
+            "rev_chg_pct_q95": float(100.0 * (np.quantile(r, 0.95) - 1.0)),
+            "rev_sd_pct": float(100.0 * np.std(r)),
+            "gdp_chg_pct_q50": float(100.0 * (np.median(y) - 1.0)),
+            "prob_rev_gain": float(np.mean(r > 1.0)),
+            "prob_gdp_gain": float(np.mean(y > 1.0)),
+        }
+
+    bnds_4 = [(-u_bound, u_bound)] * 4
+    bnds_nocit = [(-u_bound, u_bound), (0.0, 0.0), (-u_bound, u_bound), (-u_bound, u_bound)]
+    bnds_hike_only_nocit = [(0.0, u_bound), (0.0, 0.0), (0.0, u_bound), (0.0, u_bound)]
+    bnds_hike_only_4 = [(0.0, u_bound)] * 4
+
+    joint_4, joint_nocit, webb_nocit, hike_only_nocit, hike_only_4 = {}, {}, {}, {}, {}
+    for T in [1, 5, 10]:
+        joint_4[str(T)] = _solve_ce(T, bnds_4, G_joint, P_joint)
+        joint_nocit[str(T)] = _solve_ce(T, bnds_nocit, G_joint, P_joint)
+        webb_nocit[str(T)] = _solve_ce(T, bnds_nocit, G_webb, P_webb)
+        hike_only_nocit[str(T)] = _solve_ce(T, bnds_hike_only_nocit, G_joint, P_joint)
+        hike_only_4[str(T)] = _solve_ce(T, bnds_hike_only_4, G_joint, P_joint)
+
+    # Asymmetric VAT-cut damping sweep at T = 5 and T = 10 (no-CIT 3-instrument portfolio)
+    asym_sweep = {}
+    for T in [5, 10]:
+        asym_sweep[str(T)] = {
+            f"omega_{om:.2f}": _solve_ce(T, bnds_nocit, G_joint, P_joint, vat_cut_scale=om)
+            for om in [0.0, 0.25, 0.50, 0.75, 1.0]
+        }
+
+    # Also build exact +1.0 pp realized tax-to-GDP equivalence failure natively
+    w5 = disc_10[:6] / np.sum(disc_10[:6])
+    eq1: dict[str, Any] = {}
+    eq2 = inst_opt.get("equivalence_failure_plus2pp_realized_tau", {})
+    for k_i, k_nm in enumerate(names4):
+        pt5 = float(np.median(100.0 * P_joint[:, k_i, :6] @ w5))
+        req_u = float(1.0 / pt5) if pt5 > 0.10 else None
+        if req_u is not None:
+            tp = np.clip(tau0 + req_u * P_joint[:, k_i, :6], 0.05, 0.85)
+            yp = np.exp(np.clip(req_u * G_joint[:, k_i, :6], -1.5, 1.5))
+            rc = 100.0 * (((tp * yp) @ w5) / tau0 - 1.0)
+            gc = 100.0 * (yp @ w5 - 1.0)
+            eq1[k_nm] = {
+                "pt_5yr_pp_per_1pp_u": pt5,
+                "required_u_pct_gdp": req_u,
+                "gdp_chg_5yr_q50": float(np.median(gc)),
+                "gdp_chg_5yr_q05": float(np.quantile(gc, 0.05)),
+                "gdp_chg_5yr_q95": float(np.quantile(gc, 0.95)),
+                "rev_chg_5yr_q50": float(np.median(rc)),
+                "rev_chg_5yr_q05": float(np.quantile(rc, 0.05)),
+                "rev_chg_5yr_q95": float(np.quantile(rc, 0.95)),
+                "prob_rev_gain": float(np.mean(rc > 0.0)),
+            }
+    # Add pooled direct & indirect from eq2 half-scaled ratio check directly via unit shock draws
+    for key_di in ["direct", "indirect"]:
+        if key_di in eq2 and eq2[key_di].get("pt_5yr_pp_per_1pp_u"):
+            pt5 = float(eq2[key_di]["pt_5yr_pp_per_1pp_u"])
+            eq1[key_di] = {
+                "pt_5yr_pp_per_1pp_u": pt5,
+                "required_u_pct_gdp": float(1.0 / pt5),
+                "gdp_chg_5yr_q50": float(inst_opt["unit_shock_aug_joint_cov"][key_di]["5"]["avg_gdp_q50"] / pt5),
+                "rev_chg_5yr_q50": float(inst_opt["unit_shock_aug_joint_cov"][key_di]["5"]["avg_rev_lp_q50"] / pt5),
+                "prob_rev_gain": float(inst_opt["unit_shock_aug_joint_cov"][key_di]["5"]["prob_rev_lp_pos"]),
+            }
+
+    return {
+        "cov_dim": 108,
+        "lw_shrinkage_delta": joint_108["lw_shrinkage_delta"],
+        "corr_cond_number": joint_108["corr_cond_number"],
+        "cross_instrument_pair_corrs": joint_108["pair_corrs"],
+        "joint_108_4inst_ce": joint_4,
+        "joint_108_nocit_ce": joint_nocit,
+        "webb_sync_nocit_ce": webb_nocit,
+        "hike_only_nocit_ce": hike_only_nocit,
+        "hike_only_4inst_ce": hike_only_4,
+        "vat_cut_asymmetry_sweep_nocit": asym_sweep,
+        "equivalence_failure_plus1pp_realized_tau": eq1,
+    }
+
+
+def compute_three_tier_certification(
+    spec_surfaces: dict[str, dict[str, Any]],
+    audits: dict[str, Any],
+    *,
+    primary_spec: str,
+    core_specs: list[str],
+    wide_specs: list[str],
+) -> dict[str, Any]:
+    """Unified three-tier progressive fiscal-capacity certification framework.
+
+    Tier 1 (Empirical): Direct LP discounted revenue D_T = sum_{h=0}^T beta^h dR_{t+h}/ds
+      inside observed horizons T <= 10 (no Laffer curve reconstruction, no first-stage division).
+    Tier 2 (Structural): Single-model nested cut-Bayes (unrestricted joint first stage)
+      at observed and extrapolated horizons T in {1, 5, 10, 30}.
+    Tier 3 (Robust): Combined Giacomini-Kitagawa (2021) cross-model identification bounds
+      AND partially identified post-year-10 continuation bounds (fast/slow mean reversion,
+      flat permanent level, continued sluggish drag, parametric), evaluated at BOTH
+      alpha = 0.80 and alpha = 0.90!
+    """
+    def _cls(p_pos_lo: float, p_pos_hi: float, alpha: float) -> str:
+        if p_pos_lo >= alpha:
+            return "certified_positive"
+        if (1.0 - p_pos_hi) >= alpha:
+            return "certified_negative"
+        return "insufficient_evidence"
+
+    # 1. Pooled continuation bounds across primary spec and across core_specs x 5 continuations
+    cont_names = ["fast_mean_rev_hl5", "slow_mean_rev_hl10", "flat_permanent_level", "continued_sluggish", "parametric_model"]
+    prim_cont = spec_surfaces[primary_spec]["continuation_pooled_30"]
+    all_core_cont_meds = [spec_surfaces[sp]["continuation_pooled_30"][c]["tau_star_30_median_pct"] for sp in core_specs for c in cont_names]
+    all_core_cont_ppos = [spec_surfaces[sp]["continuation_pooled_30"][c]["prob_sfr_30_pos"] for sp in core_specs for c in cont_names]
+    all_wide_cont_ppos = [spec_surfaces[sp]["continuation_pooled_30"][c]["prob_sfr_30_pos"] for sp in wide_specs for c in cont_names]
+
+    # 2. Country-level 3-tier comparison & Tier-1 vs Tier-2 sign agreement at T = 1, 5, 10!
+    countries = sorted(spec_surfaces[primary_spec]["countries"].keys())
+    c_dt = audits["country_direct_D_T"]
+    by_country: dict[str, Any] = {}
+    sign_agree: dict[str, dict[str, Any]] = {}
+    for T in ["1", "5", "10"]:
+        same, total = 0, 0
+        raw_vals, str_vals = [], []
+        for iso in countries:
+            if iso in c_dt[T]["by_country"]:
+                d_eb = c_dt[T]["by_country"][iso]["D_eb"]
+                s_med = spec_surfaces[primary_spec]["countries"][iso][f"sfr_med_{T}_phi0"]
+                total += 1
+                if (d_eb >= 0 and s_med >= 0) or (d_eb < 0 and s_med < 0):
+                    same += 1
+                raw_vals.append(d_eb)
+                str_vals.append(s_med)
+        r_corr = float(np.corrcoef(raw_vals, str_vals)[0, 1]) if len(raw_vals) >= 4 else None
+        sign_agree[T] = {"n_countries": total, "n_same_sign": same, "frac_same_sign": float(same / max(total, 1)), "corr_eb_vs_sfr": r_corr}
+
+    for iso in countries:
+        # Tier 1 empirical EB at T = 1, 5, 10
+        t1 = {
+            T: {
+                "D_eb": c_dt[T]["by_country"][iso]["D_eb"],
+                "prob_pos_eb": c_dt[T]["by_country"][iso]["prob_pos_eb"],
+                "zone_80": c_dt[T]["by_country"][iso]["zone_80_eb"],
+                "zone_90": c_dt[T]["by_country"][iso]["zone_90_eb"],
+            }
+            for T in ["1", "5", "10"] if iso in c_dt[T]["by_country"]
+        }
+        # Tier 2 structural (primary model) at T = 1, 5, 10, 30
+        t2 = {}
+        for T in ["1", "5", "10", "30"]:
+            pp = 1.0 - spec_surfaces[primary_spec]["countries"][iso][f"p_above_{T}_phi0"]
+            t2[T] = {
+                "sfr_med": spec_surfaces[primary_spec]["countries"][iso][f"sfr_med_{T}_phi0"],
+                "prob_pos": float(pp),
+                "zone_80": _cls(pp, pp, 0.80),
+                "zone_90": _cls(pp, pp, 0.90),
+            }
+        # Tier 3 robust: (a) cross-model parametric at T=10, 30; (b) primary x continuations at T=30; (c) core x continuations at T=30; (d) wide x continuations at T=30
+        pp_core_10 = [1.0 - spec_surfaces[sp]["countries"][iso]["p_above_10_phi0"] for sp in core_specs]
+        pp_core_30 = [1.0 - spec_surfaces[sp]["countries"][iso]["p_above_30_phi0"] for sp in core_specs]
+        pp_wide_30 = [1.0 - spec_surfaces[sp]["countries"][iso]["p_above_30_phi0"] for sp in wide_specs]
+        pp_prim_cont = [spec_surfaces[primary_spec]["continuation_country_30_ppos"][iso][c] for c in cont_names]
+        pp_core_cont = [spec_surfaces[sp]["continuation_country_30_ppos"][iso][c] for sp in core_specs for c in cont_names]
+        pp_wide_cont = [spec_surfaces[sp]["continuation_country_30_ppos"][iso][c] for sp in wide_specs for c in cont_names]
+        by_country[iso] = {
+            "tau_2023_pct": float(100.0 * spec_surfaces[primary_spec]["countries"][iso]["tau_2023"]),
+            "tier1_empirical_eb": t1,
+            "tier2_structural_primary": t2,
+            "tier3_core_T10": {
+                "bounds": [float(min(pp_core_10)), float(max(pp_core_10))],
+                "zone_80": _cls(min(pp_core_10), max(pp_core_10), 0.80),
+                "zone_90": _cls(min(pp_core_10), max(pp_core_10), 0.90),
+            },
+            "tier3_core_param_T30": {
+                "bounds": [float(min(pp_core_30)), float(max(pp_core_30))],
+                "zone_80": _cls(min(pp_core_30), max(pp_core_30), 0.80),
+                "zone_90": _cls(min(pp_core_30), max(pp_core_30), 0.90),
+            },
+            "tier3_wide_param_T30": {
+                "bounds": [float(min(pp_wide_30)), float(max(pp_wide_30))],
+                "zone_80": _cls(min(pp_wide_30), max(pp_wide_30), 0.80),
+                "zone_90": _cls(min(pp_wide_30), max(pp_wide_30), 0.90),
+            },
+            "tier3_primary_cont_T30": {
+                "bounds": [float(min(pp_prim_cont)), float(max(pp_prim_cont))],
+                "by_cont": spec_surfaces[primary_spec]["continuation_country_30_ppos"][iso],
+                "zone_80": _cls(min(pp_prim_cont), max(pp_prim_cont), 0.80),
+                "zone_90": _cls(min(pp_prim_cont), max(pp_prim_cont), 0.90),
+            },
+            "tier3_core_x_cont_T30": {
+                "bounds": [float(min(pp_core_cont)), float(max(pp_core_cont))],
+                "zone_80": _cls(min(pp_core_cont), max(pp_core_cont), 0.80),
+                "zone_90": _cls(min(pp_core_cont), max(pp_core_cont), 0.90),
+            },
+            "tier3_wide_x_cont_T30": {
+                "bounds": [float(min(pp_wide_cont)), float(max(pp_wide_cont))],
+                "zone_80": _cls(min(pp_wide_cont), max(pp_wide_cont), 0.80),
+                "zone_90": _cls(min(pp_wide_cont), max(pp_wide_cont), 0.90),
+            },
+        }
+
+    def _cnt(getter) -> dict[str, int]:
+        zs = [getter(by_country[iso]) for iso in countries]
+        return {
+            "certified_positive": zs.count("certified_positive"),
+            "insufficient_evidence": zs.count("insufficient_evidence"),
+            "certified_negative": zs.count("certified_negative"),
+        }
+
+    counts_summary = {
+        "tier1_eb_T1_a80": c_dt["1"]["counts_eb_80"],
+        "tier1_eb_T5_a80": c_dt["5"]["counts_eb_80"],
+        "tier1_eb_T10_a80": c_dt["10"]["counts_eb_80"],
+        "tier1_eb_T10_a90": c_dt["10"]["counts_eb_90"],
+        "tier2_prim_T10_a80": _cnt(lambda r: r["tier2_structural_primary"]["10"]["zone_80"]),
+        "tier2_prim_T10_a90": _cnt(lambda r: r["tier2_structural_primary"]["10"]["zone_90"]),
+        "tier2_prim_T30_a80": _cnt(lambda r: r["tier2_structural_primary"]["30"]["zone_80"]),
+        "tier2_prim_T30_a90": _cnt(lambda r: r["tier2_structural_primary"]["30"]["zone_90"]),
+        "tier3_core_T10_a80": _cnt(lambda r: r["tier3_core_T10"]["zone_80"]),
+        "tier3_core_T10_a90": _cnt(lambda r: r["tier3_core_T10"]["zone_90"]),
+        "tier3_core_param_T30_a80": _cnt(lambda r: r["tier3_core_param_T30"]["zone_80"]),
+        "tier3_core_param_T30_a90": _cnt(lambda r: r["tier3_core_param_T30"]["zone_90"]),
+        "tier3_wide_param_T30_a80": _cnt(lambda r: r["tier3_wide_param_T30"]["zone_80"]),
+        "tier3_wide_param_T30_a90": _cnt(lambda r: r["tier3_wide_param_T30"]["zone_90"]),
+        "tier3_prim_cont_T30_a80": _cnt(lambda r: r["tier3_primary_cont_T30"]["zone_80"]),
+        "tier3_prim_cont_T30_a90": _cnt(lambda r: r["tier3_primary_cont_T30"]["zone_90"]),
+        "tier3_core_x_cont_T30_a80": _cnt(lambda r: r["tier3_core_x_cont_T30"]["zone_80"]),
+        "tier3_core_x_cont_T30_a90": _cnt(lambda r: r["tier3_core_x_cont_T30"]["zone_90"]),
+        "tier3_wide_x_cont_T30_a80": _cnt(lambda r: r["tier3_wide_x_cont_T30"]["zone_80"]),
+        "tier3_wide_x_cont_T30_a90": _cnt(lambda r: r["tier3_wide_x_cont_T30"]["zone_90"]),
+    }
+
+    boundary_audit = {sp: spec_surfaces[sp]["boundary_shape"] for sp in spec_surfaces}
+
+    return {
+        "continuation_classes": cont_names,
+        "pooled_tier1_empirical_bounds": audits["tier1_empirical_bounds"],
+        "pooled_primary_continuations_T30": prim_cont,
+        "pooled_core_x_cont_T30": {
+            "tau_star_median_range_pct": [float(min(all_core_cont_meds)), float(max(all_core_cont_meds))],
+            "prob_sfr_pos_bounds": [float(min(all_core_cont_ppos)), float(max(all_core_cont_ppos))],
+            "zone_80": _cls(min(all_core_cont_ppos), max(all_core_cont_ppos), 0.80),
+            "zone_90": _cls(min(all_core_cont_ppos), max(all_core_cont_ppos), 0.90),
+        },
+        "pooled_wide_x_cont_T30": {
+            "prob_sfr_pos_bounds": [float(min(all_wide_cont_ppos)), float(max(all_wide_cont_ppos))],
+            "zone_80": _cls(min(all_wide_cont_ppos), max(all_wide_cont_ppos), 0.80),
+            "zone_90": _cls(min(all_wide_cont_ppos), max(all_wide_cont_ppos), 0.90),
+        },
+        "tier1_vs_tier2_country_sign_agreement": sign_agree,
+        "country_counts": counts_summary,
+        "by_country": by_country,
+        "boundary_shape_audit": boundary_audit,
     }

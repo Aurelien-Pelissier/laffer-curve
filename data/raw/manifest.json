@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-06T05:04:52.859376+00:00",
+  "generated_utc": "2026-12-06T17:28:55.752503+00:00",
   "sources": {
     "pwt110": {
       "file": "data/raw/pwt110.dta",
@@ -99,6 +99,33 @@
       "bytes": 111400,
       "sha256": "5a360f1ff5d2cb39f7fb67ac0c24e113dca5a31f569b27285a8045c20d5def6d",
       "status": "cached"
+    },
+    "taxfoundation_cit_hist": {
+      "file": "data/raw/taxfoundation_cit_hist.csv",
+      "url": "https://raw.githubusercontent.com/TaxFoundation/worldwide-corporate-tax-rates/master/final_data/final_data_long.csv",
+      "bytes": 959425,
+      "sha256": "7a194f89a3be1ce6e3ab5752b2dcce18154d02ca8c8edda2591e40ceba8bf3be",
+      "fetched_utc": "2026-12-06T17:28:55.854032+00:00",
+      "status": "downloaded",
+      "citation": "Tax Foundation (2023), Corporate Tax Rates Around the World, 1980-2023 (GitHub: TaxFoundation/worldwide-corporate-tax-rates)"
+    },
+    "mertens_ravn_2013": {
+      "file": "data/raw/mr2013_us_pcit.csv",
+      "url": "https://raw.githubusercontent.com/kvasilopoulos/econdata/master/docs/data/mr2013.csv",
+      "bytes": 73360,
+      "sha256": "3ad8f1ecbab245b08033811c7f40b66e7cd039960b4605e0e68cc58e28e8576e",
+      "fetched_utc": "2026-12-06T17:28:55.867735+00:00",
+      "status": "downloaded",
+      "citation": "Mertens & Ravn (2013), AER 103(4): 1212-1247, DOI:10.1257/aer.103.4.1212"
+    },
+    "mertens_montiel_olea_2018": {
+      "file": "data/raw/mmo2018_us_mtr.csv",
+      "url": "https://raw.githubusercontent.com/kvasilopoulos/econdata/master/docs/data/mmo2018.csv",
+      "bytes": 52571,
+      "sha256": "78876a6c5cb9939fa11c2d97447f889010b20ca8107a4d8f3a5658dbac29a76d",
+      "fetched_utc": "2026-12-06T17:28:55.882639+00:00",
+      "status": "downloaded",
+      "citation": "Mertens & Montiel Olea (2018), QJE 133(4): 1803-1884, DOI:10.1093/qje/qjy008"
     }
   }
 }

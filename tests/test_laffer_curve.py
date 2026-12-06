@@ -182,3 +182,96 @@ def test_ledoit_wolf_corr_shrinkage_well_conditioned() -> None:
     assert np.allclose(R, R.T, atol=1e-12)
     assert np.allclose(np.diag(R), 1.0, atol=1e-12)
     assert np.linalg.eigvalsh(R).min() >= 0.019
+
+
+def test_unit_area_memory_reversal_witness() -> None:
+    from laffer_curve.theory import unit_area_memory_kernel, unit_area_memory_reversal_witness
+    # Exact identical static impact and asymptotic steady-state loss across rho
+    k_f = unit_area_memory_kernel(200, impact=0.80, total_delayed_drag=2.00, rho=0.25)
+    k_b = unit_area_memory_kernel(200, impact=0.80, total_delayed_drag=2.00, rho=0.88)
+    assert np.isclose(k_f[0], k_b[0], atol=1e-12)
+    assert np.isclose(k_f[-1], 2.80, atol=1e-9)
+    assert np.isclose(k_b[-1], 2.80, atol=1e-9)
+    # At T=10, pure temporal redistribution reverses SFR sign at tau0 = 38%!
+    w = unit_area_memory_reversal_witness()
+    i10 = w["horizons"].index(10)
+    assert w["sfr_front"][i10] < 0.0 < w["sfr_back"][i10]
+    assert np.isclose(w["tau_star_front"][0], w["tau_star_back"][0], atol=1e-10)
+    assert w["delayed_shift_10_to_50_back_pp"] < w["delayed_shift_10_to_50_front_pp"]
+
+
+def test_public_capital_banach_contraction_and_envelope_bound() -> None:
+    from laffer_curve.theory import (
+        check_public_capital_contraction,
+        dynamic_envelope_sensitivity_bound,
+        unit_area_memory_kernel,
+    )
+    k_oecd = unit_area_memory_kernel(30, impact=0.65, total_delayed_drag=1.60, rho=0.70)
+    chk = check_public_capital_contraction(
+        np.linspace(0.05, 0.80, 31), 0.36, k_oecd, phi_inv=1.0, eta_g=0.156, inv0_share=0.0324, delta_g=0.05,
+    )
+    assert chk["is_strict_contraction"] is True
+    assert chk["max_rel_fixed_point_residual"] < 1e-11
+    bnd = dynamic_envelope_sensitivity_bound(
+        0.36, k_oecd, phi_inv=0.25, eta_g=0.156, inv0_share=0.0324, delta_g=0.05, kind="quadratic", gamma=1.1,
+    )
+    assert np.isclose(bnd["F_score_at_star0"], bnd["F_identity_check_rhs"], rtol=1e-3, atol=1e-4)
+    assert bnd["mvt_bound_holds"] is True
+    assert bnd["cs_bound_holds"] is True
+
+
+def test_fieller_ratio_set_all_topologies() -> None:
+    from laffer_curve.econometric_audits import fieller_ratio_set
+    # Strong denominator -> bounded interval containing true ratio 0.40 = 40%
+    f_bnd = fieller_ratio_set(0.40, 1.00, 0.01 ** 2, 0.05 ** 2, 0.0, alpha=0.10)
+    assert f_bnd["topology"] == "bounded_interval"
+    assert f_bnd["ci_lo_pct"] < 40.0 < f_bnd["ci_hi_pct"]
+    # Both weak -> entire real line
+    f_all = fieller_ratio_set(0.05, 0.05, 0.50 ** 2, 0.50 ** 2, 0.0, alpha=0.10)
+    assert f_all["topology"] == "entire_real_line"
+    # Strong numerator, weak denominator -> disjoint unbounded
+    f_dis = fieller_ratio_set(0.80, 0.05, 0.05 ** 2, 0.40 ** 2, 0.0, alpha=0.10)
+    assert f_dis["topology"] == "disjoint_unbounded"
+
+
+def test_webb_wild_cluster_bootstrap_sanity() -> None:
+    from laffer_curve.econometric_audits import webb_wild_cluster_pvalue
+    rng = np.random.default_rng(7)
+    ent = np.repeat(np.arange(16), 20)
+    infl_strong = rng.normal(0.0, 0.02, size=len(ent))
+    res_s = webb_wild_cluster_pvalue(1.0, 0.08, ent, infl_strong, n_boot=499, seed=7)
+    assert res_s["p_webb_wcr"] < 0.05
+    assert res_s["prob_pos_webb"] > 0.99
+    res_0 = webb_wild_cluster_pvalue(0.01, 0.50, ent, rng.normal(0.0, 0.1, size=len(ent)), n_boot=499, seed=8)
+    assert res_0["p_webb_wcr"] > 0.20
+
+
+def test_unrestricted_joint_fs_targets_have_no_floor() -> None:
+    from laffer_curve.bayesian_model import build_causal_targets
+    hs = [0, 1, 2, 3, 5, 8, 10]
+    neg_fs = [0.40, 0.30, 0.10, -0.05, -0.12, -0.08, -0.02]
+    def _mk_lp(col, vals):
+        return {"horizons": [{"h": h, "coefs": {col: {"beta": v, "se_dk": 0.15, "se_cl": 0.12}}} for h, v in zip(hs, vals)]}
+    fake_lp = {
+        "irf_targets": {"horizons": hs},
+        "headline_imf_ext": {
+            "tax_gdp": _mk_lp("ext_tax_shock", neg_fs),
+            "capital_pc": _mk_lp("ext_tax_shock", [-0.1] * 7),
+            "tfp": _mk_lp("ext_tax_shock", [-0.1] * 7),
+            "human_capital": _mk_lp("ext_tax_shock", [-0.02] * 7),
+            "hours_pc": _mk_lp("ext_tax_shock", [-0.2] * 7),
+        },
+        "spending_disagg_aug": {
+            k: _mk_lp("sp_inv_inc", [0.1] * 7) for k in ("capital_pc", "tfp", "human_capital", "hours_pc")
+        },
+        "state_dep_aug": {"tax_level_gdp": _mk_lp("afg_tax_total_imp__x__tax_total_l1", [-0.01] * 7)},
+        "heterogeneity": {"meta_gdp_h5_aug": {"mu_re": -1.0, "se_re": 0.5, "countries": []}},
+        "joint_cov": {},
+    }
+    t_unr = build_causal_targets(fake_lp, ["USA", "FRA"], source="imf_ext", fs_mode="joint_unrestricted")
+    t_fl = build_causal_targets(fake_lp, ["USA", "FRA"], source="imf_ext", fs_mode="fixed_floored")
+    assert np.min(t_unr["fs_path"]) < 0.0
+    assert np.min(t_unr["fs_beta_raw"]) == -0.12
+    assert t_unr["fs5_beta_flat"].shape == (35,)
+    assert t_unr["fs5_joint_chol"].shape == (35, 35)
+    assert np.min(t_fl["fs_path"]) == 0.25

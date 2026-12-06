@@ -203,6 +203,23 @@ def load_oecd_statutory_rates(raw_dir: Path) -> pd.DataFrame:
                     .rename(columns={"REF_AREA": "iso3", "OBS_VALUE": cname})
                 )
                 out = out.merge(agg_tp, on=["iso3", "year"], how="outer")
+
+    tf_path = raw_dir / "taxfoundation_cit_hist.csv"
+    if tf_path.exists():
+        tf = pd.read_csv(tf_path, low_memory=False)
+        tf["rate"] = pd.to_numeric(tf["rate"], errors="coerce")
+        tf["year"] = pd.to_numeric(tf["year"], errors="coerce")
+        tf = tf.dropna(subset=["iso_3", "year"]).copy()
+        tf["year"] = tf["year"].astype(int)
+        tf_agg = (
+            tf.groupby(["iso_3", "year"], as_index=False)["rate"]
+            .mean()
+            .rename(columns={"iso_3": "iso3", "rate": "stat_cit_rate_tf"})
+        )
+        out = out.merge(tf_agg, on=["iso3", "year"], how="outer")
+        out["stat_cit_rate_hist"] = out["stat_cit_rate"].combine_first(out["stat_cit_rate_tf"])
+    else:
+        out["stat_cit_rate_hist"] = out["stat_cit_rate"]
     return out
 
 
