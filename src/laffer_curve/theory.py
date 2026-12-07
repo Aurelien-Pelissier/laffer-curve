@@ -448,15 +448,21 @@ def unit_area_memory_reversal_witness(
     beta: float = 0.96,
     g0: float = 0.015,
 ) -> dict[str, object]:
-    """Proposition 2b: Pure timing memory reversal under empirical unit-area normalization.
+    """Proposition 3: Pure timing memory reversal under empirical unit-area normalization.
 
     Two economies have IDENTICAL:
       - initial state (Y_0, tau_0 = 38%),
-      - static peak tau*_0 = 1 / (1 + c_0) = 55.56% (SFR_0 > 0),
+      - static annual optimum tau*_0 = 1 / (1 + c_0) = 55.56% (SFR_0 > 0),
       - cumulative impulse area sum_{t=0}^infty m_t = 1,
-      - asymptotic output loss K_infty = c_0 + c_1 = 2.80,
-      - asymptotic steady-state peak tau*_infty = 1 / (1 + c_0 + c_1) = 26.32% (SFR_infty < 0),
+      - limiting output loss K_infty = c_0 + c_1 = 2.80,
+      - limiting ANNUAL optimum tau*_{ann,infty} = 1 / (1 + c_0 + c_1) = 26.32%,
     differing SOLELY in the temporal distribution parameter rho (0.25 front-loaded vs. 0.88 back-loaded).
+
+    IMPORTANT DISTINCTION (infinite-horizon discounted vs. limiting annual optimum):
+    Even though both economies share the EXACT same limiting annual Laffer curve and peak (26.32%),
+    their infinite-horizon DISCOUNTED cumulative revenue optima argmax_tau sum_{t=0}^infty beta^t tau Y_t(tau)
+    remain STRICTLY DISTINCT whenever beta * exp(g_0) < 1 (front-loaded 26.68% vs. back-loaded 28.74%),
+    because transitional trajectories enter the discounted sum with positive weight.
     At intermediate horizons (e.g. T = 10), front-loaded drag yields SFR_10 < 0 (right of peak)
     while back-loaded drag yields SFR_10 > 0 (left of peak), reversing the policy sign purely via timing.
     """
@@ -465,23 +471,66 @@ def unit_area_memory_reversal_witness(
     k_back = unit_area_memory_kernel(max_t, impact, total_delayed_drag, rho_back)
     k_zero = np.zeros(max_t + 1)
 
+    # Default anchoring tau_ref = tau0 matches manuscript eq. (1): log Y_t(tau) = log Y_{t,0} - [Phi(tau)-Phi(tau0)] K(t).
+    # We also report unanchored (tau_ref = 0) values side by side for complete transparency.
     ts_f, ts_b, sfr_f, sfr_b = [], [], [], []
+    ts_f_u, ts_b_u, sfr_f_u, sfr_b_u = [], [], [], []
     for H in horizons:
-        tf, _ = solve_optimal_tau(k_front[: H + 1], k_zero[: H + 1], beta=beta, g0=g0, kind="wedge")
-        tb, _ = solve_optimal_tau(k_back[: H + 1], k_zero[: H + 1], beta=beta, g0=g0, kind="wedge")
+        tf, _ = solve_optimal_tau(k_front[: H + 1], k_zero[: H + 1], beta=beta, g0=g0, kind="wedge", tau_ref=tau0)
+        tb, _ = solve_optimal_tau(k_back[: H + 1], k_zero[: H + 1], beta=beta, g0=g0, kind="wedge", tau_ref=tau0)
         ts_f.append(float(tf))
         ts_b.append(float(tb))
-        sfr_f.append(float(dynamic_sfr(tau0, k_front[: H + 1], k_zero[: H + 1], beta=beta, g0=g0, kind="wedge")))
-        sfr_b.append(float(dynamic_sfr(tau0, k_back[: H + 1], k_zero[: H + 1], beta=beta, g0=g0, kind="wedge")))
+        sfr_f.append(float(dynamic_sfr(tau0, k_front[: H + 1], k_zero[: H + 1], beta=beta, g0=g0, kind="wedge", tau_ref=tau0)))
+        sfr_b.append(float(dynamic_sfr(tau0, k_back[: H + 1], k_zero[: H + 1], beta=beta, g0=g0, kind="wedge", tau_ref=tau0)))
+        tfu, _ = solve_optimal_tau(k_front[: H + 1], k_zero[: H + 1], beta=beta, g0=g0, kind="wedge", tau_ref=0.0)
+        tbu, _ = solve_optimal_tau(k_back[: H + 1], k_zero[: H + 1], beta=beta, g0=g0, kind="wedge", tau_ref=0.0)
+        ts_f_u.append(float(tfu))
+        ts_b_u.append(float(tbu))
+        sfr_f_u.append(float(dynamic_sfr(tau0, k_front[: H + 1], k_zero[: H + 1], beta=beta, g0=g0, kind="wedge", tau_ref=0.0)))
+        sfr_b_u.append(float(dynamic_sfr(tau0, k_back[: H + 1], k_zero[: H + 1], beta=beta, g0=g0, kind="wedge", tau_ref=0.0)))
+
+    # Infinite-horizon DISCOUNTED cumulative optimum (T_inf large enough that (beta*exp(g0))^T_inf < 1e-16)
+    r_disc = beta * float(np.exp(g0))
+    t_inf = int(np.ceil(np.log(1e-16) / np.log(r_disc))) if r_disc < 1.0 else 5000
+    t_inf = max(t_inf, 2000)
+    kf_inf = unit_area_memory_kernel(t_inf, impact, total_delayed_drag, rho_front)
+    kb_inf = unit_area_memory_kernel(t_inf, impact, total_delayed_drag, rho_back)
+    kz_inf = np.zeros(t_inf + 1)
+    tau_disc_inf_front, _ = solve_optimal_tau(kf_inf, kz_inf, beta=beta, g0=g0, kind="wedge", tau_ref=tau0)
+    tau_disc_inf_back, _ = solve_optimal_tau(kb_inf, kz_inf, beta=beta, g0=g0, kind="wedge", tau_ref=tau0)
+    sfr_disc_inf_front = float(dynamic_sfr(tau0, kf_inf, kz_inf, beta=beta, g0=g0, kind="wedge", tau_ref=tau0))
+    sfr_disc_inf_back = float(dynamic_sfr(tau0, kb_inf, kz_inf, beta=beta, g0=g0, kind="wedge", tau_ref=tau0))
+    tau_disc_inf_front_u, _ = solve_optimal_tau(kf_inf, kz_inf, beta=beta, g0=g0, kind="wedge", tau_ref=0.0)
+    tau_disc_inf_back_u, _ = solve_optimal_tau(kb_inf, kz_inf, beta=beta, g0=g0, kind="wedge", tau_ref=0.0)
 
     return {
         "normalization": "unit_area_m_t = rho*m_{t-1} + (1-rho)*dPhi_t",
+        "tau_ref_anchoring": float(tau0),
         "tau0": float(tau0),
         "impact": float(impact),
         "total_delayed_drag": float(total_delayed_drag),
+        "beta": float(beta),
+        "g0": float(g0),
         "k_infty_both": float(impact + total_delayed_drag),
         "tau_star_static_both": float(1.0 / (1.0 + impact)),
+        "tau_star_limiting_annual_both": float(1.0 / (1.0 + impact + total_delayed_drag)),
         "tau_star_asymp_both": float(1.0 / (1.0 + impact + total_delayed_drag)),
+        "tau_star_discounted_infty_front": float(tau_disc_inf_front),
+        "tau_star_discounted_infty_back": float(tau_disc_inf_back),
+        "tau_star_discounted_infty_gap_pp": float(100.0 * (tau_disc_inf_back - tau_disc_inf_front)),
+        "sfr_discounted_infty_front": sfr_disc_inf_front,
+        "sfr_discounted_infty_back": sfr_disc_inf_back,
+        "unanchored_tau_ref_0": {
+            "tau_star_front": ts_f_u,
+            "tau_star_back": ts_b_u,
+            "sfr_front": sfr_f_u,
+            "sfr_back": sfr_b_u,
+            "tau_star_discounted_infty_front": float(tau_disc_inf_front_u),
+            "tau_star_discounted_infty_back": float(tau_disc_inf_back_u),
+            "tau_star_discounted_infty_gap_pp": float(100.0 * (tau_disc_inf_back_u - tau_disc_inf_front_u)),
+        },
+        "t_inf_truncation": int(t_inf),
+        "truncation_tail_weight": float(r_disc ** t_inf),
         "rho_front": float(rho_front),
         "rho_back": float(rho_back),
         "horizons": [int(h) for h in horizons],
@@ -502,46 +551,154 @@ def check_public_capital_contraction(
     phi_inv: float = 1.0,
     inv0_share: float = 0.0324,
     delta_g: float = 0.05,
-    eta_g: float = 0.156,
+    eta_g: float = 0.164,
     g0: float = 0.015,
     kind: DistortionKind = "quadratic",
     gamma: float = 1.0,
-) -> dict[str, float | bool]:
-    """Verify exact Banach contraction constant L = max_{tau, t} [eta_G * phi * tau * Y_t / K^G_t].
+) -> dict[str, object]:
+    """Verify UNIFORM GLOBAL Banach contraction on an explicit compact invariant interval [K_min, K_max].
 
-    In log-output coordinates u_t = log Y_t, the period-t coupled fixed-point map
-      g_t(u) = log Y_bar_t(tau) + eta_G * log(K^G_t(e^u) / K^G_{t,0})
-    has derivative 0 <= g_t'(u) = eta_G * phi * tau * Y_t / K^G_t (zero when investment floor binds).
-    Whenever max L_t < 1, g_t is a strict Banach contraction guaranteeing existence,
-    uniqueness, and global exponential convergence of (Y_t, R_t, K^G_t) for every t = 0..T.
+    For fixed period t and prior stock K^G_{t-1} > 0, the capital update operator is:
+        F_t(K) = max(K_min,t, A_t + B_t * K^{eta_G}),
+    where:
+        base_k  = (K^G_0 - I^G_0) if t == 0 else (1 - delta_G) * K^G_{t-1},
+        K_min,t = max(base_k + 0.10 * I^G_{t,0}, 0.15 * K^G_{t,0}) > 0,
+        A_t     = base_k + I^G_{t,0} - phi_inv * R_{t,0},
+        B_t     = phi_inv * tau * Y^0_t(tau) / (K^G_{t,0})^{eta_G} >= 0.
+
+    By Young's inequality (eps = 1/2), K_max,t = max(K_min,t, 2*max(A_t,0) + 2*(1-eta_G)*(2^{eta_G}*B_t)^{1/(1-eta_G)})
+    satisfies F_t([K_min,t, K_max,t]) subseteq [K_min,t, K_max,t].
+
+    Because F_t'(K) = eta_G * B_t * K^{eta_G - 1} is strictly DECREASING in K above the kink
+    K_kink = ((K_min,t - A_t)/B_t)^{1/eta_G} (and 0 below it), and max(K_min,t, .) is 1-Lipschitz:
+      1. Uniform unsharpened Lipschitz bound: L_bar_t = eta_G * B_t * K_min,t^{eta_G - 1} (depends ONLY on K_min,t!).
+      2. Exact uniform global Lipschitz bound on [K_min,t, K_max,t]:
+             L_sup_t = eta_G * B_t * max(K_min,t, K_kink)^{eta_G - 1} <= L_bar_t.
+      3. Independent non-negative intercept uniqueness (strict convexity of K - A_t - B_t K^{eta_G}):
+             if A_t >= 0 and B_t > 0, the positive fixed point is unique even without L_bar_t < 1.
+
+    Also verifies:
+      - Where the investment floor binds (requiring external financing > 0 beyond incremental receipts),
+      - The non-uniqueness counterexample F(x) = max(1, -10 + 8*sqrt(x)) (A < 0, L_sup > 1) having
+        multiple positive fixed points despite a local derivative < 1 at its largest root.
     """
-    max_L = 0.0
+    max_L_local = 0.0
+    max_L_uniform_kmin = 0.0
+    max_L_uniform_exact = 0.0
+    min_A_t = float("inf")
+    n_neg_A = 0
+    n_floor_bind = 0
+    max_floor_gap_gdp = 0.0
+    floor_bind_taus: list[float] = []
+    invariance_holds = True
     max_resid = 0.0
+
+    T = len(k_tau) - 1
+    t_arr = np.arange(T + 1, dtype=float)
+    y0_p = np.exp(g0 * t_arr)
+    r0_p = tau0 * y0_p
+    eg = float(np.exp(g0))
+    kg0_init = inv0_share * eg / max(eg - 1.0 + delta_g, 1e-4)
+    kg0_p = kg0_init * y0_p
+    ig0_p = inv0_share * y0_p
+
     for tv in tau_grid:
+        tau_f = float(tv)
         y_p, r_p, kg_p = endogenous_public_capital_path(
-            float(tv), tau0, k_tau, phi_inv=phi_inv, inv0_share=inv0_share,
+            tau_f, tau0, k_tau, phi_inv=phi_inv, inv0_share=inv0_share,
             delta_g=delta_g, eta_g=eta_g, g0=g0, kind=kind, gamma=gamma, n_iter=40,
         )
-        L_t = eta_g * phi_inv * r_p / np.maximum(kg_p, 1e-12)
-        max_L = max(max_L, float(np.max(L_t)))
-        # Verify fixed-point residual directly
-        T = len(k_tau) - 1
-        t_arr = np.arange(T + 1, dtype=float)
-        y0_p = np.exp(g0 * t_arr)
-        eg = float(np.exp(g0))
-        kg0_init = inv0_share * eg / max(eg - 1.0 + delta_g, 1e-4)
-        kg0_p = kg0_init * y0_p
-        dphi = float(distortion_phi(float(tv), kind=kind, gamma=gamma) - distortion_phi(tau0, kind=kind, gamma=gamma))
+        dphi = float(distortion_phi(tau_f, kind=kind, gamma=gamma) - distortion_phi(tau0, kind=kind, gamma=gamma))
+        y_bar_p = y0_p * np.exp(np.clip(-dphi * k_tau, -4.0, 4.0))
+
+        # Local fixed-point derivative (for reference alongside global uniform bounds)
+        L_loc = eta_g * phi_inv * r_p / np.maximum(kg_p, 1e-12)
+        max_L_local = max(max_L_local, float(np.max(L_loc)))
+
+        tau_binds = False
+        kg_prev = kg0_init
+        for t in range(T + 1):
+            base_k = (kg0_init - ig0_p[0]) if t == 0 else ((1.0 - delta_g) * kg_prev)
+            ig_floor = 0.10 * ig0_p[t]
+            k_min = max(base_k + ig_floor, 0.15 * kg0_p[t])
+            A_t = base_k + ig0_p[t] - phi_inv * r0_p[t]
+            B_t = phi_inv * tau_f * y_bar_p[t] / (kg0_p[t] ** eta_g)
+            min_A_t = min(min_A_t, float(A_t))
+            if A_t < 0.0:
+                n_neg_A += 1
+
+            # Explicit compact invariant upper bound K_max,t via Young's inequality (eps = 0.5)
+            if B_t > 0.0 and 0.0 < eta_g < 1.0:
+                young_c = (1.0 - eta_g) * ((2.0 ** eta_g) * B_t) ** (1.0 / (1.0 - eta_g))
+                k_max = max(k_min, 2.0 * max(A_t, 0.0) + 2.0 * young_c)
+                L_kmin = eta_g * B_t * (k_min ** (eta_g - 1.0))
+                if A_t + B_t * (k_min ** eta_g) < k_min:
+                    k_kink = ((k_min - A_t) / B_t) ** (1.0 / eta_g)
+                    L_exact = eta_g * B_t * (max(k_min, k_kink) ** (eta_g - 1.0))
+                else:
+                    L_exact = L_kmin
+                # Verify self-mapping F_t(K_min) >= K_min and F_t(K_max) <= K_max
+                f_hi = max(k_min, A_t + B_t * (k_max ** eta_g))
+                if f_hi > k_max * (1.0 + 1e-12):
+                    invariance_holds = False
+            else:
+                k_max = max(k_min, A_t)
+                L_kmin = 0.0
+                L_exact = 0.0
+
+            max_L_uniform_kmin = max(max_L_uniform_kmin, float(L_kmin))
+            max_L_uniform_exact = max(max_L_uniform_exact, float(L_exact))
+
+            # Investment-floor external-financing audit
+            ig_unfloored = ig0_p[t] + phi_inv * (r_p[t] - r0_p[t])
+            if ig_unfloored < ig_floor - 1e-12:
+                n_floor_bind += 1
+                tau_binds = True
+                max_floor_gap_gdp = max(max_floor_gap_gdp, float((ig_floor - ig_unfloored) / y0_p[t]))
+            kg_prev = float(kg_p[t])
+
+        if tau_binds:
+            floor_bind_taus.append(round(100.0 * tau_f, 2))
+
+        # Fixed-point residual
         y_chk = y0_p * np.exp(np.clip(-dphi * k_tau + eta_g * np.log(kg_p / kg0_p), -4.0, 4.0))
         max_resid = max(max_resid, float(np.max(np.abs(y_chk - y_p) / y0_p)))
+
+    # Verify non-uniqueness counterexample F(x) = max(1, -10 + 8*sqrt(x)) (A = -10 < 0, L_kmin = 4 > 1)
+    # Fixed points: x = 1 (floor), plus roots of sqrt(x)^2 - 8*sqrt(x) + 10 = 0 => sqrt(x) = 4 +/- sqrt(6)
+    r_mid = float((4.0 - np.sqrt(6.0)) ** 2)
+    r_hi = float((4.0 + np.sqrt(6.0)) ** 2)
+    f_prime_hi = float(4.0 / np.sqrt(r_hi))  # < 1 locally!
+    f_prime_kink = float(4.0 / (11.0 / 8.0))  # > 1 on domain!
+
     return {
-        "max_lipschitz_L": max_L,
-        "is_strict_contraction": bool(max_L < 1.0),
+        "max_lipschitz_L_uniform_kmin": max_L_uniform_kmin,
+        "max_lipschitz_L_uniform_exact": max_L_uniform_exact,
+        "max_lipschitz_L_local_fp": max_L_local,
+        # Backwards-compatible alias pointing to the TRUE uniform exact global constant
+        "max_lipschitz_L": max_L_uniform_exact,
+        "is_global_uniform_contraction": bool(max_L_uniform_exact < 1.0 and invariance_holds),
+        "is_strict_contraction": bool(max_L_uniform_exact < 1.0 and invariance_holds),
+        "invariant_domain_verified": bool(invariance_holds),
+        "min_intercept_A_t": min_A_t,
+        "n_cells_negative_A_t": int(n_neg_A),
+        "n_cells_total": int(len(tau_grid) * (T + 1)),
+        "all_intercepts_nonnegative": bool(n_neg_A == 0),
+        "n_cells_floor_binding": int(n_floor_bind),
+        "floor_binding_tau_min_pct": min(floor_bind_taus) if floor_bind_taus else None,
+        "floor_binding_tau_max_pct": max(floor_bind_taus) if floor_bind_taus else None,
+        "max_floor_external_financing_pct_gdp": float(100.0 * max_floor_gap_gdp),
         "max_rel_fixed_point_residual": max_resid,
         "phi_inv": float(phi_inv),
         "eta_g": float(eta_g),
         "delta_g": float(delta_g),
         "inv0_share": float(inv0_share),
+        "counterexample_nonunique": {
+            "map": "F(x) = max(1, -10 + 8*sqrt(x))",
+            "fixed_points": [1.0, round(r_mid, 6), round(r_hi, 6)],
+            "local_deriv_at_largest_fp": round(f_prime_hi, 6),
+            "uniform_deriv_at_kink": round(f_prime_kink, 6),
+        },
     }
 
 

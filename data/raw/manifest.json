@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-06T17:28:55.752503+00:00",
+  "generated_utc": "2026-12-07T04:04:13.363974+00:00",
   "sources": {
     "pwt110": {
       "file": "data/raw/pwt110.dta",
@@ -126,6 +126,30 @@
       "fetched_utc": "2026-12-06T17:28:55.882639+00:00",
       "status": "downloaded",
       "citation": "Mertens & Montiel Olea (2018), QJE 133(4): 1803-1884, DOI:10.1093/qje/qjy008"
+    },
+    "gunter_2021_global_vat": {
+      "file": "data/raw/gunter2021_vat.dta",
+      "url": "https://drive.google.com/uc?export=download&id=1emMIQ6OlB0eZlvSYWlPlXGBoaCC_W4Qo",
+      "bytes": 748331,
+      "sha256": "62274ef260ab0aeddf2294d68832390cd065ab203bd5752c93274c6564dbb70e",
+      "status": "downloaded",
+      "citation": "Gunter, Riera-Crichton, Vegh & Vuletin (2021), JIE 131: 103450, DOI:10.1016/j.jinteco.2021.103450 (guillermovuletin.com/research)"
+    },
+    "vegh_vuletin_taxrates": {
+      "file": "data/raw/vegh_vuletin_taxrates.xlsx",
+      "url": "https://docs.google.com/spreadsheets/d/1KLgAnvtSR_bOtWr4jluvTrQ0OOGj07rM/export?format=xlsx",
+      "bytes": 195745,
+      "sha256": "91093368690526eb3d53d4d32b7771d0524f29ae8ca46bb0c62e3a37024127e0",
+      "status": "downloaded",
+      "citation": "Vegh & Vuletin (2015), AEJ: Economic Policy 7(3): 327-370, DOI:10.1257/pol.20120218 (updated through 2023 at guillermovuletin.com/datasets)"
+    },
+    "heimberger_fiscalmacro_eu": {
+      "file": "data/raw/heimberger_fiscalmacroEU.dta",
+      "url": "https://raw.githubusercontent.com/heimbergecon/fiscalmacroEU/main/Replication%20V3/data/data_select.dta",
+      "bytes": 202955,
+      "sha256": "a1087e79e4b57a06b8c417e644a585e8112547b23f6ffb4fb7b8f00843a51bf2",
+      "status": "downloaded",
+      "citation": "Heimberger & Matzner (2026), GitHub heimbergecon/fiscalmacroEU (12 EU incl. NLD TAX/SPEND, 1980-2019)"
     }
   }
 }

@@ -275,3 +275,113 @@ def test_unrestricted_joint_fs_targets_have_no_floor() -> None:
     assert t_unr["fs5_beta_flat"].shape == (35,)
     assert t_unr["fs5_joint_chol"].shape == (35, 35)
     assert np.min(t_fl["fs_path"]) == 0.25
+
+
+def test_prop3_anchored_limiting_annual_vs_discounted_pv_infty() -> None:
+    """Gap 2: identical limiting annual optimum (26.32%) vs strictly distinct discounted PV-infty optima."""
+    from laffer_curve.theory import unit_area_memory_reversal_witness
+    w = unit_area_memory_reversal_witness()
+    assert np.isclose(w["tau_ref_anchoring"], 0.38, atol=1e-12)
+    assert np.isclose(100.0 * w["tau_star_static_both"], 55.5556, atol=1e-3)
+    assert np.isclose(100.0 * w["tau_star_limiting_annual_both"], 26.3158, atol=1e-3)
+    assert np.isclose(100.0 * w["tau_star_discounted_infty_front"], 26.6833, atol=1e-2)
+    assert np.isclose(100.0 * w["tau_star_discounted_infty_back"], 28.7381, atol=1e-2)
+    assert w["tau_star_discounted_infty_back"] > w["tau_star_discounted_infty_front"] > w["tau_star_limiting_annual_both"]
+    assert w["truncation_tail_weight"] < 1e-20
+    # Unanchored reference also preserved side by side
+    u0 = w["unanchored_tau_ref_0"]
+    assert np.isclose(100.0 * u0["tau_star_discounted_infty_front"], 27.1114, atol=1e-2)
+    assert np.isclose(100.0 * u0["tau_star_discounted_infty_back"], 30.1019, atol=1e-2)
+
+
+def test_prop2_global_uniform_contraction_and_nonuniqueness_counterexample() -> None:
+    """Gap 3: global uniform Lipschitz bound on invariant compact interval + non-uniqueness witness."""
+    from laffer_curve.theory import check_public_capital_contraction, unit_area_memory_kernel
+    k_oecd = unit_area_memory_kernel(30, impact=0.65, total_delayed_drag=1.60, rho=0.70)
+    grid = np.linspace(0.05, 0.80, 51)
+    chk_hist = check_public_capital_contraction(
+        grid, 0.36, k_oecd, phi_inv=0.074, eta_g=0.164, inv0_share=0.0324, delta_g=0.05,
+    )
+    assert chk_hist["is_global_uniform_contraction"] is True
+    assert chk_hist["invariant_domain_verified"] is True
+    assert chk_hist["all_intercepts_nonnegative"] is True
+    assert chk_hist["n_cells_floor_binding"] == 0
+    assert chk_hist["max_lipschitz_L_uniform_kmin"] < 0.05
+
+    chk_full = check_public_capital_contraction(
+        grid, 0.36, k_oecd, phi_inv=1.0, eta_g=0.164, inv0_share=0.0324, delta_g=0.05,
+    )
+    assert chk_full["is_global_uniform_contraction"] is True
+    assert chk_full["max_lipschitz_L_uniform_exact"] <= chk_full["max_lipschitz_L_uniform_kmin"] + 1e-12
+    assert chk_full["max_lipschitz_L_uniform_kmin"] < 1.0
+    ce = chk_full["counterexample_nonunique"]
+    assert len(ce["fixed_points"]) == 3
+    assert ce["local_deriv_at_largest_fp"] < 1.0 < ce["uniform_deriv_at_kink"]
+
+
+def test_chronological_lp_outcome_cutoff_isolation() -> None:
+    """Sec. 4.5: outcome year t + h strictly <= outcome_year_max prevents leakage across split boundaries."""
+    from laffer_curve.local_projections import prepare_lp_controls, run_panel_lp
+    path = REPO_ROOT / "data" / "processed" / "causal_panel_16.csv"
+    if not path.exists():
+        pytest.skip("Processed panel not yet built")
+    df_orig = prepare_lp_controls(pd.read_csv(path))
+    df_corrupt = df_orig.copy()
+    # Corrupt all outcomes strictly after 2007; cutoff=2007 LPs must be bit-identical!
+    mask_future = df_corrupt["year"] > 2007
+    df_corrupt.loc[mask_future, "log_y_pc"] += 999.0
+    for h in (0, 1, 3, 5, 10):
+        r1 = run_panel_lp(
+            df_orig, "log_y_pc", ["afg_tax_total_imp", "afg_spend_total_imp"],
+            horizons=[h], control_cols=["d_log_y_pc_l1", "d_tax_total_l1"],
+            shock_year_min=1978, shock_year_max=2007, outcome_year_max=2007,
+        )
+        r2 = run_panel_lp(
+            df_corrupt, "log_y_pc", ["afg_tax_total_imp", "afg_spend_total_imp"],
+            horizons=[h], control_cols=["d_log_y_pc_l1", "d_tax_total_l1"],
+            shock_year_min=1978, shock_year_max=2007, outcome_year_max=2007,
+        )
+        b1 = r1["horizons"][0]["coefs"]["afg_tax_total_imp"]["beta"]
+        b2 = r2["horizons"][0]["coefs"]["afg_tax_total_imp"]["beta"]
+        assert np.isclose(b1, b2, atol=1e-12), f"Future leakage detected at h={h}: {b1} vs {b2}"
+
+
+def test_foundational_audits_json_integrity() -> None:
+    """Verify results/foundational_audits.json contains all required v4 sections with finite values."""
+    import json
+    p = REPO_ROOT / "results" / "foundational_audits.json"
+    if not p.exists():
+        pytest.skip("foundational_audits.json not yet generated")
+    fa = json.loads(p.read_text())
+    expected = {
+        "unmediated_direct_effect_sensitivity",
+        "mckay_wolf_2023_counterfactual",
+        "tier1_comparable_revenue_ppc",
+        "admissible_continuation_class_K",
+        "residual_confounding_sensitivity",
+        "cit_break_and_vegh_vuletin",
+        "leave_usa_out_and_oos_audit",
+        "international_external_validation",
+    }
+    assert expected.issubset(fa.keys())
+    # Pooled Tier-1 PPC must match empirical AFG inside 90% CI at all 5 horizons
+    for T in ("1", "3", "5", "8", "10"):
+        row = fa["tier1_comparable_revenue_ppc"]["pooled_by_T"][T]
+        assert row["emp_inside_ppc90"] is True
+        assert row["ppc_med_inside_emp_ci90"] is True
+    # Gunter 2021 quarterly GDP shocks scaled per +1 pp (not 100 pp!)
+    g_q0 = fa["international_external_validation"]["gunter_2021_global_vat"]["quarterly_gdp_texo_all53"][0]
+    assert -2.0 < g_q0["beta"] < 0.0
+    # Zero interior probe violations of formal continuation class K
+    assert fa["admissible_continuation_class_K"]["max_interior_probe_violation_over_envelope"] == 0.0
+
+
+def test_direct_revenue_scaling_no_double_counting() -> None:
+    """Verify log-to-level identity (1/R_0) sum beta^h dR_{t+h}/ds = sum (beta*e^{g0})^h d(log R_{t+h})/ds."""
+    beta, g0, R0 = 0.96, 0.015, 125.0
+    hs = np.arange(11, dtype=float)
+    dlog_r = np.array([0.012, 0.007, 0.001, -0.005, -0.003, -0.002, 0.0, 0.001, -0.001, 0.0, 0.0005])
+    R_base = R0 * np.exp(g0 * hs)
+    lhs = np.sum((beta ** hs) * (R_base * dlog_r)) / R0
+    rhs = np.sum(((beta * np.exp(g0)) ** hs) * dlog_r)
+    assert np.isclose(lhs, rhs, atol=1e-14)

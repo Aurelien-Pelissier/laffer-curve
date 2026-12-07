@@ -447,6 +447,59 @@ def main() -> None:
         "Mertens & Montiel Olea (2018), QJE 133(4): 1803-1884, DOI:10.1093/qje/qjy008"
     )
 
+    print("15. Gunter, Riera-Crichton, Vegh & Vuletin (2021, JIE) Global Narrative VAT Dataset (53 countries, 1970Q1-2014Q4)")
+    g_dta = RAW_DIR / "gunter2021_vat.dta"
+    if not g_dta.exists() or args.force:
+        g_zip = RAW_DIR / "gunter2021_replication.zip"
+        download_file(
+            session,
+            "https://drive.google.com/uc?export=download&id=1emMIQ6OlB0eZlvSYWlPlXGBoaCC_W4Qo",
+            g_zip,
+            force=args.force,
+        )
+        with zipfile.ZipFile(g_zip) as zf:
+            g_dta.write_bytes(zf.read("Replication files/STATA_JIE_MAIN.dta"))
+        g_status = "downloaded"
+    else:
+        g_status = "cached"
+    manifest["sources"]["gunter_2021_global_vat"] = {
+        "file": str(g_dta.relative_to(REPO_ROOT)),
+        "url": "https://drive.google.com/uc?export=download&id=1emMIQ6OlB0eZlvSYWlPlXGBoaCC_W4Qo",
+        "bytes": g_dta.stat().st_size,
+        "sha256": sha256_file(g_dta),
+        "status": g_status,
+        "citation": "Gunter, Riera-Crichton, Vegh & Vuletin (2021), JIE 131: 103450, DOI:10.1016/j.jinteco.2021.103450 (author site: guillermovuletin.com/research)",
+    }
+
+    print("16. Vegh & Vuletin (2015, AEJ:EP) Updated Global Statutory Tax Rate Panel (76 countries, 1960-2023)")
+    manifest["sources"]["vegh_vuletin_taxrates"] = download_file(
+        session,
+        "https://docs.google.com/spreadsheets/d/1KLgAnvtSR_bOtWr4jluvTrQ0OOGj07rM/export?format=xlsx",
+        RAW_DIR / "vegh_vuletin_taxrates.xlsx",
+        force=args.force,
+    )
+    manifest["sources"]["vegh_vuletin_taxrates"]["citation"] = (
+        "Vegh & Vuletin (2015), AEJ: Economic Policy 7(3): 327-370, DOI:10.1257/pol.20120218 (updated through 2023 at guillermovuletin.com/datasets)"
+    )
+
+    print("17. Heimberger & Matzner (2026) 12-EU Consolidation Panel incl. Netherlands TAX/SPEND (1980-2019)")
+    try:
+        manifest["sources"]["heimberger_fiscalmacro_eu"] = download_file(
+            session,
+            "https://raw.githubusercontent.com/heimbergecon/fiscalmacroEU/main/Replication%20V3/data/data_select.dta",
+            RAW_DIR / "heimberger_fiscalmacroEU.dta",
+            force=args.force,
+            retries=2,
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [info] Optional EU panel skipped: {exc}")
+
+    # Note on manual drop-in IMF working-paper archives (HTTP 403/405 for non-browser clients):
+    # - IMF Global Fiscal Actions (WP/26/221, Ahir et al. Oct 2026): place CSV/DTA at data/raw/imf_gfa_2026.csv
+    #   from https://data.imf.org/en/datasets/IMF:WP_GFA/IMF:GFA
+    # - Adler et al. (2024, WP/24/210, 31-country incl. 14 LAC): place file at data/raw/adler2024_wp24210.xlsx
+    #   from https://www.elibrary.imf.org/view/journals/001/2024/210/001.2024.issue-210-en.xml
+
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"\nManifest written to {MANIFEST_PATH}")
 
