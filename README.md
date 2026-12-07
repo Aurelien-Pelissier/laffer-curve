@@ -2,7 +2,7 @@
 
 Companion code, data-fetching pipeline, and reproducible empirical results for:
 
-> **Beyond the Laffer Curve: Causal Identification of Long-Run Fiscal Capacity**  
+> **Beyond the Laffer Curve: Causal Identification of Long-Run Fiscal Capacity and Economic Prosperity**  
 > Aurélien Pélissier (`aurelien.pelissier.38@gmail.com`)
 
 Companion LaTeX manuscript repository: [`Aurelien-Pelissier/laffer-curve-latex`](https://github.com/Aurelien-Pelissier/laffer-curve-latex)
@@ -43,6 +43,8 @@ Key components:
 - **`src/laffer_curve/foundational_audits.py` & `scripts/run_foundational_audits.py`** — Unmediated direct shock sensitivity ($\zeta \in [0, 0.5]$), empirical McKay–Wolf (2023) multi-shock permanent-path counterfactual, Tier-1-comparable structural revenue PPC, formal admissible continuation class $\mathcal{K}$ probe audit (3,200 probes), Cinelli–Hazlett (2020) & Rambachan–Roth (2023) confounding bounds, formal CIT pre/post-2000 triple-difference test, Végh–Vuletin (2015) PIT/VAT splits, leave-USA-out check, and external international validation (Gunter et al. 2021 53-country VAT, IMF OECD-17, EU-12), saved to `results/foundational_audits.json`.
 - **`src/laffer_curve/imf_global_validation.py` & `scripts/run_imf_global_validation.py`** — Parses official WP/24/210 (`Table_A1` + `Table_A2`, exact `Tax`/`Spend`) and IMF GFA WP/26/221 (142 countries, 1990–2019, incl. QC audit of 133 sign-inverted LLM rows, bridge calibration, AE/EM/LIC/non-Europe splits, initial revenue $\ge 30\%$ vs. $<30\%$ nonlinearity, hike-vs-cut asymmetry, and 6-way robustness), saved to `results/imf_global_validation.json`.
 - **`scripts/run_final_consolidation.py`** — Exact core-16 `causal_adler_exact` NUTS estimation, matched-sample proxy reconciliation, independent 5-model reproducibility audit (bit-for-bit match), joint $(m, K, \zeta)$ exact Dinkelbach (1967) certification, Webb-bootstrapped McKay–Wolf ($B = 1{,}999$), sign-realigned GFA primary + 133-row quote audit + WDI pure-tax & non-resource harmonization, and strictly self-financed recycling interval audit, saved to `results/final_consolidation.json`.
+- **`scripts/fetch_welfare_data.py`** — Fetches real OECD SDMX & World Bank WDI/WGI distributional, household income, balance-sheet, and governance datasets (`OECD IDD`, `EGDNA` 5-quintile income & consumption incl. social transfers in kind `D63`, `NAAG` `B6N_R`/`B7N_R`, `Table 14`, `Table 9B` balance sheets `N11N`, `SOCX`, WDI quintiles/health/education/homicide, WGI `source=3` `GOV_WGI_*`), logging exact URLs, row counts, and SHA-256 hashes in `data/raw/manifest_welfare.json`.
+- **`src/laffer_curve/prosperity_welfare.py` & `scripts/run_prosperity_welfare.py`** — Extends the analysis beyond revenue to five economic objectives (fiscal capacity, economic output, material prosperity, 5-quintile Saez–Stantcheva social welfare, and fiscal sustainability): separate PIM vs. OECD Table 9B public/private capital stocks, extended jointly-estimated tax & disaggregated spending LPs (incl. ordinary vs. adjusted disposable income and Gunter-53 quarterly VAT consumption/investment), non-divisive local MVPF break-even welfare criterion $\Delta W_{k,T}(v) = v\mathcal{D}_{k,T} - \mathcal{C}_{k,T}$ with exact Fieller 90% sets vs. Hendren & Sprung-Keyser (2020) benchmarks, vectorized 5-asset public-service dynamical system across aggregate (`K_tot`) and direct/broad-base (`K_dir`) tax kernels, joint `(u*, G*)` portfolio & budget-neutral double-dividend optimization, and Three-Tier Welfare Certification across $\mathcal{M}_{\mathrm{core}} \times \mathcal{K} \times \mathcal{N}$, saved to `results/prosperity_welfare.json`.
 - **`scripts/run_all.py`** — Parallelized master pipeline (supports `--resume` checkpointing) reproducing all core files in `results/`.
 
 ## Quick Start
@@ -58,7 +60,7 @@ python -m venv .venv
 # 2. Harmonize panels and run missingness/outlier audit
 .venv/bin/python scripts/build_panel.py
 
-# 3. Run unit and data-integrity tests (30 tests)
+# 3. Run unit and data-integrity tests (35 tests)
 .venv/bin/pytest -q
 
 # 4. Run full 41-model pipeline (23 full-sample + 18 OOS/nested-CV/transfer models)
@@ -66,10 +68,12 @@ XLA_FLAGS="--xla_force_host_platform_device_count=4 --xla_cpu_multi_thread_eigen
   OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
   .venv/bin/python -u scripts/run_all.py
 
-# 5. Run foundational audits, global IMF validation & final consolidation suite
+# 5. Run foundational audits, global IMF validation, final consolidation & prosperity/MVPF suite
 .venv/bin/python -u scripts/run_foundational_audits.py
 .venv/bin/python -u scripts/run_imf_global_validation.py
 .venv/bin/python -u scripts/run_final_consolidation.py
+.venv/bin/python -u scripts/fetch_welfare_data.py
+.venv/bin/python -u scripts/run_prosperity_welfare.py
 ```
 
 ## Summary of Main Empirical Results
@@ -96,6 +100,7 @@ Additional headline findings:
 - **Global VAT external validation, CIT break test & $108 \times 108$ portfolios:** In Gunter et al. (2021, 53 countries), a `+1 pp` exogenous VAT rate hike contracts real GDP by **`-0.92% ± 0.37%`** at 12 quarters (`p = 0.013`; Europe `-1.10%` vs. non-Europe `-0.69%`; initial VAT `≥19%`: `-2.17%` vs. `<19%`: `-0.18%`), while annualized OECD-32 real tax revenue stays flat (`D_8 = +1.88% [-9.1, +12.5]`). IMF OECD-17 (+NLD) and EU-12 separate `TAX` confirm positive `T=1` revenue (`+1.00%`, `+2.21%`) turning ambiguous by `T=10`. A formal pre/post-2000 CIT triple-difference detects a break at `h=0–3` (`+1.29` to `+1.55 pp`, `p_w ≤ 0.037`, suggestive historical heterogeneity on 13 post-2000 rate episodes). Full $108 \times 108$ joint portfolios preserve a leftward shift even under hike-only constraints (`+2.07% → +1.00% → +0.62%`).
 
 - **Official IMF WP/24/210 (31 countries) & sign-realigned GFA WP/26/221 (142 countries) with pure-tax harmonization:** Matched-sample core-16 replacement of the total-consolidation proxy (`imf_ext`) with exact separate `Tax` shocks in Adler et al. (2024) lifts `h=10` pass-through by `+1.07 pp` (`-0.41 → +0.66 pp`) and $\mathcal{D}_{10}$ by `+6.15 pp` (`-13.46% → -7.31%`, ambiguous; OECD-17 `+0.35% [-12.7, +13.4]`, Fieller `38.2%`); LAC-14 (`69` tax shocks) shows $\mathcal{D}_{10} = -19.8\%$ on IMF total rev vs. `+3.01% [-32.8, +39.0]` on WDI pure tax. In IMF GFA (1990–2019, primary sign-realigned `qc_flip_133` after quote audit found `107/133 = 80.5%` explicit tax-cut terms; global `SD = 3.13`, within-group `AE 3.52, EM 3.21, LIC 2.70`), Advanced Economies (`G=33`) show ambiguous $\mathcal{D}_{10}$ across general-gov rev (`+2.53%`), OECD tax (`+1.94%`), and WDI pure tax (`-1.66%`), whereas Emerging Markets (`G=59`) gain strongly (`+18.82%` total rev; `+13.61%` WDI pure tax; `+12.51%` non-resource). Non-resource global (`G=88`) gives `+10.34%` total rev / `+5.45%` WDI pure tax. Both initial revenue `≥30% vs <30%` (`p_w = 0.001` at `h=0`, `0.023` at `h=10`) and WDI pure tax `≥20% vs <20%` (`p_w = 0.003–0.032` at every horizon) exhibit sharp nonlinearity.
+- **Economic prosperity, MVPF break-even & distribution-aware social welfare (`results/prosperity_welfare.json`):** In-kind public health and education services (`D63`) cushion over half of the 10-year household disposable-income decline after narrative tax hikes (`-2.33%` ordinary `B6N_R` vs. `-1.12%` adjusted `B7N_R`) and sharply compress `Q5/Q1` inequality across all 10 direct OECD `EGDNA` economies (e.g., USA `20.30× → 15.82× → 5.33×`, France `9.63× → 4.04× → 2.34×`, Sweden `11.19× → 5.28× → 2.70×`). Local MVPF break-even $v^*$ for aggregate tax hikes is `1.46` (`[1.06, 2.33]`) on the Tier-1 bridge (`2.32 [1.55, 4.66]` utilitarian envelope in the joint panel) at $T=1$ and becomes disjoint-unbounded by $T=5$–$10$, whereas PIT ($T=10$ $\mathbb{P}(\Delta W>0) = 0.812$ at $v=2$, $0.869$ at $v=5$) and property taxes ($T=5$ $v^*_{\mathrm{env}} = 0.60 [0.37, 1.46]$) achieve much lower thresholds. Over 30 years, pooled utilitarian welfare peaks at `16.0% [13.0, 21.0]` (`19.0%` inequality-averse) under the aggregate consolidation kernel vs. **`29.5% [24.0, 37.0]`** (**`35.0% [27.9, 45.0]`** inequality-averse) under the empirical direct/broad-base tax kernel (`0.420×`). Tier-3 welfare certification across $\mathcal{M}_{\mathrm{core}} \times \mathcal{K} \times \mathcal{N}$ moves country verdicts from `0+/3?/13-` (Tier 2) to **`0+/15?/1-`** (Belgium only at $\alpha=0.80$), while budget-neutral reallocation from core government consumption to education and infrastructure (`+0.37%` CEV) is **`robustly_enhancing` (`[1.000, 1.000]`)** across every model, MVPF tier, and normative stance.
 
 *Note on third-party data provenance:* Official IMF archives for WP/24/210 (`wp24210.zip`) and GFA WP/26/221 (`GFApubcsv.zip`, `gfa_codebook.xlsx`) return HTTP 403/405 to automated non-browser clients; they were downloaded via browser from their official IMF URLs and verified byte-for-byte via ZIP CRC and SHA-256 checksums logged in `data/raw/manifest.json` (`24` total entries). Raw measure-level files from Dabla-Norris & Lima (2023, *European Economic Review* 153, 104399) have no publicly posted replication archive across publisher, IMF, or open scholarly repositories.
 
@@ -105,17 +110,20 @@ Additional headline findings:
 laffer-curve/
 ├── data/
 │   ├── raw/manifest.json         # Cryptographic provenance (SHA-256, URLs, timestamps; 24 entries)
+│   ├── raw/manifest_welfare.json # Provenance for OECD EGDNA/IDD/NAAG/T14/T9B/SOCX & WDI/WGI (9 entries)
 │   └── processed/                # Harmonized OECD-38, core-16, U.S. panels + audit
-├── results/                      # 20 verified JSON/NPZ outputs (incl. final_consolidation.json)
+├── results/                      # 21 verified JSON/NPZ outputs (incl. prosperity_welfare.json)
 ├── scripts/
 │   ├── fetch_data.py             # Live public API / DOI downloader
+│   ├── fetch_welfare_data.py     # OECD SDMX & World Bank WDI/WGI welfare data downloader
 │   ├── build_panel.py            # Panel builder & QC audit
 │   ├── run_all.py                # Parallel NUTS & simulation runner (--resume)
 │   ├── run_foundational_audits.py # Foundational audits & 53-country VAT validation
 │   ├── run_imf_global_validation.py # IMF WP/24/210 (31 ctry) & GFA WP/26/221 (142 ctry)
-│   └── run_final_consolidation.py # Exact Adler NUTS, Dinkelbach bounds, WDI pure tax & MW bootstrap
-├── src/laffer_curve/             # Modular Python package
-└── tests/                        # Unit & data-integrity tests (30 pytest tests)
+│   ├── run_final_consolidation.py # Exact Adler NUTS, Dinkelbach bounds, WDI pure tax & MW bootstrap
+│   └── run_prosperity_welfare.py # 5-objective prosperity, MVPF & joint (u*, G*) optimization runner
+├── src/laffer_curve/             # Modular Python package (incl. prosperity_welfare.py)
+└── tests/                        # Unit & data-integrity tests (35 pytest tests)
 ```
 
 ## License

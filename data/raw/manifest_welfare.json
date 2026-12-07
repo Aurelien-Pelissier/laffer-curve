@@ -1,0 +1,83 @@
+{
+  "fetched_at_utc": "2026-12-07T18:31:35Z",
+  "datasets": [
+    {
+      "file": "oecd_egdna_cons_quintiles.csv",
+      "status": "ok",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_EGDNA_CONS_INC@DF_CONS_INC,1.0/A.AUS+AUT+BEL+CAN+DEU+DNK+ESP+FIN+FRA+GBR+IRL+ITA+JPN+PRT+SWE+USA+CHE+CHL+COL+CRI+CZE+EST+GRC+HUN+ISL+ISR+KOR+LTU+LUX+LVA+MEX+NLD+NOR+NZL+POL+SVK+SVN+TUR.D63+P31DC+P31NC+P41._Z._T+_Z.XDC_CU+XDC.V.N.QG1+QG2+QG3+QG4+QG5+_T._Z._Z._Z._Z._Z._Z._Z?startPeriod=2008&endPeriod=2024&format=csvfile",
+      "rows": 4733,
+      "bytes": 645077,
+      "sha256": "61295e7c35bedbe7338437076feeb43e92a867a575bca27e9af9e31ece0148d7",
+      "secs": 1.4
+    },
+    {
+      "file": "oecd_egdna_income_quintiles.csv",
+      "status": "ok",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_EGDNA_INC_INC@DF_INC_INC,1.0/A.AUS+AUT+BEL+CAN+DEU+DNK+ESP+FIN+FRA+GBR+IRL+ITA+JPN+PRT+SWE+USA+CHE+CHL+COL+CRI+CZE+EST+GRC+HUN+ISL+ISR+KOR+LTU+LUX+LVA+MEX+NLD+NOR+NZL+POL+SVK+SVN+TUR..._Z..XDC_CU+XDC.QG1+QG2+QG3+QG4+QG5+_T._Z._Z._Z._Z._Z._Z?startPeriod=2008&endPeriod=2024&format=csvfile",
+      "rows": 46652,
+      "bytes": 6158012,
+      "sha256": "615a80701ce96b183fd7566cf6d5ab45c402e9cf6e1dea9752a3453f43a198c8",
+      "secs": 4.2
+    },
+    {
+      "file": "oecd_idd_inequality.csv",
+      "status": "ok",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.WISE.INE,DSD_WISE_IDD@DF_IDD,1.0/AUS+AUT+BEL+CAN+DEU+DNK+ESP+FIN+FRA+GBR+IRL+ITA+JPN+PRT+SWE+USA+CHE+CHL+COL+CRI+CZE+EST+GRC+HUN+ISL+ISR+KOR+LTU+LUX+LVA+MEX+NLD+NOR+NZL+POL+SVK+SVN+TUR.A.INC_DISP_GINI+INC_MRKT_GINI+INC_GROSS_GINI+PR_INC_DISP_50+S80_S20+P90_P10+P90_P50+P50_P10+INC_DISP_MEDIAN+INC_DISP_MEAN..._T.METH2012+METH2011.D_CUR.?startPeriod=1975&endPeriod=2024&format=csvfile",
+      "rows": 2431,
+      "bytes": 283542,
+      "sha256": "b2399b7f17add0ea06481fd42ac5aae2aa702b84be8484446664231694653581",
+      "secs": 0.1
+    },
+    {
+      "file": "oecd_na_hh_dash.csv",
+      "status": "ok",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAAG@DF_NAAG_V,1.0/A.AUS+AUT+BEL+CAN+DEU+DNK+ESP+FIN+FRA+GBR+IRL+ITA+JPN+PRT+SWE+USA+CHE+CHL+COL+CRI+CZE+EST+GRC+HUN+ISL+ISR+KOR+LTU+LUX+LVA+MEX+NLD+NOR+NZL+POL+SVK+SVN+TUR...?startPeriod=1970&endPeriod=2024&format=csvfile",
+      "rows": 22235,
+      "bytes": 3122687,
+      "sha256": "99229a863b3208f4c9b65985e83b53f3441ec278ca94924a23bb49bc249e26d7",
+      "secs": 2.7
+    },
+    {
+      "file": "oecd_nasec_hh_gov.csv",
+      "status": "ok",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE14,1.1/A.AUS+AUT+BEL+CAN+DEU+DNK+ESP+FIN+FRA+GBR+IRL+ITA+JPN+PRT+SWE+USA+CHE+CHL+COL+CRI+CZE+EST+GRC+HUN+ISL+ISR+KOR+LTU+LUX+LVA+MEX+NLD+NOR+NZL+POL+SVK+SVN+TUR.S1M+S14+S13+S1...B6G+B6N+B7G+B7N+D63+P31+P41+P51G+B1GQ._Z+N11G._Z.XDC..V+L.N.?startPeriod=1970&endPeriod=2024&format=csvfile",
+      "rows": 28452,
+      "bytes": 3244984,
+      "sha256": "dd234f2af16e0b89b273af6d6955758200a4a7e7e36a011313244900b9fcc5c0",
+      "secs": 2.3
+    },
+    {
+      "file": "oecd_socx_agg.csv",
+      "status": "ok",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SPD,DSD_SOCX_AGG@DF_SOCX_AGG,1.0/AUS+AUT+BEL+CAN+DEU+DNK+ESP+FIN+FRA+GBR+IRL+ITA+JPN+PRT+SWE+USA+CHE+CHL+COL+CRI+CZE+EST+GRC+HUN+ISL+ISR+KOR+LTU+LUX+LVA+MEX+NLD+NOR+NZL+POL+SVK+SVN+TUR.A.SOCX.PT_B1GQ.ES10.C+K+_T..?startPeriod=1980&endPeriod=2024&format=csvfile",
+      "rows": 111399,
+      "bytes": 10916894,
+      "sha256": "d043734f166b162bd0783447940477cdf10152669b2808d73d7c073fd8db589b",
+      "secs": 3.3
+    },
+    {
+      "file": "wdi_welfare_governance.csv",
+      "status": "ok",
+      "source": "World Bank WDI API v2 (17 indicators, OECD-38, 1970-2024)",
+      "rows": 23796,
+      "bytes": 1237855,
+      "sha256": "5cc4841c52c30f687b3a5458477e01c7bd12a7e8ebca47bc1f71b2f01e220ee9"
+    },
+    {
+      "file": "wgi_governance.csv",
+      "status": "ok",
+      "source": "World Bank WGI API v2 source=3 (5 indicators, OECD-38, 1996-2024)",
+      "rows": 4940,
+      "bytes": 236810,
+      "sha256": "b05eef082fd4d8f8c0f607dd915a4412e344cfac2cdf34ec713cfe019b16b2f8"
+    },
+    {
+      "file": "oecd_nasec_capital_stocks.csv",
+      "status": "ok",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE9B,1.1/A.AUS+AUT+BEL+CAN+DEU+DNK+ESP+FIN+FRA+GBR+IRL+ITA+JPN+PRT+SWE+USA+CHE+CHL+COL+CRI+CZE+EST+GRC+HUN+ISL+ISR+KOR+LTU+LUX+LVA+MEX+NLD+NOR+NZL+POL+SVK+SVN+TUR.S13+S1..._Z.N11N+N112N._Z.XDC..V.N.?startPeriod=1970&endPeriod=2024&format=csvfile",
+      "rows": 3816,
+      "bytes": 446964,
+      "sha256": "13f215c327eaa79ac59bccfa3d42835109afc4d5a89777c662318d1c369d531a"
+    }
+  ]
+}

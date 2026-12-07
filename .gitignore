@@ -17,3 +17,4 @@ data/raw/*.xlsx
 data/raw/*.zip
 data/raw/*.csv
 !data/raw/manifest.json
+!data/raw/manifest_welfare.json
