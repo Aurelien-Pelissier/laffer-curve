@@ -853,3 +853,104 @@ def dynamic_envelope_sensitivity_bound(
         "mvt_bound_holds": bool(actual_shift <= b_mvt + 1e-6),
         "cs_bound_holds": bool(actual_shift <= b_cs + 1e-6),
     }
+
+
+def exact_dinkelbach_continuation_bounds(
+    k_prefix: np.ndarray,
+    k_lo: np.ndarray,
+    k_hi: np.ndarray,
+    dphi: float,
+    disc_weights: np.ndarray,
+    *,
+    tol: float = 1e-12,
+    max_iter: int = 80,
+) -> dict[str, float]:
+    """Compute the EXACT global mathematical infimum and supremum of the output-weighted kernel
+    ``K_bar_T[K] = (sum_{t=0}^T w_t e^{-dphi K_t} K_t) / (sum_{t=0}^T w_t e^{-dphi K_t})``
+    over the entire continuous box ``K_s in [k_lo[s], k_hi[s]]`` for ``s = H+1 .. T``.
+
+    Uses Dinkelbach (1967) parametric fractional programming: because the denominator is strictly
+    positive everywhere on the compact box,
+        max_K N(K)/D(K) > lam  <=>  max_K [N(K) - lam * D(K)] > 0,
+    and the Lagrangian separates completely across periods ``s`` into 1D scalar problems
+        psi_lam(x) = e^{-dphi * x} * (x - lam),  x in [l_s, u_s],
+    whose unique stationary point is ``x* = lam + 1/dphi`` (strict global max if dphi > 0,
+    strict global min if dphi < 0). Evaluating ``psi_lam`` at ``{l_s, u_s, clip(x*, l_s, u_s)}``
+    gives the exact global optimum for every ``lam``, and bisection finds ``K_bar_min`` and
+    ``K_bar_max`` to machine precision ``tol`` without relying on heuristic probing.
+    """
+    kp = np.asarray(k_prefix, dtype=float)
+    lo = np.asarray(k_lo, dtype=float)
+    hi = np.asarray(k_hi, dtype=float)
+    w = np.asarray(disc_weights, dtype=float)
+    H1 = len(kp)
+    assert len(lo) == len(hi) == len(w) - H1, "Continuation length mismatch"
+    assert np.all(lo <= hi + 1e-12), "Lower envelope exceeds upper envelope"
+    lo_c = np.minimum(lo, hi)
+    hi_c = np.maximum(lo, hi)
+
+    wp = w[:H1]
+    wc = w[H1:]
+    # Shift exponents by a constant shift_c to prevent overflow/underflow for extreme draws
+    all_vals = np.concatenate([kp, lo_c, hi_c])
+    k_min_all = float(np.min(all_vals))
+    k_max_all = float(np.max(all_vals))
+    if k_max_all - k_min_all < 1e-15:
+        return {"kbar_min": k_min_all, "kbar_max": k_max_all, "kbar_at_lo": k_min_all, "kbar_at_hi": k_max_all}
+
+    exp_args = -dphi * all_vals
+    shift = float(np.max(exp_args))
+    ew_p = wp * np.exp(-dphi * kp - shift)
+    N0 = float(np.sum(ew_p * kp))
+    D0 = float(np.sum(ew_p))
+
+    def _eval_at(kc: np.ndarray) -> float:
+        ew = wc * np.exp(-dphi * kc - shift)
+        return float((N0 + np.sum(ew * kc)) / (D0 + np.sum(ew)))
+
+    def _opt_lagrangian(lam: float, find_max: bool) -> float:
+        base = N0 - lam * D0
+        v_lo = np.exp(-dphi * lo_c - shift) * (lo_c - lam)
+        v_hi = np.exp(-dphi * hi_c - shift) * (hi_c - lam)
+        if abs(dphi) > 1e-12:
+            x_star = np.clip(lam + 1.0 / dphi, lo_c, hi_c)
+            v_st = np.exp(-dphi * x_star - shift) * (x_star - lam)
+            best = np.maximum(np.maximum(v_lo, v_hi), v_st) if find_max else np.minimum(np.minimum(v_lo, v_hi), v_st)
+        else:
+            best = np.maximum(v_lo, v_hi) if find_max else np.minimum(v_lo, v_hi)
+        return float(base + np.sum(wc * best))
+
+    # Bisection for exact global maximum K_bar_max
+    a, b = k_min_all - 1e-9, k_max_all + 1e-9
+    for _ in range(max_iter):
+        mid = 0.5 * (a + b)
+        if _opt_lagrangian(mid, find_max=True) > 0.0:
+            a = mid
+        else:
+            b = mid
+        if b - a <= tol * (1.0 + abs(mid)):
+            break
+    kbar_max = 0.5 * (a + b)
+
+    # Bisection for exact global minimum K_bar_min
+    a, b = k_min_all - 1e-9, k_max_all + 1e-9
+    for _ in range(max_iter):
+        mid = 0.5 * (a + b)
+        if _opt_lagrangian(mid, find_max=False) < 0.0:
+            b = mid
+        else:
+            a = mid
+        if b - a <= tol * (1.0 + abs(mid)):
+            break
+    kbar_min = 0.5 * (a + b)
+
+    kbar_lo = _eval_at(lo_c)
+    kbar_hi = _eval_at(hi_c)
+    return {
+        "kbar_min": float(kbar_min),
+        "kbar_max": float(kbar_max),
+        "kbar_at_lo": float(kbar_lo),
+        "kbar_at_hi": float(kbar_hi),
+        "interior_gap_lo": float(max(kbar_lo - kbar_min, 0.0)),
+        "interior_gap_hi": float(max(kbar_max - kbar_hi, 0.0)),
+    }

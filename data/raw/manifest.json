@@ -190,6 +190,15 @@
       "fetched_utc": "2026-12-07T05:31:39.593823+00:00",
       "status": "downloaded",
       "citation": "IMF DataMapper API global general-government fiscal panel (219 economies, 1970-2024)"
+    },
+    "wdi_global_tax_and_rents": {
+      "file": "data/raw/wdi_global_tax_and_rents.csv",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/{GC.TAX.TOTL.GD.ZS,GC.REV.XGRT.GD.ZS,NY.GDP.TOTL.RT.ZS}",
+      "bytes": 493532,
+      "sha256": "14e3bba3b4b87529d3c264aa7d741d496945edcebc9e16a955017b82047d1a1d",
+      "fetched_utc": "2026-12-07T06:01:33.474912+00:00",
+      "status": "downloaded",
+      "citation": "World Bank WDI API v2 global central-government tax revenue & natural-resource rents (% GDP, 1970-2023)"
     }
   },
   "updated_utc": "2026-12-07T05:31:39.593823+00:00"

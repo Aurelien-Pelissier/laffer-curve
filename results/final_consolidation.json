@@ -1,0 +1,3729 @@
+{
+  "matched_sample_adler_vs_proxy_core16": {
+    "sample": "Identical 16 core OECD countries, 1978-2019, identical imf_ctrls",
+    "corr_adler_tax_vs_ext_proxy": 0.811,
+    "n_nz_adler_tax_core16": 202,
+    "n_nz_proxy_tax_core16": 191,
+    "adler16_tax_gdp": {
+      "0": {
+        "beta": 0.61,
+        "se_dk": 0.06,
+        "se_cl": 0.07
+      },
+      "1": {
+        "beta": 0.62,
+        "se_dk": 0.12,
+        "se_cl": 0.12
+      },
+      "3": {
+        "beta": 0.23,
+        "se_dk": 0.2,
+        "se_cl": 0.1
+      },
+      "5": {
+        "beta": 0.24,
+        "se_dk": 0.31,
+        "se_cl": 0.18
+      },
+      "8": {
+        "beta": 0.58,
+        "se_dk": 0.3,
+        "se_cl": 0.27
+      },
+      "10": {
+        "beta": 0.66,
+        "se_dk": 0.33,
+        "se_cl": 0.38
+      }
+    },
+    "proxy16_tax_gdp": {
+      "0": {
+        "beta": 0.41,
+        "se_dk": 0.07,
+        "se_cl": 0.07
+      },
+      "1": {
+        "beta": 0.29,
+        "se_dk": 0.1,
+        "se_cl": 0.09
+      },
+      "3": {
+        "beta": -0.09,
+        "se_dk": 0.12,
+        "se_cl": 0.09
+      },
+      "5": {
+        "beta": -0.24,
+        "se_dk": 0.23,
+        "se_cl": 0.09
+      },
+      "8": {
+        "beta": -0.22,
+        "se_dk": 0.25,
+        "se_cl": 0.16
+      },
+      "10": {
+        "beta": -0.41,
+        "se_dk": 0.22,
+        "se_cl": 0.26
+      }
+    },
+    "adler16_gdp_pc": {
+      "0": {
+        "beta": -0.65,
+        "se_dk": 0.16,
+        "se_cl": 0.17
+      },
+      "1": {
+        "beta": -1.25,
+        "se_dk": 0.29,
+        "se_cl": 0.37
+      },
+      "3": {
+        "beta": -1.72,
+        "se_dk": 0.64,
+        "se_cl": 0.75
+      },
+      "5": {
+        "beta": -2.05,
+        "se_dk": 1.13,
+        "se_cl": 0.87
+      },
+      "8": {
+        "beta": -2.63,
+        "se_dk": 1.14,
+        "se_cl": 0.86
+      },
+      "10": {
+        "beta": -2.69,
+        "se_dk": 0.98,
+        "se_cl": 0.9
+      }
+    },
+    "proxy16_gdp_pc": {
+      "0": {
+        "beta": -0.49,
+        "se_dk": 0.11,
+        "se_cl": 0.15
+      },
+      "1": {
+        "beta": -0.96,
+        "se_dk": 0.23,
+        "se_cl": 0.29
+      },
+      "3": {
+        "beta": -0.86,
+        "se_dk": 0.3,
+        "se_cl": 0.36
+      },
+      "5": {
+        "beta": -0.82,
+        "se_dk": 0.46,
+        "se_cl": 0.49
+      },
+      "8": {
+        "beta": -0.81,
+        "se_dk": 0.68,
+        "se_cl": 0.75
+      },
+      "10": {
+        "beta": -1.41,
+        "se_dk": 1.13,
+        "se_cl": 1.08
+      }
+    },
+    "adler16_direct_D_T_imf_ctrls": {
+      "1": {
+        "D_cum_pct": 1.46,
+        "ci90_webb": [
+          0.5,
+          2.39
+        ],
+        "freq_pos_webb": 0.998
+      },
+      "3": {
+        "D_cum_pct": 0.07,
+        "ci90_webb": [
+          -2.45,
+          2.5
+        ],
+        "freq_pos_webb": 0.514
+      },
+      "5": {
+        "D_cum_pct": -2.61,
+        "ci90_webb": [
+          -7.44,
+          2.03
+        ],
+        "freq_pos_webb": 0.19
+      },
+      "8": {
+        "D_cum_pct": -6.45,
+        "ci90_webb": [
+          -15.81,
+          2.52
+        ],
+        "freq_pos_webb": 0.125
+      },
+      "10": {
+        "D_cum_pct": -7.31,
+        "ci90_webb": [
+          -20.38,
+          4.98
+        ],
+        "freq_pos_webb": 0.17
+      }
+    },
+    "adler16_direct_D_T_imf_ctrls_plus_shocklag": {
+      "1": {
+        "D_cum_pct": 1.52,
+        "ci90_webb": [
+          0.61,
+          2.44
+        ],
+        "freq_pos_webb": 0.999
+      },
+      "3": {
+        "D_cum_pct": 0.29,
+        "ci90_webb": [
+          -2.13,
+          2.7
+        ],
+        "freq_pos_webb": 0.561
+      },
+      "5": {
+        "D_cum_pct": -2.24,
+        "ci90_webb": [
+          -6.92,
+          2.31
+        ],
+        "freq_pos_webb": 0.214
+      },
+      "8": {
+        "D_cum_pct": -5.99,
+        "ci90_webb": [
+          -15.36,
+          2.75
+        ],
+        "freq_pos_webb": 0.136
+      },
+      "10": {
+        "D_cum_pct": -6.87,
+        "ci90_webb": [
+          -20.09,
+          5.64
+        ],
+        "freq_pos_webb": 0.187
+      }
+    },
+    "adler16_direct_D_T_base_ctrls_plus_shocklag": {
+      "1": {
+        "D_cum_pct": 1.96,
+        "ci90_webb": [
+          1.01,
+          2.97
+        ],
+        "freq_pos_webb": 1.0
+      },
+      "3": {
+        "D_cum_pct": 1.79,
+        "ci90_webb": [
+          -1.02,
+          4.62
+        ],
+        "freq_pos_webb": 0.833
+      },
+      "5": {
+        "D_cum_pct": 0.41,
+        "ci90_webb": [
+          -5.21,
+          5.97
+        ],
+        "freq_pos_webb": 0.542
+      },
+      "8": {
+        "D_cum_pct": -2.04,
+        "ci90_webb": [
+          -12.56,
+          8.37
+        ],
+        "freq_pos_webb": 0.375
+      },
+      "10": {
+        "D_cum_pct": -1.83,
+        "ci90_webb": [
+          -16.19,
+          12.16
+        ],
+        "freq_pos_webb": 0.412
+      }
+    },
+    "proxy16_direct_D_T_imf_ctrls": {
+      "1": {
+        "D_cum_pct": 0.16,
+        "ci90_webb": [
+          -0.88,
+          1.2
+        ],
+        "freq_pos_webb": 0.591
+      },
+      "3": {
+        "D_cum_pct": -2.07,
+        "ci90_webb": [
+          -4.46,
+          0.31
+        ],
+        "freq_pos_webb": 0.079
+      },
+      "5": {
+        "D_cum_pct": -5.09,
+        "ci90_webb": [
+          -8.66,
+          -1.56
+        ],
+        "freq_pos_webb": 0.008
+      },
+      "8": {
+        "D_cum_pct": -9.71,
+        "ci90_webb": [
+          -14.96,
+          -4.42
+        ],
+        "freq_pos_webb": 0.001
+      },
+      "10": {
+        "D_cum_pct": -13.46,
+        "ci90_webb": [
+          -20.51,
+          -6.34
+        ],
+        "freq_pos_webb": 0.0
+      }
+    },
+    "adler16_fieller": {
+      "1": {
+        "G_clusters": 16,
+        "point_ratio_pct": 65.1,
+        "ci_lo_pct": 41.1,
+        "ci_hi_pct": 147.0,
+        "topology": "bounded_interval",
+        "F_num": 9.37,
+        "F_den": 5.82
+      },
+      "5": {
+        "G_clusters": 16,
+        "point_ratio_pct": 27.9,
+        "ci_lo_pct": 16.0,
+        "ci_hi_pct": 99.9,
+        "topology": "bounded_interval",
+        "F_num": 7.23,
+        "F_den": 4.26
+      },
+      "10": {
+        "G_clusters": 16,
+        "point_ratio_pct": 23.4,
+        "ci_lo_pct": 10.2,
+        "ci_hi_pct": 152.3,
+        "topology": "bounded_interval",
+        "F_num": 6.56,
+        "F_den": 3.78
+      }
+    },
+    "proxy16_fieller": {
+      "1": {
+        "G_clusters": 16,
+        "point_ratio_pct": 48.5,
+        "ci_lo_pct": 17.9,
+        "ci_hi_pct": 119.0,
+        "topology": "bounded_interval",
+        "F_num": 5.72,
+        "F_den": 6.28
+      },
+      "5": {
+        "G_clusters": 16,
+        "point_ratio_pct": 8.5,
+        "ci_lo_pct": -17.5,
+        "ci_hi_pct": 58.2,
+        "topology": "bounded_interval",
+        "F_num": 0.83,
+        "F_den": 3.81
+      },
+      "10": {
+        "G_clusters": 16,
+        "point_ratio_pct": -9.8,
+        "ci_lo_pct": null,
+        "ci_hi_pct": null,
+        "topology": "entire_real_line",
+        "F_num": 0.66,
+        "F_den": 2.04
+      }
+    },
+    "adler16_fs5_lw_shrinkage": 0.406,
+    "adler16_fs5_cond_num": 20.1
+  },
+  "causal_adler_exact_summary": {
+    "tau_star_1": 63.0,
+    "tau_star_5": 39.5,
+    "tau_star_10": 34.0,
+    "tau_star_20": 33.5,
+    "tau_star_30": 35.0,
+    "tau_star_50": 38.0,
+    "ci90_30": [
+      24.5,
+      80.0
+    ],
+    "cens_30_pct": 5.3,
+    "prob_left_30_vs_1": 0.929,
+    "max_r_hat": 1.0047,
+    "n_divergences": 0,
+    "n_cut_outer": 32,
+    "n_diag_outer": 3,
+    "fs_post_q50": [
+      0.605,
+      0.64,
+      0.542,
+      0.342,
+      0.569,
+      0.617,
+      0.622
+    ],
+    "fs_post_q05": [
+      0.484,
+      0.466,
+      0.343,
+      0.098,
+      0.251,
+      0.259,
+      0.189
+    ],
+    "fs_post_q95": [
+      0.716,
+      0.815,
+      0.776,
+      0.607,
+      0.868,
+      0.974,
+      1.049
+    ]
+  },
+  "reproducibility_check_5_models": {
+    "stage1_seed11_rhat": 1.0019,
+    "stage1_divergences": 0,
+    "causal_aug_markov_T30": 43.5,
+    "causal_base_afg_T30": 36.5,
+    "causal_unantic_T30": 38.0,
+    "causal_imf_ext_T30": 34.5,
+    "causal_us_rr_T30": 40.5,
+    "all_five_match_table_bit_for_bit": true
+  },
+  "joint_tier3_dinkelbach": {
+    "dinkelbach_exact_audit": {
+      "n_total_draw_country_checks": 19200,
+      "n_margin_negative": 9,
+      "max_interior_kbar_gap": 2.5982198645524424e-05,
+      "by_country_primary": {
+        "AUS": {
+          "min_boundary_margin": 0.703,
+          "n_draws_margin_neg": 0,
+          "max_interior_kbar_gap_lo": 0.0,
+          "max_interior_kbar_gap_hi": 0.0,
+          "env_bounds_z0": [
+            0.8833,
+            0.9892
+          ],
+          "exact_dinkelbach_bounds_z0": [
+            0.8833,
+            0.9892
+          ],
+          "prob_diff_lo": 0.0,
+          "prob_diff_hi": 0.0
+        },
+        "AUT": {
+          "min_boundary_margin": 0.5955,
+          "n_draws_margin_neg": 0,
+          "max_interior_kbar_gap_lo": 0.0,
+          "max_interior_kbar_gap_hi": 0.0,
+          "env_bounds_z0": [
+            0.09,
+            0.4892
+          ],
+          "exact_dinkelbach_bounds_z0": [
+            0.09,
+            0.4892
+          ],
+          "prob_diff_lo": 0.0,
+          "prob_diff_hi": 0.0
+        },
+        "BEL": {
+          "min_boundary_margin": 0.6455,
+          "n_draws_margin_neg": 0,
+          "max_interior_kbar_gap_lo": 0.0,
+          "max_interior_kbar_gap_hi": 0.0,
+          "env_bounds_z0": [
+            0.0925,
+            0.2917
+          ],
+          "exact_dinkelbach_bounds_z0": [
+            0.0925,
+            0.2917
+          ],
+          "prob_diff_lo": 0.0,
+          "prob_diff_hi": 0.0
+        },
+        "CAN": {
+          "min_boundary_margin": 0.9179,
+          "n_draws_margin_neg": 0,
+          "max_interior_kbar_gap_lo": 0.0,
+          "max_interior_kbar_gap_hi": 0.0,
+          "env_bounds_z0": [
+            0.37,
+            0.7725
+          ],
+          "exact_dinkelbach_bounds_z0": [
+            0.37,
+            0.7725
+          ],
+          "prob_diff_lo": 0.0,
+          "prob_diff_hi": 0.0
+        },
+        "DEU": {
+          "min_boundary_margin": 0.9422,
+          "n_draws_margin_neg": 0,
+          "max_interior_kbar_gap_lo": 0.0,
+          "max_interior_kbar_gap_hi": 0.0,
+          "env_bounds_z0": [
+            0.4625,
+            0.9033
+          ],
+          "exact_dinkelbach_bounds_z0": [
+            0.4625,
+            0.9033
+          ],
+          "prob_diff_lo": 0.0,
+          "prob_diff_hi": 0.0
+        },
+        "DNK": {
+          "min_boundary_margin": 0.6608,
+          "n_draws_margin_neg": 0,
+          "max_interior_kbar_gap_lo": 0.0,
+          "max_interior_kbar_gap_hi": 0.0,
+          "env_bounds_z0": [
+            0.2475,
+            0.7692
+          ],
+          "exact_dinkelbach_bounds_z0": [
+            0.2475,
+            0.7692
+          ],
+          "prob_diff_lo": 0.0,
+          "prob_diff_hi": 0.0
+        },
+        "ESP": {
+          "min_boundary_margin": 0.99,
+          "n_draws_margin_neg": 0,
+          "max_interior_kbar_gap_lo": 0.0,
+          "max_interior_kbar_gap_hi": 0.0,
+          "env_bounds_z0": [
+            0.8425,
+            0.9917
+          ],
+          "exact_dinkelbach_bounds_z0": [
+            0.8425,
+            0.9917
+          ],
+          "prob_diff_lo": 0.0,
+          "prob_diff_hi": 0.0
+        },
+        "FIN": {
+          "min_boundary_margin": 0.7098,
+          "n_draws_margin_neg": 0,
+          "max_interior_kbar_gap_lo": 0.0,
+          "max_interior_kbar_gap_hi": 0.0,
+          "env_bounds_z0": [
+            0.3642,
+            0.8433
+          ],
+          "exact_dinkelbach_bounds_z0": [
+            0.3642,
+            0.8433
+          ],
+          "prob_diff_lo": 0.0,
+          "prob_diff_hi": 0.0
+        },
+        "FRA": {
+          "min_boundary_margin": 0.8024,
+          "n_draws_margin_neg": 0,
+          "max_interior_kbar_gap_lo": 0.0,
+          "max_interior_kbar_gap_hi": 0.0,
+          "env_bounds_z0": [
+            0.5067,
+            0.975
+          ],
+          "exact_dinkelbach_bounds_z0": [
+            0.5067,
+            0.975
+          ],
+          "prob_diff_lo": 0.0,
+          "prob_diff_hi": 0.0
+        },
+        "GBR": {
+          "min_boundary_margin": 0.9547,
+          "n_draws_margin_neg": 0,
+          "max_interior_kbar_gap_lo": 0.0,
+          "max_interior_kbar_gap_hi": 0.0,
+          "env_bounds_z0": [
+            0.7433,
+            0.9858
+          ],
+          "exact_dinkelbach_bounds_z0": [
+            0.7433,
+            0.9858
+          ],
+          "prob_diff_lo": 0.0,
+          "prob_diff_hi": 0.0
+        },
+        "IRL": {
+          "min_boundary_margin": -0.1667,
+          "n_draws_margin_neg": 9,
+          "max_interior_kbar_gap_lo": 2.6e-05,
+          "max_interior_kbar_gap_hi": 0.0,
+          "env_bounds_z0": [
+            0.5442,
+            0.9058
+          ],
+          "exact_dinkelbach_bounds_z0": [
+            0.5442,
+            0.9058
+          ],
+          "prob_diff_lo": 0.0,
+          "prob_diff_hi": 0.0
+        },
+        "ITA": {
+          "min_boundary_margin": 0.8184,
+          "n_draws_margin_neg": 0,
+          "max_interior_kbar_gap_lo": 0.0,
+          "max_interior_kbar_gap_hi": 0.0,
+          "env_bounds_z0": [
+            0.5675,
+            0.9567
+          ],
+          "exact_dinkelbach_bounds_z0": [
+            0.5675,
+            0.9567
+          ],
+          "prob_diff_lo": 0.0,
+          "prob_diff_hi": 0.0
+        },
+        "JPN": {
+          "min_boundary_margin": 0.8642,
+          "n_draws_margin_neg": 0,
+          "max_interior_kbar_gap_lo": 0.0,
+          "max_interior_kbar_gap_hi": 0.0,
+          "env_bounds_z0": [
+            0.505,
+            0.7975
+          ],
+          "exact_dinkelbach_bounds_z0": [
+            0.505,
+            0.7975
+          ],
+          "prob_diff_lo": 0.0,
+          "prob_diff_hi": 0.0
+        },
+        "PRT": {
+          "min_boundary_margin": 0.9548,
+          "n_draws_margin_neg": 0,
+          "max_interior_kbar_gap_lo": 0.0,
+          "max_interior_kbar_gap_hi": 0.0,
+          "env_bounds_z0": [
+            0.6075,
+            0.9208
+          ],
+          "exact_dinkelbach_bounds_z0": [
+            0.6075,
+            0.9208
+          ],
+          "prob_diff_lo": 0.0,
+          "prob_diff_hi": 0.0
+        },
+        "SWE": {
+          "min_boundary_margin": 0.7188,
+          "n_draws_margin_neg": 0,
+          "max_interior_kbar_gap_lo": 0.0,
+          "max_interior_kbar_gap_hi": 0.0,
+          "env_bounds_z0": [
+            0.2992,
+            0.7183
+          ],
+          "exact_dinkelbach_bounds_z0": [
+            0.2992,
+            0.7183
+          ],
+          "prob_diff_lo": 0.0,
+          "prob_diff_hi": 0.0
+        },
+        "USA": {
+          "min_boundary_margin": 0.4801,
+          "n_draws_margin_neg": 0,
+          "max_interior_kbar_gap_lo": 0.0,
+          "max_interior_kbar_gap_hi": 0.0,
+          "env_bounds_z0": [
+            0.8842,
+            0.9892
+          ],
+          "exact_dinkelbach_bounds_z0": [
+            0.8842,
+            0.9892
+          ],
+          "prob_diff_lo": 0.0,
+          "prob_diff_hi": 0.0
+        }
+      }
+    },
+    "core_exact_models": [
+      "causal_aug_primary",
+      "causal_aug_markov",
+      "causal_base_afg",
+      "causal_unantic",
+      "causal_adler_exact"
+    ],
+    "core_proxy_models": [
+      "causal_aug_primary",
+      "causal_aug_markov",
+      "causal_base_afg",
+      "causal_unantic",
+      "causal_imf_ext"
+    ],
+    "wide_exact_models": [
+      "causal_aug_primary",
+      "causal_aug_markov",
+      "causal_base_afg",
+      "causal_unantic",
+      "causal_adler_exact",
+      "causal_us_rr"
+    ],
+    "core_exact_param_by_T": {
+      "1": {
+        "counts_80": {
+          "pos": 13,
+          "ambig": 3,
+          "neg": 0
+        },
+        "pos_80": [
+          "AUS",
+          "DEU",
+          "DNK",
+          "ESP",
+          "FIN",
+          "FRA",
+          "GBR",
+          "IRL",
+          "ITA",
+          "JPN",
+          "PRT",
+          "SWE",
+          "USA"
+        ]
+      },
+      "5": {
+        "counts_80": {
+          "pos": 7,
+          "ambig": 9,
+          "neg": 0
+        },
+        "pos_80": [
+          "AUS",
+          "ESP",
+          "FRA",
+          "GBR",
+          "IRL",
+          "ITA",
+          "USA"
+        ]
+      },
+      "10": {
+        "counts_80": {
+          "pos": 4,
+          "ambig": 12,
+          "neg": 0
+        },
+        "pos_80": [
+          "AUS",
+          "ESP",
+          "GBR",
+          "USA"
+        ]
+      }
+    },
+    "ensembles": {
+      "core_exact_param_z0": {
+        "counts_80": {
+          "pos": 4,
+          "ambig": 12,
+          "neg": 0
+        },
+        "counts_90": {
+          "pos": 1,
+          "ambig": 15,
+          "neg": 0
+        },
+        "pos_80": [
+          "AUS",
+          "ESP",
+          "GBR",
+          "USA"
+        ],
+        "neg_80": [],
+        "pos_90": [
+          "AUS"
+        ],
+        "by_country": {
+          "AUS": {
+            "bounds": [
+              0.925,
+              0.963
+            ],
+            "zone_80": "pos",
+            "zone_90": "pos"
+          },
+          "AUT": {
+            "bounds": [
+              0.091,
+              0.448
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "BEL": {
+            "bounds": [
+              0.086,
+              0.347
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "CAN": {
+            "bounds": [
+              0.189,
+              0.737
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DEU": {
+            "bounds": [
+              0.527,
+              0.742
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DNK": {
+            "bounds": [
+              0.37,
+              0.551
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ESP": {
+            "bounds": [
+              0.887,
+              0.958
+            ],
+            "zone_80": "pos",
+            "zone_90": "ambig"
+          },
+          "FIN": {
+            "bounds": [
+              0.498,
+              0.613
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "FRA": {
+            "bounds": [
+              0.653,
+              0.754
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "GBR": {
+            "bounds": [
+              0.847,
+              0.877
+            ],
+            "zone_80": "pos",
+            "zone_90": "ambig"
+          },
+          "IRL": {
+            "bounds": [
+              0.666,
+              0.847
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ITA": {
+            "bounds": [
+              0.665,
+              0.756
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "JPN": {
+            "bounds": [
+              0.397,
+              0.698
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "PRT": {
+            "bounds": [
+              0.685,
+              0.795
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "SWE": {
+            "bounds": [
+              0.399,
+              0.567
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "USA": {
+            "bounds": [
+              0.828,
+              0.94
+            ],
+            "zone_80": "pos",
+            "zone_90": "ambig"
+          }
+        }
+      },
+      "core_exact_param_z0_20": {
+        "counts_80": {
+          "pos": 4,
+          "ambig": 12,
+          "neg": 0
+        },
+        "counts_90": {
+          "pos": 1,
+          "ambig": 15,
+          "neg": 0
+        },
+        "pos_80": [
+          "AUS",
+          "ESP",
+          "GBR",
+          "USA"
+        ],
+        "neg_80": [],
+        "pos_90": [
+          "AUS"
+        ],
+        "by_country": {
+          "AUS": {
+            "bounds": [
+              0.925,
+              0.988
+            ],
+            "zone_80": "pos",
+            "zone_90": "pos"
+          },
+          "AUT": {
+            "bounds": [
+              0.091,
+              0.598
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "BEL": {
+            "bounds": [
+              0.086,
+              0.434
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "CAN": {
+            "bounds": [
+              0.189,
+              0.847
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DEU": {
+            "bounds": [
+              0.527,
+              0.86
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DNK": {
+            "bounds": [
+              0.37,
+              0.713
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ESP": {
+            "bounds": [
+              0.887,
+              0.989
+            ],
+            "zone_80": "pos",
+            "zone_90": "ambig"
+          },
+          "FIN": {
+            "bounds": [
+              0.498,
+              0.748
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "FRA": {
+            "bounds": [
+              0.653,
+              0.89
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "GBR": {
+            "bounds": [
+              0.847,
+              0.956
+            ],
+            "zone_80": "pos",
+            "zone_90": "ambig"
+          },
+          "IRL": {
+            "bounds": [
+              0.666,
+              0.938
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ITA": {
+            "bounds": [
+              0.665,
+              0.873
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "JPN": {
+            "bounds": [
+              0.397,
+              0.792
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "PRT": {
+            "bounds": [
+              0.685,
+              0.889
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "SWE": {
+            "bounds": [
+              0.399,
+              0.695
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "USA": {
+            "bounds": [
+              0.828,
+              0.977
+            ],
+            "zone_80": "pos",
+            "zone_90": "ambig"
+          }
+        }
+      },
+      "core_exact_param_z0_30": {
+        "counts_80": {
+          "pos": 4,
+          "ambig": 12,
+          "neg": 0
+        },
+        "counts_90": {
+          "pos": 1,
+          "ambig": 15,
+          "neg": 0
+        },
+        "pos_80": [
+          "AUS",
+          "ESP",
+          "GBR",
+          "USA"
+        ],
+        "neg_80": [],
+        "pos_90": [
+          "AUS"
+        ],
+        "by_country": {
+          "AUS": {
+            "bounds": [
+              0.925,
+              0.994
+            ],
+            "zone_80": "pos",
+            "zone_90": "pos"
+          },
+          "AUT": {
+            "bounds": [
+              0.091,
+              0.689
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "BEL": {
+            "bounds": [
+              0.086,
+              0.489
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "CAN": {
+            "bounds": [
+              0.189,
+              0.9
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DEU": {
+            "bounds": [
+              0.527,
+              0.913
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DNK": {
+            "bounds": [
+              0.37,
+              0.793
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ESP": {
+            "bounds": [
+              0.887,
+              0.996
+            ],
+            "zone_80": "pos",
+            "zone_90": "ambig"
+          },
+          "FIN": {
+            "bounds": [
+              0.498,
+              0.832
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "FRA": {
+            "bounds": [
+              0.653,
+              0.946
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "GBR": {
+            "bounds": [
+              0.847,
+              0.978
+            ],
+            "zone_80": "pos",
+            "zone_90": "ambig"
+          },
+          "IRL": {
+            "bounds": [
+              0.666,
+              0.973
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ITA": {
+            "bounds": [
+              0.665,
+              0.916
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "JPN": {
+            "bounds": [
+              0.397,
+              0.845
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "PRT": {
+            "bounds": [
+              0.685,
+              0.927
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "SWE": {
+            "bounds": [
+              0.399,
+              0.769
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "USA": {
+            "bounds": [
+              0.828,
+              0.988
+            ],
+            "zone_80": "pos",
+            "zone_90": "ambig"
+          }
+        }
+      },
+      "core_exact_param_z0_50": {
+        "counts_80": {
+          "pos": 4,
+          "ambig": 12,
+          "neg": 0
+        },
+        "counts_90": {
+          "pos": 1,
+          "ambig": 15,
+          "neg": 0
+        },
+        "pos_80": [
+          "AUS",
+          "ESP",
+          "GBR",
+          "USA"
+        ],
+        "neg_80": [],
+        "pos_90": [
+          "AUS"
+        ],
+        "by_country": {
+          "AUS": {
+            "bounds": [
+              0.925,
+              0.999
+            ],
+            "zone_80": "pos",
+            "zone_90": "pos"
+          },
+          "AUT": {
+            "bounds": [
+              0.091,
+              0.861
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "BEL": {
+            "bounds": [
+              0.086,
+              0.687
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "CAN": {
+            "bounds": [
+              0.189,
+              0.971
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DEU": {
+            "bounds": [
+              0.527,
+              0.976
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DNK": {
+            "bounds": [
+              0.37,
+              0.939
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ESP": {
+            "bounds": [
+              0.887,
+              1.0
+            ],
+            "zone_80": "pos",
+            "zone_90": "ambig"
+          },
+          "FIN": {
+            "bounds": [
+              0.498,
+              0.943
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "FRA": {
+            "bounds": [
+              0.653,
+              0.994
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "GBR": {
+            "bounds": [
+              0.847,
+              0.998
+            ],
+            "zone_80": "pos",
+            "zone_90": "ambig"
+          },
+          "IRL": {
+            "bounds": [
+              0.666,
+              0.999
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ITA": {
+            "bounds": [
+              0.665,
+              0.986
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "JPN": {
+            "bounds": [
+              0.397,
+              0.952
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "PRT": {
+            "bounds": [
+              0.685,
+              0.983
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "SWE": {
+            "bounds": [
+              0.399,
+              0.918
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "USA": {
+            "bounds": [
+              0.828,
+              0.999
+            ],
+            "zone_80": "pos",
+            "zone_90": "ambig"
+          }
+        }
+      },
+      "core_exact_x_K_z0": {
+        "counts_80": {
+          "pos": 1,
+          "ambig": 15,
+          "neg": 0
+        },
+        "counts_90": {
+          "pos": 0,
+          "ambig": 16,
+          "neg": 0
+        },
+        "pos_80": [
+          "AUS"
+        ],
+        "neg_80": [],
+        "pos_90": [],
+        "by_country": {
+          "AUS": {
+            "bounds": [
+              0.883,
+              0.999
+            ],
+            "zone_80": "pos",
+            "zone_90": "ambig"
+          },
+          "AUT": {
+            "bounds": [
+              0.018,
+              0.91
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "BEL": {
+            "bounds": [
+              0.018,
+              0.77
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "CAN": {
+            "bounds": [
+              0.109,
+              0.983
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DEU": {
+            "bounds": [
+              0.337,
+              0.988
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DNK": {
+            "bounds": [
+              0.181,
+              0.973
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ESP": {
+            "bounds": [
+              0.787,
+              0.999
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "FIN": {
+            "bounds": [
+              0.302,
+              0.968
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "FRA": {
+            "bounds": [
+              0.419,
+              0.998
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "GBR": {
+            "bounds": [
+              0.714,
+              0.997
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "IRL": {
+            "bounds": [
+              0.515,
+              0.999
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ITA": {
+            "bounds": [
+              0.487,
+              0.993
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "JPN": {
+            "bounds": [
+              0.271,
+              0.972
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "PRT": {
+            "bounds": [
+              0.497,
+              0.993
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "SWE": {
+            "bounds": [
+              0.233,
+              0.953
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "USA": {
+            "bounds": [
+              0.723,
+              0.998
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          }
+        }
+      },
+      "core_exact_x_K_x_z0_30": {
+        "counts_80": {
+          "pos": 1,
+          "ambig": 15,
+          "neg": 0
+        },
+        "counts_90": {
+          "pos": 0,
+          "ambig": 16,
+          "neg": 0
+        },
+        "pos_80": [
+          "AUS"
+        ],
+        "neg_80": [],
+        "pos_90": [],
+        "by_country": {
+          "AUS": {
+            "bounds": [
+              0.883,
+              1.0
+            ],
+            "zone_80": "pos",
+            "zone_90": "ambig"
+          },
+          "AUT": {
+            "bounds": [
+              0.018,
+              0.987
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "BEL": {
+            "bounds": [
+              0.018,
+              0.954
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "CAN": {
+            "bounds": [
+              0.109,
+              0.999
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DEU": {
+            "bounds": [
+              0.337,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DNK": {
+            "bounds": [
+              0.181,
+              0.994
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ESP": {
+            "bounds": [
+              0.787,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "FIN": {
+            "bounds": [
+              0.302,
+              0.998
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "FRA": {
+            "bounds": [
+              0.419,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "GBR": {
+            "bounds": [
+              0.714,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "IRL": {
+            "bounds": [
+              0.515,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ITA": {
+            "bounds": [
+              0.487,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "JPN": {
+            "bounds": [
+              0.271,
+              0.999
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "PRT": {
+            "bounds": [
+              0.497,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "SWE": {
+            "bounds": [
+              0.233,
+              0.995
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "USA": {
+            "bounds": [
+              0.723,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          }
+        }
+      },
+      "core_exact_x_K_x_z0_50": {
+        "counts_80": {
+          "pos": 1,
+          "ambig": 15,
+          "neg": 0
+        },
+        "counts_90": {
+          "pos": 0,
+          "ambig": 16,
+          "neg": 0
+        },
+        "pos_80": [
+          "AUS"
+        ],
+        "neg_80": [],
+        "pos_90": [],
+        "by_country": {
+          "AUS": {
+            "bounds": [
+              0.883,
+              1.0
+            ],
+            "zone_80": "pos",
+            "zone_90": "ambig"
+          },
+          "AUT": {
+            "bounds": [
+              0.018,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "BEL": {
+            "bounds": [
+              0.018,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "CAN": {
+            "bounds": [
+              0.109,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DEU": {
+            "bounds": [
+              0.337,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DNK": {
+            "bounds": [
+              0.181,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ESP": {
+            "bounds": [
+              0.787,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "FIN": {
+            "bounds": [
+              0.302,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "FRA": {
+            "bounds": [
+              0.419,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "GBR": {
+            "bounds": [
+              0.714,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "IRL": {
+            "bounds": [
+              0.515,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ITA": {
+            "bounds": [
+              0.487,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "JPN": {
+            "bounds": [
+              0.271,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "PRT": {
+            "bounds": [
+              0.497,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "SWE": {
+            "bounds": [
+              0.233,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "USA": {
+            "bounds": [
+              0.723,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          }
+        }
+      },
+      "wide_exact_param_z0": {
+        "counts_80": {
+          "pos": 1,
+          "ambig": 15,
+          "neg": 0
+        },
+        "counts_90": {
+          "pos": 0,
+          "ambig": 16,
+          "neg": 0
+        },
+        "pos_80": [
+          "USA"
+        ],
+        "neg_80": [],
+        "pos_90": [],
+        "by_country": {
+          "AUS": {
+            "bounds": [
+              0.761,
+              0.963
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "AUT": {
+            "bounds": [
+              0.091,
+              0.591
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "BEL": {
+            "bounds": [
+              0.086,
+              0.622
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "CAN": {
+            "bounds": [
+              0.189,
+              0.737
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DEU": {
+            "bounds": [
+              0.527,
+              0.742
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DNK": {
+            "bounds": [
+              0.37,
+              0.551
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ESP": {
+            "bounds": [
+              0.695,
+              0.958
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "FIN": {
+            "bounds": [
+              0.498,
+              0.613
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "FRA": {
+            "bounds": [
+              0.572,
+              0.754
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "GBR": {
+            "bounds": [
+              0.701,
+              0.877
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "IRL": {
+            "bounds": [
+              0.666,
+              0.853
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ITA": {
+            "bounds": [
+              0.61,
+              0.756
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "JPN": {
+            "bounds": [
+              0.397,
+              0.698
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "PRT": {
+            "bounds": [
+              0.685,
+              0.795
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "SWE": {
+            "bounds": [
+              0.399,
+              0.568
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "USA": {
+            "bounds": [
+              0.828,
+              0.94
+            ],
+            "zone_80": "pos",
+            "zone_90": "ambig"
+          }
+        }
+      },
+      "wide_exact_x_K_z0": {
+        "counts_80": {
+          "pos": 0,
+          "ambig": 16,
+          "neg": 0
+        },
+        "counts_90": {
+          "pos": 0,
+          "ambig": 16,
+          "neg": 0
+        },
+        "pos_80": [],
+        "neg_80": [],
+        "pos_90": [],
+        "by_country": {
+          "AUS": {
+            "bounds": [
+              0.649,
+              0.999
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "AUT": {
+            "bounds": [
+              0.018,
+              0.91
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "BEL": {
+            "bounds": [
+              0.018,
+              0.77
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "CAN": {
+            "bounds": [
+              0.109,
+              0.983
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DEU": {
+            "bounds": [
+              0.337,
+              0.988
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DNK": {
+            "bounds": [
+              0.181,
+              0.973
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ESP": {
+            "bounds": [
+              0.561,
+              0.999
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "FIN": {
+            "bounds": [
+              0.302,
+              0.968
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "FRA": {
+            "bounds": [
+              0.419,
+              0.998
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "GBR": {
+            "bounds": [
+              0.549,
+              0.997
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "IRL": {
+            "bounds": [
+              0.515,
+              0.999
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ITA": {
+            "bounds": [
+              0.48,
+              0.993
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "JPN": {
+            "bounds": [
+              0.271,
+              0.972
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "PRT": {
+            "bounds": [
+              0.497,
+              0.993
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "SWE": {
+            "bounds": [
+              0.233,
+              0.953
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "USA": {
+            "bounds": [
+              0.723,
+              0.998
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          }
+        }
+      },
+      "wide_exact_x_K_x_z0_30": {
+        "counts_80": {
+          "pos": 0,
+          "ambig": 16,
+          "neg": 0
+        },
+        "counts_90": {
+          "pos": 0,
+          "ambig": 16,
+          "neg": 0
+        },
+        "pos_80": [],
+        "neg_80": [],
+        "pos_90": [],
+        "by_country": {
+          "AUS": {
+            "bounds": [
+              0.649,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "AUT": {
+            "bounds": [
+              0.018,
+              0.987
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "BEL": {
+            "bounds": [
+              0.018,
+              0.954
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "CAN": {
+            "bounds": [
+              0.109,
+              0.999
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DEU": {
+            "bounds": [
+              0.337,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DNK": {
+            "bounds": [
+              0.181,
+              0.994
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ESP": {
+            "bounds": [
+              0.561,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "FIN": {
+            "bounds": [
+              0.302,
+              0.998
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "FRA": {
+            "bounds": [
+              0.419,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "GBR": {
+            "bounds": [
+              0.549,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "IRL": {
+            "bounds": [
+              0.515,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ITA": {
+            "bounds": [
+              0.48,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "JPN": {
+            "bounds": [
+              0.271,
+              0.999
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "PRT": {
+            "bounds": [
+              0.497,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "SWE": {
+            "bounds": [
+              0.233,
+              0.995
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "USA": {
+            "bounds": [
+              0.723,
+              1.0
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          }
+        }
+      },
+      "core_proxy_param_z0": {
+        "counts_80": {
+          "pos": 0,
+          "ambig": 16,
+          "neg": 0
+        },
+        "counts_90": {
+          "pos": 0,
+          "ambig": 16,
+          "neg": 0
+        },
+        "pos_80": [],
+        "neg_80": [],
+        "pos_90": [],
+        "by_country": {
+          "AUS": {
+            "bounds": [
+              0.719,
+              0.963
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "AUT": {
+            "bounds": [
+              0.189,
+              0.448
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "BEL": {
+            "bounds": [
+              0.133,
+              0.434
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "CAN": {
+            "bounds": [
+              0.189,
+              0.737
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DEU": {
+            "bounds": [
+              0.522,
+              0.742
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DNK": {
+            "bounds": [
+              0.401,
+              0.551
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ESP": {
+            "bounds": [
+              0.598,
+              0.958
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "FIN": {
+            "bounds": [
+              0.434,
+              0.613
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "FRA": {
+            "bounds": [
+              0.421,
+              0.754
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "GBR": {
+            "bounds": [
+              0.635,
+              0.877
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "IRL": {
+            "bounds": [
+              0.666,
+              0.847
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ITA": {
+            "bounds": [
+              0.512,
+              0.733
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "JPN": {
+            "bounds": [
+              0.397,
+              0.698
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "PRT": {
+            "bounds": [
+              0.592,
+              0.795
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "SWE": {
+            "bounds": [
+              0.428,
+              0.567
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "USA": {
+            "bounds": [
+              0.799,
+              0.94
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          }
+        }
+      },
+      "core_proxy_x_K_z0": {
+        "counts_80": {
+          "pos": 0,
+          "ambig": 16,
+          "neg": 0
+        },
+        "counts_90": {
+          "pos": 0,
+          "ambig": 16,
+          "neg": 0
+        },
+        "pos_80": [],
+        "neg_80": [],
+        "pos_90": [],
+        "by_country": {
+          "AUS": {
+            "bounds": [
+              0.57,
+              0.999
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "AUT": {
+            "bounds": [
+              0.09,
+              0.91
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "BEL": {
+            "bounds": [
+              0.067,
+              0.77
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "CAN": {
+            "bounds": [
+              0.109,
+              0.983
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DEU": {
+            "bounds": [
+              0.337,
+              0.988
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "DNK": {
+            "bounds": [
+              0.234,
+              0.973
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ESP": {
+            "bounds": [
+              0.419,
+              0.999
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "FIN": {
+            "bounds": [
+              0.287,
+              0.968
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "FRA": {
+            "bounds": [
+              0.222,
+              0.998
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "GBR": {
+            "bounds": [
+              0.43,
+              0.997
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "IRL": {
+            "bounds": [
+              0.544,
+              0.999
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "ITA": {
+            "bounds": [
+              0.364,
+              0.993
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "JPN": {
+            "bounds": [
+              0.271,
+              0.972
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "PRT": {
+            "bounds": [
+              0.448,
+              0.993
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "SWE": {
+            "bounds": [
+              0.287,
+              0.953
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          },
+          "USA": {
+            "bounds": [
+              0.69,
+              0.998
+            ],
+            "zone_80": "ambig",
+            "zone_90": "ambig"
+          }
+        }
+      }
+    },
+    "per_model_T30_z0": {
+      "causal_aug_primary": {
+        "AUS": 0.9425,
+        "AUT": 0.1892,
+        "BEL": 0.15,
+        "CAN": 0.5233,
+        "DEU": 0.6317,
+        "DNK": 0.4008,
+        "ESP": 0.91,
+        "FIN": 0.5075,
+        "FRA": 0.7075,
+        "GBR": 0.8467,
+        "IRL": 0.6658,
+        "ITA": 0.7325,
+        "JPN": 0.6117,
+        "PRT": 0.7292,
+        "SWE": 0.4283,
+        "USA": 0.9325
+      },
+      "causal_adler_exact": {
+        "AUS": 0.9617,
+        "AUT": 0.0908,
+        "BEL": 0.0858,
+        "CAN": 0.3725,
+        "DEU": 0.56,
+        "DNK": 0.37,
+        "ESP": 0.9133,
+        "FIN": 0.4983,
+        "FRA": 0.6683,
+        "GBR": 0.8633,
+        "IRL": 0.6775,
+        "ITA": 0.7558,
+        "JPN": 0.5508,
+        "PRT": 0.685,
+        "SWE": 0.3992,
+        "USA": 0.9175
+      },
+      "causal_aug_markov": {
+        "AUS": 0.925,
+        "AUT": 0.4483,
+        "BEL": 0.3467,
+        "CAN": 0.7367,
+        "DEU": 0.7417,
+        "DNK": 0.525,
+        "ESP": 0.8875,
+        "FIN": 0.6125,
+        "FRA": 0.7542,
+        "GBR": 0.8617,
+        "IRL": 0.765,
+        "ITA": 0.72,
+        "JPN": 0.6983,
+        "PRT": 0.795,
+        "SWE": 0.5667,
+        "USA": 0.94
+      },
+      "causal_base_afg": {
+        "AUS": 0.9633,
+        "AUT": 0.2058,
+        "BEL": 0.2342,
+        "CAN": 0.1892,
+        "DEU": 0.5275,
+        "DNK": 0.5508,
+        "ESP": 0.9583,
+        "FIN": 0.52,
+        "FRA": 0.6533,
+        "GBR": 0.8775,
+        "IRL": 0.8467,
+        "ITA": 0.665,
+        "JPN": 0.3967,
+        "PRT": 0.7817,
+        "SWE": 0.45,
+        "USA": 0.8283
+      },
+      "causal_unantic": {
+        "AUS": 0.9508,
+        "AUT": 0.1975,
+        "BEL": 0.1333,
+        "CAN": 0.5617,
+        "DEU": 0.6567,
+        "DNK": 0.4183,
+        "ESP": 0.9017,
+        "FIN": 0.5617,
+        "FRA": 0.7183,
+        "GBR": 0.8675,
+        "IRL": 0.6842,
+        "ITA": 0.7225,
+        "JPN": 0.6192,
+        "PRT": 0.73,
+        "SWE": 0.4883,
+        "USA": 0.93
+      },
+      "causal_imf_ext": {
+        "AUS": 0.7192,
+        "AUT": 0.4017,
+        "BEL": 0.4342,
+        "CAN": 0.5683,
+        "DEU": 0.5217,
+        "DNK": 0.4017,
+        "ESP": 0.5975,
+        "FIN": 0.4342,
+        "FRA": 0.4208,
+        "GBR": 0.635,
+        "IRL": 0.7983,
+        "ITA": 0.5125,
+        "JPN": 0.6275,
+        "PRT": 0.5917,
+        "SWE": 0.4583,
+        "USA": 0.7992
+      },
+      "causal_us_rr": {
+        "AUS": 0.7608,
+        "AUT": 0.5908,
+        "BEL": 0.6217,
+        "CAN": 0.7308,
+        "DEU": 0.6658,
+        "DNK": 0.535,
+        "ESP": 0.695,
+        "FIN": 0.5725,
+        "FRA": 0.5717,
+        "GBR": 0.7008,
+        "IRL": 0.8533,
+        "ITA": 0.61,
+        "JPN": 0.6983,
+        "PRT": 0.6942,
+        "SWE": 0.5683,
+        "USA": 0.8308
+      }
+    },
+    "pooled_mixture_T30": {
+      "core_exact_median_pct": 37.5,
+      "core_exact_ci90_pct": [
+        26.0,
+        80.0
+      ],
+      "core_exact_cens_pct": 6.6,
+      "wide_exact_median_pct": 38.0,
+      "wide_exact_ci90_pct": [
+        25.0,
+        80.0
+      ],
+      "wide_exact_cens_pct": 9.7
+    }
+  },
+  "mckay_wolf_webb_bootstrap": {
+    "n_boot": 1999,
+    "G_clusters": 16,
+    "weight_scheme": "Webb (2023) 6-point synchronized country-level wild-cluster bootstrap",
+    "by_lambda": [
+      {
+        "ridge_lambda": 0.01,
+        "weights_point": [
+          1.367,
+          0.794,
+          -0.145
+        ],
+        "weights_ci90": [
+          [
+            0.47,
+            2.45
+          ],
+          [
+            -0.86,
+            1.38
+          ],
+          [
+            -1.14,
+            0.82
+          ]
+        ],
+        "tau_rmse_point_pp": 0.327,
+        "tau_rmse_ci90_pp": [
+          0.191,
+          0.607
+        ],
+        "gdp_h5_point": -2.4,
+        "gdp_h5_ci90": [
+          -4.5,
+          0.92
+        ],
+        "gdp_h10_point": -3.25,
+        "gdp_h10_ci90": [
+          -6.53,
+          2.38
+        ],
+        "D10_point_pct": 0.52,
+        "D10_ci90_pct": [
+          -19.53,
+          31.5
+        ],
+        "D10_freq_pos_webb": 0.722,
+        "breakeven_T10_point_pct": 37.3,
+        "breakeven_T10_boot_median_pct": 48.7,
+        "breakeven_T10_boot_ci90_cond": [
+          18.7,
+          279.9
+        ],
+        "frac_boot_den_positive": 0.904,
+        "frac_boot_be_censored_gt80": 0.31
+      },
+      {
+        "ridge_lambda": 0.1,
+        "weights_point": [
+          1.256,
+          0.803,
+          -0.085
+        ],
+        "weights_ci90": [
+          [
+            0.5,
+            2.18
+          ],
+          [
+            -0.63,
+            1.27
+          ],
+          [
+            -1.01,
+            0.79
+          ]
+        ],
+        "tau_rmse_point_pp": 0.329,
+        "tau_rmse_ci90_pp": [
+          0.196,
+          0.612
+        ],
+        "gdp_h5_point": -2.38,
+        "gdp_h5_ci90": [
+          -4.41,
+          0.77
+        ],
+        "gdp_h10_point": -3.21,
+        "gdp_h10_ci90": [
+          -6.33,
+          1.99
+        ],
+        "D10_point_pct": 0.23,
+        "D10_ci90_pct": [
+          -19.21,
+          28.78
+        ],
+        "D10_freq_pos_webb": 0.713,
+        "breakeven_T10_point_pct": 37.1,
+        "breakeven_T10_boot_median_pct": 47.7,
+        "breakeven_T10_boot_ci90_cond": [
+          18.4,
+          256.3
+        ],
+        "frac_boot_den_positive": 0.91,
+        "frac_boot_be_censored_gt80": 0.298
+      },
+      {
+        "ridge_lambda": 0.25,
+        "weights_point": [
+          1.123,
+          0.796,
+          -0.003
+        ],
+        "weights_ci90": [
+          [
+            0.49,
+            1.91
+          ],
+          [
+            -0.45,
+            1.19
+          ],
+          [
+            -0.88,
+            0.76
+          ]
+        ],
+        "tau_rmse_point_pp": 0.336,
+        "tau_rmse_ci90_pp": [
+          0.209,
+          0.623
+        ],
+        "gdp_h5_point": -2.34,
+        "gdp_h5_ci90": [
+          -4.31,
+          0.65
+        ],
+        "gdp_h10_point": -3.14,
+        "gdp_h10_ci90": [
+          -6.33,
+          1.68
+        ],
+        "D10_point_pct": -0.13,
+        "D10_ci90_pct": [
+          -19.53,
+          26.95
+        ],
+        "D10_freq_pos_webb": 0.694,
+        "breakeven_T10_point_pct": 36.8,
+        "breakeven_T10_boot_median_pct": 46.5,
+        "breakeven_T10_boot_ci90_cond": [
+          17.5,
+          233.9
+        ],
+        "frac_boot_den_positive": 0.913,
+        "frac_boot_be_censored_gt80": 0.287
+      },
+      {
+        "ridge_lambda": 0.5,
+        "weights_point": [
+          0.977,
+          0.772,
+          0.091
+        ],
+        "weights_ci90": [
+          [
+            0.46,
+            1.63
+          ],
+          [
+            -0.28,
+            1.08
+          ],
+          [
+            -0.76,
+            0.71
+          ]
+        ],
+        "tau_rmse_point_pp": 0.353,
+        "tau_rmse_ci90_pp": [
+          0.232,
+          0.649
+        ],
+        "gdp_h5_point": -2.26,
+        "gdp_h5_ci90": [
+          -4.18,
+          0.57
+        ],
+        "gdp_h10_point": -3.03,
+        "gdp_h10_ci90": [
+          -6.21,
+          1.52
+        ],
+        "D10_point_pct": -0.52,
+        "D10_ci90_pct": [
+          -18.73,
+          25.2
+        ],
+        "D10_freq_pos_webb": 0.673,
+        "breakeven_T10_point_pct": 36.3,
+        "breakeven_T10_boot_median_pct": 45.2,
+        "breakeven_T10_boot_ci90_cond": [
+          17.2,
+          217.0
+        ],
+        "frac_boot_den_positive": 0.91,
+        "frac_boot_be_censored_gt80": 0.281
+      }
+    ]
+  },
+  "global_revenue_harmonization": {
+    "gfa_133_discordant_quote_audit": {
+      "n_total_discordant": 133,
+      "n_with_explicit_tax_cut_terms": 107,
+      "share_explicit_cut_pct": 80.5,
+      "n_hike_only_terms": 3,
+      "n_other_ambiguous_quotes": 23,
+      "n_in_exog_bucket_23": 51
+    },
+    "adler_wdi_pure_tax_robustness": {
+      "lac14_wdi_tax_gdp_irf": [
+        {
+          "h": 0,
+          "n_obs": 319,
+          "n_countries": 14,
+          "beta": 0.217,
+          "se_dk": 0.166,
+          "se_cl": 0.168,
+          "p_dk": 0.1909,
+          "p_webb": 0.232,
+          "freq_pos_webb": 0.883
+        },
+        {
+          "h": 1,
+          "n_obs": 303,
+          "n_countries": 14,
+          "beta": 0.048,
+          "se_dk": 0.201,
+          "se_cl": 0.201,
+          "p_dk": 0.8114,
+          "p_webb": 0.8225,
+          "freq_pos_webb": 0.598
+        },
+        {
+          "h": 3,
+          "n_obs": 274,
+          "n_countries": 14,
+          "beta": 0.31,
+          "se_dk": 0.165,
+          "se_cl": 0.312,
+          "p_dk": 0.0599,
+          "p_webb": 0.338,
+          "freq_pos_webb": 0.866
+        },
+        {
+          "h": 5,
+          "n_obs": 243,
+          "n_countries": 13,
+          "beta": -0.038,
+          "se_dk": 0.224,
+          "se_cl": 0.247,
+          "p_dk": 0.8657,
+          "p_webb": 0.879,
+          "freq_pos_webb": 0.451
+        },
+        {
+          "h": 10,
+          "n_obs": 181,
+          "n_countries": 12,
+          "beta": -0.231,
+          "se_dk": 0.332,
+          "se_cl": 0.2,
+          "p_dk": 0.4866,
+          "p_webb": 0.291,
+          "freq_pos_webb": 0.151
+        }
+      ],
+      "lac14_wdi_tax_D_T": {
+        "1": {
+          "D_cum_pct": 0.99,
+          "ci90_webb": [
+            -3.93,
+            5.99
+          ],
+          "freq_pos_webb": 0.603
+        },
+        "5": {
+          "D_cum_pct": 2.34,
+          "ci90_webb": [
+            -15.72,
+            20.83
+          ],
+          "freq_pos_webb": 0.575
+        },
+        "10": {
+          "D_cum_pct": 3.01,
+          "ci90_webb": [
+            -32.75,
+            39.04
+          ],
+          "freq_pos_webb": 0.549
+        }
+      },
+      "pooled31_wdi_tax_D_T": {
+        "1": {
+          "D_cum_pct": 4.09,
+          "ci90_webb": [
+            0.94,
+            7.23
+          ],
+          "freq_pos_webb": 0.994
+        },
+        "5": {
+          "D_cum_pct": 11.2,
+          "ci90_webb": [
+            0.82,
+            21.82
+          ],
+          "freq_pos_webb": 0.966
+        },
+        "10": {
+          "D_cum_pct": 11.31,
+          "ci90_webb": [
+            -9.79,
+            32.5
+          ],
+          "freq_pos_webb": 0.8
+        }
+      }
+    },
+    "gfa_sign_realigned_primary_and_harmonization": {
+      "sd_intensity_global": 3.126,
+      "sd_intensity_by_group": {
+        "AE": 3.524,
+        "EM": 3.206,
+        "LIC": 2.698
+      },
+      "n_exog_quarter_hikes": 2019,
+      "n_exog_quarter_cuts": 854,
+      "all_imf_rev_D_T": {
+        "1": {
+          "D_cum_pct": 1.41,
+          "ci90_webb": [
+            0.62,
+            2.25
+          ],
+          "freq_pos_webb": 0.999
+        },
+        "5": {
+          "D_cum_pct": 5.63,
+          "ci90_webb": [
+            2.95,
+            8.62
+          ],
+          "freq_pos_webb": 1.0
+        },
+        "10": {
+          "D_cum_pct": 13.02,
+          "ci90_webb": [
+            7.52,
+            18.96
+          ],
+          "freq_pos_webb": 1.0
+        }
+      },
+      "ae_gdp_irf": [
+        {
+          "h": 0,
+          "n_obs": 966,
+          "n_countries": 33,
+          "beta": -0.125,
+          "se_dk": 0.067,
+          "se_cl": 0.075,
+          "p_dk": 0.0626,
+          "p_webb": 0.099,
+          "freq_pos_webb": 0.061
+        },
+        {
+          "h": 1,
+          "n_obs": 933,
+          "n_countries": 33,
+          "beta": -0.166,
+          "se_dk": 0.113,
+          "se_cl": 0.146,
+          "p_dk": 0.1401,
+          "p_webb": 0.2835,
+          "freq_pos_webb": 0.15
+        },
+        {
+          "h": 3,
+          "n_obs": 867,
+          "n_countries": 33,
+          "beta": -0.413,
+          "se_dk": 0.175,
+          "se_cl": 0.221,
+          "p_dk": 0.0184,
+          "p_webb": 0.0505,
+          "freq_pos_webb": 0.039
+        },
+        {
+          "h": 5,
+          "n_obs": 801,
+          "n_countries": 33,
+          "beta": -0.418,
+          "se_dk": 0.148,
+          "se_cl": 0.282,
+          "p_dk": 0.0048,
+          "p_webb": 0.1035,
+          "freq_pos_webb": 0.079
+        },
+        {
+          "h": 8,
+          "n_obs": 702,
+          "n_countries": 33,
+          "beta": -0.5,
+          "se_dk": 0.177,
+          "se_cl": 0.321,
+          "p_dk": 0.0048,
+          "p_webb": 0.1145,
+          "freq_pos_webb": 0.086
+        },
+        {
+          "h": 10,
+          "n_obs": 636,
+          "n_countries": 33,
+          "beta": -0.158,
+          "se_dk": 0.23,
+          "se_cl": 0.263,
+          "p_dk": 0.4915,
+          "p_webb": 0.5635,
+          "freq_pos_webb": 0.28
+        }
+      ],
+      "ae_imf_rev_D_T": {
+        "1": {
+          "D_cum_pct": 0.13,
+          "ci90_webb": [
+            -0.43,
+            0.67
+          ],
+          "freq_pos_webb": 0.642
+        },
+        "5": {
+          "D_cum_pct": 1.08,
+          "ci90_webb": [
+            -0.69,
+            2.9
+          ],
+          "freq_pos_webb": 0.825
+        },
+        "10": {
+          "D_cum_pct": 2.53,
+          "ci90_webb": [
+            -1.31,
+            6.33
+          ],
+          "freq_pos_webb": 0.854
+        }
+      },
+      "em_imf_rev_D_T": {
+        "1": {
+          "D_cum_pct": 1.74,
+          "ci90_webb": [
+            0.74,
+            2.77
+          ],
+          "freq_pos_webb": 0.998
+        },
+        "5": {
+          "D_cum_pct": 9.64,
+          "ci90_webb": [
+            5.12,
+            14.22
+          ],
+          "freq_pos_webb": 1.0
+        },
+        "10": {
+          "D_cum_pct": 18.82,
+          "ci90_webb": [
+            9.9,
+            27.44
+          ],
+          "freq_pos_webb": 1.0
+        }
+      },
+      "lic_imf_rev_D_T": {
+        "1": {
+          "D_cum_pct": 2.15,
+          "ci90_webb": [
+            -0.46,
+            4.94
+          ],
+          "freq_pos_webb": 0.907
+        },
+        "5": {
+          "D_cum_pct": -1.43,
+          "ci90_webb": [
+            -9.56,
+            7.72
+          ],
+          "freq_pos_webb": 0.413
+        },
+        "10": {
+          "D_cum_pct": 0.5,
+          "ci90_webb": [
+            -17.18,
+            19.62
+          ],
+          "freq_pos_webb": 0.527
+        }
+      },
+      "rev_ge30_vs_lt30_flip": [
+        {
+          "h": 0,
+          "n_obs": 3128,
+          "n_countries": 117,
+          "rev_ge_30": {
+            "beta": -0.152,
+            "se_dk": 0.158,
+            "se_cl": 0.23,
+            "n_nz": 574
+          },
+          "rev_lt_30": {
+            "beta": 1.082,
+            "se_dk": 0.385,
+            "se_cl": 0.342,
+            "n_nz": 831
+          },
+          "diff_a_minus_b": -1.234,
+          "se_dk_diff": 0.368,
+          "p_dk_diff": 0.0008,
+          "p_webb_diff": 0.001
+        },
+        {
+          "h": 1,
+          "n_obs": 3011,
+          "n_countries": 117,
+          "rev_ge_30": {
+            "beta": -0.176,
+            "se_dk": 0.226,
+            "se_cl": 0.387,
+            "n_nz": 557
+          },
+          "rev_lt_30": {
+            "beta": 1.613,
+            "se_dk": 0.544,
+            "se_cl": 0.396,
+            "n_nz": 803
+          },
+          "diff_a_minus_b": -1.789,
+          "se_dk_diff": 0.595,
+          "p_dk_diff": 0.0026,
+          "p_webb_diff": 0.0015
+        },
+        {
+          "h": 3,
+          "n_obs": 2777,
+          "n_countries": 117,
+          "rev_ge_30": {
+            "beta": 0.357,
+            "se_dk": 0.36,
+            "se_cl": 0.483,
+            "n_nz": 518
+          },
+          "rev_lt_30": {
+            "beta": 1.623,
+            "se_dk": 0.503,
+            "se_cl": 0.605,
+            "n_nz": 730
+          },
+          "diff_a_minus_b": -1.265,
+          "se_dk_diff": 0.599,
+          "p_dk_diff": 0.0346,
+          "p_webb_diff": 0.137
+        },
+        {
+          "h": 5,
+          "n_obs": 2543,
+          "n_countries": 117,
+          "rev_ge_30": {
+            "beta": 0.835,
+            "se_dk": 0.564,
+            "se_cl": 0.638,
+            "n_nz": 480
+          },
+          "rev_lt_30": {
+            "beta": 1.674,
+            "se_dk": 0.527,
+            "se_cl": 0.858,
+            "n_nz": 673
+          },
+          "diff_a_minus_b": -0.839,
+          "se_dk_diff": 0.832,
+          "p_dk_diff": 0.3132,
+          "p_webb_diff": 0.522
+        },
+        {
+          "h": 10,
+          "n_obs": 1958,
+          "n_countries": 117,
+          "rev_ge_30": {
+            "beta": 0.102,
+            "se_dk": 0.418,
+            "se_cl": 0.597,
+            "n_nz": 344
+          },
+          "rev_lt_30": {
+            "beta": 2.856,
+            "se_dk": 0.663,
+            "se_cl": 0.938,
+            "n_nz": 520
+          },
+          "diff_a_minus_b": -2.753,
+          "se_dk_diff": 0.589,
+          "p_dk_diff": 0.0,
+          "p_webb_diff": 0.023
+        }
+      ],
+      "non_resource_n_countries": 88,
+      "non_resource_excluded_n": 36,
+      "non_resource_all_D_T": {
+        "1": {
+          "D_cum_pct": 0.97,
+          "ci90_webb": [
+            0.22,
+            1.76
+          ],
+          "freq_pos_webb": 0.983
+        },
+        "5": {
+          "D_cum_pct": 3.85,
+          "ci90_webb": [
+            1.62,
+            6.09
+          ],
+          "freq_pos_webb": 0.998
+        },
+        "10": {
+          "D_cum_pct": 10.34,
+          "ci90_webb": [
+            6.23,
+            14.53
+          ],
+          "freq_pos_webb": 1.0
+        }
+      },
+      "non_resource_em_D_T": {
+        "1": {
+          "D_cum_pct": 1.05,
+          "ci90_webb": [
+            0.2,
+            1.86
+          ],
+          "freq_pos_webb": 0.979
+        },
+        "5": {
+          "D_cum_pct": 5.75,
+          "ci90_webb": [
+            2.38,
+            9.14
+          ],
+          "freq_pos_webb": 0.998
+        },
+        "10": {
+          "D_cum_pct": 12.51,
+          "ci90_webb": [
+            5.2,
+            19.64
+          ],
+          "freq_pos_webb": 1.0
+        }
+      },
+      "wdi_pure_tax_n_countries": 120,
+      "wdi_pure_tax_gdp_irf": [
+        {
+          "h": 0,
+          "n_obs": 2350,
+          "n_countries": 119,
+          "beta": 0.042,
+          "se_dk": 0.022,
+          "se_cl": 0.025,
+          "p_dk": 0.0588,
+          "p_webb": 0.0925,
+          "freq_pos_webb": 0.958
+        },
+        {
+          "h": 1,
+          "n_obs": 2215,
+          "n_countries": 117,
+          "beta": 0.086,
+          "se_dk": 0.032,
+          "se_cl": 0.033,
+          "p_dk": 0.0079,
+          "p_webb": 0.012,
+          "freq_pos_webb": 0.993
+        },
+        {
+          "h": 3,
+          "n_obs": 1971,
+          "n_countries": 114,
+          "beta": 0.096,
+          "se_dk": 0.053,
+          "se_cl": 0.046,
+          "p_dk": 0.0696,
+          "p_webb": 0.0405,
+          "freq_pos_webb": 0.983
+        },
+        {
+          "h": 5,
+          "n_obs": 1743,
+          "n_countries": 107,
+          "beta": 0.141,
+          "se_dk": 0.053,
+          "se_cl": 0.055,
+          "p_dk": 0.0078,
+          "p_webb": 0.0095,
+          "freq_pos_webb": 0.995
+        },
+        {
+          "h": 10,
+          "n_obs": 1268,
+          "n_countries": 95,
+          "beta": 0.145,
+          "se_dk": 0.093,
+          "se_cl": 0.09,
+          "p_dk": 0.1187,
+          "p_webb": 0.1085,
+          "freq_pos_webb": 0.94
+        }
+      ],
+      "wdi_pure_tax_all_D_T": {
+        "1": {
+          "D_cum_pct": 0.75,
+          "ci90_webb": [
+            0.0,
+            1.49
+          ],
+          "freq_pos_webb": 0.951
+        },
+        "5": {
+          "D_cum_pct": 3.25,
+          "ci90_webb": [
+            0.52,
+            5.92
+          ],
+          "freq_pos_webb": 0.977
+        },
+        "10": {
+          "D_cum_pct": 8.6,
+          "ci90_webb": [
+            2.59,
+            14.43
+          ],
+          "freq_pos_webb": 0.995
+        }
+      },
+      "wdi_pure_tax_ae_D_T": {
+        "1": {
+          "D_cum_pct": -0.13,
+          "ci90_webb": [
+            -1.01,
+            0.75
+          ],
+          "freq_pos_webb": 0.417
+        },
+        "5": {
+          "D_cum_pct": -0.14,
+          "ci90_webb": [
+            -3.1,
+            2.77
+          ],
+          "freq_pos_webb": 0.462
+        },
+        "10": {
+          "D_cum_pct": -1.66,
+          "ci90_webb": [
+            -8.08,
+            4.5
+          ],
+          "freq_pos_webb": 0.358
+        }
+      },
+      "wdi_pure_tax_em_D_T": {
+        "1": {
+          "D_cum_pct": 1.52,
+          "ci90_webb": [
+            0.62,
+            2.44
+          ],
+          "freq_pos_webb": 0.997
+        },
+        "5": {
+          "D_cum_pct": 6.86,
+          "ci90_webb": [
+            3.25,
+            10.5
+          ],
+          "freq_pos_webb": 1.0
+        },
+        "10": {
+          "D_cum_pct": 13.61,
+          "ci90_webb": [
+            5.01,
+            22.38
+          ],
+          "freq_pos_webb": 0.999
+        }
+      },
+      "wdi_pure_tax_nonres_D_T": {
+        "1": {
+          "D_cum_pct": 0.39,
+          "ci90_webb": [
+            -0.25,
+            1.03
+          ],
+          "freq_pos_webb": 0.836
+        },
+        "5": {
+          "D_cum_pct": 2.03,
+          "ci90_webb": [
+            -0.29,
+            4.41
+          ],
+          "freq_pos_webb": 0.929
+        },
+        "10": {
+          "D_cum_pct": 5.45,
+          "ci90_webb": [
+            0.01,
+            10.85
+          ],
+          "freq_pos_webb": 0.95
+        }
+      },
+      "wdi_pure_tax_ge20_vs_lt20": [
+        {
+          "h": 0,
+          "n_obs": 2350,
+          "n_countries": 119,
+          "tax_ge_20": {
+            "beta": -0.344,
+            "se_dk": 0.252,
+            "se_cl": 0.303,
+            "n_nz": 363
+          },
+          "tax_lt_20": {
+            "beta": 0.501,
+            "se_dk": 0.294,
+            "se_cl": 0.265,
+            "n_nz": 738
+          },
+          "diff_a_minus_b": -0.844,
+          "se_dk_diff": 0.361,
+          "p_dk_diff": 0.0193,
+          "p_webb_diff": 0.011
+        },
+        {
+          "h": 1,
+          "n_obs": 2215,
+          "n_countries": 117,
+          "tax_ge_20": {
+            "beta": -0.375,
+            "se_dk": 0.372,
+            "se_cl": 0.444,
+            "n_nz": 352
+          },
+          "tax_lt_20": {
+            "beta": 0.941,
+            "se_dk": 0.402,
+            "se_cl": 0.306,
+            "n_nz": 691
+          },
+          "diff_a_minus_b": -1.316,
+          "se_dk_diff": 0.465,
+          "p_dk_diff": 0.0046,
+          "p_webb_diff": 0.003
+        },
+        {
+          "h": 3,
+          "n_obs": 1971,
+          "n_countries": 114,
+          "tax_ge_20": {
+            "beta": -0.578,
+            "se_dk": 0.57,
+            "se_cl": 0.612,
+            "n_nz": 321
+          },
+          "tax_lt_20": {
+            "beta": 1.051,
+            "se_dk": 0.359,
+            "se_cl": 0.409,
+            "n_nz": 613
+          },
+          "diff_a_minus_b": -1.63,
+          "se_dk_diff": 0.685,
+          "p_dk_diff": 0.0173,
+          "p_webb_diff": 0.029
+        },
+        {
+          "h": 5,
+          "n_obs": 1743,
+          "n_countries": 107,
+          "tax_ge_20": {
+            "beta": -0.257,
+            "se_dk": 0.64,
+            "se_cl": 0.669,
+            "n_nz": 291
+          },
+          "tax_lt_20": {
+            "beta": 1.572,
+            "se_dk": 0.459,
+            "se_cl": 0.603,
+            "n_nz": 543
+          },
+          "diff_a_minus_b": -1.829,
+          "se_dk_diff": 0.901,
+          "p_dk_diff": 0.0424,
+          "p_webb_diff": 0.0305
+        },
+        {
+          "h": 10,
+          "n_obs": 1268,
+          "n_countries": 95,
+          "tax_ge_20": {
+            "beta": -0.385,
+            "se_dk": 1.146,
+            "se_cl": 0.919,
+            "n_nz": 207
+          },
+          "tax_lt_20": {
+            "beta": 2.069,
+            "se_dk": 0.542,
+            "se_cl": 0.875,
+            "n_nz": 374
+          },
+          "diff_a_minus_b": -2.454,
+          "se_dk_diff": 0.803,
+          "p_dk_diff": 0.0022,
+          "p_webb_diff": 0.032
+        }
+      ],
+      "oecd_taxrev_D_T": {
+        "1": {
+          "D_cum_pct": 0.29,
+          "ci90_webb": [
+            -0.21,
+            0.77
+          ],
+          "freq_pos_webb": 0.831
+        },
+        "5": {
+          "D_cum_pct": 1.38,
+          "ci90_webb": [
+            -0.38,
+            3.08
+          ],
+          "freq_pos_webb": 0.892
+        },
+        "10": {
+          "D_cum_pct": 1.94,
+          "ci90_webb": [
+            -1.22,
+            4.8
+          ],
+          "freq_pos_webb": 0.84
+        }
+      }
+    }
+  },
+  "strictly_self_financed_recycling": {
+    "eta_g": 0.164,
+    "gamma": 1.019,
+    "tau0_pct": 36.0,
+    "inv0_share": 0.0324,
+    "by_phi": [
+      {
+        "phi_inv": 0.0,
+        "tau_star_full_grid_pct": 37.5,
+        "tau_star_strictly_self_financed_pct": 37.5,
+        "peak_is_strictly_self_financed": true,
+        "self_financed_tau_interval_pct": [
+          5.0,
+          80.0
+        ],
+        "n_self_financed_grid_pts": 151,
+        "n_total_grid_pts": 151
+      },
+      {
+        "phi_inv": 0.074,
+        "tau_star_full_grid_pct": 37.5,
+        "tau_star_strictly_self_financed_pct": 37.5,
+        "peak_is_strictly_self_financed": true,
+        "self_financed_tau_interval_pct": [
+          5.0,
+          80.0
+        ],
+        "n_self_financed_grid_pts": 151,
+        "n_total_grid_pts": 151
+      },
+      {
+        "phi_inv": 0.25,
+        "tau_star_full_grid_pct": 37.5,
+        "tau_star_strictly_self_financed_pct": 37.5,
+        "peak_is_strictly_self_financed": true,
+        "self_financed_tau_interval_pct": [
+          22.5,
+          60.5
+        ],
+        "n_self_financed_grid_pts": 77,
+        "n_total_grid_pts": 151
+      },
+      {
+        "phi_inv": 0.5,
+        "tau_star_full_grid_pct": 37.5,
+        "tau_star_strictly_self_financed_pct": 37.5,
+        "peak_is_strictly_self_financed": true,
+        "self_financed_tau_interval_pct": [
+          29.0,
+          48.0
+        ],
+        "n_self_financed_grid_pts": 39,
+        "n_total_grid_pts": 151
+      },
+      {
+        "phi_inv": 0.75,
+        "tau_star_full_grid_pct": 38.0,
+        "tau_star_strictly_self_financed_pct": 38.0,
+        "peak_is_strictly_self_financed": true,
+        "self_financed_tau_interval_pct": [
+          32.5,
+          43.5
+        ],
+        "n_self_financed_grid_pts": 23,
+        "n_total_grid_pts": 151
+      },
+      {
+        "phi_inv": 1.0,
+        "tau_star_full_grid_pct": 38.5,
+        "tau_star_strictly_self_financed_pct": 38.5,
+        "peak_is_strictly_self_financed": true,
+        "self_financed_tau_interval_pct": [
+          34.5,
+          41.5
+        ],
+        "n_self_financed_grid_pts": 15,
+        "n_total_grid_pts": 151
+      }
+    ]
+  }
+}

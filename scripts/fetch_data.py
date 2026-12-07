@@ -525,6 +525,39 @@ def main() -> None:
             "citation": "IMF DataMapper API global general-government fiscal panel (219 economies, 1970-2024)",
         }
 
+    # 18b. Global World Bank WDI pure tax revenue & natural-resource rents (1970-2023)
+    g_wdi = RAW_DIR / "wdi_global_tax_and_rents.csv"
+    if not g_wdi.exists() or args.force:
+        import pandas as pd
+        w_rows = []
+        for code, col in [
+            ("GC.TAX.TOTL.GD.ZS", "wdi_tax_gdp"),
+            ("GC.REV.XGRT.GD.ZS", "wdi_rev_exgrants_gdp"),
+            ("NY.GDP.TOTL.RT.ZS", "wdi_natres_rents_gdp"),
+        ]:
+            resp = session.get(
+                f"https://api.worldbank.org/v2/country/all/indicator/{code}?date=1970:2023&format=json&per_page=20000",
+                timeout=45,
+            )
+            if resp.status_code == 200:
+                for rec in resp.json()[1]:
+                    iso, val, yr = rec.get("countryiso3code"), rec.get("value"), rec.get("date")
+                    if iso and len(iso) == 3 and val is not None:
+                        w_rows.append({"iso3": iso, "year": int(yr), "ind": col, "val": float(val)})
+        if w_rows:
+            pd.DataFrame(w_rows).pivot_table(
+                index=["iso3", "year"], columns="ind", values="val", aggfunc="first"
+            ).reset_index().to_csv(g_wdi, index=False)
+    if g_wdi.exists():
+        manifest["sources"]["wdi_global_tax_and_rents"] = {
+            "file": str(g_wdi.relative_to(REPO_ROOT)),
+            "url": "https://api.worldbank.org/v2/country/all/indicator/{GC.TAX.TOTL.GD.ZS,GC.REV.XGRT.GD.ZS,NY.GDP.TOTL.RT.ZS}",
+            "bytes": g_wdi.stat().st_size,
+            "sha256": sha256_file(g_wdi),
+            "status": "cached_or_downloaded",
+            "citation": "World Bank WDI API v2 global central-government tax revenue & natural-resource rents (% GDP, 1970-2023)",
+        }
+
     # 19-20. Official IMF working-paper archives (browser-downloaded if portal returns HTTP 403/405):
     # - Adler, Allen, Ganelli & Leigh (2024, WP/24/210, 17 OECD + 14 LAC):
     #   https://www.imf.org/-/media/files/publications/wp/2024/datasets/wp24210.zip

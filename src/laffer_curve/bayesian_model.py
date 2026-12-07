@@ -253,7 +253,7 @@ def build_panel_tensors(
 def build_causal_targets(
     lp_results: dict[str, Any],
     countries: list[str],
-    source: Literal["afg_aug", "afg", "afg_unantic", "imf_ext", "us_rr"] = "afg_aug",
+    source: Literal["afg_aug", "afg", "afg_unantic", "imf_ext", "adler_exact", "us_rr"] = "afg_aug",
     cov_mode: Literal["empirical_joint", "exp_block"] = "empirical_joint",
     fs_mode: Literal["joint_unrestricted", "fixed_floored"] = "joint_unrestricted",
 ) -> dict[str, Any]:
@@ -344,6 +344,17 @@ def build_causal_targets(
         fs_beta_raw, fs_se_raw = _extract_fs_sel(lp_results["headline_imf_ext"]["tax_gdp"], "ext_tax_shock")
         tax_beta, tax_se = _extract_factors(lp_results["headline_imf_ext"], "ext_tax_shock")
         jkey_tax = "imf_ext_tax"
+        inv_block = lp_results["spending_disagg_aug"]
+        jkey_inv = "afg_aug_inv"
+        sd_block = lp_results["state_dep_aug"]["tax_level_gdp"]
+        jkey_inter = "afg_aug_inter"
+        meta_key = "meta_gdp_h5_aug" if "meta_gdp_h5_aug" in lp_results["heterogeneity"] else "meta_gdp_h5"
+    elif source == "adler_exact":
+        fs_path_raw = _interp_fs(lp_results["headline_adler_exact"]["tax_gdp"], "adler_tax", floor=None)
+        fs_path_fl = np.maximum(fs_path_raw, 0.25)
+        fs_beta_raw, fs_se_raw = _extract_fs_sel(lp_results["headline_adler_exact"]["tax_gdp"], "adler_tax")
+        tax_beta, tax_se = _extract_factors(lp_results["headline_adler_exact"], "adler_tax")
+        jkey_tax = "adler_exact_tax"
         inv_block = lp_results["spending_disagg_aug"]
         jkey_inv = "afg_aug_inv"
         sd_block = lp_results["state_dep_aug"]["tax_level_gdp"]

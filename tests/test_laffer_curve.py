@@ -440,3 +440,108 @@ def test_gfa_bucket_digit_helper() -> None:
     assert _has_bucket_digit("1b;3a", {"1"}) is True
     assert _has_bucket_digit("2B", {"2"}) is True
     assert _has_bucket_digit(None, {"2"}) is False
+
+
+def test_exact_dinkelbach_continuation_bounds_vs_grid_and_interior() -> None:
+    """Verify Dinkelbach (1967) fractional solver captures strict interior extrema for dphi > 0 and dphi < 0."""
+    from laffer_curve.theory import exact_dinkelbach_continuation_bounds
+    w = np.array([1.0, 0.9, 0.8])
+    kp = np.array([0.01])
+    lo = np.array([0.0, 0.0])
+    hi = np.array([0.40, 0.40])
+    g = np.linspace(0.0, 0.40, 81)
+    K1, K2 = np.meshgrid(g, g, indexing="ij")
+    for dphi in (-12.0, -0.5, 0.0, 0.5, 12.0):
+        res = exact_dinkelbach_continuation_bounds(kp, lo, hi, dphi, w, tol=1e-12)
+        ew0 = w[0] * np.exp(-dphi * kp[0])
+        ew1 = w[1] * np.exp(-dphi * K1)
+        ew2 = w[2] * np.exp(-dphi * K2)
+        kbar_grid = (ew0 * kp[0] + ew1 * K1 + ew2 * K2) / (ew0 + ew1 + ew2)
+        assert res["kbar_min"] <= float(np.min(kbar_grid)) + 1e-10
+        assert res["kbar_max"] >= float(np.max(kbar_grid)) - 1e-10
+        assert np.isclose(res["kbar_min"], float(np.min(kbar_grid)), atol=5e-4)
+        assert np.isclose(res["kbar_max"], float(np.max(kbar_grid)), atol=5e-4)
+    # Non-monotone interior gap witnesses (large |dphi| with stationary point inside (lo, hi))
+    res_neg = exact_dinkelbach_continuation_bounds(np.array([0.35]), lo, hi, -12.0, w, tol=1e-12)
+    assert res_neg["interior_gap_lo"] > 1e-3
+    res_pos = exact_dinkelbach_continuation_bounds(np.array([0.01]), lo, hi, +12.0, w, tol=1e-12)
+    assert res_pos["interior_gap_hi"] > 1e-3
+
+
+def test_prop2_contraction_explicit_zero_recycling_branch() -> None:
+    """Verify check_public_capital_contraction handles B_t = 0 (phi_inv = 0) explicitly with L = 0."""
+    from laffer_curve.theory import check_public_capital_contraction, unit_area_memory_kernel
+    k_oecd = unit_area_memory_kernel(30, impact=0.65, total_delayed_drag=1.60, rho=0.70)
+    grid = np.linspace(0.05, 0.80, 31)
+    chk0 = check_public_capital_contraction(
+        grid, 0.36, k_oecd, phi_inv=0.0, eta_g=0.164, inv0_share=0.0324, delta_g=0.05,
+    )
+    assert chk0["is_global_uniform_contraction"] is True
+    assert chk0["invariant_domain_verified"] is True
+    assert chk0["max_lipschitz_L_uniform_kmin"] == 0.0
+    assert chk0["max_lipschitz_L_uniform_exact"] == 0.0
+    assert chk0["n_cells_floor_binding"] == 0
+
+
+def test_build_causal_targets_adler_exact_source() -> None:
+    """Verify source='adler_exact' reads exact Adler et al. (2024) Tax shocks controlling for Spend."""
+    from laffer_curve.bayesian_model import build_causal_targets
+    hs = [0, 1, 2, 3, 5, 8, 10]
+    fs_pos = [0.61, 0.62, 0.45, 0.23, 0.24, 0.58, 0.66]
+    def _mk_lp(col, vals):
+        return {"horizons": [{"h": h, "coefs": {col: {"beta": v, "se_dk": 0.12, "se_cl": 0.12}}} for h, v in zip(hs, vals)]}
+    fake_lp = {
+        "irf_targets": {"horizons": hs},
+        "headline_adler_exact": {
+            "tax_gdp": _mk_lp("adler_tax", fs_pos),
+            "capital_pc": _mk_lp("adler_tax", [-0.2] * 7),
+            "tfp": _mk_lp("adler_tax", [-0.15] * 7),
+            "human_capital": _mk_lp("adler_tax", [-0.03] * 7),
+            "hours_pc": _mk_lp("adler_tax", [-0.25] * 7),
+        },
+        "spending_disagg_aug": {
+            k: _mk_lp("sp_inv_inc", [0.1] * 7) for k in ("capital_pc", "tfp", "human_capital", "hours_pc")
+        },
+        "state_dep_aug": {"tax_level_gdp": _mk_lp("afg_tax_total_imp__x__tax_total_l1", [-0.01] * 7)},
+        "heterogeneity": {"meta_gdp_h5_aug": {"mu_re": -1.0, "se_re": 0.5, "countries": []}},
+        "joint_cov": {},
+    }
+    t_adl = build_causal_targets(fake_lp, ["USA", "AUS"], source="adler_exact", fs_mode="joint_unrestricted")
+    assert t_adl["fs5_beta_flat"].shape == (35,)
+    assert t_adl["fs5_joint_chol"].shape == (35, 35)
+    assert np.allclose(t_adl["fs_beta_raw"], fs_pos)
+
+
+def test_final_consolidation_json_and_23_models_integrity() -> None:
+    """Verify results/final_consolidation.json and 23-model laffer_comparison.json are complete and finite."""
+    import json, math
+    p_fc = REPO_ROOT / "results" / "final_consolidation.json"
+    p_lc = REPO_ROOT / "results" / "laffer_comparison.json"
+    if not p_fc.exists() or not p_lc.exists():
+        pytest.skip("Consolidation result JSONs not yet generated")
+    fc = json.loads(p_fc.read_text())
+    lc = json.loads(p_lc.read_text())
+    assert len(lc) == 23
+    assert "causal_adler_exact" in lc
+    expected = {
+        "matched_sample_adler_vs_proxy_core16",
+        "causal_adler_exact_summary",
+        "reproducibility_check_5_models",
+        "joint_tier3_dinkelbach",
+        "mckay_wolf_webb_bootstrap",
+        "global_revenue_harmonization",
+        "strictly_self_financed_recycling",
+    }
+    assert expected.issubset(fc.keys())
+    assert fc["reproducibility_check_5_models"]["all_five_match_table_bit_for_bit"] is True
+    assert fc["joint_tier3_dinkelbach"]["dinkelbach_exact_audit"]["n_total_draw_country_checks"] == 19200
+    assert fc["global_revenue_harmonization"]["gfa_133_discordant_quote_audit"]["n_total_discordant"] == 133
+    assert all(r["peak_is_strictly_self_financed"] for r in fc["strictly_self_financed_recycling"]["by_phi"])
+    def _chk(o):
+        if isinstance(o, float):
+            assert math.isfinite(o)
+        elif isinstance(o, dict):
+            for v in o.values(): _chk(v)
+        elif isinstance(o, list):
+            for v in o: _chk(v)
+    _chk(fc)

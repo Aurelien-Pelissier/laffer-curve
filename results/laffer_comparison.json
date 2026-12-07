@@ -40786,5 +40786,76 @@
       -0.4497707477448586,
       -0.5036397323839122
     ]
+  },
+  "causal_adler_exact": {
+    "beta": 0.96,
+    "g0": 0.015,
+    "mean_pubinv_share": 0.074,
+    "pooled_policies": {
+      "transfers_or_debt": {
+        "tau0": 0.36,
+        "phi_g": 0.0,
+        "shift_30_vs_1": {
+          "prob_leftward": 0.9291666666666667,
+          "median_shift": -0.265
+        },
+        "horizons": {
+          "1": {
+            "tau_star_median": 0.63,
+            "tau_star_q05": 0.505,
+            "tau_star_q25": 0.5750000000000001,
+            "tau_star_q75": 0.7050000000000001,
+            "tau_star_q95": 0.8,
+            "frac_at_upper_bound": 0.1025
+          },
+          "5": {
+            "tau_star_median": 0.395,
+            "tau_star_q05": 0.315,
+            "tau_star_q25": 0.365,
+            "tau_star_q75": 0.435,
+            "tau_star_q95": 0.52,
+            "frac_at_upper_bound": 0.0025
+          },
+          "10": {
+            "tau_star_median": 0.33999999999999997,
+            "tau_star_q05": 0.27,
+            "tau_star_q25": 0.30874999999999997,
+            "tau_star_q75": 0.375,
+            "tau_star_q95": 0.44524999999999976,
+            "frac_at_upper_bound": 0.0
+          },
+          "20": {
+            "tau_star_median": 0.335,
+            "tau_star_q05": 0.25,
+            "tau_star_q25": 0.29874999999999996,
+            "tau_star_q75": 0.38,
+            "tau_star_q95": 0.485,
+            "frac_at_upper_bound": 0.0025
+          },
+          "30": {
+            "tau_star_median": 0.35,
+            "tau_star_q05": 0.245,
+            "tau_star_q25": 0.3,
+            "tau_star_q75": 0.415,
+            "tau_star_q95": 0.8,
+            "frac_at_upper_bound": 0.05333333333333334
+          },
+          "50": {
+            "tau_star_median": 0.38,
+            "tau_star_q05": 0.235,
+            "tau_star_q25": 0.305,
+            "tau_star_q75": 0.56,
+            "tau_star_q95": 0.8,
+            "frac_at_upper_bound": 0.20833333333333334
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "max_r_hat": 1.0047,
+      "n_divergences": 0,
+      "n_cut_outer": 32,
+      "n_diag_outer": 3
+    }
   }
 }
