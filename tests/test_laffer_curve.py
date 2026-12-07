@@ -385,3 +385,58 @@ def test_direct_revenue_scaling_no_double_counting() -> None:
     lhs = np.sum((beta ** hs) * (R_base * dlog_r)) / R0
     rhs = np.sum(((beta * np.exp(g0)) ** hs) * dlog_r)
     assert np.isclose(lhs, rhs, atol=1e-14)
+
+
+def test_adler2024_workbook_parser_exact_counts() -> None:
+    """Verify WP/24/210 side-by-side parser recovers exact 242 OECD-17 + 82 LAC-14 rows with zero duplicates."""
+    from laffer_curve.imf_global_validation import parse_adler2024_workbook
+    p = REPO_ROOT / "data" / "raw" / "adler2024_wp24210.xlsx"
+    if not p.exists():
+        pytest.skip("adler2024_wp24210.xlsx not present")
+    df = parse_adler2024_workbook(p)
+    assert len(df) == 242 + 82
+    assert df["iso3"].nunique() == 31
+    assert df[df["group"] == "OECD17"]["iso3"].nunique() == 17
+    assert df[df["group"] == "LAC14"]["iso3"].nunique() == 14
+    assert np.max(np.abs(df["adler_total"] - df["adler_tax"] - df["adler_spend"])) <= 0.0011
+
+
+def test_imf_global_validation_json_integrity() -> None:
+    """Verify results/imf_global_validation.json schema, QC counts, and finite estimates."""
+    import json, math
+    p = REPO_ROOT / "results" / "imf_global_validation.json"
+    if not p.exists():
+        pytest.skip("imf_global_validation.json not yet generated")
+    d = json.loads(p.read_text())
+    a = d["adler_2024_wp24210"]
+    g = d["imf_gfa_2026_wp26221"]
+    assert a["oecd17_exact_tax"]["counts_1978_2019"]["n_countries"] == 17
+    assert a["lac14_exact_tax"]["counts_1989_2019"]["n_countries"] == 14
+    assert a["pooled31_common_1989_2019"]["counts_1989_2019"]["n_countries"] == 31
+    qc = g["qc_and_counts"]
+    assert qc["total_csv_rows"] == 60504
+    assert qc["total_countries"] == 142
+    assert qc["pre_1990_rows_excluded"] == 447
+    assert qc["sign_inverted_negative_rows"] == 133
+    assert qc["sign_inverted_positive_rows"] == 0
+    assert qc["countries_matched_pwt_gdp"] >= 135
+    assert qc["countries_matched_imf_rev"] >= 115
+    # Verify no NaN/Inf anywhere in payload
+    def _chk(o):
+        if isinstance(o, float):
+            assert math.isfinite(o)
+        elif isinstance(o, dict):
+            for v in o.values(): _chk(v)
+        elif isinstance(o, list):
+            for v in o: _chk(v)
+    _chk(d)
+
+
+def test_gfa_bucket_digit_helper() -> None:
+    """Verify motivation_buckets parser cleanly separates endogenous bucket 1 from exogenous 2/3."""
+    from laffer_curve.imf_global_validation import _has_bucket_digit
+    assert _has_bucket_digit("2a;2d", {"2", "3"}) is True
+    assert _has_bucket_digit("2a;2d", {"1"}) is False
+    assert _has_bucket_digit("1b;3a", {"1"}) is True
+    assert _has_bucket_digit("2B", {"2"}) is True
+    assert _has_bucket_digit(None, {"2"}) is False

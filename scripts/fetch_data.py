@@ -494,11 +494,72 @@ def main() -> None:
     except Exception as exc:  # noqa: BLE001
         print(f"  [info] Optional EU panel skipped: {exc}")
 
-    # Note on manual drop-in IMF working-paper archives (HTTP 403/405 for non-browser clients):
-    # - IMF Global Fiscal Actions (WP/26/221, Ahir et al. Oct 2026): place CSV/DTA at data/raw/imf_gfa_2026.csv
-    #   from https://data.imf.org/en/datasets/IMF:WP_GFA/IMF:GFA
-    # - Adler et al. (2024, WP/24/210, 31-country incl. 14 LAC): place file at data/raw/adler2024_wp24210.xlsx
-    #   from https://www.elibrary.imf.org/view/journals/001/2024/210/001.2024.issue-210-en.xml
+    # 18. Global IMF DataMapper general-government fiscal series (219 economies, 1970-2024)
+    g_imf = RAW_DIR / "imf_datamapper_global.csv"
+    if not g_imf.exists() or args.force:
+        import pandas as pd
+        g_rows = []
+        for code in ("rev", "exp", "d", "GGXWDG_NGDP"):
+            resp = session.get(f"https://www.imf.org/external/datamapper/api/v1/{code}", timeout=30)
+            if resp.status_code == 200:
+                for iso3, ydict in resp.json().get("values", {}).get(code, {}).items():
+                    if len(iso3) == 3 and iso3.isalpha():
+                        for ys, v in ydict.items():
+                            try:
+                                y_i, v_f = int(ys), float(v)
+                            except (TypeError, ValueError):
+                                continue
+                            if 1970 <= y_i <= 2024:
+                                g_rows.append({"iso3": iso3, "year": y_i, "indicator": code, "value": v_f})
+        if g_rows:
+            pd.DataFrame(g_rows).pivot_table(
+                index=["iso3", "year"], columns="indicator", values="value", aggfunc="first"
+            ).reset_index().to_csv(g_imf, index=False)
+    if g_imf.exists():
+        manifest["sources"]["imf_datamapper_global"] = {
+            "file": str(g_imf.relative_to(REPO_ROOT)),
+            "url": "https://www.imf.org/external/datamapper/api/v1/{rev,exp,d,GGXWDG_NGDP}",
+            "bytes": g_imf.stat().st_size,
+            "sha256": sha256_file(g_imf),
+            "status": "cached_or_downloaded",
+            "citation": "IMF DataMapper API global general-government fiscal panel (219 economies, 1970-2024)",
+        }
+
+    # 19-20. Official IMF working-paper archives (browser-downloaded if portal returns HTTP 403/405):
+    # - Adler, Allen, Ganelli & Leigh (2024, WP/24/210, 17 OECD + 14 LAC):
+    #   https://www.imf.org/-/media/files/publications/wp/2024/datasets/wp24210.zip
+    # - IMF Global Fiscal Actions (WP/26/221, Ahir et al. Oct 2026, 142 countries):
+    #   https://data.imf.org/-/media/GFA/GFApubcsv.zip & https://data.imf.org/-/media/GFA/gfa_codebook.xlsx
+    for key, fname, url, cite in [
+        (
+            "adler_2024_wp24210",
+            "adler2024_wp24210.xlsx",
+            "https://www.imf.org/-/media/files/publications/wp/2024/datasets/wp24210.zip",
+            "Adler, Allen, Ganelli & Leigh (2024), IMF Working Paper WP/24/210 (17 OECD + 14 LAC)",
+        ),
+        (
+            "imf_gfa_2026",
+            "imf_gfa_2026.csv",
+            "https://data.imf.org/-/media/GFA/GFApubcsv.zip",
+            "Ahir et al. (Oct 2026), The Global Fiscal Actions (GFA) Dataset, IMF Working Paper WP/26/221",
+        ),
+        (
+            "imf_gfa_2026_codebook",
+            "gfa_codebook.xlsx",
+            "https://data.imf.org/-/media/GFA/gfa_codebook.xlsx",
+            "IMF Global Fiscal Actions (GFA) official codebook (49 fields)",
+        ),
+    ]:
+        fpath = RAW_DIR / fname
+        if fpath.exists():
+            manifest["sources"][key] = {
+                "file": str(fpath.relative_to(REPO_ROOT)),
+                "url": url,
+                "bytes": fpath.stat().st_size,
+                "sha256": sha256_file(fpath),
+                "status": "browser_downloaded_verified",
+                "citation": cite,
+            }
 
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"\nManifest written to {MANIFEST_PATH}")

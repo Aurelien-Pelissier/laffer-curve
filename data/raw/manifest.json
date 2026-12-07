@@ -150,6 +150,47 @@
       "sha256": "a1087e79e4b57a06b8c417e644a585e8112547b23f6ffb4fb7b8f00843a51bf2",
       "status": "downloaded",
       "citation": "Heimberger & Matzner (2026), GitHub heimbergecon/fiscalmacroEU (12 EU incl. NLD TAX/SPEND, 1980-2019)"
+    },
+    "adler_2024_wp24210": {
+      "file": "data/raw/adler2024_wp24210.xlsx",
+      "url": "https://www.imf.org/-/media/files/publications/wp/2024/datasets/wp24210.zip",
+      "original_member": "Table_A1_A2_An Updated Action-based Dataset of Fiscal Consolidation.xlsx",
+      "archive_sha256": "ec3047d4868d884ef2e73cb29afe92620cebd0c7e0dc867fbb255259285a4e74",
+      "bytes": 28248,
+      "sha256": "bdb9670e7c199f49ecf8ab77d6ea0f5366858f41209175050ea96134e55b619b",
+      "fetched_utc": "2026-12-07T05:02:18+00:00",
+      "status": "browser_downloaded_verified",
+      "citation": "Adler, Allen, Ganelli & Leigh (2024), IMF Working Paper WP/24/210 (17 OECD + 14 LAC, exact Tax & Spend % GDP)"
+    },
+    "imf_gfa_2026": {
+      "file": "data/raw/imf_gfa_2026.csv",
+      "url": "https://data.imf.org/-/media/GFA/GFApubcsv.zip",
+      "original_member": "GFA_pub.csv",
+      "archive_sha256": "fe3deb5dac49be34cebe3d35f29cec1343e359e91da00c851ef7cfee2b53199b",
+      "bytes": 144163789,
+      "sha256": "8daa92350df402706e8e6594bc6de75ae2767267c9c460a1ca642e155fe637a1",
+      "fetched_utc": "2026-12-07T05:02:18+00:00",
+      "status": "browser_downloaded_verified",
+      "citation": "Ahir et al. (Oct 2026), The Global Fiscal Actions (GFA) Dataset, IMF Working Paper WP/26/221 (142 countries, 60,504 records)"
+    },
+    "imf_gfa_2026_codebook": {
+      "file": "data/raw/gfa_codebook.xlsx",
+      "url": "https://data.imf.org/-/media/GFA/gfa_codebook.xlsx",
+      "bytes": 15534,
+      "sha256": "bb260a48a6de1a87bfab1822c75f88231118e7e259e810ae0ab5cb0e2b2dc2b2",
+      "fetched_utc": "2026-12-07T05:02:18+00:00",
+      "status": "browser_downloaded_verified",
+      "citation": "IMF Global Fiscal Actions (GFA) official codebook (49 fields)"
+    },
+    "imf_datamapper_global": {
+      "file": "data/raw/imf_datamapper_global.csv",
+      "url": "https://www.imf.org/external/datamapper/api/v1/{rev,exp,d,GGXWDG_NGDP}",
+      "bytes": 398480,
+      "sha256": "455f8cb888382db9fa735ece07d527d17390027ec05510227f7abc9b314bd183",
+      "fetched_utc": "2026-12-07T05:31:39.593823+00:00",
+      "status": "downloaded",
+      "citation": "IMF DataMapper API global general-government fiscal panel (219 economies, 1970-2024)"
     }
-  }
+  },
+  "updated_utc": "2026-12-07T05:31:39.593823+00:00"
 }
