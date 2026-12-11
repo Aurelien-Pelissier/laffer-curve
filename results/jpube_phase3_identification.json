@@ -1,0 +1,2419 @@
+{
+  "analysis_2a_weo_forecasts": {
+    "afg16_1990_2014_weo_macro": {
+      "window": [
+        1990,
+        2014
+      ],
+      "n_matched_obs": 384,
+      "n_matched_nonzero_shocks": 144,
+      "forecast_controls_used": [
+        "weo_f_gdp_t",
+        "weo_f_gdp_t1",
+        "weo_f_cpi_t",
+        "weo_f_cab_t"
+      ],
+      "stress_controls_used": [
+        "d3_tax_pre",
+        "d3_rev_pre",
+        "d3_debt_pre",
+        "gov_int_gdp_l1",
+        "gov_pb_gdp_l1"
+      ],
+      "first_stage_predictability": {
+        "n_obs": 384,
+        "within_r2_forecasts_only": 0.1534,
+        "F_stat_forecasts_only": 15.852,
+        "p_val_forecasts_only": 0.0,
+        "within_r2_forecasts_plus_stress": 0.2317,
+        "propensity_roc_auc_weo": 0.8629,
+        "coefficients": {
+          "weo_f_gdp_t": {
+            "coef": -0.1424,
+            "se_cl": 0.0383,
+            "p_cr2": 0.0028
+          },
+          "weo_f_gdp_t1": {
+            "coef": -0.022,
+            "se_cl": 0.0524,
+            "p_cr2": 0.6957
+          },
+          "weo_f_cpi_t": {
+            "coef": 0.0174,
+            "se_cl": 0.0372,
+            "p_cr2": 0.6844
+          },
+          "weo_f_cab_t": {
+            "coef": -0.012,
+            "se_cl": 0.0098,
+            "p_cr2": 0.2916
+          },
+          "d3_tax_pre": {
+            "coef": -0.0457,
+            "se_cl": 0.0293,
+            "p_cr2": 0.1491
+          },
+          "d3_rev_pre": {
+            "coef": 0.0116,
+            "se_cl": 0.0087,
+            "p_cr2": 0.2173
+          },
+          "d3_debt_pre": {
+            "coef": 0.0161,
+            "se_cl": 0.0037,
+            "p_cr2": 0.0027
+          },
+          "gov_int_gdp_l1": {
+            "coef": -0.0109,
+            "se_cl": 0.0196,
+            "p_cr2": 0.6121
+          },
+          "gov_pb_gdp_l1": {
+            "coef": 0.0026,
+            "se_cl": 0.0151,
+            "p_cr2": 0.8721
+          }
+        }
+      },
+      "progressive_specifications": {
+        "1_baseline_matched": {
+          "gdp": {
+            "1": {
+              "n_obs": 384,
+              "beta": -0.674,
+              "se_cl": 0.356,
+              "p_webb": 0.088
+            },
+            "5": {
+              "n_obs": 384,
+              "beta": -0.172,
+              "se_cl": 0.828,
+              "p_webb": 0.825
+            },
+            "10": {
+              "n_obs": 304,
+              "beta": -1.375,
+              "se_cl": 1.369,
+              "p_webb": 0.332
+            }
+          },
+          "D_T": {
+            "1": {
+              "D_cum": 1.613,
+              "se_cl": 0.612,
+              "ci90_webb": [
+                0.563,
+                2.614
+              ],
+              "p_webb": 0.016
+            },
+            "5": {
+              "D_cum": 0.33,
+              "se_cl": 3.14,
+              "ci90_webb": [
+                -5.042,
+                5.689
+              ],
+              "p_webb": 0.916
+            },
+            "10": {
+              "D_cum": -3.004,
+              "se_cl": 6.517,
+              "ci90_webb": [
+                -14.025,
+                7.26
+              ],
+              "p_webb": 0.6573
+            }
+          },
+          "pretrend_t7_to_t4": {
+            "real_rev_pc": {
+              "beta_t7_t4": -1.363,
+              "se_cl": 1.067,
+              "p_webb": 0.216
+            },
+            "tax_gdp": {
+              "beta_t7_t4": -0.676,
+              "se_cl": 0.24,
+              "p_webb": 0.009
+            },
+            "gdp_pc": {
+              "beta_t7_t4": 0.551,
+              "se_cl": 0.473,
+              "p_webb": 0.268
+            }
+          }
+        },
+        "2_forecast_augmented": {
+          "gdp": {
+            "1": {
+              "n_obs": 384,
+              "beta": -0.221,
+              "se_cl": 0.364,
+              "p_webb": 0.554
+            },
+            "5": {
+              "n_obs": 384,
+              "beta": 0.035,
+              "se_cl": 0.703,
+              "p_webb": 0.966
+            },
+            "10": {
+              "n_obs": 304,
+              "beta": -1.587,
+              "se_cl": 1.2,
+              "p_webb": 0.201
+            }
+          },
+          "D_T": {
+            "1": {
+              "D_cum": 2.494,
+              "se_cl": 0.726,
+              "ci90_webb": [
+                1.274,
+                3.702
+              ],
+              "p_webb": 0.004
+            },
+            "5": {
+              "D_cum": 1.883,
+              "se_cl": 3.3,
+              "ci90_webb": [
+                -3.642,
+                7.09
+              ],
+              "p_webb": 0.5793
+            },
+            "10": {
+              "D_cum": -1.046,
+              "se_cl": 7.523,
+              "ci90_webb": [
+                -13.807,
+                11.172
+              ],
+              "p_webb": 0.8953
+            }
+          },
+          "pretrend_t7_to_t4": {
+            "real_rev_pc": {
+              "beta_t7_t4": -1.417,
+              "se_cl": 1.056,
+              "p_webb": 0.215
+            },
+            "tax_gdp": {
+              "beta_t7_t4": -0.736,
+              "se_cl": 0.241,
+              "p_webb": 0.001
+            },
+            "gdp_pc": {
+              "beta_t7_t4": 0.714,
+              "se_cl": 0.399,
+              "p_webb": 0.093
+            }
+          }
+        },
+        "3_fiscal_stress_adjusted": {
+          "gdp": {
+            "1": {
+              "n_obs": 384,
+              "beta": -0.128,
+              "se_cl": 0.402,
+              "p_webb": 0.764
+            },
+            "5": {
+              "n_obs": 384,
+              "beta": 0.245,
+              "se_cl": 0.82,
+              "p_webb": 0.778
+            },
+            "10": {
+              "n_obs": 304,
+              "beta": -1.543,
+              "se_cl": 1.209,
+              "p_webb": 0.226
+            }
+          },
+          "D_T": {
+            "1": {
+              "D_cum": 2.703,
+              "se_cl": 0.577,
+              "ci90_webb": [
+                1.791,
+                3.631
+              ],
+              "p_webb": 0.0007
+            },
+            "5": {
+              "D_cum": 3.725,
+              "se_cl": 2.905,
+              "ci90_webb": [
+                -0.96,
+                8.481
+              ],
+              "p_webb": 0.228
+            },
+            "10": {
+              "D_cum": 0.488,
+              "se_cl": 6.32,
+              "ci90_webb": [
+                -9.708,
+                10.854
+              ],
+              "p_webb": 0.9313
+            }
+          },
+          "pretrend_t7_to_t4": {
+            "real_rev_pc": {
+              "beta_t7_t4": -1.054,
+              "se_cl": 1.051,
+              "p_webb": 0.387
+            },
+            "tax_gdp": {
+              "beta_t7_t4": -0.631,
+              "se_cl": 0.24,
+              "p_webb": 0.011
+            },
+            "gdp_pc": {
+              "beta_t7_t4": 0.694,
+              "se_cl": 0.368,
+              "p_webb": 0.082
+            }
+          }
+        },
+        "4_weo_propensity_matched": {
+          "gdp": {
+            "1": {
+              "n_obs": 384,
+              "beta": -0.373,
+              "se_cl": 0.397,
+              "p_webb": 0.407
+            },
+            "5": {
+              "n_obs": 384,
+              "beta": 0.048,
+              "se_cl": 0.646,
+              "p_webb": 0.934
+            },
+            "10": {
+              "n_obs": 304,
+              "beta": -1.8,
+              "se_cl": 0.934,
+              "p_webb": 0.06
+            }
+          },
+          "D_T": {
+            "1": {
+              "D_cum": 2.581,
+              "se_cl": 0.574,
+              "ci90_webb": [
+                1.652,
+                3.538
+              ],
+              "p_webb": 0.0013
+            },
+            "5": {
+              "D_cum": 0.694,
+              "se_cl": 2.6,
+              "ci90_webb": [
+                -3.657,
+                5.016
+              ],
+              "p_webb": 0.7907
+            },
+            "10": {
+              "D_cum": -1.967,
+              "se_cl": 5.334,
+              "ci90_webb": [
+                -10.823,
+                6.665
+              ],
+              "p_webb": 0.6953
+            }
+          },
+          "pretrend_t7_to_t4": {
+            "real_rev_pc": {
+              "beta_t7_t4": -1.928,
+              "se_cl": 1.021,
+              "p_webb": 0.062
+            },
+            "tax_gdp": {
+              "beta_t7_t4": -0.727,
+              "se_cl": 0.251,
+              "p_webb": 0.005
+            },
+            "gdp_pc": {
+              "beta_t7_t4": 0.046,
+              "se_cl": 0.39,
+              "p_webb": 0.899
+            }
+          }
+        }
+      }
+    },
+    "adler16_1990_2019_weo_macro": {
+      "window": [
+        1990,
+        2019
+      ],
+      "n_matched_obs": 464,
+      "n_matched_nonzero_shocks": 147,
+      "forecast_controls_used": [
+        "weo_f_gdp_t",
+        "weo_f_gdp_t1",
+        "weo_f_cpi_t",
+        "weo_f_cab_t"
+      ],
+      "stress_controls_used": [
+        "d3_tax_pre",
+        "d3_rev_pre",
+        "d3_debt_pre",
+        "gov_int_gdp_l1",
+        "gov_pb_gdp_l1"
+      ],
+      "first_stage_predictability": {
+        "n_obs": 464,
+        "within_r2_forecasts_only": 0.1344,
+        "F_stat_forecasts_only": 16.693,
+        "p_val_forecasts_only": 0.0,
+        "within_r2_forecasts_plus_stress": 0.2094,
+        "propensity_roc_auc_weo": 0.8593,
+        "coefficients": {
+          "weo_f_gdp_t": {
+            "coef": -0.1252,
+            "se_cl": 0.0381,
+            "p_cr2": 0.0065
+          },
+          "weo_f_gdp_t1": {
+            "coef": -0.0588,
+            "se_cl": 0.0461,
+            "p_cr2": 0.2481
+          },
+          "weo_f_cpi_t": {
+            "coef": 0.0454,
+            "se_cl": 0.0395,
+            "p_cr2": 0.3415
+          },
+          "weo_f_cab_t": {
+            "coef": -0.0062,
+            "se_cl": 0.0086,
+            "p_cr2": 0.5276
+          },
+          "d3_tax_pre": {
+            "coef": -0.0469,
+            "se_cl": 0.0209,
+            "p_cr2": 0.0457
+          },
+          "d3_rev_pre": {
+            "coef": 0.0155,
+            "se_cl": 0.0072,
+            "p_cr2": 0.057
+          },
+          "d3_debt_pre": {
+            "coef": 0.0118,
+            "se_cl": 0.003,
+            "p_cr2": 0.0063
+          },
+          "gov_int_gdp_l1": {
+            "coef": 0.007,
+            "se_cl": 0.0207,
+            "p_cr2": 0.7635
+          },
+          "gov_pb_gdp_l1": {
+            "coef": -0.0121,
+            "se_cl": 0.016,
+            "p_cr2": 0.4948
+          }
+        }
+      },
+      "progressive_specifications": {
+        "1_baseline_matched": {
+          "gdp": {
+            "1": {
+              "n_obs": 448,
+              "beta": -0.839,
+              "se_cl": 0.331,
+              "p_webb": 0.009
+            },
+            "5": {
+              "n_obs": 384,
+              "beta": -0.498,
+              "se_cl": 0.816,
+              "p_webb": 0.576
+            },
+            "10": {
+              "n_obs": 304,
+              "beta": -1.583,
+              "se_cl": 0.918,
+              "p_webb": 0.104
+            }
+          },
+          "D_T": {
+            "1": {
+              "D_cum": 1.473,
+              "se_cl": 0.697,
+              "ci90_webb": [
+                0.373,
+                2.573
+              ],
+              "p_webb": 0.0413
+            },
+            "5": {
+              "D_cum": 0.174,
+              "se_cl": 3.323,
+              "ci90_webb": [
+                -5.141,
+                5.722
+              ],
+              "p_webb": 0.9593
+            },
+            "10": {
+              "D_cum": -4.222,
+              "se_cl": 5.88,
+              "ci90_webb": [
+                -13.059,
+                5.361
+              ],
+              "p_webb": 0.4573
+            }
+          },
+          "pretrend_t7_to_t4": {
+            "real_rev_pc": {
+              "beta_t7_t4": -1.507,
+              "se_cl": 1.054,
+              "p_webb": 0.169
+            },
+            "tax_gdp": {
+              "beta_t7_t4": -0.677,
+              "se_cl": 0.249,
+              "p_webb": 0.004
+            },
+            "gdp_pc": {
+              "beta_t7_t4": 0.352,
+              "se_cl": 0.412,
+              "p_webb": 0.429
+            }
+          }
+        },
+        "2_forecast_augmented": {
+          "gdp": {
+            "1": {
+              "n_obs": 448,
+              "beta": -0.446,
+              "se_cl": 0.272,
+              "p_webb": 0.119
+            },
+            "5": {
+              "n_obs": 384,
+              "beta": -0.193,
+              "se_cl": 0.606,
+              "p_webb": 0.741
+            },
+            "10": {
+              "n_obs": 304,
+              "beta": -1.833,
+              "se_cl": 0.905,
+              "p_webb": 0.071
+            }
+          },
+          "D_T": {
+            "1": {
+              "D_cum": 2.198,
+              "se_cl": 0.768,
+              "ci90_webb": [
+                1.0,
+                3.461
+              ],
+              "p_webb": 0.0133
+            },
+            "5": {
+              "D_cum": 1.687,
+              "se_cl": 3.402,
+              "ci90_webb": [
+                -3.908,
+                7.157
+              ],
+              "p_webb": 0.648
+            },
+            "10": {
+              "D_cum": -2.405,
+              "se_cl": 6.175,
+              "ci90_webb": [
+                -12.587,
+                7.728
+              ],
+              "p_webb": 0.668
+            }
+          },
+          "pretrend_t7_to_t4": {
+            "real_rev_pc": {
+              "beta_t7_t4": -1.456,
+              "se_cl": 1.172,
+              "p_webb": 0.275
+            },
+            "tax_gdp": {
+              "beta_t7_t4": -0.736,
+              "se_cl": 0.267,
+              "p_webb": 0.005
+            },
+            "gdp_pc": {
+              "beta_t7_t4": 0.578,
+              "se_cl": 0.411,
+              "p_webb": 0.177
+            }
+          }
+        },
+        "3_fiscal_stress_adjusted": {
+          "gdp": {
+            "1": {
+              "n_obs": 448,
+              "beta": -0.331,
+              "se_cl": 0.295,
+              "p_webb": 0.27
+            },
+            "5": {
+              "n_obs": 384,
+              "beta": 0.025,
+              "se_cl": 0.704,
+              "p_webb": 0.974
+            },
+            "10": {
+              "n_obs": 304,
+              "beta": -1.78,
+              "se_cl": 0.839,
+              "p_webb": 0.036
+            }
+          },
+          "D_T": {
+            "1": {
+              "D_cum": 2.312,
+              "se_cl": 0.688,
+              "ci90_webb": [
+                1.195,
+                3.454
+              ],
+              "p_webb": 0.004
+            },
+            "5": {
+              "D_cum": 2.75,
+              "se_cl": 3.155,
+              "ci90_webb": [
+                -2.596,
+                7.839
+              ],
+              "p_webb": 0.4153
+            },
+            "10": {
+              "D_cum": -2.005,
+              "se_cl": 5.269,
+              "ci90_webb": [
+                -11.056,
+                6.608
+              ],
+              "p_webb": 0.7167
+            }
+          },
+          "pretrend_t7_to_t4": {
+            "real_rev_pc": {
+              "beta_t7_t4": -1.028,
+              "se_cl": 1.284,
+              "p_webb": 0.493
+            },
+            "tax_gdp": {
+              "beta_t7_t4": -0.626,
+              "se_cl": 0.291,
+              "p_webb": 0.03
+            },
+            "gdp_pc": {
+              "beta_t7_t4": 0.615,
+              "se_cl": 0.441,
+              "p_webb": 0.181
+            }
+          }
+        },
+        "4_weo_propensity_matched": {
+          "gdp": {
+            "1": {
+              "n_obs": 448,
+              "beta": -0.754,
+              "se_cl": 0.286,
+              "p_webb": 0.018
+            },
+            "5": {
+              "n_obs": 384,
+              "beta": -0.18,
+              "se_cl": 0.64,
+              "p_webb": 0.773
+            },
+            "10": {
+              "n_obs": 304,
+              "beta": -1.718,
+              "se_cl": 0.978,
+              "p_webb": 0.097
+            }
+          },
+          "D_T": {
+            "1": {
+              "D_cum": 2.065,
+              "se_cl": 0.876,
+              "ci90_webb": [
+                0.583,
+                3.53
+              ],
+              "p_webb": 0.0313
+            },
+            "5": {
+              "D_cum": -0.639,
+              "se_cl": 3.24,
+              "ci90_webb": [
+                -5.899,
+                4.596
+              ],
+              "p_webb": 0.8587
+            },
+            "10": {
+              "D_cum": -4.358,
+              "se_cl": 5.486,
+              "ci90_webb": [
+                -13.527,
+                4.598
+              ],
+              "p_webb": 0.4453
+            }
+          },
+          "pretrend_t7_to_t4": {
+            "real_rev_pc": {
+              "beta_t7_t4": -1.785,
+              "se_cl": 1.214,
+              "p_webb": 0.185
+            },
+            "tax_gdp": {
+              "beta_t7_t4": -0.749,
+              "se_cl": 0.282,
+              "p_webb": 0.016
+            },
+            "gdp_pc": {
+              "beta_t7_t4": 0.058,
+              "se_cl": 0.474,
+              "p_webb": 0.921
+            }
+          }
+        }
+      }
+    },
+    "adler17_2007_2019_weo_full_fiscal": {
+      "window": [
+        2007,
+        2019
+      ],
+      "n_matched_obs": 181,
+      "n_matched_nonzero_shocks": 62,
+      "forecast_controls_used": [
+        "ext_f_gdp",
+        "ext_f_unemp",
+        "ext_f_fb",
+        "ext_f_sb",
+        "ext_f_debt"
+      ],
+      "stress_controls_used": [
+        "d3_tax_pre",
+        "d3_rev_pre",
+        "d3_debt_pre",
+        "gov_int_gdp_l1",
+        "gov_pb_gdp_l1"
+      ],
+      "first_stage_predictability": {
+        "n_obs": 181,
+        "within_r2_forecasts_only": 0.2712,
+        "F_stat_forecasts_only": 10.866,
+        "p_val_forecasts_only": 0.0,
+        "within_r2_forecasts_plus_stress": 0.3099,
+        "propensity_roc_auc_weo": 0.9142,
+        "coefficients": {
+          "ext_f_gdp": {
+            "coef": -0.3478,
+            "se_cl": 0.0655,
+            "p_cr2": 0.0014
+          },
+          "ext_f_unemp": {
+            "coef": 0.0289,
+            "se_cl": 0.0395,
+            "p_cr2": 0.5216
+          },
+          "ext_f_fb": {
+            "coef": 0.1079,
+            "se_cl": 0.0745,
+            "p_cr2": 0.1926
+          },
+          "ext_f_sb": {
+            "coef": -0.0782,
+            "se_cl": 0.0601,
+            "p_cr2": 0.2347
+          },
+          "ext_f_debt": {
+            "coef": -0.0086,
+            "se_cl": 0.0036,
+            "p_cr2": 0.0415
+          },
+          "d3_tax_pre": {
+            "coef": -0.0007,
+            "se_cl": 0.0387,
+            "p_cr2": 0.9866
+          },
+          "d3_rev_pre": {
+            "coef": 0.0165,
+            "se_cl": 0.0088,
+            "p_cr2": 0.1066
+          },
+          "d3_debt_pre": {
+            "coef": 0.004,
+            "se_cl": 0.0069,
+            "p_cr2": 0.6039
+          },
+          "gov_int_gdp_l1": {
+            "coef": 0.0958,
+            "se_cl": 0.0834,
+            "p_cr2": 0.2768
+          },
+          "gov_pb_gdp_l1": {
+            "coef": -0.0348,
+            "se_cl": 0.0234,
+            "p_cr2": 0.2733
+          }
+        }
+      },
+      "progressive_specifications": {
+        "1_baseline_matched": {
+          "gdp": {
+            "1": {
+              "n_obs": 164,
+              "beta": -0.555,
+              "se_cl": 0.367,
+              "p_webb": 0.158
+            },
+            "3": {
+              "n_obs": 130,
+              "beta": -0.557,
+              "se_cl": 0.606,
+              "p_webb": 0.365
+            },
+            "5": {
+              "n_obs": 96,
+              "beta": -0.218,
+              "se_cl": 0.5,
+              "p_webb": 0.643
+            }
+          },
+          "D_T": {
+            "1": {
+              "D_cum": 1.733,
+              "se_cl": 1.009,
+              "ci90_webb": [
+                0.118,
+                3.347
+              ],
+              "p_webb": 0.0967
+            },
+            "3": {
+              "D_cum": 1.873,
+              "se_cl": 2.287,
+              "ci90_webb": [
+                -1.844,
+                5.632
+              ],
+              "p_webb": 0.418
+            },
+            "5": {
+              "D_cum": 0.362,
+              "se_cl": 3.363,
+              "ci90_webb": [
+                -5.087,
+                5.925
+              ],
+              "p_webb": 0.9207
+            }
+          },
+          "pretrend_t7_to_t4": {
+            "real_rev_pc": {
+              "beta_t7_t4": -2.518,
+              "se_cl": 1.745,
+              "p_webb": 0.16
+            },
+            "tax_gdp": {
+              "beta_t7_t4": -0.934,
+              "se_cl": 0.509,
+              "p_webb": 0.04
+            },
+            "gdp_pc": {
+              "beta_t7_t4": 0.279,
+              "se_cl": 0.559,
+              "p_webb": 0.652
+            }
+          }
+        },
+        "2_forecast_augmented": {
+          "gdp": {
+            "1": {
+              "n_obs": 164,
+              "beta": -0.418,
+              "se_cl": 0.255,
+              "p_webb": 0.123
+            },
+            "3": {
+              "n_obs": 130,
+              "beta": -0.252,
+              "se_cl": 0.343,
+              "p_webb": 0.458
+            },
+            "5": {
+              "n_obs": 96,
+              "beta": -0.597,
+              "se_cl": 0.433,
+              "p_webb": 0.189
+            }
+          },
+          "D_T": {
+            "1": {
+              "D_cum": 3.143,
+              "se_cl": 0.981,
+              "ci90_webb": [
+                1.591,
+                4.74
+              ],
+              "p_webb": 0.0053
+            },
+            "3": {
+              "D_cum": 5.183,
+              "se_cl": 1.941,
+              "ci90_webb": [
+                2.142,
+                8.371
+              ],
+              "p_webb": 0.0107
+            },
+            "5": {
+              "D_cum": 5.44,
+              "se_cl": 2.285,
+              "ci90_webb": [
+                1.792,
+                9.195
+              ],
+              "p_webb": 0.0247
+            }
+          },
+          "pretrend_t7_to_t4": {
+            "real_rev_pc": {
+              "beta_t7_t4": -2.908,
+              "se_cl": 1.53,
+              "p_webb": 0.074
+            },
+            "tax_gdp": {
+              "beta_t7_t4": -0.897,
+              "se_cl": 0.491,
+              "p_webb": 0.085
+            },
+            "gdp_pc": {
+              "beta_t7_t4": -0.256,
+              "se_cl": 0.472,
+              "p_webb": 0.606
+            }
+          }
+        },
+        "3_fiscal_stress_adjusted": {
+          "gdp": {
+            "1": {
+              "n_obs": 164,
+              "beta": -0.44,
+              "se_cl": 0.238,
+              "p_webb": 0.078
+            },
+            "3": {
+              "n_obs": 130,
+              "beta": -0.336,
+              "se_cl": 0.26,
+              "p_webb": 0.208
+            },
+            "5": {
+              "n_obs": 96,
+              "beta": -0.17,
+              "se_cl": 0.491,
+              "p_webb": 0.777
+            }
+          },
+          "D_T": {
+            "1": {
+              "D_cum": 3.957,
+              "se_cl": 0.894,
+              "ci90_webb": [
+                2.479,
+                5.39
+              ],
+              "p_webb": 0.0013
+            },
+            "3": {
+              "D_cum": 7.309,
+              "se_cl": 2.079,
+              "ci90_webb": [
+                3.9,
+                10.767
+              ],
+              "p_webb": 0.0033
+            },
+            "5": {
+              "D_cum": 8.87,
+              "se_cl": 2.633,
+              "ci90_webb": [
+                4.58,
+                13.351
+              ],
+              "p_webb": 0.004
+            }
+          },
+          "pretrend_t7_to_t4": {
+            "real_rev_pc": {
+              "beta_t7_t4": -1.961,
+              "se_cl": 1.466,
+              "p_webb": 0.215
+            },
+            "tax_gdp": {
+              "beta_t7_t4": -0.55,
+              "se_cl": 0.443,
+              "p_webb": 0.256
+            },
+            "gdp_pc": {
+              "beta_t7_t4": -0.523,
+              "se_cl": 0.5,
+              "p_webb": 0.324
+            }
+          }
+        },
+        "4_weo_propensity_matched": {
+          "gdp": {
+            "1": {
+              "n_obs": 164,
+              "beta": -0.416,
+              "se_cl": 0.266,
+              "p_webb": 0.131
+            },
+            "3": {
+              "n_obs": 130,
+              "beta": -0.243,
+              "se_cl": 0.272,
+              "p_webb": 0.411
+            },
+            "5": {
+              "n_obs": 96,
+              "beta": -0.147,
+              "se_cl": 0.411,
+              "p_webb": 0.717
+            }
+          },
+          "D_T": {
+            "1": {
+              "D_cum": 3.613,
+              "se_cl": 1.003,
+              "ci90_webb": [
+                1.902,
+                5.144
+              ],
+              "p_webb": 0.004
+            },
+            "3": {
+              "D_cum": 7.279,
+              "se_cl": 2.168,
+              "ci90_webb": [
+                3.689,
+                10.635
+              ],
+              "p_webb": 0.0053
+            },
+            "5": {
+              "D_cum": 9.798,
+              "se_cl": 2.781,
+              "ci90_webb": [
+                5.227,
+                14.296
+              ],
+              "p_webb": 0.0033
+            }
+          },
+          "pretrend_t7_to_t4": {
+            "real_rev_pc": {
+              "beta_t7_t4": -2.177,
+              "se_cl": 1.642,
+              "p_webb": 0.226
+            },
+            "tax_gdp": {
+              "beta_t7_t4": -0.704,
+              "se_cl": 0.462,
+              "p_webb": 0.165
+            },
+            "gdp_pc": {
+              "beta_t7_t4": -0.258,
+              "se_cl": 0.556,
+              "p_webb": 0.682
+            }
+          }
+        }
+      }
+    }
+  },
+  "analysis_4_vat_waterfall": {
+    "vat_taxable_base_stats": {
+      "n_gunter_shocks_with_exact_T5111_base_all": 41,
+      "mean_base_pct_gdp_per_1pp_vat_all": 0.372,
+      "median_base_pct_gdp_per_1pp_vat_all": 0.352,
+      "n_gunter_shocks_with_exact_T5111_base_core15": 21,
+      "mean_base_pct_gdp_per_1pp_vat_core15": 0.3536,
+      "implied_pp_vat_hike_for_1pct_gdp_yield_core15": 2.828
+    },
+    "consolidation_overlap_core15": {
+      "n_gunter_exog_hikes_core15_1978_2014": 18,
+      "n_inside_afg_consolidation_year": 14,
+      "n_inside_afg_goods_shock_year": 13,
+      "n_outside_afg_consolidation": 4
+    },
+    "waterfall_steps": {
+      "step1_gunter53_annual_pp_1970_2014": {
+        "n_countries": 53,
+        "n_obs_avg4": 1894,
+        "n_nonzero_shocks": 46,
+        "gdp_avg_h1_4_pct": -0.532,
+        "gdp_avg_h1_4_se_cl": 0.577,
+        "gdp_avg_h1_4_p_webb": 0.366,
+        "gdp_h4_pct": -0.754,
+        "gdp_h4_se_cl": 0.854,
+        "pure_vat_T5111_h1_pp": 0.09,
+        "pure_vat_T5111_h1_se": 0.064,
+        "goods_T5000_h1_pp": 0.109,
+        "goods_T5000_h1_se": 0.066,
+        "cum_rev_D4_pct": 0.769,
+        "cum_rev_D4_se_cl": 4.028,
+        "cum_rev_D4_p_webb": 0.867
+      },
+      "step2_gunter_core15_pp_1970_2014": {
+        "n_countries": 15,
+        "n_obs_avg4": 570,
+        "n_nonzero_shocks": 22,
+        "gdp_avg_h1_4_pct": -0.723,
+        "gdp_avg_h1_4_se_cl": 0.739,
+        "gdp_avg_h1_4_p_webb": 0.375,
+        "gdp_h4_pct": -0.555,
+        "gdp_h4_se_cl": 0.978,
+        "pure_vat_T5111_h1_pp": 0.114,
+        "pure_vat_T5111_h1_se": 0.056,
+        "goods_T5000_h1_pp": 0.205,
+        "goods_T5000_h1_se": 0.047,
+        "cum_rev_D4_pct": -1.087,
+        "cum_rev_D4_se_cl": 5.447,
+        "cum_rev_D4_p_webb": 0.862
+      },
+      "step3_gunter_core15_pp_1978_2014": {
+        "n_countries": 15,
+        "n_obs_avg4": 495,
+        "n_nonzero_shocks": 22,
+        "gdp_avg_h1_4_pct": -0.644,
+        "gdp_avg_h1_4_se_cl": 0.775,
+        "gdp_avg_h1_4_p_webb": 0.447,
+        "gdp_h4_pct": -0.411,
+        "gdp_h4_se_cl": 1.033,
+        "pure_vat_T5111_h1_pp": 0.115,
+        "pure_vat_T5111_h1_se": 0.054,
+        "goods_T5000_h1_pp": 0.205,
+        "goods_T5000_h1_se": 0.045,
+        "cum_rev_D4_pct": -0.707,
+        "cum_rev_D4_se_cl": 5.425,
+        "cum_rev_D4_p_webb": 0.902
+      },
+      "step4_gunter_core15_hikes_only_pp_1978_2014": {
+        "n_countries": 15,
+        "n_obs_avg4": 495,
+        "n_nonzero_shocks": 18,
+        "gdp_avg_h1_4_pct": -0.535,
+        "gdp_avg_h1_4_se_cl": 0.811,
+        "gdp_avg_h1_4_p_webb": 0.614,
+        "gdp_h4_pct": -0.173,
+        "gdp_h4_se_cl": 1.06,
+        "pure_vat_T5111_h1_pp": 0.138,
+        "pure_vat_T5111_h1_se": 0.049,
+        "goods_T5000_h1_pp": 0.203,
+        "goods_T5000_h1_se": 0.05,
+        "cum_rev_D4_pct": -0.789,
+        "cum_rev_D4_se_cl": 5.742,
+        "cum_rev_D4_p_webb": 0.9
+      },
+      "step5_gunter_core15_mech_gdp_all_1978_2014": {
+        "n_countries": 15,
+        "n_obs_avg4": 495,
+        "n_nonzero_shocks": 22,
+        "gdp_avg_h1_4_pct": -2.47,
+        "gdp_avg_h1_4_se_cl": 2.377,
+        "gdp_avg_h1_4_p_webb": 0.335,
+        "gdp_h4_pct": -2.162,
+        "gdp_h4_se_cl": 3.184,
+        "pure_vat_T5111_h1_pp": 0.323,
+        "pure_vat_T5111_h1_se": 0.169,
+        "goods_T5000_h1_pp": 0.596,
+        "goods_T5000_h1_se": 0.109,
+        "cum_rev_D4_pct": -4.398,
+        "cum_rev_D4_se_cl": 16.318,
+        "cum_rev_D4_p_webb": 0.783
+      },
+      "step6_gunter_core15_mech_gdp_hikes_1978_2014": {
+        "n_countries": 15,
+        "n_obs_avg4": 495,
+        "n_nonzero_shocks": 18,
+        "gdp_avg_h1_4_pct": -2.195,
+        "gdp_avg_h1_4_se_cl": 2.591,
+        "gdp_avg_h1_4_p_webb": 0.483,
+        "gdp_h4_pct": -1.491,
+        "gdp_h4_se_cl": 3.426,
+        "pure_vat_T5111_h1_pp": 0.411,
+        "pure_vat_T5111_h1_se": 0.142,
+        "goods_T5000_h1_pp": 0.608,
+        "goods_T5000_h1_se": 0.11,
+        "cum_rev_D4_pct": -4.287,
+        "cum_rev_D4_se_cl": 17.6,
+        "cum_rev_D4_p_webb": 0.795
+      },
+      "step6b_gunter53_mech_gdp_hikes_1978_2014": {
+        "n_countries": 53,
+        "n_obs_avg4": 1659,
+        "n_nonzero_shocks": 36,
+        "gdp_avg_h1_4_pct": -0.176,
+        "gdp_avg_h1_4_se_cl": 2.267,
+        "gdp_avg_h1_4_p_webb": 0.947,
+        "gdp_h4_pct": 1.054,
+        "gdp_h4_se_cl": 2.86,
+        "pure_vat_T5111_h1_pp": 0.426,
+        "pure_vat_T5111_h1_se": 0.173,
+        "goods_T5000_h1_pp": 0.374,
+        "goods_T5000_h1_se": 0.177,
+        "cum_rev_D4_pct": 1.263,
+        "cum_rev_D4_se_cl": 11.991,
+        "cum_rev_D4_p_webb": 0.925
+      },
+      "benchmark_afg_core15_goods_1978_2014": {
+        "n_countries": 15,
+        "n_obs_avg4": 540,
+        "n_nonzero_shocks": 144,
+        "gdp_avg_h1_4_pct": -3.42,
+        "gdp_avg_h1_4_se_cl": 0.699,
+        "gdp_avg_h1_4_p_webb": 0.001,
+        "gdp_h4_pct": -4.399,
+        "gdp_h4_se_cl": 0.828,
+        "pure_vat_T5111_h1_pp": 0.563,
+        "pure_vat_T5111_h1_se": 0.142,
+        "goods_T5000_h1_pp": 0.557,
+        "goods_T5000_h1_se": 0.099,
+        "cum_rev_D4_pct": -6.775,
+        "cum_rev_D4_se_cl": 5.089,
+        "cum_rev_D4_p_webb": 0.217
+      },
+      "benchmark_afg_core16_goods_1978_2014": {
+        "n_countries": 16,
+        "n_obs_avg4": 576,
+        "n_nonzero_shocks": 154,
+        "gdp_avg_h1_4_pct": -3.434,
+        "gdp_avg_h1_4_se_cl": 0.641,
+        "gdp_avg_h1_4_p_webb": 0.001,
+        "gdp_h4_pct": -4.373,
+        "gdp_h4_se_cl": 0.791,
+        "pure_vat_T5111_h1_pp": 0.563,
+        "pure_vat_T5111_h1_se": 0.138,
+        "goods_T5000_h1_pp": 0.565,
+        "goods_T5000_h1_se": 0.097,
+        "cum_rev_D4_pct": -6.728,
+        "cum_rev_D4_se_cl": 5.243,
+        "cum_rev_D4_p_webb": 0.213
+      }
+    },
+    "step6_bootstrapped_gdp_avg4_ci90": [
+      -6.952,
+      1.86
+    ]
+  },
+  "analysis_6_global_harmonized": {
+    "oecd_global_rs_overlap_summary": {
+      "n_countries_grs_s13_total": 149,
+      "n_countries_overlap_with_gfa": 107,
+      "n_AE_overlap": 32,
+      "n_EM_overlap": 43,
+      "n_LIC_overlap": 32
+    },
+    "6a_harmonized_s13_vs_imf_by_group": {
+      "global": {
+        "oecd_global_rs_s13_pure_tax": {
+          "1": {
+            "n_obs": 2174,
+            "n_countries": 106,
+            "D_cum": 0.764,
+            "se_cl": 0.363,
+            "se_cr2": 0.365,
+            "ci90_webb": [
+              0.179,
+              1.353
+            ],
+            "p_webb": 0.0365,
+            "freq_pos_webb": 0.9885
+          },
+          "5": {
+            "n_obs": 1751,
+            "n_countries": 105,
+            "D_cum": 2.504,
+            "se_cl": 1.405,
+            "se_cr2": 1.413,
+            "ci90_webb": [
+              0.253,
+              4.88
+            ],
+            "p_webb": 0.0795,
+            "freq_pos_webb": 0.963
+          },
+          "10": {
+            "n_obs": 1251,
+            "n_countries": 96,
+            "D_cum": 9.561,
+            "se_cl": 3.672,
+            "se_cr2": 3.7,
+            "ci90_webb": [
+              3.419,
+              15.621
+            ],
+            "p_webb": 0.0045,
+            "freq_pos_webb": 0.996
+          }
+        },
+        "imf_datamapper_total_rev": {
+          "1": {
+            "n_obs": 3004,
+            "n_countries": 117,
+            "D_cum": 1.458,
+            "se_cl": 0.508,
+            "se_cr2": 0.51,
+            "ci90_webb": [
+              0.622,
+              2.29
+            ],
+            "p_webb": 0.0045,
+            "freq_pos_webb": 0.9985
+          },
+          "5": {
+            "n_obs": 2536,
+            "n_countries": 117,
+            "D_cum": 5.631,
+            "se_cl": 1.706,
+            "se_cr2": 1.712,
+            "ci90_webb": [
+              2.899,
+              8.428
+            ],
+            "p_webb": 0.001,
+            "freq_pos_webb": 1.0
+          },
+          "10": {
+            "n_obs": 1951,
+            "n_countries": 117,
+            "D_cum": 12.062,
+            "se_cl": 3.243,
+            "se_cr2": 3.261,
+            "ci90_webb": [
+              6.53,
+              17.611
+            ],
+            "p_webb": 0.002,
+            "freq_pos_webb": 0.9995
+          }
+        }
+      },
+      "AE": {
+        "oecd_global_rs_s13_pure_tax": {
+          "1": {
+            "n_obs": 785,
+            "n_countries": 32,
+            "D_cum": 0.171,
+            "se_cl": 0.246,
+            "se_cr2": 0.248,
+            "ci90_webb": [
+              -0.237,
+              0.572
+            ],
+            "p_webb": 0.495,
+            "freq_pos_webb": 0.7584
+          },
+          "5": {
+            "n_obs": 657,
+            "n_countries": 32,
+            "D_cum": 0.784,
+            "se_cl": 1.333,
+            "se_cr2": 1.345,
+            "ci90_webb": [
+              -1.462,
+              3.001
+            ],
+            "p_webb": 0.5755,
+            "freq_pos_webb": 0.7234
+          },
+          "10": {
+            "n_obs": 499,
+            "n_countries": 31,
+            "D_cum": 1.253,
+            "se_cl": 2.981,
+            "se_cr2": 2.997,
+            "ci90_webb": [
+              -3.611,
+              6.079
+            ],
+            "p_webb": 0.6925,
+            "freq_pos_webb": 0.6483
+          }
+        },
+        "imf_datamapper_total_rev": {
+          "1": {
+            "n_obs": 798,
+            "n_countries": 30,
+            "D_cum": -0.179,
+            "se_cl": 0.401,
+            "se_cr2": 0.398,
+            "ci90_webb": [
+              -0.846,
+              0.467
+            ],
+            "p_webb": 0.664,
+            "freq_pos_webb": 0.3327
+          },
+          "5": {
+            "n_obs": 678,
+            "n_countries": 30,
+            "D_cum": 0.833,
+            "se_cl": 1.357,
+            "se_cr2": 1.357,
+            "ci90_webb": [
+              -1.485,
+              3.129
+            ],
+            "p_webb": 0.5605,
+            "freq_pos_webb": 0.7209
+          },
+          "10": {
+            "n_obs": 528,
+            "n_countries": 30,
+            "D_cum": 1.745,
+            "se_cl": 4.059,
+            "se_cr2": 4.116,
+            "ci90_webb": [
+              -4.831,
+              8.384
+            ],
+            "p_webb": 0.701,
+            "freq_pos_webb": 0.6483
+          }
+        }
+      },
+      "EM": {
+        "oecd_global_rs_s13_pure_tax": {
+          "1": {
+            "n_obs": 859,
+            "n_countries": 42,
+            "D_cum": 1.537,
+            "se_cl": 0.624,
+            "se_cr2": 0.632,
+            "ci90_webb": [
+              0.447,
+              2.535
+            ],
+            "p_webb": 0.0215,
+            "freq_pos_webb": 0.9945
+          },
+          "5": {
+            "n_obs": 692,
+            "n_countries": 41,
+            "D_cum": 5.208,
+            "se_cl": 2.401,
+            "se_cr2": 2.444,
+            "ci90_webb": [
+              1.286,
+              9.222
+            ],
+            "p_webb": 0.039,
+            "freq_pos_webb": 0.985
+          },
+          "10": {
+            "n_obs": 496,
+            "n_countries": 38,
+            "D_cum": 7.689,
+            "se_cl": 6.459,
+            "se_cr2": 6.574,
+            "ci90_webb": [
+              -2.915,
+              18.421
+            ],
+            "p_webb": 0.239,
+            "freq_pos_webb": 0.8839
+          }
+        },
+        "imf_datamapper_total_rev": {
+          "1": {
+            "n_obs": 1334,
+            "n_countries": 52,
+            "D_cum": 1.582,
+            "se_cl": 0.631,
+            "se_cr2": 0.632,
+            "ci90_webb": [
+              0.58,
+              2.61
+            ],
+            "p_webb": 0.0115,
+            "freq_pos_webb": 0.994
+          },
+          "5": {
+            "n_obs": 1126,
+            "n_countries": 52,
+            "D_cum": 7.916,
+            "se_cl": 2.7,
+            "se_cr2": 2.713,
+            "ci90_webb": [
+              3.37,
+              12.556
+            ],
+            "p_webb": 0.0045,
+            "freq_pos_webb": 0.9985
+          },
+          "10": {
+            "n_obs": 866,
+            "n_countries": 52,
+            "D_cum": 8.905,
+            "se_cl": 4.454,
+            "se_cr2": 4.455,
+            "ci90_webb": [
+              1.618,
+              15.854
+            ],
+            "p_webb": 0.047,
+            "freq_pos_webb": 0.9775
+          }
+        }
+      },
+      "LIC": {
+        "oecd_global_rs_s13_pure_tax": {
+          "1": {
+            "n_obs": 530,
+            "n_countries": 32,
+            "D_cum": 1.647,
+            "se_cl": 1.091,
+            "se_cr2": 1.099,
+            "ci90_webb": [
+              -0.087,
+              3.511
+            ],
+            "p_webb": 0.1435,
+            "freq_pos_webb": 0.94
+          },
+          "5": {
+            "n_obs": 402,
+            "n_countries": 32,
+            "D_cum": 4.093,
+            "se_cl": 4.104,
+            "se_cr2": 4.196,
+            "ci90_webb": [
+              -2.602,
+              10.748
+            ],
+            "p_webb": 0.378,
+            "freq_pos_webb": 0.8134
+          },
+          "10": {
+            "n_obs": 256,
+            "n_countries": 27,
+            "D_cum": 26.559,
+            "se_cl": 12.582,
+            "se_cr2": 13.07,
+            "ci90_webb": [
+              5.398,
+              48.466
+            ],
+            "p_webb": 0.0175,
+            "freq_pos_webb": 0.989
+          }
+        },
+        "imf_datamapper_total_rev": {
+          "1": {
+            "n_obs": 872,
+            "n_countries": 35,
+            "D_cum": 2.687,
+            "se_cl": 1.6,
+            "se_cr2": 1.608,
+            "ci90_webb": [
+              0.154,
+              5.306
+            ],
+            "p_webb": 0.0975,
+            "freq_pos_webb": 0.957
+          },
+          "5": {
+            "n_obs": 732,
+            "n_countries": 35,
+            "D_cum": 0.472,
+            "se_cl": 5.033,
+            "se_cr2": 5.126,
+            "ci90_webb": [
+              -8.118,
+              8.733
+            ],
+            "p_webb": 0.9205,
+            "freq_pos_webb": 0.5168
+          },
+          "10": {
+            "n_obs": 557,
+            "n_countries": 35,
+            "D_cum": 12.578,
+            "se_cl": 9.774,
+            "se_cr2": 9.987,
+            "ci90_webb": [
+              -3.56,
+              27.924
+            ],
+            "p_webb": 0.208,
+            "freq_pos_webb": 0.8924
+          }
+        }
+      },
+      "non_resource_global": {
+        "oecd_global_rs_s13_pure_tax": {
+          "1": {
+            "n_obs": 1900,
+            "n_countries": 87,
+            "D_cum": 0.261,
+            "se_cl": 0.276,
+            "se_cr2": 0.277,
+            "ci90_webb": [
+              -0.189,
+              0.702
+            ],
+            "p_webb": 0.336,
+            "freq_pos_webb": 0.8319
+          },
+          "5": {
+            "n_obs": 1552,
+            "n_countries": 87,
+            "D_cum": 1.244,
+            "se_cl": 1.225,
+            "se_cr2": 1.233,
+            "ci90_webb": [
+              -0.847,
+              3.242
+            ],
+            "p_webb": 0.319,
+            "freq_pos_webb": 0.8509
+          },
+          "10": {
+            "n_obs": 1130,
+            "n_countries": 82,
+            "D_cum": 6.8,
+            "se_cl": 3.438,
+            "se_cr2": 3.464,
+            "ci90_webb": [
+              1.192,
+              12.466
+            ],
+            "p_webb": 0.046,
+            "freq_pos_webb": 0.978
+          }
+        },
+        "imf_datamapper_total_rev": {
+          "1": {
+            "n_obs": 2278,
+            "n_countries": 88,
+            "D_cum": 1.146,
+            "se_cl": 0.489,
+            "se_cr2": 0.491,
+            "ci90_webb": [
+              0.339,
+              1.958
+            ],
+            "p_webb": 0.019,
+            "freq_pos_webb": 0.9955
+          },
+          "5": {
+            "n_obs": 1926,
+            "n_countries": 88,
+            "D_cum": 4.896,
+            "se_cl": 1.586,
+            "se_cr2": 1.596,
+            "ci90_webb": [
+              2.309,
+              7.504
+            ],
+            "p_webb": 0.002,
+            "freq_pos_webb": 1.0
+          },
+          "10": {
+            "n_obs": 1486,
+            "n_countries": 88,
+            "D_cum": 13.086,
+            "se_cl": 3.463,
+            "se_cr2": 3.489,
+            "ci90_webb": [
+              7.434,
+              18.632
+            ],
+            "p_webb": 0.0005,
+            "freq_pos_webb": 1.0
+          }
+        }
+      },
+      "non_resource_EM": {
+        "oecd_global_rs_s13_pure_tax": {
+          "1": {
+            "n_obs": 741,
+            "n_countries": 35,
+            "D_cum": 0.837,
+            "se_cl": 0.518,
+            "se_cr2": 0.525,
+            "ci90_webb": [
+              -0.017,
+              1.666
+            ],
+            "p_webb": 0.121,
+            "freq_pos_webb": 0.9455
+          },
+          "5": {
+            "n_obs": 601,
+            "n_countries": 35,
+            "D_cum": 3.053,
+            "se_cl": 2.186,
+            "se_cr2": 2.233,
+            "ci90_webb": [
+              -0.452,
+              6.673
+            ],
+            "p_webb": 0.158,
+            "freq_pos_webb": 0.9215
+          },
+          "10": {
+            "n_obs": 435,
+            "n_countries": 32,
+            "D_cum": 3.926,
+            "se_cl": 6.66,
+            "se_cr2": 6.786,
+            "ci90_webb": [
+              -6.77,
+              15.351
+            ],
+            "p_webb": 0.5775,
+            "freq_pos_webb": 0.7354
+          }
+        },
+        "imf_datamapper_total_rev": {
+          "1": {
+            "n_obs": 982,
+            "n_countries": 38,
+            "D_cum": 1.015,
+            "se_cl": 0.493,
+            "se_cr2": 0.497,
+            "ci90_webb": [
+              0.203,
+              1.839
+            ],
+            "p_webb": 0.052,
+            "freq_pos_webb": 0.9785
+          },
+          "5": {
+            "n_obs": 830,
+            "n_countries": 38,
+            "D_cum": 5.107,
+            "se_cl": 2.015,
+            "se_cr2": 2.044,
+            "ci90_webb": [
+              1.903,
+              8.462
+            ],
+            "p_webb": 0.014,
+            "freq_pos_webb": 0.997
+          },
+          "10": {
+            "n_obs": 640,
+            "n_countries": 38,
+            "D_cum": 8.894,
+            "se_cl": 4.679,
+            "se_cr2": 4.688,
+            "ci90_webb": [
+              1.441,
+              16.644
+            ],
+            "p_webb": 0.0585,
+            "freq_pos_webb": 0.9785
+          }
+        }
+      }
+    },
+    "6b_pooled_AE_vs_EM_sequential_controls": {
+      "oecd_global_rs_s13_pure_tax": {
+        "n_obs_matched": 995,
+        "n_countries_AE": 31,
+        "n_countries_EM": 38,
+        "steps": {
+          "1_raw_EM_gap": {
+            "n_obs": 995,
+            "n_countries": 69,
+            "em_minus_ae_gap": 2.941,
+            "se_gap_cl": 7.187,
+            "se_gap_cr2": 7.343,
+            "p_gap_webb": 0.679,
+            "ae_baseline_at_mean": 4.414
+          },
+          "2_plus_initial_tax_ratio": {
+            "n_obs": 995,
+            "n_countries": 69,
+            "em_minus_ae_gap": -6.217,
+            "se_gap_cl": 8.068,
+            "se_gap_cr2": 8.494,
+            "p_gap_webb": 0.4505,
+            "ae_baseline_at_mean": 4.145,
+            "coef_s_x_init_tax_ratio": -6.114,
+            "p_webb_s_x_init_tax_ratio": 0.031
+          },
+          "3_plus_governance": {
+            "n_obs": 995,
+            "n_countries": 69,
+            "em_minus_ae_gap": -10.084,
+            "se_gap_cl": 9.935,
+            "se_gap_cr2": 10.476,
+            "p_gap_webb": 0.369,
+            "ae_baseline_at_mean": 6.005,
+            "coef_s_x_wgi_gov_eff": -3.474,
+            "p_webb_s_x_wgi_gov_eff": 0.43
+          },
+          "4_plus_growth_and_income": {
+            "n_obs": 995,
+            "n_countries": 69,
+            "em_minus_ae_gap": -6.438,
+            "se_gap_cl": 8.121,
+            "se_gap_cr2": 8.683,
+            "p_gap_webb": 0.44,
+            "ae_baseline_at_mean": 3.322,
+            "coef_s_x_log_gdp_pc_l1": -2.911,
+            "p_webb_s_x_log_gdp_pc_l1": 0.675
+          },
+          "5_plus_resource_rents": {
+            "n_obs": 995,
+            "n_countries": 69,
+            "em_minus_ae_gap": -6.455,
+            "se_gap_cl": 8.091,
+            "se_gap_cr2": 8.615,
+            "p_gap_webb": 0.4655,
+            "ae_baseline_at_mean": 3.699,
+            "coef_s_x_resource_rents": 3.46,
+            "p_webb_s_x_resource_rents": 0.34
+          },
+          "6_plus_informality": {
+            "n_obs": 995,
+            "n_countries": 69,
+            "em_minus_ae_gap": -6.568,
+            "se_gap_cl": 7.884,
+            "se_gap_cr2": 8.506,
+            "p_gap_webb": 0.438,
+            "ae_baseline_at_mean": 3.77,
+            "coef_s_x_self_emp_informality": -0.65,
+            "p_webb_s_x_self_emp_informality": 0.86
+          },
+          "7_plus_reform_mix_full": {
+            "n_obs": 995,
+            "n_countries": 69,
+            "em_minus_ae_gap": -5.919,
+            "se_gap_cl": 7.636,
+            "se_gap_cr2": 8.262,
+            "p_gap_webb": 0.4755,
+            "ae_baseline_at_mean": 3.193,
+            "coef_s_x_hike_share_mix": 2.061,
+            "p_webb_s_x_hike_share_mix": 0.632
+          }
+        }
+      },
+      "imf_datamapper_total_rev": {
+        "n_obs_matched": 1394,
+        "n_countries_AE": 30,
+        "n_countries_EM": 52,
+        "steps": {
+          "1_raw_EM_gap": {
+            "n_obs": 1394,
+            "n_countries": 82,
+            "em_minus_ae_gap": -0.312,
+            "se_gap_cl": 6.743,
+            "se_gap_cr2": 6.839,
+            "p_gap_webb": 0.9595,
+            "ae_baseline_at_mean": 10.469
+          },
+          "2_plus_initial_tax_ratio": {
+            "n_obs": 1394,
+            "n_countries": 82,
+            "em_minus_ae_gap": -9.548,
+            "se_gap_cl": 6.759,
+            "se_gap_cr2": 6.916,
+            "p_gap_webb": 0.1685,
+            "ae_baseline_at_mean": 7.26,
+            "coef_s_x_init_tax_ratio": -3.899,
+            "p_webb_s_x_init_tax_ratio": 0.234
+          },
+          "3_plus_governance": {
+            "n_obs": 1394,
+            "n_countries": 82,
+            "em_minus_ae_gap": -9.477,
+            "se_gap_cl": 8.964,
+            "se_gap_cr2": 9.367,
+            "p_gap_webb": 0.3165,
+            "ae_baseline_at_mean": 7.216,
+            "coef_s_x_wgi_gov_eff": 0.048,
+            "p_webb_s_x_wgi_gov_eff": 0.995
+          },
+          "4_plus_growth_and_income": {
+            "n_obs": 1394,
+            "n_countries": 82,
+            "em_minus_ae_gap": -10.062,
+            "se_gap_cl": 8.93,
+            "se_gap_cr2": 9.623,
+            "p_gap_webb": 0.276,
+            "ae_baseline_at_mean": 7.407,
+            "coef_s_x_log_gdp_pc_l1": -10.066,
+            "p_webb_s_x_log_gdp_pc_l1": 0.112
+          },
+          "5_plus_resource_rents": {
+            "n_obs": 1394,
+            "n_countries": 82,
+            "em_minus_ae_gap": -13.963,
+            "se_gap_cl": 9.847,
+            "se_gap_cr2": 10.853,
+            "p_gap_webb": 0.154,
+            "ae_baseline_at_mean": 10.669,
+            "coef_s_x_resource_rents": 5.19,
+            "p_webb_s_x_resource_rents": 0.256
+          },
+          "6_plus_informality": {
+            "n_obs": 1394,
+            "n_countries": 82,
+            "em_minus_ae_gap": -14.712,
+            "se_gap_cl": 10.042,
+            "se_gap_cr2": 11.741,
+            "p_gap_webb": 0.1485,
+            "ae_baseline_at_mean": 11.252,
+            "coef_s_x_self_emp_informality": -2.296,
+            "p_webb_s_x_self_emp_informality": 0.667
+          },
+          "7_plus_reform_mix_full": {
+            "n_obs": 1394,
+            "n_countries": 82,
+            "em_minus_ae_gap": -12.267,
+            "se_gap_cl": 10.081,
+            "se_gap_cr2": 11.555,
+            "p_gap_webb": 0.2395,
+            "ae_baseline_at_mean": 9.312,
+            "coef_s_x_hike_share_mix": 4.429,
+            "p_webb_s_x_hike_share_mix": 0.259
+          }
+        }
+      }
+    },
+    "6c_continuous_nonlinear_initial_tax": {
+      "oecd_global_rs_s13_pure_tax": {
+        "n_obs": 1251,
+        "n_countries": 96,
+        "tau_init_quantiles_10_50_90": [
+          9.6,
+          21.3,
+          41.1
+        ],
+        "quadratic_joint_nonlin_wald": 9.521,
+        "quadratic_joint_nonlin_p": 0.0086,
+        "quadratic_slope_at_25_per_10pp": -5.504,
+        "quadratic_slope_p": 0.0196,
+        "spline_knots_pct": [
+          15.0,
+          25.0,
+          35.0
+        ],
+        "spline_joint_nonlin_wald": 9.454,
+        "spline_joint_nonlin_p": 0.0089,
+        "curve_quadratic": [
+          {
+            "tau_init_pct": 10.0,
+            "D10": 17.615,
+            "se_cl": 5.198,
+            "ci90": [
+              8.981,
+              26.249
+            ]
+          },
+          {
+            "tau_init_pct": 15.0,
+            "D10": 7.047,
+            "se_cl": 3.354,
+            "ci90": [
+              1.476,
+              12.618
+            ]
+          },
+          {
+            "tau_init_pct": 20.0,
+            "D10": -0.394,
+            "se_cl": 3.633,
+            "ci90": [
+              -6.428,
+              5.64
+            ]
+          },
+          {
+            "tau_init_pct": 25.0,
+            "D10": -4.709,
+            "se_cl": 4.183,
+            "ci90": [
+              -11.657,
+              2.239
+            ]
+          },
+          {
+            "tau_init_pct": 30.0,
+            "D10": -5.898,
+            "se_cl": 4.153,
+            "ci90": [
+              -12.796,
+              1.0
+            ]
+          },
+          {
+            "tau_init_pct": 35.0,
+            "D10": -3.96,
+            "se_cl": 3.744,
+            "ci90": [
+              -10.179,
+              2.259
+            ]
+          },
+          {
+            "tau_init_pct": 40.0,
+            "D10": 1.104,
+            "se_cl": 4.224,
+            "ci90": [
+              -5.913,
+              8.121
+            ]
+          },
+          {
+            "tau_init_pct": 45.0,
+            "D10": 9.294,
+            "se_cl": 6.872,
+            "ci90": [
+              -2.121,
+              20.71
+            ]
+          }
+        ],
+        "curve_natural_cubic_spline": [
+          {
+            "tau_init_pct": 10.0,
+            "D10": 18.659,
+            "se_cl": 5.509,
+            "ci90": [
+              9.509,
+              27.809
+            ]
+          },
+          {
+            "tau_init_pct": 15.0,
+            "D10": 8.756,
+            "se_cl": 3.459,
+            "ci90": [
+              3.01,
+              14.503
+            ]
+          },
+          {
+            "tau_init_pct": 20.0,
+            "D10": -0.567,
+            "se_cl": 3.96,
+            "ci90": [
+              -7.145,
+              6.012
+            ]
+          },
+          {
+            "tau_init_pct": 25.0,
+            "D10": -6.409,
+            "se_cl": 5.027,
+            "ci90": [
+              -14.76,
+              1.942
+            ]
+          },
+          {
+            "tau_init_pct": 30.0,
+            "D10": -6.451,
+            "se_cl": 4.414,
+            "ci90": [
+              -13.783,
+              0.882
+            ]
+          },
+          {
+            "tau_init_pct": 35.0,
+            "D10": -3.011,
+            "se_cl": 3.434,
+            "ci90": [
+              -8.715,
+              2.692
+            ]
+          },
+          {
+            "tau_init_pct": 40.0,
+            "D10": 1.008,
+            "se_cl": 4.164,
+            "ci90": [
+              -5.909,
+              7.925
+            ]
+          },
+          {
+            "tau_init_pct": 45.0,
+            "D10": 5.027,
+            "se_cl": 6.155,
+            "ci90": [
+              -5.197,
+              15.251
+            ]
+          }
+        ]
+      },
+      "imf_datamapper_total_rev": {
+        "n_obs": 1951,
+        "n_countries": 117,
+        "tau_init_quantiles_10_50_90": [
+          11.7,
+          23.8,
+          46.2
+        ],
+        "quadratic_joint_nonlin_wald": 4.843,
+        "quadratic_joint_nonlin_p": 0.0888,
+        "quadratic_slope_at_25_per_10pp": -1.081,
+        "quadratic_slope_p": 0.7542,
+        "spline_knots_pct": [
+          18.0,
+          28.0,
+          42.0
+        ],
+        "spline_joint_nonlin_wald": 2.303,
+        "spline_joint_nonlin_p": 0.3162,
+        "curve_quadratic": [
+          {
+            "tau_init_pct": 10.0,
+            "D10": 5.106,
+            "se_cl": 6.911,
+            "ci90": [
+              -6.354,
+              16.566
+            ]
+          },
+          {
+            "tau_init_pct": 15.0,
+            "D10": 1.048,
+            "se_cl": 3.965,
+            "ci90": [
+              -5.526,
+              7.623
+            ]
+          },
+          {
+            "tau_init_pct": 20.0,
+            "D10": -1.603,
+            "se_cl": 3.021,
+            "ci90": [
+              -6.611,
+              3.406
+            ]
+          },
+          {
+            "tau_init_pct": 25.0,
+            "D10": -2.847,
+            "se_cl": 3.69,
+            "ci90": [
+              -8.964,
+              3.271
+            ]
+          },
+          {
+            "tau_init_pct": 30.0,
+            "D10": -2.684,
+            "se_cl": 4.423,
+            "ci90": [
+              -10.017,
+              4.65
+            ]
+          },
+          {
+            "tau_init_pct": 35.0,
+            "D10": -1.114,
+            "se_cl": 4.699,
+            "ci90": [
+              -8.905,
+              6.677
+            ]
+          },
+          {
+            "tau_init_pct": 40.0,
+            "D10": 1.863,
+            "se_cl": 4.585,
+            "ci90": [
+              -5.739,
+              9.465
+            ]
+          },
+          {
+            "tau_init_pct": 45.0,
+            "D10": 6.246,
+            "se_cl": 4.579,
+            "ci90": [
+              -1.347,
+              13.839
+            ]
+          }
+        ],
+        "curve_natural_cubic_spline": [
+          {
+            "tau_init_pct": 10.0,
+            "D10": 2.616,
+            "se_cl": 6.596,
+            "ci90": [
+              -8.32,
+              13.552
+            ]
+          },
+          {
+            "tau_init_pct": 15.0,
+            "D10": 0.988,
+            "se_cl": 4.087,
+            "ci90": [
+              -5.789,
+              7.765
+            ]
+          },
+          {
+            "tau_init_pct": 20.0,
+            "D10": -0.629,
+            "se_cl": 3.178,
+            "ci90": [
+              -5.898,
+              4.64
+            ]
+          },
+          {
+            "tau_init_pct": 25.0,
+            "D10": -1.786,
+            "se_cl": 4.453,
+            "ci90": [
+              -9.17,
+              5.598
+            ]
+          },
+          {
+            "tau_init_pct": 30.0,
+            "D10": -1.485,
+            "se_cl": 5.285,
+            "ci90": [
+              -10.248,
+              7.279
+            ]
+          },
+          {
+            "tau_init_pct": 35.0,
+            "D10": 0.561,
+            "se_cl": 4.802,
+            "ci90": [
+              -7.401,
+              8.522
+            ]
+          },
+          {
+            "tau_init_pct": 40.0,
+            "D10": 3.661,
+            "se_cl": 4.059,
+            "ci90": [
+              -3.069,
+              10.392
+            ]
+          },
+          {
+            "tau_init_pct": 45.0,
+            "D10": 7.09,
+            "se_cl": 4.448,
+            "ci90": [
+              -0.286,
+              14.466
+            ]
+          }
+        ]
+      }
+    },
+    "6d_stratified_120_quote_audit": {
+      "n_audited_random_stratified": 120,
+      "direction_clear_match_n": 19,
+      "direction_mixed_package_n": 94,
+      "direction_unconfirmed_n": 7,
+      "direction_consistent_or_mixed_pct": 94.2,
+      "bucket2_deficit_lexical_concordance_pct": 85.7,
+      "by_income_group_composition": {
+        "AE": {
+          "n": 40,
+          "clear_match": 7,
+          "mixed_package": 30,
+          "unconfirmed": 3,
+          "vat": 18,
+          "pit": 12,
+          "cit": 6,
+          "excise_tariff": 6,
+          "property": 5
+        },
+        "EM": {
+          "n": 40,
+          "clear_match": 5,
+          "mixed_package": 31,
+          "unconfirmed": 4,
+          "vat": 12,
+          "pit": 5,
+          "cit": 5,
+          "excise_tariff": 19,
+          "property": 4
+        },
+        "LIC": {
+          "n": 40,
+          "clear_match": 7,
+          "mixed_package": 33,
+          "unconfirmed": 0,
+          "vat": 11,
+          "pit": 4,
+          "cit": 2,
+          "excise_tariff": 22,
+          "property": 5
+        }
+      },
+      "sample_audited_quotes": [
+        {
+          "iso3": "KOR",
+          "year": 2002,
+          "ig": "AE",
+          "coded_dir": "cut",
+          "tx_exog": -4.0,
+          "confidence": 80.0,
+          "verdict": "clear_match",
+          "quote_excerpt": "[9] Specifically, the government plans to offer foreign manufacturers investing US$50m or more in the SEZs corporate and income tax holidays for seven years and a further 50% reduc"
+        },
+        {
+          "iso3": "SVK",
+          "year": 1998,
+          "ig": "AE",
+          "coded_dir": "cut",
+          "tx_exog": -3.0,
+          "confidence": 85.0,
+          "verdict": "mixed_package",
+          "quote_excerpt": "[1] Budget revenue will also be eroded by the government's decision to reduce the 7% import surcharge, already lowered to 5% on January 1st, to 3% on April 1st (three months ahead "
+        },
+        {
+          "iso3": "AUS",
+          "year": 2005,
+          "ig": "AE",
+          "coded_dir": "cut",
+          "tx_exog": -2.0,
+          "confidence": 78.0,
+          "verdict": "unconfirmed_or_mismatch",
+          "quote_excerpt": "[5] Capital gains tax on foreign investment in Australian managed funds is to be removed as part of the federal government's ongoing international tax reforms, bringing the tax tre"
+        },
+        {
+          "iso3": "HKG",
+          "year": 2003,
+          "ig": "AE",
+          "coded_dir": "cut",
+          "tx_exog": -2.0,
+          "confidence": 88.0,
+          "verdict": "mixed_package",
+          "quote_excerpt": "[8] He has also scrapped plans to introduce a controversial border crossing tax in 2004, which was expected to raise HK$1bn a year."
+        },
+        {
+          "iso3": "PRT",
+          "year": 2013,
+          "ig": "AE",
+          "coded_dir": "cut",
+          "tx_exog": -2.0,
+          "confidence": 88.0,
+          "verdict": "mixed_package",
+          "quote_excerpt": "[8] The budget's revenue-raising measures are comparatively modest, with no changes to rates of income tax, value-added tax (VAT) and capital gains tax. One exception is in relatio"
+        },
+        {
+          "iso3": "SGP",
+          "year": 2007,
+          "ig": "AE",
+          "coded_dir": "cut",
+          "tx_exog": -3.0,
+          "confidence": 88.0,
+          "verdict": "clear_match",
+          "quote_excerpt": "[4] ... a fall in the rate of corporate income tax by 2 percentage points to 18% ..."
+        },
+        {
+          "iso3": "FIN",
+          "year": 2017,
+          "ig": "AE",
+          "coded_dir": "cut",
+          "tx_exog": -2.0,
+          "confidence": 65.0,
+          "verdict": "mixed_package",
+          "quote_excerpt": "[9] In 2017 labour market reforms will be focused on creating greater flexibility and improving low levels of labour mobility by introducing tax incentives in areas suffering from "
+        },
+        {
+          "iso3": "BEL",
+          "year": 1991,
+          "ig": "AE",
+          "coded_dir": "cut",
+          "tx_exog": -4.0,
+          "confidence": 78.0,
+          "verdict": "clear_match",
+          "quote_excerpt": "[4] Belgian sailors that take advantage of the new register will, in this way, be taxed neither in Belgium nor in Luxembourg."
+        },
+        {
+          "iso3": "CAN",
+          "year": 2008,
+          "ig": "AE",
+          "coded_dir": "cut",
+          "tx_exog": -2.0,
+          "confidence": 80.0,
+          "verdict": "mixed_package",
+          "quote_excerpt": "[2] The latest fiscal update on 27th November was fiscally conservative, with politically sensitive spending cuts and small tax cuts, and targeted very small surpluses in the outlo"
+        },
+        {
+          "iso3": "FRA",
+          "year": 2005,
+          "ig": "AE",
+          "coded_dir": "cut",
+          "tx_exog": -2.0,
+          "confidence": 78.0,
+          "verdict": "mixed_package",
+          "quote_excerpt": "[7] The other major initiative pertaining to income tax was an announcement to cap direct tax bills at 60% of annual income. \u00e2\u0080\u00a6 The PLF estimates that 93,000 tax payers will benef"
+        },
+        {
+          "iso3": "FIN",
+          "year": 2016,
+          "ig": "AE",
+          "coded_dir": "cut",
+          "tx_exog": -2.0,
+          "confidence": 75.0,
+          "verdict": "mixed_package",
+          "quote_excerpt": "[5] Trade unions representing more than 90% of workers had committed to the pact by the end of August 2016, unlocking fiscal stimulus in the form of tax cuts from the government."
+        },
+        {
+          "iso3": "KOR",
+          "year": 2014,
+          "ig": "AE",
+          "coded_dir": "cut",
+          "tx_exog": -2.0,
+          "confidence": 75.0,
+          "verdict": "mixed_package",
+          "quote_excerpt": "[13] The president is seeking to increase the role of the services sector in driving economic expansion, with a recently released economic innovation plan making vague pledges to i"
+        }
+      ]
+    }
+  }
+}
