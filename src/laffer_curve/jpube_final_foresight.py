@@ -47,10 +47,11 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+from scipy import stats
 from scipy.optimize import minimize
 
 from .data import CORE_16
-from .econometric_audits import _compute_panel_D_T, _fit_panel_lp_single, webb_wild_cluster_pvalue
+from .econometric_audits import WEBB_WEIGHTS, _compute_panel_D_T, _fit_panel_lp_single, webb_wild_cluster_pvalue
 from .foundational_audits import AUG_CTRLS, _dphi_tilde_quad, _simulate_factor_irf_np
 from .jpube_phase1 import _fit_direct_dep, cr2_bell_mccaffrey
 from .jpube_phase3 import MFPD_NAME_TO_ISO3, _load_weo_mfpd_core
@@ -273,6 +274,7 @@ def run_part_a_foresight_timing(
     timing_comparison = {
         "implemented_baseline_matched": _eval_spec(sh_imp, "afg_tax_total_imp", AUG_CTRLS, 6100),
         "implemented_pre_impl_weo": _eval_spec(sh_imp, "afg_tax_total_imp", AUG_CTRLS + f_imp_ctrls, 6110),
+        "implemented_pre_impl_weo_plus_stress": _eval_spec(sh_imp, "afg_tax_total_imp", AUG_CTRLS + f_imp_ctrls + stress_ctrls, 6115),
         "implemented_pre_ann_weo": _eval_spec(sh_imp, "afg_tax_total_imp", AUG_CTRLS + f_ann_ctrls, 6120),
         "implemented_pre_ann_weo_plus_stress": _eval_spec(sh_imp, "afg_tax_total_imp", AUG_CTRLS + f_ann_ctrls + stress_ctrls, 6130),
         "unanticipated_u_baseline_matched": _eval_spec(sh_ua, "afg_tax_total_u", AUG_CTRLS, 6140),
@@ -283,6 +285,93 @@ def run_part_a_foresight_timing(
         "previously_announced_a_pre_ann_weo": _eval_spec(sh_ua, "afg_tax_total_a", AUG_CTRLS + f_ann_ctrls, 6190),
         "newly_announced_plan_baseline": _eval_spec(sh_new, "afg_tax_newly_ann", [c for c in AUG_CTRLS if c != "afg_tax_total_fut"], 6200),
         "newly_announced_plan_plus_weo": _eval_spec(sh_new, "afg_tax_newly_ann", [c for c in AUG_CTRLS if c != "afg_tax_total_fut"] + f_imp_ctrls, 6210),
+    }
+
+    # 1b. Direct Synchronized Wild-Cluster Bootstrap Contrast Tests (beta_A - beta_B)!
+    #     Tests whether adding WEO forecasts (or switching pre-ann vs pre-impl vintages) produces
+    #     a statistically significant shift in GDP responses (h=1,5,10) and cumulative revenue D_T (T=1,5,10).
+    countries_sorted = sorted(d_m["iso3"].dropna().unique().tolist())
+    G_c = len(countries_sorted)
+    c_map = {c: i for i, c in enumerate(countries_sorted)}
+    disc_10 = (0.96 * np.exp(0.015)) ** np.arange(11, dtype=float)
+
+    def _cluster_infl_vec(fit_obj: dict[str, Any]) -> np.ndarray:
+        v = np.zeros(G_c, dtype=float)
+        if not fit_obj:
+            return v
+        ent_f = np.asarray(fit_obj["ent"])
+        inf_f = np.asarray(fit_obj["infl"], dtype=float)
+        for ci_name in np.unique(ent_f):
+            if ci_name in c_map:
+                v[c_map[ci_name]] = float(np.sum(inf_f[ent_f == ci_name]))
+        return v
+
+    def _contrast_pair(
+        shock_cols: list[str], target: str, ctrls_A: list[str], ctrls_B: list[str], seed_c: int,
+    ) -> dict[str, Any]:
+        rng_c = np.random.default_rng(seed_c)
+        W_c = rng_c.choice(WEBB_WEIGHTS, size=(1999, G_c))
+        gdp_diff = {}
+        for h in (1, 5, 10):
+            fA = _fit_panel_lp_single(d_m, "log_y_pc", shock_cols, target, h, 100.0, ctrls_A, shock_year_min=1990, shock_year_max=2014, outcome_year_max=2019)
+            fB = _fit_panel_lp_single(d_m, "log_y_pc", shock_cols, target, h, 100.0, ctrls_B, shock_year_min=1990, shock_year_max=2014, outcome_year_max=2019)
+            if fA and fB:
+                diff = float(fA["beta"] - fB["beta"])
+                psi_d = _cluster_infl_vec(fA) - _cluster_infl_vec(fB)
+                se_d = float(np.sqrt(np.sum(psi_d ** 2)))
+                boot_d = W_c @ psi_d
+                p_w = float((1 + np.sum(np.abs(boot_d) >= abs(diff))) / (len(boot_d) + 1))
+                p_t = float(2.0 * (1.0 - stats.t.cdf(abs(diff) / max(se_d, 1e-12), df=max(G_c - 1, 1))))
+                ci90 = [round(float(np.quantile(diff + boot_d, 0.05)), 3), round(float(np.quantile(diff + boot_d, 0.95)), 3)]
+                gdp_diff[str(h)] = {
+                    "est_A": round(float(fA["beta"]), 3),
+                    "est_B": round(float(fB["beta"]), 3),
+                    "diff_A_minus_B": round(diff, 3),
+                    "se_cl_diff": round(se_d, 3),
+                    "ci90_webb_diff": ci90,
+                    "p_webb_diff": round(p_w, 4),
+                    "p_t_df15": round(p_t, 4),
+                }
+        # Cumulative discounted revenue D_T contrast
+        psi_rev_diff = np.zeros((G_c, 11), dtype=float)
+        b_rev_A = np.zeros(11, dtype=float); b_rev_B = np.zeros(11, dtype=float)
+        for h in range(11):
+            rA = _fit_panel_lp_single(d_m, "log_rev_pc", shock_cols, target, h, 100.0, ctrls_A, shock_year_min=1990, shock_year_max=2014, outcome_year_max=2019)
+            rB = _fit_panel_lp_single(d_m, "log_rev_pc", shock_cols, target, h, 100.0, ctrls_B, shock_year_min=1990, shock_year_max=2014, outcome_year_max=2019)
+            if rA and rB:
+                b_rev_A[h] = float(rA["beta"]); b_rev_B[h] = float(rB["beta"])
+                psi_rev_diff[:, h] = _cluster_infl_vec(rA) - _cluster_infl_vec(rB)
+        dt_diff = {}
+        for T in (1, 5, 10):
+            w_t = disc_10[: T + 1]
+            eA = float(w_t @ b_rev_A[: T + 1])
+            eB = float(w_t @ b_rev_B[: T + 1])
+            diff = eA - eB
+            psi_d = psi_rev_diff[:, : T + 1] @ w_t
+            se_d = float(np.sqrt(np.sum(psi_d ** 2)))
+            boot_d = W_c @ psi_d
+            p_w = float((1 + np.sum(np.abs(boot_d) >= abs(diff))) / (len(boot_d) + 1))
+            p_t = float(2.0 * (1.0 - stats.t.cdf(abs(diff) / max(se_d, 1e-12), df=max(G_c - 1, 1))))
+            ci90 = [round(float(np.quantile(diff + boot_d, 0.05)), 3), round(float(np.quantile(diff + boot_d, 0.95)), 3)]
+            dt_diff[str(T)] = {
+                "est_A": round(eA, 3),
+                "est_B": round(eB, 3),
+                "diff_A_minus_B": round(diff, 3),
+                "se_cl_diff": round(se_d, 3),
+                "ci90_webb_diff": ci90,
+                "p_webb_diff": round(p_w, 4),
+                "p_t_df15": round(p_t, 4),
+            }
+        return {"gdp_diff": gdp_diff, "D_T_diff": dt_diff}
+
+    forecast_adjustment_contrasts = {
+        "impl_pre_impl_weo_minus_base": _contrast_pair(sh_imp, "afg_tax_total_imp", AUG_CTRLS + f_imp_ctrls, AUG_CTRLS, 6401),
+        "impl_pre_ann_weo_minus_base": _contrast_pair(sh_imp, "afg_tax_total_imp", AUG_CTRLS + f_ann_ctrls, AUG_CTRLS, 6402),
+        "impl_pre_impl_minus_pre_ann": _contrast_pair(sh_imp, "afg_tax_total_imp", AUG_CTRLS + f_imp_ctrls, AUG_CTRLS + f_ann_ctrls, 6403),
+        "impl_pre_impl_stress_minus_base": _contrast_pair(sh_imp, "afg_tax_total_imp", AUG_CTRLS + f_imp_ctrls + stress_ctrls, AUG_CTRLS, 6404),
+        "impl_pre_ann_stress_minus_base": _contrast_pair(sh_imp, "afg_tax_total_imp", AUG_CTRLS + f_ann_ctrls + stress_ctrls, AUG_CTRLS, 6405),
+        "unantic_u_weo_minus_base": _contrast_pair(sh_ua, "afg_tax_total_u", AUG_CTRLS + f_imp_ctrls, AUG_CTRLS, 6406),
+        "prev_ann_a_pre_impl_minus_pre_ann": _contrast_pair(sh_ua, "afg_tax_total_a", AUG_CTRLS + f_imp_ctrls, AUG_CTRLS + f_ann_ctrls, 6407),
     }
 
     # 2. Direct Test of WEO Forecast Revisions Around Reform Announcements!
@@ -426,6 +515,7 @@ def run_part_a_foresight_timing(
             "n_rows_using_earlier_weo_origin": int(d.attrs.get("n_pre_ann_shifted", 0)),
         },
         "timing_comparison_lps": timing_comparison,
+        "forecast_adjustment_contrasts": forecast_adjustment_contrasts,
         "weo_forecast_revision_tests": forecast_revision_tests,
         "propensity_overlap_and_balance": propensity_diagnostics,
         "forecast_adjusted_revenue_accounting": forecast_accounting,
@@ -713,9 +803,10 @@ def run_priority2_foresight_and_structural(repo_root: Path) -> dict[str, Any]:
     # Part A
     part_a, d_m = run_part_a_foresight_timing(core16, raw_dir)
 
-    # Part B: Build exact 35x35 LP targets for Models A, B, C, D, and C_unantic, fit Stage-1 once, then fit all 5 Stage-2 models!
-    print("[Priority 2 - Part B] Fitting Stage-1 observational posterior and 5 comparable structural NUTS models (A, B, C, D, C_unantic)...")
+    # Part B: Build exact 35x35 LP targets for Models A, B, C-preann, C, D, and C_unantic, fit Stage-1 once, then fit all 6 Stage-2 models!
+    print("[Priority 2 - Part B] Fitting Stage-1 observational posterior and 6 comparable structural NUTS models (A, B, C_preann, C, D, C_unantic)...")
     f_imp_ctrls = ["weo_f_gdp_t", "weo_f_gdp_t1", "weo_f_cpi_t", "weo_f_cab_t"]
+    f_ann_ctrls = ["weo_preann_gdp_t", "weo_preann_gdp_t1", "weo_preann_cpi_t", "weo_preann_cab_t"]
     stress_ctrls = ["d3_tax_pre", "d3_rev_pre", "d3_debt_pre", "gov_int_gdp_l1", "gov_pb_gdp_l1"]
 
     import tempfile
@@ -735,7 +826,8 @@ def run_priority2_foresight_and_structural(repo_root: Path) -> dict[str, Any]:
     model_defs = [
         ("A_full_sample_1978_2014", "Model A: Original full sample (1978-2014)", core16, sh_imp, "afg_tax_total_imp", AUG_CTRLS, 1978, 2014, 7201),
         ("B_matched_1990_2014_base", "Model B: Original controls, matched sample (1990-2014)", d_m, sh_imp, "afg_tax_total_imp", AUG_CTRLS, 1990, 2014, 7202),
-        ("C_matched_1990_2014_weo", "Model C: + Real-time WEO forecasts (1990-2014)", d_m, sh_imp, "afg_tax_total_imp", AUG_CTRLS + f_imp_ctrls, 1990, 2014, 7203),
+        ("C_preann_1990_2014_weo", "Model C-preann: + Pre-announcement WEO forecasts (1990-2014)", d_m, sh_imp, "afg_tax_total_imp", AUG_CTRLS + f_ann_ctrls, 1990, 2014, 7206),
+        ("C_matched_1990_2014_weo", "Model C: + Pre-implementation WEO forecasts (1990-2014)", d_m, sh_imp, "afg_tax_total_imp", AUG_CTRLS + f_imp_ctrls, 1990, 2014, 7203),
         ("D_matched_1990_2014_weo_stress", "Model D: + WEO forecasts & fiscal stress (1990-2014)", d_m, sh_imp, "afg_tax_total_imp", AUG_CTRLS + f_imp_ctrls + stress_ctrls, 1990, 2014, 7204),
         ("C_unantic_1990_2014_weo", "Model C-unantic: Unanticipated u_t + WEO forecasts (1990-2014)", d_m, sh_ua, "afg_tax_total_u", AUG_CTRLS + f_imp_ctrls, 1990, 2014, 7205),
     ]
@@ -769,7 +861,7 @@ def run_priority2_foresight_and_structural(repo_root: Path) -> dict[str, Any]:
                 "r0_mean": r0_mean,
             })
 
-        with ProcessPoolExecutor(max_workers=min(5, os.cpu_count() or 4), mp_context=mp.get_context("spawn")) as ex:
+        with ProcessPoolExecutor(max_workers=min(6, os.cpu_count() or 4), mp_context=mp.get_context("spawn")) as ex:
             futs = {ex.submit(_fit_one_foresight_model, j): j["name"] for j in jobs}
             for fut in as_completed(futs):
                 res_m = fut.result()

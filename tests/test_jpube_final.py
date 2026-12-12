@@ -10,8 +10,10 @@ import numpy as np
 import pytest
 
 from laffer_curve.jpube_final_partial_id import (
+    compute_recursive_unrestricted_k_bounds,
     solve_certified_mccormick_outer_lp,
     solve_inner_projection_sup_t,
+    solve_tightened_mccormick_outer_lp,
 )
 from laffer_curve.jpube_phase4 import _solve_lp_bounds_single
 
@@ -52,13 +54,40 @@ def test_mccormick_outer_lp_provably_contains_inner_and_point_lp():
         th_tau - 1.5 * se_t, th_tau + 1.5 * se_t, th_y - 1.5 * se_y, th_y + 1.5 * se_y,
         w_obj, class_name="persistent_box", eps=0.25, k_box=(-3.0, 6.0), nonneg_K=True,
     )
-    assert inner["feasible"] and outer["feasible"]
+    tight = solve_tightened_mccormick_outer_lp(
+        th_tau - 1.5 * se_t, th_tau + 1.5 * se_t, th_y - 1.5 * se_y, th_y + 1.5 * se_y,
+        w_obj, class_name="persistent_box", eps=0.25, k_box=(-3.0, 6.0), nonneg_K=True,
+        n_sub_tau0=4, n_sub_tau1=1, obbt_passes=1,
+    )
+    assert inner["feasible"] and outer["feasible"] and tight["feasible"]
     in_lo, in_hi = inner["Kbar_inner_bounds"]
     out_lo, out_hi = outer["Kbar_outer_bounds"]
-    assert out_lo <= in_lo + 1e-2
+    t_lo, t_hi = tight["Kbar_outer_bounds"]
+    assert out_lo <= t_lo + 1e-2
+    assert t_lo <= in_lo + 1e-2
     assert in_lo <= lo_pt + 1e-2
     assert hi_pt <= in_hi + 1e-2
-    assert in_hi <= out_hi + 1e-2
+    assert in_hi <= t_hi + 1e-2
+    assert t_hi <= out_hi + 1e-2
+
+
+def test_recursive_unrestricted_bounds_finite_when_impact_nonzero():
+    """When 0 is outside [tau_lo[0], tau_hi[0]], exact recursive unrestricted k bounds are finite."""
+    tau_lo = np.array([0.30, 0.20, 0.10, 0.05])
+    tau_hi = np.array([0.85, 0.75, 0.65, 0.60])
+    y_lo = np.array([-1.0, -1.8, -2.0, -2.2])
+    y_hi = np.array([0.2, 0.1, 0.3, 0.4])
+    b_z = np.full(4, 0.25)
+    w_obj = np.full(4, 0.25)
+    rec = compute_recursive_unrestricted_k_bounds(tau_lo, tau_hi, y_lo, y_hi, b_z, w_obj=w_obj)
+    assert rec["finite"] is True
+    assert rec["a_min_abs_tau0"] == pytest.approx(0.30, abs=1e-4)
+    assert all(math.isfinite(x) for x in rec["symmetric_B"])
+    assert rec["Kbar_interval_bound"][0] <= rec["Kbar_interval_bound"][1]
+    # Including 0 in impact box flags non-finite unrestricted singularity
+    tau_lo_zero = tau_lo.copy(); tau_lo_zero[0] = -0.05
+    rec_z = compute_recursive_unrestricted_k_bounds(tau_lo_zero, tau_hi, y_lo, y_hi, b_z, w_obj=w_obj)
+    assert rec_z["finite"] is False
 
 
 def test_mccormick_outer_flags_zero_in_impact_box():
@@ -91,16 +120,30 @@ def test_priority1_global_four_normalizations_same_sample():
     n_obs = {bo[k]["n_obs"] for k in ("gdp_normalized_pct_Y0", "tax_gdp_cum_pp", "real_pc_100usd", "rev_normalized_log_pct")}
     assert len(n_obs) == 1, f"Mismatched common sample sizes across normalizations: {n_obs}"
     assert d["meta"]["n_countries_common"] >= 90
+    bgc = d["between_group_contrasts"]
+    for out_k in ("gdp_normalized_pct_Y0", "tax_gdp_cum_pp", "real_pc_100usd", "rev_normalized_log_pct"):
+        assert "LIC_minus_AE" in bgc[out_k] and "LIC_minus_EM" in bgc[out_k]
 
 
 def test_priority2_structural_models_converged():
     d = json.loads((RES_DIR / "jpube_final_foresight.json").read_text())
     models = d["part_b_structural_models_ABCD"]
-    for req in ("A_full_sample_1978_2014", "B_matched_1990_2014_base", "C_matched_1990_2014_weo", "D_matched_1990_2014_weo_stress"):
+    for req in (
+        "A_full_sample_1978_2014",
+        "B_matched_1990_2014_base",
+        "C_preann_1990_2014_weo",
+        "C_matched_1990_2014_weo",
+        "D_matched_1990_2014_weo_stress",
+        "C_unantic_1990_2014_weo",
+    ):
         assert req in models
         diag = models[req]["diagnostics"]
         assert diag["n_divergences"] == 0, f"Divergences in {req}"
         assert diag["max_r_hat"] <= 1.03, f"High R-hat in {req}: {diag['max_r_hat']}"
+    # Direct synchronized forecast-adjustment contrast tests present
+    contrasts = d["part_a_foresight_timing"]["forecast_adjustment_contrasts"]
+    assert "impl_pre_impl_weo_minus_base" in contrasts
+    assert "impl_pre_ann_weo_minus_base" in contrasts
     # Accounting identity gap must be zero
     for snm, sc in d["part_a_foresight_timing"]["forecast_adjusted_revenue_accounting"].items():
         for T in ("T1", "T5", "T10"):
@@ -113,13 +156,26 @@ def test_priority3_and_5_containment_and_sharpness():
     for ek, ev in emp.items():
         pt_lo, pt_hi = ev["sharp_point_id_set"]
         in_lo, in_hi = ev["supt_projection_inner"]
+        t_lo, t_hi = ev["supt_projection_certified_outer_tight"]
         out_lo, out_hi = ev["supt_projection_certified_outer"]
-        assert out_lo <= in_lo + 1e-2
+        assert out_lo <= t_lo + 1e-2
+        assert t_lo <= in_lo + 1e-2
         assert in_lo <= pt_lo + 1e-2
         assert pt_hi <= in_hi + 1e-2
-        assert in_hi <= out_hi + 1e-2
-    # All 14 Monte Carlo scenarios present
+        assert in_hi <= t_hi + 1e-2
+        assert t_hi <= out_hi + 1e-2
+    # Unrestricted bounds are finite when 0 is excluded from impact pass-through interval
+    unr = d["priority3a_empirical_projection"]["inference_method_comparison"]["unrestricted_k"]["by_eps"]["eps_0.50"]
+    assert unr["unrestricted_recursive_bounds"]["finite"] is True
+    assert all(isinstance(x, (int, float)) and math.isfinite(x) for x in unr["supt_projection_certified_outer_tight"])
+    # All 14 Monte Carlo scenarios + 6 high-precision 500-rep scenarios present
     assert len(d["priority3b_monte_carlo_benchmark"]) == 14
+    mc500 = d["priority3c_500rep_informativeness"]
+    assert len(mc500) == 6
+    for nm, r in mc500.items():
+        assert r["config"]["n_mc"] == 500
+        assert "box_coverage_12dim" in r
+        assert "supt_outer_tight" in r["methods"]
     # Single-peakedness checked across 19,200 curves and common-continuation sharpness verified
     sp = d["priority5_common_continuation_sharpness"]["single_peakedness_audit"]
     assert sp["n_country_draw_curves"] == 19200
@@ -136,6 +192,16 @@ def test_priority4_and_6_afg_accounting_and_tost():
     ver = d["priority4a_liability_verification"]["incremental_accounting_verification"]
     assert ver["corr_f1_t_vs_at_tplus1"] > 0.99
     assert len(d["priority4a_liability_verification"]["manual_10_plan_audit"]) == 10
-    # TOST: D10 should fail equivalence at +-5% margin due to large SE
+    # Exact common-sample budget accounting identity gaps must be 0.0000 across all horizons!
+    bud_tot = d["priority4bc_budget_reconciliation_and_frontiers"]["budget_balance_reconciliation"]["afg_tax_total_imp"]
+    for T in ("1", "5", "10"):
+        gaps = bud_tot[T]["exact_identity_gaps"]
+        assert abs(gaps["F_minus_D_minus_Esoc_minus_Eint"]) < 1e-5
+        assert abs(gaps["FB_minus_F_minus_NT_plus_OExp"]) < 1e-5
+        assert abs(gaps["PB_minus_FB_minus_Eint"]) < 1e-5
+    # TOST: D10 must consistently fail equivalence at +-5% and +-10% under one-sided alpha=0.05 (90% CI)
     tost_d10 = d["priority6_targeted_checks"]["tost_equivalence_and_mdes"]["AFG_unbalanced_D10"]
-    assert tost_d10["tost_by_margin"]["pm_5pct"]["equivalent_at_alpha10"] is False
+    assert tost_d10["min_equiv_margin_90pct_CI"] > 10.0
+    assert tost_d10["tost_by_margin"]["pm_5pct"]["equivalent_at_90pct_CI"] is False
+    assert tost_d10["tost_by_margin"]["pm_10pct"]["equivalent_at_90pct_CI"] is False
+    assert tost_d10["tost_by_margin"]["pm_15pct"]["equivalent_at_90pct_CI"] is True

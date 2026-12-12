@@ -12,7 +12,10 @@
 from __future__ import annotations
 
 import json
+import multiprocessing as mp
+import os
 import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -38,6 +41,156 @@ def _direct_bound_vec(H1: int, class_name: str, eps: float, rho_decay: float = 0
     return np.full(H1, float(eps), dtype=float)
 
 
+def compute_recursive_unrestricted_k_bounds(
+    tau_lo: np.ndarray,
+    tau_hi: np.ndarray,
+    y_lo: np.ndarray,
+    y_hi: np.ndarray,
+    b_z: np.ndarray,
+    w_obj: np.ndarray | None = None,
+) -> dict[str, Any]:
+    """Derive exact finite recursive coordinate bounds for unrestricted k in R^{H+1}
+    whenever 0 is excluded from the impact pass-through interval [tau_lo[0], tau_hi[0]]:
+        a = min{ |theta^tau_0| : theta^tau_0 in [tau_lo[0], tau_hi[0]] } > 0.
+    Computes BOTH:
+      (1) Closed-form symmetric norm recursion (Corollary 2 Theorem bound):
+            |k_0| <= M_0 / a,   |k_h| <= (M_h + sum_{j=0}^{h-1} L_{h-j} |k_j|) / a,
+          where M_h = max(|y_lo_h|, |y_hi_h|) + b_h and L_m = max(|tau_lo_m|, |tau_hi_m|).
+      (2) Tighter exact signed interval-arithmetic recursion [k_lo_h, k_hi_h] subseteq [-B_h, B_h]
+          that holds for EVERY feasible (theta^tau, theta^y, k, zeta) in C_{1-alpha} x R^{H+1} x Z(eps).
+    """
+    H1 = len(tau_lo)
+    zero_in_impact = bool(tau_lo[0] <= 0.0 <= tau_hi[0])
+    if zero_in_impact:
+        return {
+            "finite": False,
+            "zero_in_impact": True,
+            "a_min_abs_tau0": 0.0,
+            "symmetric_B": None,
+            "interval_bounds": None,
+            "Kbar_interval_bound": None,
+            "Kbar_symmetric_bound": None,
+        }
+
+    a = float(min(abs(tau_lo[0]), abs(tau_hi[0])))
+    M = np.maximum(np.abs(y_lo), np.abs(y_hi)) + b_z
+    L = np.maximum(np.abs(tau_lo), np.abs(tau_hi))
+    B = np.zeros(H1, dtype=float)
+    for h in range(H1):
+        rhs = float(M[h])
+        for j in range(h):
+            rhs += float(L[h - j]) * B[j]
+        B[h] = rhs / a
+
+    # Tighter exact signed interval arithmetic for theta^tau_0 * k_h = (-theta^y_h - zeta_h) - sum_{j<h} theta^tau_{h-j} k_j
+    k_lo = np.zeros(H1, dtype=float)
+    k_hi = np.zeros(H1, dtype=float)
+    t0L, t0U = float(tau_lo[0]), float(tau_hi[0])
+    for h in range(H1):
+        rL = float(-y_hi[h] - b_z[h])
+        rU = float(-y_lo[h] + b_z[h])
+        for j in range(h):
+            m = h - j
+            tL, tU = float(tau_lo[m]), float(tau_hi[m])
+            prods = (tL * k_lo[j], tL * k_hi[j], tU * k_lo[j], tU * k_hi[j])
+            rL -= max(prods)
+            rU -= min(prods)
+        quots = (rL / t0L, rL / t0U, rU / t0L, rU / t0U)
+        k_lo[h] = min(quots)
+        k_hi[h] = max(quots)
+
+    kbar_int = None
+    kbar_sym = None
+    if w_obj is not None:
+        L_mat = np.tril(np.ones((H1, H1), dtype=float))
+        c_k = L_mat.T @ w_obj
+        lo_iv = float(sum(min(c_k[j] * k_lo[j], c_k[j] * k_hi[j]) for j in range(H1)))
+        hi_iv = float(sum(max(c_k[j] * k_lo[j], c_k[j] * k_hi[j]) for j in range(H1)))
+        sym_rad = float(np.sum(np.abs(c_k) * B))
+        kbar_int = [round(lo_iv, 3), round(hi_iv, 3)]
+        kbar_sym = [round(-sym_rad, 3), round(sym_rad, 3)]
+
+    return {
+        "finite": True,
+        "zero_in_impact": False,
+        "a_min_abs_tau0": round(a, 4),
+        "symmetric_B": [float(x) for x in B],
+        "interval_bounds": [(float(k_lo[h]), float(k_hi[h])) for h in range(H1)],
+        "Kbar_interval_bound": kbar_int,
+        "Kbar_symmetric_bound": kbar_sym,
+    }
+
+
+def _build_mccormick_lp_system(
+    tau_lo: np.ndarray,
+    tau_hi: np.ndarray,
+    y_lo: np.ndarray,
+    y_hi: np.ndarray,
+    b_z: np.ndarray,
+    k_bounds_vec: list[tuple[float, float]],
+    *,
+    nonneg_K: bool = True,
+    monotone_K: bool = False,
+) -> tuple[np.ndarray, np.ndarray, list[tuple[float | None, float | None]], int]:
+    """Assemble (A_ub, b_ub, bounds, n_var) for the exact McCormick outer LP relaxation."""
+    H1 = len(tau_lo)
+    z_pairs = [(h, j) for h in range(H1) for j in range(h + 1)]
+    n_z = len(z_pairs)
+    z_idx = {pair: 2 * H1 + idx for idx, pair in enumerate(z_pairs)}
+    n_var = 2 * H1 + n_z
+
+    bounds: list[tuple[float | None, float | None]] = (
+        [(float(k_bounds_vec[j][0]), float(k_bounds_vec[j][1])) for j in range(H1)]
+        + [(float(tau_lo[m]), float(tau_hi[m])) for m in range(H1)]
+        + [(None, None)] * n_z
+    )
+
+    n_rows = 4 * n_z + 2 * H1 + (H1 if nonneg_K else 0) + (H1 if monotone_K else 0)
+    A_ub = np.zeros((n_rows, n_var), dtype=float)
+    b_ub = np.zeros(n_rows, dtype=float)
+    row = 0
+
+    # 1. Exact McCormick linear envelopes for z_{h,j} = theta^tau_{h-j} * k_j
+    for (h, j) in z_pairs:
+        m = h - j
+        tL, tU = float(tau_lo[m]), float(tau_hi[m])
+        kL, kU = float(k_bounds_vec[j][0]), float(k_bounds_vec[j][1])
+        zi = z_idx[(h, j)]
+        ti = H1 + m
+        # (1) -z + tL*k + kL*t <= tL*kL
+        A_ub[row, zi] = -1.0; A_ub[row, j] = tL; A_ub[row, ti] = kL; b_ub[row] = tL * kL; row += 1
+        # (2) -z + tU*k + kU*t <= tU*kU
+        A_ub[row, zi] = -1.0; A_ub[row, j] = tU; A_ub[row, ti] = kU; b_ub[row] = tU * kU; row += 1
+        # (3)  z - tU*k - kL*t <= -tU*kL
+        A_ub[row, zi] = 1.0; A_ub[row, j] = -tU; A_ub[row, ti] = -kL; b_ub[row] = -tU * kL; row += 1
+        # (4)  z - tL*k - kU*t <= -tL*kU
+        A_ub[row, zi] = 1.0; A_ub[row, j] = -tL; A_ub[row, ti] = -kU; b_ub[row] = -tL * kU; row += 1
+
+    # 2. Mediation + direct-effect + output-confidence-box constraints
+    for h in range(H1):
+        for j in range(h + 1):
+            zi = z_idx[(h, j)]
+            A_ub[row, zi] = 1.0
+            A_ub[row + 1, zi] = -1.0
+        b_ub[row] = float(-y_lo[h] + b_z[h])
+        b_ub[row + 1] = float(y_hi[h] + b_z[h])
+        row += 2
+
+    # 3. Kernel shape restrictions K_reg
+    if nonneg_K:
+        for h in range(H1):
+            A_ub[row, : h + 1] = -1.0
+            b_ub[row] = 0.0
+            row += 1
+    if monotone_K:
+        for h in range(H1):
+            A_ub[row, h] = -1.0
+            b_ub[row] = 0.0
+            row += 1
+
+    return A_ub, b_ub, bounds, n_var
+
+
 def solve_certified_mccormick_outer_lp(
     tau_lo: np.ndarray,
     tau_hi: np.ndarray,
@@ -49,6 +202,7 @@ def solve_certified_mccormick_outer_lp(
     eps: float = 0.50,
     rho_decay: float = 0.70,
     k_box: tuple[float, float] = (-3.0, 6.0),
+    k_bounds_vec: list[tuple[float, float]] | None = None,
     nonneg_K: bool = True,
     monotone_K: bool = False,
 ) -> dict[str, Any]:
@@ -59,85 +213,25 @@ def solve_certified_mccormick_outer_lp(
                                       zeta in Z(eps),  S k in K_reg }.
 
     Proof of validity:
-      For every entry m = h - j in {0..H} and every variable k_j in [k_L, k_U] with
-      theta^tau_m in [t_L, t_U], introduce auxiliary variable z_{h,j} = theta^tau_{h-j} * k_j.
+      For every entry m = h - j in {0..H} and every variable k_j in [k_L_j, k_U_j] with
+      theta^tau_m in [t_L_m, t_U_m], introduce auxiliary variable z_{h,j} = theta^tau_{h-j} * k_j.
       By McCormick (1976) convex envelopes, ANY feasible (theta^tau, k) satisfies the four
-      exact linear inequalities:
-        (1) z_{h,j} >= t_L * k_j + t_{h-j} * k_L - t_L * k_L
-        (2) z_{h,j} >= t_U * k_j + t_{h-j} * k_U - t_U * k_U
-        (3) z_{h,j} <= t_U * k_j + t_{h-j} * k_L - t_U * k_L
-        (4) z_{h,j} <= t_L * k_j + t_{h-j} * k_U - t_L * k_U.
-      And the equality sum_{j<=h} z_{h,j} + zeta_h + theta^y_h = 0 with |zeta_h| <= eps_h and
-      theta^y_h in [y_lo_h, y_hi_h] reduces to:
-        -y_hi_h - eps_h <= sum_{j<=h} z_{h,j} <= -y_lo_h + eps_h.
-      Therefore EVERY feasible tuple (theta^tau, theta^y, k, zeta) in the true nonconvex
-      projection I_{1-alpha}(eps) is strictly feasible for this LP, guaranteeing
-          [Kbar_outer_min, Kbar_outer_max]  SUPSETEQ  I_{1-alpha}(eps)!
-      Notice also: if 0 in [tau_lo[0], tau_hi[0]] and k_box is unrestricted, the true projection
-      is (-inf, +inf) (weak pass-through singularity!), which we flag explicitly.
+      exact linear inequalities. Therefore EVERY feasible tuple (theta^tau, theta^y, k, zeta)
+      in the true nonconvex projection I_{1-alpha}(eps) is strictly feasible for this LP,
+      guaranteeing [Kbar_outer_min, Kbar_outer_max] SUPSETEQ I_{1-alpha}(eps)!
     """
     H1 = len(tau_lo)
     zero_in_impact = bool(tau_lo[0] <= 0.0 <= tau_hi[0])
-    kL, kU = float(k_box[0]), float(k_box[1])
+    kb_vec = [(float(k_box[0]), float(k_box[1]))] * H1 if k_bounds_vec is None else [(float(a), float(b)) for a, b in k_bounds_vec]
     L_mat = np.tril(np.ones((H1, H1), dtype=float))
     c_k = L_mat.T @ w_obj
+    b_z = _direct_bound_vec(H1, class_name, eps, rho_decay)
 
-    # Variables: [k_0..k_{H1-1} (H1), theta^tau_0..theta^tau_{H1-1} (H1), z_{h,j} for h>=j (H1*(H1+1)//2)]
-    z_pairs = [(h, j) for h in range(H1) for j in range(h + 1)]
-    n_z = len(z_pairs)
-    z_idx = {pair: 2 * H1 + idx for idx, pair in enumerate(z_pairs)}
-    n_var = 2 * H1 + n_z
-
+    A_ub, b_ub, bounds, n_var = _build_mccormick_lp_system(
+        tau_lo, tau_hi, y_lo, y_hi, b_z, kb_vec, nonneg_K=nonneg_K, monotone_K=monotone_K,
+    )
     c_full = np.zeros(n_var, dtype=float)
     c_full[:H1] = c_k
-
-    bounds = [(kL, kU)] * H1 + [(float(tau_lo[m]), float(tau_hi[m])) for m in range(H1)] + [(None, None)] * n_z
-
-    rows_A = []
-    rows_b = []
-
-    def _add_ineq(coeffs: dict[int, float], rhs: float) -> None:
-        r = np.zeros(n_var, dtype=float)
-        for idx_c, val_c in coeffs.items():
-            r[idx_c] += val_c
-        rows_A.append(r)
-        rows_b.append(rhs)
-
-    # 1. Exact McCormick linear envelopes for z_{h,j} = theta^tau_{h-j} * k_j
-    for (h, j) in z_pairs:
-        m = h - j
-        tL, tU = float(tau_lo[m]), float(tau_hi[m])
-        zi = z_idx[(h, j)]
-        ti = H1 + m
-        # (1) -z + tL*k + kL*t <= tL*kL
-        _add_ineq({zi: -1.0, j: tL, ti: kL}, tL * kL)
-        # (2) -z + tU*k + kU*t <= tU*kU
-        _add_ineq({zi: -1.0, j: tU, ti: kU}, tU * kU)
-        # (3)  z - tU*k - kL*t <= -tU*kL
-        _add_ineq({zi: 1.0, j: -tU, ti: -kL}, -tU * kL)
-        # (4)  z - tL*k - kU*t <= -tL*kU
-        _add_ineq({zi: 1.0, j: -tL, ti: -kU}, -tL * kU)
-
-    # 2. Mediation + direct-effect + output-confidence-box constraints:
-    #    sum_{j<=h} z_{h,j} <= -y_lo_h + b_h   AND   -sum_{j<=h} z_{h,j} <= y_hi_h + b_h
-    b_z = _direct_bound_vec(H1, class_name, eps, rho_decay)
-    for h in range(H1):
-        d_pos = {z_idx[(h, j)]: 1.0 for j in range(h + 1)}
-        d_neg = {z_idx[(h, j)]: -1.0 for j in range(h + 1)}
-        _add_ineq(d_pos, float(-y_lo[h] + b_z[h]))
-        _add_ineq(d_neg, float(y_hi[h] + b_z[h]))
-
-    # 3. Kernel shape restrictions K_reg:
-    if nonneg_K:
-        for h in range(H1):
-            _add_ineq({j: -1.0 for j in range(h + 1)}, 0.0)
-    if monotone_K:
-        # K(h) >= K(h-1)  <=>  k_h >= 0 for h >= 0
-        for h in range(H1):
-            _add_ineq({h: -1.0}, 0.0)
-
-    A_ub = np.vstack(rows_A)
-    b_ub = np.asarray(rows_b, dtype=float)
 
     r_min = linprog(c_full, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method="highs")
     r_max = linprog(-c_full, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method="highs")
@@ -151,6 +245,141 @@ def solve_certified_mccormick_outer_lp(
         "feasible": True,
         "zero_in_impact_box": zero_in_impact,
         "Kbar_outer_bounds": [round(float(r_min.fun), 3), round(float(-r_max.fun), 3)],
+    }
+
+
+def solve_tightened_mccormick_outer_lp(
+    tau_lo: np.ndarray,
+    tau_hi: np.ndarray,
+    y_lo: np.ndarray,
+    y_hi: np.ndarray,
+    w_obj: np.ndarray,
+    *,
+    class_name: str = "persistent_box",
+    eps: float = 0.50,
+    rho_decay: float = 0.70,
+    k_box: tuple[float, float] = (-3.0, 6.0),
+    k_bounds_vec: list[tuple[float, float]] | None = None,
+    nonneg_K: bool = True,
+    monotone_K: bool = False,
+    n_sub_tau0: int = 8,
+    n_sub_tau1: int = 2,
+    obbt_passes: int = 2,
+) -> dict[str, Any]:
+    """Provably valid TIGHTENED CERTIFIED OUTER PROJECTION via piecewise domain subdivision
+    on (theta^tau_0, theta^tau_1) combined with Optimization-Based Bound Tightening (OBBT) on k_0..k_H.
+
+    Mathematical certification:
+      1. Partitioning [tau_lo[0], tau_hi[0]] x [tau_lo[1], tau_hi[1]] into M disjoint cells whose
+         union equals C_{1-alpha} preserves exact outer containment when taking the union
+         [min_m lo_m, max_m hi_m] over all feasible cells.
+      2. Within each cell m, both forward interval propagation (when 0 not in [tau_lo_m[0], tau_hi_m[0]])
+         and LP-based OBBT (minimizing/maximizing each k_j over a valid McCormick relaxation of cell m,
+         with a 1e-7 numerical safety margin) strictly preserve every feasible point of cell m while
+         shrinking the bilinear McCormick envelope gap O((tU - tL)(kU - kL)).
+      3. Guarantees: supt_inner <= exact_projection <= supt_outer_tight <= supt_outer_std.
+    """
+    H1 = len(tau_lo)
+    zero_in_impact = bool(tau_lo[0] <= 0.0 <= tau_hi[0])
+    base_kb = [(float(k_box[0]), float(k_box[1]))] * H1 if k_bounds_vec is None else [(float(a), float(b)) for a, b in k_bounds_vec]
+    L_mat = np.tril(np.ones((H1, H1), dtype=float))
+    c_k = L_mat.T @ w_obj
+    b_z = _direct_bound_vec(H1, class_name, eps, rho_decay)
+
+    edges0 = np.linspace(float(tau_lo[0]), float(tau_hi[0]), max(int(n_sub_tau0), 1) + 1)
+    edges1 = np.linspace(float(tau_lo[1]), float(tau_hi[1]), max(int(n_sub_tau1), 1) + 1) if H1 > 1 else np.array([0.0, 0.0])
+
+    lo_global = float("inf")
+    hi_global = float("-inf")
+    n_cells_total = 0
+    n_cells_feasible = 0
+
+    for i0 in range(len(edges0) - 1):
+        for i1 in range(max(len(edges1) - 1, 1)):
+            n_cells_total += 1
+            tlo_c = tau_lo.copy(); thi_c = tau_hi.copy()
+            tlo_c[0], thi_c[0] = float(edges0[i0]), float(edges0[i0 + 1])
+            if H1 > 1 and n_sub_tau1 > 1:
+                tlo_c[1], thi_c[1] = float(edges1[i1]), float(edges1[i1 + 1])
+
+            cur_kb = list(base_kb)
+            if monotone_K:
+                cur_kb = [(max(a, 0.0), b) for a, b in cur_kb]
+            elif nonneg_K:
+                cur_kb[0] = (max(cur_kb[0][0], 0.0), cur_kb[0][1])
+
+            # Instant valid analytic bound propagation on cell m whenever 0 not in [tlo_c[0], thi_c[0]]
+            if not (tlo_c[0] <= 0.0 <= thi_c[0]):
+                rec_c = compute_recursive_unrestricted_k_bounds(tlo_c, thi_c, y_lo, y_hi, b_z)
+                if rec_c["finite"]:
+                    cell_empty = False
+                    for j in range(H1):
+                        iv_lo, iv_hi = rec_c["interval_bounds"][j]
+                        nl = max(cur_kb[j][0], iv_lo - 1e-7)
+                        nh = min(cur_kb[j][1], iv_hi + 1e-7)
+                        if nl > nh + 1e-9:
+                            cell_empty = True
+                            break
+                        cur_kb[j] = (nl, nh)
+                    if cell_empty:
+                        continue
+
+            # OBBT passes: sequentially tighten each coordinate k_j using the valid outer McCormick LP
+            cell_feasible = True
+            for _ in range(max(int(obbt_passes), 0)):
+                A_ub, b_ub, bnds, n_var = _build_mccormick_lp_system(
+                    tlo_c, thi_c, y_lo, y_hi, b_z, cur_kb, nonneg_K=nonneg_K, monotone_K=monotone_K,
+                )
+                new_kb = list(cur_kb)
+                for j in range(H1):
+                    ej = np.zeros(n_var, dtype=float); ej[j] = 1.0
+                    rj_min = linprog(ej, A_ub=A_ub, b_ub=b_ub, bounds=bnds, method="highs")
+                    if not rj_min.success:
+                        cell_feasible = False
+                        break
+                    rj_max = linprog(-ej, A_ub=A_ub, b_ub=b_ub, bounds=bnds, method="highs")
+                    if not rj_max.success:
+                        cell_feasible = False
+                        break
+                    nl = max(cur_kb[j][0], float(rj_min.fun) - 1e-7)
+                    nh = min(cur_kb[j][1], float(-rj_max.fun) + 1e-7)
+                    if nl > nh + 1e-8:
+                        cell_feasible = False
+                        break
+                    new_kb[j] = (min(nl, nh), max(nl, nh))
+                if not cell_feasible:
+                    break
+                cur_kb = new_kb
+
+            if not cell_feasible:
+                continue
+
+            A_ub, b_ub, bnds, n_var = _build_mccormick_lp_system(
+                tlo_c, thi_c, y_lo, y_hi, b_z, cur_kb, nonneg_K=nonneg_K, monotone_K=monotone_K,
+            )
+            c_full = np.zeros(n_var, dtype=float)
+            c_full[:H1] = c_k
+            r_min = linprog(c_full, A_ub=A_ub, b_ub=b_ub, bounds=bnds, method="highs")
+            r_max = linprog(-c_full, A_ub=A_ub, b_ub=b_ub, bounds=bnds, method="highs")
+            if r_min.success and r_max.success:
+                n_cells_feasible += 1
+                lo_global = min(lo_global, float(r_min.fun))
+                hi_global = max(hi_global, float(-r_max.fun))
+
+    if n_cells_feasible == 0:
+        return {
+            "feasible": False,
+            "zero_in_impact_box": zero_in_impact,
+            "n_cells_total": n_cells_total,
+            "n_cells_feasible": 0,
+            "Kbar_outer_bounds": None,
+        }
+    return {
+        "feasible": True,
+        "zero_in_impact_box": zero_in_impact,
+        "n_cells_total": n_cells_total,
+        "n_cells_feasible": n_cells_feasible,
+        "Kbar_outer_bounds": [round(float(lo_global), 3), round(float(hi_global), 3)],
     }
 
 
@@ -401,14 +630,88 @@ def run_priority3_empirical_projection(core16: pd.DataFrame) -> dict[str, Any]:
                 k_box=rspec["k_box"], nonneg_K=rspec["nonneg_K"], monotone_K=rspec["monotone_K"],
                 n_boundary_samples=80, seed=8450,
             )
+            b_z_cur = _direct_bound_vec(H1, "persistent_box", eps)
             if rspec["k_box"] is not None:
                 outer_proj = solve_certified_mccormick_outer_lp(
                     tau_lo_sup, tau_hi_sup, y_lo_sup, y_hi_sup, w_obj,
                     class_name="persistent_box", eps=eps,
                     k_box=rspec["k_box"], nonneg_K=rspec["nonneg_K"], monotone_K=rspec["monotone_K"],
                 )
+                tight_proj = solve_tightened_mccormick_outer_lp(
+                    tau_lo_sup, tau_hi_sup, y_lo_sup, y_hi_sup, w_obj,
+                    class_name="persistent_box", eps=eps,
+                    k_box=rspec["k_box"], nonneg_K=rspec["nonneg_K"], monotone_K=rspec["monotone_K"],
+                    n_sub_tau0=8, n_sub_tau1=2, obbt_passes=2,
+                )
+                rec_info = None
             else:
-                outer_proj = {"feasible": True, "zero_in_impact_box": bool(tau_lo_sup[0] <= 0 <= tau_hi_sup[0]), "Kbar_outer_bounds": ["-inf_or_unbounded_if_singular", "+inf"]}
+                rec_b = compute_recursive_unrestricted_k_bounds(
+                    tau_lo_sup, tau_hi_sup, y_lo_sup, y_hi_sup, b_z_cur, w_obj=w_obj,
+                )
+                if rec_b["finite"]:
+                    # Exact finite recursive coordinate bounds prove compactness whenever 0 not in [tau_lo[0], tau_hi[0]]!
+                    # Also attempt LP tightening when bounds stay within numerically well-conditioned range (< 1e7)
+                    max_coord = max(max(abs(a), abs(b)) for a, b in rec_b["interval_bounds"])
+                    lp_ok = False
+                    if max_coord < 1e7:
+                        op_u = solve_certified_mccormick_outer_lp(
+                            tau_lo_sup, tau_hi_sup, y_lo_sup, y_hi_sup, w_obj,
+                            class_name="persistent_box", eps=eps,
+                            k_bounds_vec=rec_b["interval_bounds"], nonneg_K=False, monotone_K=False,
+                        )
+                        tp_u = solve_tightened_mccormick_outer_lp(
+                            tau_lo_sup, tau_hi_sup, y_lo_sup, y_hi_sup, w_obj,
+                            class_name="persistent_box", eps=eps,
+                            k_bounds_vec=rec_b["interval_bounds"], nonneg_K=False, monotone_K=False,
+                            n_sub_tau0=8, n_sub_tau1=1, obbt_passes=1,
+                        )
+                        if op_u["feasible"] and tp_u["feasible"]:
+                            outer_proj = op_u
+                            tight_proj = tp_u
+                            lp_ok = True
+                    if not lp_ok:
+                        outer_proj = {
+                            "feasible": True,
+                            "zero_in_impact_box": False,
+                            "Kbar_outer_bounds": rec_b["Kbar_interval_bound"],
+                        }
+                        # Partition [tau_lo[0], tau_hi[0]] into 8 subintervals using exact finite interval recursion
+                        edges0 = np.linspace(float(tau_lo_sup[0]), float(tau_hi_sup[0]), 9)
+                        lo_u, hi_u = float("inf"), float("-inf")
+                        for i0 in range(8):
+                            tl_c = tau_lo_sup.copy(); th_c = tau_hi_sup.copy()
+                            tl_c[0], th_c[0] = float(edges0[i0]), float(edges0[i0 + 1])
+                            rb_c = compute_recursive_unrestricted_k_bounds(tl_c, th_c, y_lo_sup, y_hi_sup, b_z_cur, w_obj=w_obj)
+                            if rb_c["finite"] and rb_c["Kbar_interval_bound"] is not None:
+                                lo_u = min(lo_u, rb_c["Kbar_interval_bound"][0])
+                                hi_u = max(hi_u, rb_c["Kbar_interval_bound"][1])
+                        tight_proj = {
+                            "feasible": True,
+                            "zero_in_impact_box": False,
+                            "Kbar_outer_bounds": [round(lo_u, 3), round(hi_u, 3)],
+                        }
+                    rec_info = {
+                        "finite": True,
+                        "a_min_abs_tau0": rec_b["a_min_abs_tau0"],
+                        "B_0": round(rec_b["symmetric_B"][0], 3),
+                        "B_5": round(rec_b["symmetric_B"][5], 3),
+                        "B_10": round(rec_b["symmetric_B"][10], 3),
+                        "Kbar_interval_bound": rec_b["Kbar_interval_bound"],
+                        "Kbar_symmetric_bound": rec_b["Kbar_symmetric_bound"],
+                    }
+                else:
+                    outer_proj = {"feasible": True, "zero_in_impact_box": True, "Kbar_outer_bounds": ["-inf", "+inf"]}
+                    tight_proj = {"feasible": True, "zero_in_impact_box": True, "Kbar_outer_bounds": ["-inf", "+inf"]}
+                    rec_info = {"finite": False, "a_min_abs_tau0": 0.0}
+
+            w_red_pct = None
+            ob = outer_proj.get("Kbar_outer_bounds")
+            tb = tight_proj.get("Kbar_outer_bounds")
+            if isinstance(ob, list) and isinstance(tb, list) and all(isinstance(x, (int, float)) for x in ob + tb):
+                w_std = ob[1] - ob[0]
+                w_tgt = tb[1] - tb[0]
+                if w_std > 1e-9:
+                    w_red_pct = round(100.0 * (w_std - w_tgt) / w_std, 2)
 
             comparison_table[reg_nm]["by_eps"][f"eps_{eps:.2f}"] = {
                 "sharp_point_id_set": [round(lo_pt, 3), round(hi_pt, 3)] if ok_pt else None,
@@ -418,6 +721,9 @@ def run_priority3_empirical_projection(core16: pd.DataFrame) -> dict[str, Any]:
                 "webb_infeasible_pct": round(100.0 * w_inf / len(tau_boot), 2),
                 "supt_projection_inner": inner_proj["Kbar_inner_bounds"],
                 "supt_projection_certified_outer": outer_proj["Kbar_outer_bounds"],
+                "supt_projection_certified_outer_tight": tight_proj["Kbar_outer_bounds"],
+                "outer_width_reduction_pct": w_red_pct,
+                "unrestricted_recursive_bounds": rec_info,
                 "zero_in_impact_supt_box": bool(tau_lo_sup[0] <= 0.0 <= tau_hi_sup[0]),
             }
 
@@ -502,23 +808,32 @@ def _simulate_mc_panel_and_evaluate(
     confound_bias: float,
     n_mc: int,
     seed: int,
+    tau_eval: float = 0.40,
+    K_true_override: list[float] | None = None,
+    include_tight: bool = False,
+    n_draw_mc: int = 60,
+    n_inner_samples: int = 20,
 ) -> dict[str, Any]:
     """Synthetic panel Monte Carlo DGP with known ground-truth mediated kernel k_true,
-    evaluating empirical coverage, median width, false fiscal-sign classification rate,
-    and runtime across:
+    evaluating empirical box coverage, coverage of Kbar_true AND simultaneous coverage of the
+    entire population identified set, resolved true-sign power, false fiscal-sign rate,
+    indeterminate rate, median width, and runtime across:
       (1) Gaussian-draw LP quantile interval
       (2) Synchronized Webb wild-cluster bootstrap LP projection
-      (3) Joint simultaneous sup-t confidence-region projection (inner exact + certified outer LP)."""
+      (3) Joint simultaneous sup-t confidence-region projection (inner exact, standard McCormick outer,
+          and optionally subdivided + OBBT tightened certified McCormick outer)."""
+    os.environ["OMP_NUM_THREADS"] = "1"
+    os.environ["OPENBLAS_NUM_THREADS"] = "1"
     t0 = time.time()
-    H_mc = 5  # 6 horizons h=0..5 keeps exact LP + certified McCormick LP super fast across full factorial!
+    H_mc = 5  # 6 horizons h=0..5
     H1 = H_mc + 1
     disc = (0.96 * np.exp(0.015)) ** np.arange(H1, dtype=float)
     w_obj = disc / np.sum(disc)
 
-    # True pass-through profile theta_tau_true (decays gently from impact pass_through_level)
     th_tau_true = pass_through_level * (0.92 ** np.arange(H1, dtype=float))
-    # True mediated cumulative loss kernel K_true (per +1 pp tax/GDP)
-    if kernel_shape == "increasing":
+    if K_true_override is not None:
+        K_true = np.asarray(K_true_override, dtype=float)
+    elif kernel_shape == "increasing":
         K_true = np.array([0.8, 1.4, 1.9, 2.3, 2.6, 2.8], dtype=float)
     elif kernel_shape == "recovering":
         K_true = np.array([1.2, 2.4, 2.6, 2.0, 1.5, 1.1], dtype=float)
@@ -526,11 +841,9 @@ def _simulate_mc_panel_and_evaluate(
         K_true = np.array([0.6, 1.8, 2.8, 2.2, 2.5, 2.9], dtype=float)
     k_true = np.diff(np.concatenate([[0.0], K_true]))
     Kbar_true = float(w_obj @ K_true)
-    # True sign of SFR at tau_eval = 0.36 (1 - 0.36 * Kbar_true): positive if Kbar_true < 2.778!
-    tau_eval = 0.40  # at 40%, break-even Kbar = 2.50 (puts true SFR close to 0 so sign errors are non-trivial!)
-    sfr_true_pos = bool((1.0 - tau_eval * Kbar_true) > 0.0)
+    sfr_true_val = 1.0 - tau_eval * Kbar_true
+    sfr_true_pos = bool(sfr_true_val > 0.0)
 
-    # True direct-effect path zeta_true
     if direct_mode == "absent":
         zeta_true = np.zeros(H1)
     elif direct_mode == "transitory":
@@ -544,61 +857,80 @@ def _simulate_mc_panel_and_evaluate(
     pop_lo, pop_hi, _ = _solve_lp_bounds_single(
         th_tau_true, th_y_true, w_obj, class_name="persistent_box", eps=eps_assumed, k_box=(-3.0, 6.0), monotone_K=True,
     )
+    pop_sfr_lo = 1.0 - tau_eval * pop_hi
+    pop_sfr_hi = 1.0 - tau_eval * pop_lo
+
+    method_keys = ("gauss", "webb", "supt_inner", "supt_outer", "supt_outer_tight") if include_tight else ("gauss", "webb", "supt_inner", "supt_outer")
 
     rng = np.random.default_rng(seed)
-    # Track metrics for 3 methods: gauss, webb, supt_inner, supt_outer
-    cov_true = {m: 0 for m in ("gauss", "webb", "supt_inner", "supt_outer")}
-    widths = {m: [] for m in ("gauss", "webb", "supt_inner", "supt_outer")}
-    false_sign = {m: 0 for m in ("gauss", "webb", "supt_inner", "supt_outer")}
-    n_valid = {m: 0 for m in ("gauss", "webb", "supt_inner", "supt_outer")}
-    timings = {m: 0.0 for m in ("gauss", "webb", "supt_inner", "supt_outer")}
+    box_cov_count = 0
+    cov_true = {m: 0 for m in method_keys}
+    cov_idset = {m: 0 for m in method_keys}
+    widths = {m: [] for m in method_keys}
+    resolved_correct = {m: 0 for m in method_keys}
+    false_sign = {m: 0 for m in method_keys}
+    n_valid = {m: 0 for m in method_keys}
+    timings = {m: 0.0 for m in method_keys}
 
-    L_mat = np.tril(np.ones((H1, H1), dtype=float))
     k_box = (-3.0, 6.0)
 
+    def _record(mkey: str, lo_v: float, hi_v: float) -> None:
+        n_valid[mkey] += 1
+        cov_true[mkey] += int(lo_v - 1e-6 <= Kbar_true <= hi_v + 1e-6)
+        cov_idset[mkey] += int(lo_v - 1e-6 <= pop_lo and hi_v + 1e-6 >= pop_hi)
+        widths[mkey].append(hi_v - lo_v)
+        cert_pos = (1.0 - tau_eval * hi_v) > 0.0
+        cert_neg = (1.0 - tau_eval * lo_v) < 0.0
+        if (cert_pos and sfr_true_pos) or (cert_neg and not sfr_true_pos):
+            resolved_correct[mkey] += 1
+        elif (cert_pos and not sfr_true_pos) or (cert_neg and sfr_true_pos):
+            false_sign[mkey] += 1
+
     for rep in range(n_mc):
-        # Simulate G-country panel over T_years + H1 with AR(1) innovations (ar_phi) and optional confounding!
-        T_tot = T_years + H1 + 2
+        burn = 10
+        T_tot = burn + T_years + H1 + 2
         s_shock = np.where(rng.random((G, T_tot)) < 0.25, rng.exponential(0.8, size=(G, T_tot)), 0.0)
-        # Optional unobserved confounder u_conf correlated with s_shock
         u_conf = rng.standard_normal((G, T_tot))
         if confound_bias > 0:
             s_shock = np.maximum(s_shock + 0.35 * confound_bias * u_conf, 0.0)
 
-        # Generate serially correlated noise for tax & output (country-specific AR(1))
         e_tau = np.zeros((G, T_tot)); e_y = np.zeros((G, T_tot))
         for t in range(1, T_tot):
             e_tau[:, t] = ar_phi * e_tau[:, t - 1] + 0.45 * rng.standard_normal(G)
             e_y[:, t] = ar_phi * e_y[:, t - 1] + 1.15 * rng.standard_normal(G) - confound_bias * u_conf[:, t]
 
-        # Build panel levels from MA(H_mc) shock convolution + noise
         tau_lvl = e_tau.copy()
         y_lvl = e_y.copy()
         for h in range(H1):
             tau_lvl[:, h:] += th_tau_true[h] * s_shock[:, : T_tot - h]
             y_lvl[:, h:] += th_y_true[h] * s_shock[:, : T_tot - h]
 
-        # Estimate country-level LP slopes and cluster influence vectors cleanly (fast vectorized within-country FE!)
-        idx_t = np.arange(1, T_years + 1)
-        s_c = s_shock[:, idx_t]
-        s_dm = s_c - s_c.mean(axis=1, keepdims=True)
-        ss_s = float(np.sum(s_dm ** 2))
-
+        idx_t = np.arange(burn, burn + T_years)
         th_t_hat = np.zeros(H1); th_y_hat = np.zeros(H1)
         infl_t = np.zeros((G, H1)); infl_y = np.zeros((G, H1))
-        dof_f = np.sqrt(G / max(G - 1, 1))
         for h in range(H1):
+            # Include Teulings-Zubanov leads s_{t+1..t+h} & lags s_{t-1..t-H1} under country FE
+            # to eliminate finite-T fixed-effect Nickell bias cleanly
+            shifts = [0] + list(range(1, h + 1)) + list(range(-1, -H1 - 1, -1))
+            X_list = [s_shock[:, idx_t + sh] for sh in shifts]
+            X_list = [x - x.mean(axis=1, keepdims=True) for x in X_list]
+            X_3d = np.stack(X_list, axis=-1)
+            p_x = X_3d.shape[-1]
+            X_2d = X_3d.reshape(-1, p_x)
+            XtX_inv = np.linalg.pinv(X_2d.T @ X_2d, rcond=1e-10)
+            v0 = XtX_inv[0, :]
+            dof_f = np.sqrt((G / max(G - 1, 1)) * ((G * T_years - 1) / max(G * T_years - G - p_x, 1)))
             dt_h = tau_lvl[:, idx_t + h] - tau_lvl[:, idx_t - 1]
             dy_h = y_lvl[:, idx_t + h] - y_lvl[:, idx_t - 1]
-            dt_dm = dt_h - dt_h.mean(axis=1, keepdims=True)
-            dy_dm = dy_h - dy_h.mean(axis=1, keepdims=True)
-            bt = float(np.sum(s_dm * dt_dm) / max(ss_s, 1e-12))
-            by = float(np.sum(s_dm * dy_dm) / max(ss_s, 1e-12))
-            th_t_hat[h] = bt; th_y_hat[h] = by
-            rt = dt_dm - bt * s_dm
-            ry = dy_dm - by * s_dm
-            infl_t[:, h] = dof_f * np.sum(s_dm * rt, axis=1) / max(ss_s, 1e-12)
-            infl_y[:, h] = dof_f * np.sum(s_dm * ry, axis=1) / max(ss_s, 1e-12)
+            dt_dm = (dt_h - dt_h.mean(axis=1, keepdims=True)).reshape(-1)
+            dy_dm = (dy_h - dy_h.mean(axis=1, keepdims=True)).reshape(-1)
+            bt_all = XtX_inv @ (X_2d.T @ dt_dm)
+            by_all = XtX_inv @ (X_2d.T @ dy_dm)
+            th_t_hat[h] = float(bt_all[0]); th_y_hat[h] = float(by_all[0])
+            rt = (dt_dm - X_2d @ bt_all).reshape(G, T_years)
+            ry = (dy_dm - X_2d @ by_all).reshape(G, T_years)
+            infl_t[:, h] = dof_f * np.einsum("p,gtp,gt->g", v0, X_3d, rt)
+            infl_y[:, h] = dof_f * np.einsum("p,gtp,gt->g", v0, X_3d, ry)
 
         infl_all = np.hstack([infl_t, infl_y])  # (G, 2*H1)
         V_hat = infl_all.T @ infl_all
@@ -608,67 +940,57 @@ def _simulate_mc_panel_and_evaluate(
         se_all = np.sqrt(np.diag(V_pd))
         se_t, se_y = se_all[:H1], se_all[H1:]
 
-        # Method 1: Gaussian draws (60 draws per MC rep)
+        # Method 1: Gaussian draws
         ts = time.time()
-        dr_g = rng.multivariate_normal(np.concatenate([th_t_hat, th_y_hat]), V_pd, size=60)
+        dr_g = rng.multivariate_normal(np.concatenate([th_t_hat, th_y_hat]), V_pd, size=n_draw_mc)
         gl, gh = [], []
-        for bi in range(60):
+        for bi in range(n_draw_mc):
             lb, hb, ok = _solve_lp_bounds_single(dr_g[bi, :H1], dr_g[bi, H1:], w_obj, class_name="persistent_box", eps=eps_assumed, k_box=k_box, monotone_K=True)
             if ok: gl.append(lb); gh.append(hb)
         timings["gauss"] += time.time() - ts
         if len(gl) >= 10:
-            lo_g, hi_g = float(np.quantile(gl, 0.05)), float(np.quantile(gh, 0.95))
-            n_valid["gauss"] += 1
-            cov_true["gauss"] += int(lo_g <= Kbar_true <= hi_g)
-            widths["gauss"].append(hi_g - lo_g)
-            # False sign classification: interval certifies opposite sign of true SFR!
-            cert_pos = (1.0 - tau_eval * hi_g) > 0.0
-            cert_neg = (1.0 - tau_eval * lo_g) < 0.0
-            false_sign["gauss"] += int((cert_pos and not sfr_true_pos) or (cert_neg and sfr_true_pos))
+            _record("gauss", float(np.quantile(gl, 0.05)), float(np.quantile(gh, 0.95)))
 
-        # Method 2: Synchronized Webb wild-cluster bootstrap LP projection (60 draws)
+        # Method 2: Synchronized Webb wild-cluster bootstrap LP projection
         ts = time.time()
-        W_b = rng.choice(WEBB_WEIGHTS, size=(60, G))
+        W_b = rng.choice(WEBB_WEIGHTS, size=(n_draw_mc, G))
         tb = th_t_hat[None, :] + W_b @ infl_t
         yb = th_y_hat[None, :] + W_b @ infl_y
         wl, wh = [], []
-        for bi in range(60):
+        for bi in range(n_draw_mc):
             lb, hb, ok = _solve_lp_bounds_single(tb[bi], yb[bi], w_obj, class_name="persistent_box", eps=eps_assumed, k_box=k_box, monotone_K=True)
             if ok: wl.append(lb); wh.append(hb)
         timings["webb"] += time.time() - ts
         if len(wl) >= 10:
-            lo_w, hi_w = float(np.quantile(wl, 0.05)), float(np.quantile(wh, 0.95))
-            n_valid["webb"] += 1
-            cov_true["webb"] += int(lo_w <= Kbar_true <= hi_w)
-            widths["webb"].append(hi_w - lo_w)
-            cert_pos = (1.0 - tau_eval * hi_w) > 0.0
-            cert_neg = (1.0 - tau_eval * lo_w) < 0.0
-            false_sign["webb"] += int((cert_pos and not sfr_true_pos) or (cert_neg and sfr_true_pos))
+            _record("webb", float(np.quantile(wl, 0.05)), float(np.quantile(wh, 0.95)))
 
-        # Simultaneous 90% sup-t box over 2*H1 responses calibrated via cluster bootstrap!
-        W_cal = rng.choice(WEBB_WEIGHTS, size=(400, G))
-        T_cal = np.max(np.abs((W_cal @ infl_all) / se_all[None, :]), axis=1)
+        # Simultaneous 90% Studentized sup-t box over 2*H1 responses (small-cluster df = G - 1)!
+        W_cal = rng.choice(WEBB_WEIGHTS, size=(500, G))
+        raw_cal = W_cal @ infl_all
+        se_cal = np.sqrt(np.maximum((W_cal ** 2) @ (infl_all ** 2) - (raw_cal ** 2) / G, 1e-12)) * np.sqrt(G / max(G - 1, 1))
+        T_cal = np.max(np.abs(raw_cal / se_cal), axis=1)
         q_sup = float(np.quantile(T_cal, 0.90))
         tlo, thi = th_t_hat - q_sup * se_t, th_t_hat + q_sup * se_t
         ylo, yhi = th_y_hat - q_sup * se_y, th_y_hat + q_sup * se_y
+
+        in_box = bool(
+            np.all((tlo <= th_tau_true) & (th_tau_true <= thi))
+            and np.all((ylo <= th_y_true) & (th_y_true <= yhi))
+        )
+        box_cov_count += int(in_box)
 
         # Method 3a: Inner sup-t projection
         ts = time.time()
         ip = solve_inner_projection_sup_t(
             th_t_hat, th_y_hat, tlo, thi, ylo, yhi, w_obj,
-            class_name="persistent_box", eps=eps_assumed, k_box=k_box, nonneg_K=True, n_boundary_samples=20, seed=seed + rep,
+            class_name="persistent_box", eps=eps_assumed, k_box=k_box, nonneg_K=True,
+            n_boundary_samples=n_inner_samples, seed=seed + rep,
         )
         timings["supt_inner"] += time.time() - ts
         if ip["feasible"]:
-            lo_i, hi_i = ip["Kbar_inner_bounds"]
-            n_valid["supt_inner"] += 1
-            cov_true["supt_inner"] += int(lo_i <= Kbar_true <= hi_i)
-            widths["supt_inner"].append(hi_i - lo_i)
-            cert_pos = (1.0 - tau_eval * hi_i) > 0.0
-            cert_neg = (1.0 - tau_eval * lo_i) < 0.0
-            false_sign["supt_inner"] += int((cert_pos and not sfr_true_pos) or (cert_neg and sfr_true_pos))
+            _record("supt_inner", ip["Kbar_inner_bounds"][0], ip["Kbar_inner_bounds"][1])
 
-        # Method 3b: Certified McCormick outer LP projection
+        # Method 3b: Standard Certified McCormick outer LP projection
         ts = time.time()
         op = solve_certified_mccormick_outer_lp(
             tlo, thi, ylo, yhi, w_obj,
@@ -676,21 +998,32 @@ def _simulate_mc_panel_and_evaluate(
         )
         timings["supt_outer"] += time.time() - ts
         if op["feasible"]:
-            lo_o, hi_o = op["Kbar_outer_bounds"]
-            n_valid["supt_outer"] += 1
-            cov_true["supt_outer"] += int(lo_o <= Kbar_true <= hi_o)
-            widths["supt_outer"].append(hi_o - lo_o)
-            cert_pos = (1.0 - tau_eval * hi_o) > 0.0
-            cert_neg = (1.0 - tau_eval * lo_o) < 0.0
-            false_sign["supt_outer"] += int((cert_pos and not sfr_true_pos) or (cert_neg and sfr_true_pos))
+            _record("supt_outer", op["Kbar_outer_bounds"][0], op["Kbar_outer_bounds"][1])
+
+        # Method 3c: Tightened Certified McCormick outer LP projection (subdivided tau_0 + OBBT)
+        if include_tight:
+            ts = time.time()
+            tp = solve_tightened_mccormick_outer_lp(
+                tlo, thi, ylo, yhi, w_obj,
+                class_name="persistent_box", eps=eps_assumed, k_box=k_box, nonneg_K=True,
+                n_sub_tau0=4, n_sub_tau1=1, obbt_passes=1,
+            )
+            timings["supt_outer_tight"] += time.time() - ts
+            if tp["feasible"]:
+                _record("supt_outer_tight", tp["Kbar_outer_bounds"][0], tp["Kbar_outer_bounds"][1])
 
     out_m = {}
-    for m in ("gauss", "webb", "supt_inner", "supt_outer"):
+    for m in method_keys:
         nv = max(n_valid[m], 1)
+        rc = resolved_correct[m] / nv
+        fs = false_sign[m] / nv
         out_m[m] = {
             "coverage_true_Kbar": round(cov_true[m] / nv, 3),
+            "coverage_full_id_set": round(cov_idset[m] / nv, 3),
+            "resolved_correct_sign_rate": round(rc, 3),
+            "false_sign_rate": round(fs, 3),
+            "indeterminate_rate": round(max(1.0 - rc - fs, 0.0), 3),
             "median_width": round(float(np.median(widths[m])), 3) if widths[m] else None,
-            "false_sign_rate": round(false_sign[m] / nv, 3),
             "feasibility_rate": round(n_valid[m] / n_mc, 3),
             "avg_ms_per_rep": round(1000.0 * timings[m] / n_mc, 1),
         }
@@ -699,54 +1032,143 @@ def _simulate_mc_panel_and_evaluate(
             "G": G, "pass_through": pass_through_level, "direct_mode": direct_mode,
             "direct_eps_true": direct_eps_true, "eps_assumed": eps_assumed,
             "ar_phi": ar_phi, "kernel_shape": kernel_shape, "confound_bias": confound_bias,
-            "n_mc": n_mc,
+            "tau_eval": tau_eval, "n_mc": n_mc,
         },
+        "box_coverage_12dim": round(box_cov_count / n_mc, 3),
         "Kbar_true": round(Kbar_true, 3),
+        "SFR_true": round(sfr_true_val, 3),
         "pop_id_set": [round(pop_lo, 3), round(pop_hi, 3)],
+        "pop_sfr_id_set": [round(pop_sfr_lo, 3), round(pop_sfr_hi, 3)],
         "methods": out_m,
         "elapsed_s": round(time.time() - t0, 1),
     }
 
 
+def _mc_scenario_worker(args: tuple[str, dict[str, Any]]) -> tuple[str, dict[str, Any]]:
+    nm, kw = args
+    return nm, _simulate_mc_panel_and_evaluate(**kw)
+
+
 def run_priority3_monte_carlo_benchmark() -> dict[str, Any]:
     """Run targeted synthetic Monte Carlo coverage & weak-identification benchmark spanning all
-    six requested design dimensions: clusters G, pass-through strength, direct effects,
-    temporal dependence, kernel shape, and confounding."""
-    print("[Priority 3B] Running synthetic Monte Carlo coverage & weak-ID benchmark (13 scenarios x 80 reps)...")
+    six design dimensions: clusters G, pass-through strength, direct effects,
+    temporal dependence, kernel shape, and confounding (14 scenarios x 80 reps, parallelized)."""
+    print("[Priority 3B] Running synthetic Monte Carlo coverage & weak-ID benchmark (14 scenarios x 80 reps, parallel)...")
     scenarios = [
-        # Baseline: G=16, moderate pass-through (0.45), transitory direct (0.30), moderate AR (0.5), increasing
         ("1_baseline_G16_mod_PT", dict(G=16, T_years=35, pass_through_level=0.45, direct_mode="transitory", direct_eps_true=0.25, eps_assumed=0.35, ar_phi=0.50, kernel_shape="increasing", confound_bias=0.0)),
-        # Cluster count sweep: G = 10, 30, 50
         ("2_clusters_G10", dict(G=10, T_years=35, pass_through_level=0.45, direct_mode="transitory", direct_eps_true=0.25, eps_assumed=0.35, ar_phi=0.50, kernel_shape="increasing", confound_bias=0.0)),
         ("3_clusters_G30", dict(G=30, T_years=35, pass_through_level=0.45, direct_mode="transitory", direct_eps_true=0.25, eps_assumed=0.35, ar_phi=0.50, kernel_shape="increasing", confound_bias=0.0)),
         ("4_clusters_G50", dict(G=50, T_years=35, pass_through_level=0.45, direct_mode="transitory", direct_eps_true=0.25, eps_assumed=0.35, ar_phi=0.50, kernel_shape="increasing", confound_bias=0.0)),
-        # Pass-through strength sweep: strong (0.70), weak (0.20), near-zero (0.05)
         ("5_strong_PT_070", dict(G=16, T_years=35, pass_through_level=0.70, direct_mode="transitory", direct_eps_true=0.25, eps_assumed=0.35, ar_phi=0.50, kernel_shape="increasing", confound_bias=0.0)),
         ("6_weak_PT_020", dict(G=16, T_years=35, pass_through_level=0.20, direct_mode="transitory", direct_eps_true=0.25, eps_assumed=0.35, ar_phi=0.50, kernel_shape="increasing", confound_bias=0.0)),
         ("7_nearzero_PT_005", dict(G=16, T_years=35, pass_through_level=0.05, direct_mode="transitory", direct_eps_true=0.25, eps_assumed=0.35, ar_phi=0.50, kernel_shape="increasing", confound_bias=0.0)),
-        # Direct effects: absent, persistent
         ("8_direct_absent", dict(G=16, T_years=35, pass_through_level=0.45, direct_mode="absent", direct_eps_true=0.0, eps_assumed=0.35, ar_phi=0.50, kernel_shape="increasing", confound_bias=0.0)),
         ("9_direct_persistent", dict(G=16, T_years=35, pass_through_level=0.45, direct_mode="persistent", direct_eps_true=0.30, eps_assumed=0.35, ar_phi=0.50, kernel_shape="increasing", confound_bias=0.0)),
-        # Temporal dependence: weak (0.20) vs strong (0.75)
         ("10_weak_AR_020", dict(G=16, T_years=35, pass_through_level=0.45, direct_mode="transitory", direct_eps_true=0.25, eps_assumed=0.35, ar_phi=0.20, kernel_shape="increasing", confound_bias=0.0)),
         ("11_strong_AR_075", dict(G=16, T_years=35, pass_through_level=0.45, direct_mode="transitory", direct_eps_true=0.25, eps_assumed=0.35, ar_phi=0.75, kernel_shape="increasing", confound_bias=0.0)),
-        # Kernel shape: recovering, nonmonotonic
         ("12_kernel_recovering", dict(G=16, T_years=35, pass_through_level=0.45, direct_mode="transitory", direct_eps_true=0.25, eps_assumed=0.35, ar_phi=0.50, kernel_shape="recovering", confound_bias=0.0)),
         ("13_kernel_nonmonotonic", dict(G=16, T_years=35, pass_through_level=0.45, direct_mode="transitory", direct_eps_true=0.25, eps_assumed=0.35, ar_phi=0.50, kernel_shape="nonmonotonic", confound_bias=0.0)),
-        # Confounding: bounded residual confounding
         ("14_bounded_confounding", dict(G=16, T_years=35, pass_through_level=0.45, direct_mode="transitory", direct_eps_true=0.25, eps_assumed=0.35, ar_phi=0.50, kernel_shape="increasing", confound_bias=0.35)),
     ]
 
-    results = {}
-    for idx_s, (nm, cfg) in enumerate(scenarios):
-        r = _simulate_mc_panel_and_evaluate(**cfg, n_mc=80, seed=8600 + 37 * idx_s)
-        results[nm] = r
+    jobs = [(nm, {**cfg, "n_mc": 80, "seed": 8600 + 37 * idx_s, "include_tight": True}) for idx_s, (nm, cfg) in enumerate(scenarios)]
+    raw_res: dict[str, Any] = {}
+    with ProcessPoolExecutor(max_workers=min(14, os.cpu_count() or 4), mp_context=mp.get_context("spawn")) as ex:
+        for nm, r in ex.map(_mc_scenario_worker, jobs):
+            raw_res[nm] = r
+
+    results = {nm: raw_res[nm] for nm, _ in scenarios}
+    for nm, r in results.items():
         m = r["methods"]
         print(
-            f"  [MC {nm:24s}] cov(G/W/Si/So)={m['gauss']['coverage_true_Kbar']:.2f}/{m['webb']['coverage_true_Kbar']:.2f}/"
-            f"{m['supt_inner']['coverage_true_Kbar']:.2f}/{m['supt_outer']['coverage_true_Kbar']:.2f} | "
-            f"width={m['gauss']['median_width']}/{m['webb']['median_width']}/{m['supt_inner']['median_width']}/{m['supt_outer']['median_width']} | "
-            f"false_sign={m['gauss']['false_sign_rate']:.2f}/{m['webb']['false_sign_rate']:.2f}/{m['supt_outer']['false_sign_rate']:.2f}",
+            f"  [MC80 {nm:24s}] box={r['box_coverage_12dim']:.2f} | cov(G/W/Si/So/St)="
+            f"{m['gauss']['coverage_true_Kbar']:.2f}/{m['webb']['coverage_true_Kbar']:.2f}/"
+            f"{m['supt_inner']['coverage_true_Kbar']:.2f}/{m['supt_outer']['coverage_true_Kbar']:.2f}/{m['supt_outer_tight']['coverage_true_Kbar']:.2f} | "
+            f"w={m['supt_inner']['median_width']}/{m['supt_outer_tight']['median_width']}/{m['supt_outer']['median_width']}",
+            flush=True,
+        )
+    return results
+
+
+def run_priority3c_500rep_informativeness_benchmark() -> dict[str, Any]:
+    """High-precision 500-replication Monte Carlo suite across 6 targeted regimes evaluating:
+      (i) underlying 12-dim confidence-box empirical coverage,
+      (ii) coverage of Kbar_true AND simultaneous coverage of the full sharp identified set,
+      (iii) correctly resolved fiscal sign power vs. false-sign & indeterminate rates,
+      (iv) width reduction of subdivided + OBBT tightened certified McCormick outer projection."""
+    print("[Priority 3C] Running 500-rep Monte Carlo coverage & sign-resolution power suite (6 designs x 500 reps)...")
+    K_pos = [0.6, 1.0, 1.3, 1.5, 1.7, 1.8]
+    K_neg = [1.5, 2.5, 3.2, 3.6, 3.9, 4.1]
+    designs = [
+        ("1_clear_pos_SFR_tau25", dict(G=16, T_years=35, pass_through_level=0.45, direct_mode="transitory", direct_eps_true=0.20, eps_assumed=0.25, ar_phi=0.50, kernel_shape="increasing", confound_bias=0.0, tau_eval=0.25, K_true_override=K_pos)),
+        ("2_clear_neg_SFR_tau60", dict(G=16, T_years=35, pass_through_level=0.45, direct_mode="transitory", direct_eps_true=0.20, eps_assumed=0.25, ar_phi=0.50, kernel_shape="increasing", confound_bias=0.0, tau_eval=0.60, K_true_override=K_neg)),
+        ("3_nearzero_SFR_tau50", dict(G=16, T_years=35, pass_through_level=0.45, direct_mode="transitory", direct_eps_true=0.25, eps_assumed=0.35, ar_phi=0.50, kernel_shape="increasing", confound_bias=0.0, tau_eval=0.50, K_true_override=None)),
+        ("4_small_G10_pos_tau25", dict(G=10, T_years=35, pass_through_level=0.45, direct_mode="transitory", direct_eps_true=0.20, eps_assumed=0.25, ar_phi=0.50, kernel_shape="increasing", confound_bias=0.0, tau_eval=0.25, K_true_override=K_pos)),
+        ("5_weak_PT020_pos_tau25", dict(G=16, T_years=35, pass_through_level=0.20, direct_mode="transitory", direct_eps_true=0.20, eps_assumed=0.25, ar_phi=0.50, kernel_shape="increasing", confound_bias=0.0, tau_eval=0.25, K_true_override=K_pos)),
+        ("6_persist_direct_tau25", dict(G=16, T_years=35, pass_through_level=0.45, direct_mode="persistent", direct_eps_true=0.25, eps_assumed=0.35, ar_phi=0.50, kernel_shape="increasing", confound_bias=0.0, tau_eval=0.25, K_true_override=K_pos)),
+    ]
+
+    # Split each 500-rep design across 4 sub-chunks (24 parallel workers on 64-core host -> ~45s total!)
+    chunk_jobs = []
+    n_chunks = 4
+    reps_per_chunk = 125
+    for idx_s, (nm, cfg) in enumerate(designs):
+        for ci in range(n_chunks):
+            chunk_jobs.append((
+                f"{nm}__c{ci}",
+                {
+                    **cfg,
+                    "n_mc": reps_per_chunk,
+                    "seed": 9500 + 1000 * idx_s + 71 * ci,
+                    "include_tight": True,
+                    "n_draw_mc": 40,
+                    "n_inner_samples": 12,
+                },
+            ))
+
+    chunk_out: dict[str, dict[str, Any]] = {}
+    with ProcessPoolExecutor(max_workers=min(24, os.cpu_count() or 4), mp_context=mp.get_context("spawn")) as ex:
+        for cnm, r in ex.map(_mc_scenario_worker, chunk_jobs):
+            chunk_out[cnm] = r
+
+    results = {}
+    for nm, cfg in designs:
+        chunks = [chunk_out[f"{nm}__c{ci}"] for ci in range(n_chunks)]
+        tot_n = sum(c["config"]["n_mc"] for c in chunks)
+        mkeys = list(chunks[0]["methods"].keys())
+        agg_m = {}
+        for mk in mkeys:
+            # Exact weighted aggregation across equal-size 125-rep chunks
+            tot_v = sum(c["methods"][mk]["feasibility_rate"] * c["config"]["n_mc"] for c in chunks)
+            denom = max(tot_v, 1.0)
+            agg_m[mk] = {
+                "coverage_true_Kbar": round(sum(c["methods"][mk]["coverage_true_Kbar"] * c["methods"][mk]["feasibility_rate"] * c["config"]["n_mc"] for c in chunks) / denom, 3),
+                "coverage_full_id_set": round(sum(c["methods"][mk]["coverage_full_id_set"] * c["methods"][mk]["feasibility_rate"] * c["config"]["n_mc"] for c in chunks) / denom, 3),
+                "resolved_correct_sign_rate": round(sum(c["methods"][mk]["resolved_correct_sign_rate"] * c["methods"][mk]["feasibility_rate"] * c["config"]["n_mc"] for c in chunks) / denom, 3),
+                "false_sign_rate": round(sum(c["methods"][mk]["false_sign_rate"] * c["methods"][mk]["feasibility_rate"] * c["config"]["n_mc"] for c in chunks) / denom, 3),
+                "indeterminate_rate": round(sum(c["methods"][mk]["indeterminate_rate"] * c["methods"][mk]["feasibility_rate"] * c["config"]["n_mc"] for c in chunks) / denom, 3),
+                "median_width": round(float(np.median([c["methods"][mk]["median_width"] for c in chunks if c["methods"][mk]["median_width"] is not None])), 3),
+                "feasibility_rate": round(tot_v / tot_n, 3),
+                "avg_ms_per_rep": round(float(np.mean([c["methods"][mk]["avg_ms_per_rep"] for c in chunks])), 1),
+            }
+        results[nm] = {
+            "config": {**chunks[0]["config"], "n_mc": tot_n},
+            "box_coverage_12dim": round(sum(c["box_coverage_12dim"] * c["config"]["n_mc"] for c in chunks) / tot_n, 3),
+            "Kbar_true": chunks[0]["Kbar_true"],
+            "SFR_true": chunks[0]["SFR_true"],
+            "pop_id_set": chunks[0]["pop_id_set"],
+            "pop_sfr_id_set": chunks[0]["pop_sfr_id_set"],
+            "methods": agg_m,
+            "elapsed_s": round(max(c["elapsed_s"] for c in chunks), 1),
+        }
+        r = results[nm]
+        m = r["methods"]
+        print(
+            f"  [MC500 {nm:24s}] box={r['box_coverage_12dim']:.3f} | "
+            f"id_cov(Si/St/So)={m['supt_inner']['coverage_full_id_set']:.3f}/{m['supt_outer_tight']['coverage_full_id_set']:.3f}/{m['supt_outer']['coverage_full_id_set']:.3f} | "
+            f"pwr(W/Si/St/So)={m['webb']['resolved_correct_sign_rate']:.3f}/{m['supt_inner']['resolved_correct_sign_rate']:.3f}/{m['supt_outer_tight']['resolved_correct_sign_rate']:.3f}/{m['supt_outer']['resolved_correct_sign_rate']:.3f} | "
+            f"false(W/St)={m['webb']['false_sign_rate']:.3f}/{m['supt_outer_tight']['false_sign_rate']:.3f} | "
+            f"w(Si/St/So)={m['supt_inner']['median_width']}/{m['supt_outer_tight']['median_width']}/{m['supt_outer']['median_width']}",
             flush=True,
         )
     return results
@@ -984,11 +1406,13 @@ def run_priority3_and_5(repo_root: Path) -> dict[str, Any]:
 
     p3_emp = run_priority3_empirical_projection(core16)
     p3_mc = run_priority3_monte_carlo_benchmark()
+    p3_mc500 = run_priority3c_500rep_informativeness_benchmark()
     p5 = run_priority5_common_continuation_sharpness(core16, draws)
 
     out = {
         "priority3a_empirical_projection": p3_emp,
         "priority3b_monte_carlo_benchmark": p3_mc,
+        "priority3c_500rep_informativeness": p3_mc500,
         "priority5_common_continuation_sharpness": p5,
     }
     res_path = res_dir / "jpube_final_partial_id.json"

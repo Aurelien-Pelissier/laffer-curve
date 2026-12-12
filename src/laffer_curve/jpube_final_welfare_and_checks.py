@@ -229,41 +229,46 @@ def run_priority4bc_budget_and_frontiers(
     ).sort_values(["iso3", "year"]).reset_index(drop=True)
 
     # Independent IMF general-government budget balance & decomposition variables (% of GDP)
-    df["gov_fb_gdp"] = df["gov_rev_gdp"] - df["gov_exp_gdp"]         # Overall fiscal balance (% GDP)
-    df["nontax_rev_gdp"] = df["gov_rev_gdp"] - df["tax_total"]       # Non-tax general-gov revenue (% GDP)
+    # Verified exact to 1e-12: gov_exp_gdp == gov_prim_exp_gdp + gov_int_gdp, gov_pb_gdp == gov_rev_gdp - gov_prim_exp_gdp
+    df["gov_fb_gdp"] = df["gov_rev_gdp"] - df["gov_exp_gdp"]                 # Overall fiscal balance (% GDP)
+    df["nontax_rev_gdp"] = df["gov_rev_gdp"] - df["tax_total"]               # Non-tax rev + IMF-OECD scope wedge (% GDP)
     df["other_prim_exp_gdp"] = df["gov_prim_exp_gdp"] - df["socx_cash_gdp"]  # Non-social primary outlays (% GDP)
     df["y_real_pc"] = np.exp(df["log_y_pc"])
 
+    # Convert EVERY budget item to real per-capita levels using the EXACT same real GDP deflator
+    # so that R_tax + R_nontax - E_soc - E_int - E_other == FB holds observation-by-observation!
+    for col in ("tax_total", "nontax_rev_gdp", "socx_cash_gdp", "gov_int_gdp", "other_prim_exp_gdp", "gov_fb_gdp", "gov_pb_gdp"):
+        df[f"real_{col}"] = (df[col] / 100.0) * df["y_real_pc"]
+
     g = df.groupby("iso3", sort=False)
-    beta, g0, tau0 = 0.96, 0.015, 0.36
-    disc = (beta * np.exp(g0)) ** np.arange(11, dtype=float)
+    beta = 0.96
     disc_pure = beta ** np.arange(11, dtype=float)
 
-    # Build cumulative discounted outcomes at T = 1, 5, 10 (% of baseline GDP!)
-    def _build_cum(col: str, is_log_rev: bool = False) -> dict[int, np.ndarray]:
+    # Exact common-unit cumulative discounted real change as % of pre-reform GDP:
+    #   Delta X_{i,t,T} = 100 * sum_{h=0}^T beta^h * (X^real_{i,t+h} - X^real_{i,t-1}) / Y_{i,t-1}
+    # Plus exact GDP-share cumulative change sum_{h=0}^T beta^h * (x_{i,t+h} - x_{i,t-1}) for cross-check!
+    def _build_cum_real_pct_y0(col: str) -> dict[int, np.ndarray]:
         out_t = {}
+        rcol = f"real_{col}"
+        x_base = g[rcol].shift(1).to_numpy(float)
+        y_base = g["y_real_pc"].shift(1).to_numpy(float)
         for T in (1, 5, 10):
-            acc = np.zeros(len(df)); ok = np.ones(len(df), dtype=bool)
+            acc = np.zeros(len(df)); ok = np.isfinite(x_base) & np.isfinite(y_base) & (y_base > 0)
             for h in range(T + 1):
-                if is_log_rev:
-                    sh = 100.0 * tau0 * (g[col].shift(-h) - g[col].shift(1))
-                    w_h = disc[h]
-                else:
-                    # Level change in % of GDP (e.g. FB_{t+h} - FB_{t-1})
-                    sh = g[col].shift(-h) - g[col].shift(1)
-                    w_h = disc_pure[h]
-                ok &= sh.notna().to_numpy()
-                acc += w_h * sh.fillna(0.0).to_numpy()
+                xh = g[rcol].shift(-h).to_numpy(float)
+                sh = 100.0 * (xh - x_base) / np.where(y_base > 0, y_base, np.nan)
+                ok &= np.isfinite(sh)
+                acc += disc_pure[h] * np.where(np.isfinite(sh), sh, 0.0)
             out_t[T] = np.where(ok, acc, np.nan)
         return out_t
 
-    cum_D = _build_cum("log_rev_pc", is_log_rev=True)
-    cum_Esoc = _build_cum("socx_cash_gdp", is_log_rev=False)
-    cum_Eint = _build_cum("gov_int_gdp", is_log_rev=False)
-    cum_FB = _build_cum("gov_fb_gdp", is_log_rev=False)
-    cum_PB = _build_cum("gov_pb_gdp", is_log_rev=False)
-    cum_NT = _build_cum("nontax_rev_gdp", is_log_rev=False)
-    cum_OExp = _build_cum("other_prim_exp_gdp", is_log_rev=False)
+    cum_D = _build_cum_real_pct_y0("tax_total")
+    cum_Esoc = _build_cum_real_pct_y0("socx_cash_gdp")
+    cum_Eint = _build_cum_real_pct_y0("gov_int_gdp")
+    cum_FB = _build_cum_real_pct_y0("gov_fb_gdp")
+    cum_PB = _build_cum_real_pct_y0("gov_pb_gdp")
+    cum_NT = _build_cum_real_pct_y0("nontax_rev_gdp")
+    cum_OExp = _build_cum_real_pct_y0("other_prim_exp_gdp")
 
     # Economic incidence utilitarian weight ranges [min_chi, max_chi] from Phase V (Suarez Serrato & Zidar 2016; Fuest et al. 2018)
     chi_ranges = {
@@ -323,9 +328,20 @@ def run_priority4bc_budget_and_frontiers(
 
             wdf = df[df["year"].between(1978, 2014) & ((df["year"] + T) <= 2019)].copy()
             ctrls_t = list(AUG_CTRLS) + ["_brk_irl", "_brk_deu"]
+            reg = list(dict.fromkeys(sh_cols + [c for c in ctrls_t if c in wdf.columns]))
+            all_bcols = ["_D", "_Esoc", "_Eint", "_Fsocint", "_FB", "_PB", "_NT", "_OExp"]
+            # Enforce the EXACT SAME common observation sample across ALL 8 budget terms!
+            sub_common = wdf[["iso3", "year"] + all_bcols + reg].dropna().copy()
+            dm_common = _demean_twoway(sub_common, all_bcols + reg)
+            X = dm_common[reg].to_numpy(float)
+            ent = sub_common["iso3"].to_numpy()
+            t_i = reg.index(tgt)
+            XtX = np.linalg.pinv(X.T @ X, rcond=1e-10)
+            dof_f = np.sqrt((G / max(G - 1, 1)) * ((len(X) - 1) / max(len(X) - X.shape[1], 1)))
 
-            block_res = {}
+            block_res = {"n_obs_common": int(len(sub_common))}
             boot_draws_blk: dict[str, np.ndarray] = {}
+            raw_est_blk: dict[str, float] = {}
             for bnm, bcol in [
                 ("gross_tax_rev_D", "_D"),
                 ("induced_soc_transfers", "_Esoc"),
@@ -336,36 +352,41 @@ def run_priority4bc_budget_and_frontiers(
                 ("nontax_revenue", "_NT"),
                 ("non_social_prim_exp", "_OExp"),
             ]:
-                reg = list(dict.fromkeys(sh_cols + [c for c in ctrls_t if c in wdf.columns]))
-                sub = wdf[["iso3", "year", bcol] + reg].dropna().copy()
-                dm = _demean_twoway(sub, [bcol] + reg)
-                y = dm[bcol].to_numpy(float)
-                X = dm[reg].to_numpy(float)
-                ent = sub["iso3"].to_numpy()
-                t_i = reg.index(tgt)
+                y = dm_common[bcol].to_numpy(float)
                 cr2 = cr2_bell_mccaffrey(y, X, ent, t_i)
-                # Synchronized cluster influences for joint bootstrap across blocks!
-                XtX = np.linalg.pinv(X.T @ X, rcond=1e-10)
                 beta_v = XtX @ (X.T @ y); resid = y - X @ beta_v
-                dof_f = np.sqrt((G / max(G - 1, 1)) * ((len(y) - 1) / max(len(y) - X.shape[1], 1)))
                 infl = np.zeros(G)
                 for c_iso in np.unique(ent):
                     m = ent == c_iso
                     infl[c_to_i[c_iso]] = dof_f * float(XtX[t_i] @ (X[m].T @ resid[m]))
                 b_draws = float(cr2["beta"]) + W_sync @ infl
                 boot_draws_blk[bnm] = b_draws
+                raw_est_blk[bnm] = float(cr2["beta"])
                 block_res[bnm] = {
-                    "n_obs": int(len(sub)),
+                    "n_obs": int(len(sub_common)),
                     "est": round(float(cr2["beta"]), 3),
                     "se_cr2": round(float(cr2["se_cr2"]), 3),
                     "p_cr2": round(float(cr2["p_cr2"]), 4),
                     "ci90_webb": [round(float(np.quantile(b_draws, 0.05)), 3), round(float(np.quantile(b_draws, 0.95)), 3)],
                 }
 
-            # Accounting gap between F^{soc+int} and independently estimated IMF Overall Fiscal Balance!
+            # Verify BOTH exact algebraic identities on the identical common sample:
+            #   (1) F^{soc+int} == D - E_soc - E_int
+            #   (2) FB == D + NT - E_soc - E_int - OExp == F^{soc+int} + NT - OExp
+            #   (3) PB == FB + E_int
+            gap_id_F = raw_est_blk["net_F_soc_and_int"] - (raw_est_blk["gross_tax_rev_D"] - raw_est_blk["induced_soc_transfers"] - raw_est_blk["induced_interest"])
+            gap_id_FB = raw_est_blk["imf_overall_balance_FB"] - (raw_est_blk["net_F_soc_and_int"] + raw_est_blk["nontax_revenue"] - raw_est_blk["non_social_prim_exp"])
+            gap_id_PB = raw_est_blk["imf_primary_balance_PB"] - (raw_est_blk["imf_overall_balance_FB"] + raw_est_blk["induced_interest"])
+            block_res["exact_identity_gaps"] = {
+                "F_minus_D_minus_Esoc_minus_Eint": round(float(gap_id_F), 10),
+                "FB_minus_F_minus_NT_plus_OExp": round(float(gap_id_FB), 10),
+                "PB_minus_FB_minus_Eint": round(float(gap_id_PB), 10),
+            }
+
+            # Accounting gap between F^{soc+int} and independently estimated IMF Overall Fiscal Balance (= NT - OExp)!
             gap_fb = boot_draws_blk["imf_overall_balance_FB"] - boot_draws_blk["net_F_soc_and_int"]
             block_res["diff_FB_minus_Fsocint"] = {
-                "est": round(float(block_res["imf_overall_balance_FB"]["est"] - block_res["net_F_soc_and_int"]["est"]), 3),
+                "est": round(float(raw_est_blk["imf_overall_balance_FB"] - raw_est_blk["net_F_soc_and_int"]), 3),
                 "ci90_sync_webb": [round(float(np.quantile(gap_fb, 0.05)), 3), round(float(np.quantile(gap_fb, 0.95)), 3)],
             }
             reconciliation_out[tgt][str(T)] = block_res
@@ -522,7 +543,8 @@ def run_priority6_remaining_checks(
         mde_alpha10 = (t_90 + t_80) * se
         mde_alpha05 = (t_95 + t_80) * se
         # TOST p-value for H0: |theta| >= Delta vs H1: |theta| < Delta is max(p_upper, p_lower)
-        # where p_upper = P(T <= (est - Delta)/se), p_lower = P(T >= (est + Delta)/se)
+        # Convention (Schuirmann 1987): 90% two-sided CI equivalence corresponds strictly to one-sided
+        # alpha_TOST = 0.05 (so p_tost < 0.05 <=> entire 90% CI lies inside [-Delta, +Delta] <=> Delta > delta_min_equiv_90)!
         margins = {}
         for delta in (2.0, 5.0, 10.0, 15.0):
             t_hi = (est - delta) / se
@@ -532,17 +554,20 @@ def run_priority6_remaining_checks(
             p_tost = max(p_hi, p_lo)
             margins[f"pm_{int(delta)}pct"] = {
                 "p_tost": round(p_tost, 4),
-                "equivalent_at_alpha10": bool(p_tost < 0.10),
+                "equivalent_at_90pct_CI": bool(p_tost < 0.05),
+                "equivalent_at_alpha10_onesided": bool(p_tost < 0.10),
             }
-        # Minimum equivalence bound Delta_min at which TOST rejects at alpha=0.10 (equals max(|CI90_lo|, |CI90_hi|))
+        # Exact minimum equivalence bound at one-sided alpha=0.05 (matching 90% CI) and one-sided alpha=0.10 (80% CI)
         delta_min_equiv_90 = abs(est) + t_90 * se
+        delta_min_equiv_80 = abs(est) + float(stats.t.ppf(0.90, df=df_use)) * se
         tost_out[nm] = {
             "est_pct_R0": round(float(est), 3),
             "se": round(float(se), 3),
             "df": round(df_use, 2),
             "mde_80pct_power_alpha10": round(mde_alpha10, 2),
             "mde_80pct_power_alpha05": round(mde_alpha05, 2),
-            "min_equiv_margin_alpha10_pct_R0": round(delta_min_equiv_90, 2),
+            "min_equiv_margin_90pct_CI": round(delta_min_equiv_90, 2),
+            "min_equiv_margin_80pct_CI": round(delta_min_equiv_80, 2),
             "tost_by_margin": margins,
         }
 

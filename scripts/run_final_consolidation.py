@@ -927,8 +927,9 @@ def main() -> None:
           f"adler16 tax_h10={matched_sample['adler16_tax_gdp']['10']['beta']:+.2f} vs proxy={matched_sample['proxy16_tax_gdp']['10']['beta']:+.2f} | "
           f"adler16 D10={adler16_dt['10']['D_cum_pct']:+.2f} vs proxy={proxy16_dt['10']['D_cum_pct']:+.2f}", flush=True)
 
-    # Save temp LP & Stage-1 inside scratch (outside repo!)
-    scratch = Path("/usr/local/google/home/apelissier/.gemini/jetski/brain/976bbc8e-841c-44a4-8cba-6ffa41394b43/scratch/consol_tmp")
+    # Save temp LP & Stage-1 inside OS temp directory (outside repo)
+    import tempfile
+    scratch = Path(tempfile.mkdtemp(prefix="laffer_consol_"))
     scratch.mkdir(parents=True, exist_ok=True)
     draws_dir = scratch / "draws"
     draws_dir.mkdir(exist_ok=True)

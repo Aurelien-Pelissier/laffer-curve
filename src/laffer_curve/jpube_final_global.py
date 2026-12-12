@@ -689,6 +689,55 @@ def run_priority1_global_nonlinearity(repo_root: Path) -> dict[str, Any]:
         "top_5_influential_gdp": loco_df.sort_values("gdp_pct_wald").head(5).to_dict(orient="records"),
     }
 
+    # 8. Direct formal between-group contrasts (LIC vs. AE, LIC vs. EM, LIC vs. AE+EM)
+    #    via pooled interaction regressions with country + year FE, CR2-Satterthwaite, and Webb bootstrap!
+    between_group_contrasts: dict[str, Any] = {}
+    for onm, dcol in [
+        ("gdp_normalized_pct_Y0", "dep10_gdp_pct"),
+        ("tax_gdp_cum_pp", "dep10_tau_cum_pp"),
+        ("real_pc_100usd", "dep10_pc_100usd"),
+        ("rev_normalized_log_pct", "dep10_rev_log"),
+    ]:
+        c_res = {}
+        for cname, g_a, g_b_list in [
+            ("LIC_minus_AE", "LIC", ["AE"]),
+            ("LIC_minus_EM", "LIC", ["EM"]),
+            ("LIC_minus_AE_EM", "LIC", ["AE", "EM"]),
+            ("EM_minus_AE", "EM", ["AE"]),
+        ]:
+            sub_g = gm_common[gm_common["income_group"].isin([g_a] + g_b_list)].copy()
+            sub_g["_is_a"] = (sub_g["income_group"] == g_a).astype(float)
+            sub_g["_tx_x_a"] = sub_g["gfa_tax_sd"] * sub_g["_is_a"]
+            sub_g["_sp_x_a"] = sub_g["gfa_spend_sd"] * sub_g["_is_a"]
+            reg_c = ["gfa_tax_sd", "_tx_x_a", "gfa_spend_sd", "_sp_x_a", "tx_endog", "tx_fut", "d_log_y_pc_l1", "d_grs_tax_l1", "gfa_tax_sd_l1", "gfa_spend_sd_l1", "_brk_irl"]
+            req_c = [c for c in reg_c if c in sub_g.columns]
+            sub_c = sub_g[["iso3", "year", dcol] + req_c].dropna().copy()
+            dm_c = _demean_twoway(sub_c, [dcol] + req_c)
+            y_c = dm_c[dcol].to_numpy(float)
+            X_c = dm_c[req_c].to_numpy(float)
+            ent_c = sub_c["iso3"].to_numpy()
+            idx_diff = req_c.index("_tx_x_a")
+            cr2_c = cr2_bell_mccaffrey(y_c, X_c, ent_c, idx_diff)
+            # Exact cluster-score Webb wild-cluster bootstrap for the between-group interaction contrast!
+            XtX_c = np.linalg.pinv(X_c.T @ X_c, rcond=1e-10)
+            b_u = XtX_c @ (X_c.T @ y_c); r_u = y_c - X_c @ b_u
+            Gc = len(np.unique(ent_c))
+            dof_c = np.sqrt((Gc / max(Gc - 1, 1)) * ((len(y_c) - 1) / max(len(y_c) - X_c.shape[1], 1)))
+            c_infl = np.array([dof_c * float(XtX_c[idx_diff] @ (X_c[ent_c == u].T @ r_u[ent_c == u])) for u in np.unique(ent_c)])
+            W_b = np.random.default_rng(9870 + hash(onm + cname) % 97).choice(WEBB_WEIGHTS, size=(1999, Gc))
+            draws_d = float(cr2_c["beta"]) + W_b @ c_infl
+            p_w = float(2.0 * min(np.mean(draws_d <= 0.0), np.mean(draws_d >= 0.0)))
+            c_res[cname] = {
+                "n_obs": int(len(sub_c)),
+                "n_countries": int(Gc),
+                "diff_est": round(float(cr2_c["beta"]), 3),
+                "se_cr2": round(float(cr2_c["se_cr2"]), 3),
+                "p_cr2": round(float(cr2_c["p_cr2"]), 4),
+                "p_webb": round(float(min(max(p_w, 0.0005), 1.0)), 4),
+                "ci90_webb": [round(float(np.quantile(draws_d, 0.05)), 3), round(float(np.quantile(draws_d, 0.95)), 3)],
+            }
+        between_group_contrasts[onm] = c_res
+
     out = {
         "meta": {
             "n_obs_common": int(len(gm_common)),
@@ -696,6 +745,7 @@ def run_priority1_global_nonlinearity(repo_root: Path) -> dict[str, Any]:
             "intensity_sd_by_group": {k: round(v, 3) for k, v in sd_meta.items()},
         },
         "group_comparison_all_normalizations": group_comparison,
+        "between_group_contrasts": between_group_contrasts,
         "by_outcome_lag1_common_sample": by_outcome_lag1,
         "predetermined_initial_burdens": predetermined_lags,
         "within_vs_between_decomposition": within_between,

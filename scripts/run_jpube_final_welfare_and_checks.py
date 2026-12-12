@@ -29,7 +29,7 @@ def main() -> None:
 
     print("\n=== PRIORITY 6 TOST / MDEs ===")
     for k, v in res["priority6_targeted_checks"]["tost_equivalence_and_mdes"].items():
-        print(f"  {k:26s}: est={v['est_pct_R0']:+.2f} se={v['se']:.2f} | MDE80(a=.10)={v['mde_80pct_power_alpha10']:.1f}% | min_equiv90=+/-{v['min_equiv_margin_alpha10_pct_R0']:.1f}%")
+        print(f"  {k:26s}: est={v['est_pct_R0']:+.2f} se={v['se']:.2f} | MDE80(a=.10)={v['mde_80pct_power_alpha10']:.1f}% | min_equiv90=+/-{v['min_equiv_margin_90pct_CI']:.1f}%")
 
 
 if __name__ == "__main__":
