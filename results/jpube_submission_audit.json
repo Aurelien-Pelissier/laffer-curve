@@ -1,0 +1,5376 @@
+{
+  "part1_mc_22dim_small_cluster": {
+    "1_G16_strongPT_pos": {
+      "config": {
+        "G": 16,
+        "T_years": 35,
+        "pass_through": 0.65,
+        "tau_eval": 0.25,
+        "direct_eps_true": 0.2,
+        "eps_assumed": 0.25,
+        "ar_phi": 0.5
+      },
+      "n_mc": 500,
+      "Kbar_true": 1.1665,
+      "SFR_true": 0.7084,
+      "pop_id_set": [
+        0.8225,
+        1.8471
+      ],
+      "by_target": {
+        "target_90pct": {
+          "webb_supt": {
+            "median_crit_val": 3.017,
+            "joint_22dim_box_coverage": 0.836,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 10.63,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 4.027,
+            "inner_correct_sign_rate": 0.454,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_wild_supt": {
+            "median_crit_val": 3.006,
+            "joint_22dim_box_coverage": 0.834,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 10.562,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 4.03,
+            "inner_correct_sign_rate": 0.456,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_satt_supt": {
+            "median_crit_val": 3.474,
+            "joint_22dim_box_coverage": 0.916,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 12.175,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 4.662,
+            "inner_correct_sign_rate": 0.208,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_bonf": {
+            "median_crit_val": 3.646,
+            "joint_22dim_box_coverage": 0.93,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 12.773,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 4.907,
+            "inner_correct_sign_rate": 0.154,
+            "inner_false_sign_rate": 0.0
+          }
+        },
+        "target_95pct": {
+          "webb_supt": {
+            "median_crit_val": 3.343,
+            "joint_22dim_box_coverage": 0.902,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 11.634,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 4.429,
+            "inner_correct_sign_rate": 0.272,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_wild_supt": {
+            "median_crit_val": 3.33,
+            "joint_22dim_box_coverage": 0.894,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 11.543,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 4.413,
+            "inner_correct_sign_rate": 0.288,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_satt_supt": {
+            "median_crit_val": 3.941,
+            "joint_22dim_box_coverage": 0.952,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 13.776,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 5.354,
+            "inner_correct_sign_rate": 0.074,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_bonf": {
+            "median_crit_val": 4.073,
+            "joint_22dim_box_coverage": 0.956,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 14.207,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 5.541,
+            "inner_correct_sign_rate": 0.056,
+            "inner_false_sign_rate": 0.0
+          }
+        }
+      }
+    },
+    "2_G16_strongPT_neg": {
+      "config": {
+        "G": 16,
+        "T_years": 35,
+        "pass_through": 0.65,
+        "tau_eval": 0.6,
+        "direct_eps_true": 0.2,
+        "eps_assumed": 0.25,
+        "ar_phi": 0.5
+      },
+      "n_mc": 500,
+      "Kbar_true": 2.5855,
+      "SFR_true": -0.5513,
+      "pop_id_set": [
+        2.2416,
+        3.2661
+      ],
+      "by_target": {
+        "target_90pct": {
+          "webb_supt": {
+            "median_crit_val": 3.012,
+            "joint_22dim_box_coverage": 0.846,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 12.039,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 5.209,
+            "inner_correct_sign_rate": 0.002,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_wild_supt": {
+            "median_crit_val": 2.994,
+            "joint_22dim_box_coverage": 0.842,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 11.947,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 5.187,
+            "inner_correct_sign_rate": 0.002,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_satt_supt": {
+            "median_crit_val": 3.473,
+            "joint_22dim_box_coverage": 0.924,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 13.508,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 6.097,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_bonf": {
+            "median_crit_val": 3.648,
+            "joint_22dim_box_coverage": 0.952,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 14.213,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 6.484,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          }
+        },
+        "target_95pct": {
+          "webb_supt": {
+            "median_crit_val": 3.347,
+            "joint_22dim_box_coverage": 0.902,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 13.098,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 5.781,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_wild_supt": {
+            "median_crit_val": 3.325,
+            "joint_22dim_box_coverage": 0.892,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 13.003,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 5.756,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_satt_supt": {
+            "median_crit_val": 3.947,
+            "joint_22dim_box_coverage": 0.974,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 15.155,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 7.195,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_bonf": {
+            "median_crit_val": 4.075,
+            "joint_22dim_box_coverage": 0.982,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 15.749,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 7.426,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          }
+        }
+      }
+    },
+    "3_G16_strongPT_near0": {
+      "config": {
+        "G": 16,
+        "T_years": 35,
+        "pass_through": 0.65,
+        "tau_eval": 0.5,
+        "direct_eps_true": 0.2,
+        "eps_assumed": 0.25,
+        "ar_phi": 0.5
+      },
+      "n_mc": 500,
+      "Kbar_true": 1.7247,
+      "SFR_true": 0.1376,
+      "pop_id_set": [
+        1.3807,
+        2.4053
+      ],
+      "by_target": {
+        "target_90pct": {
+          "webb_supt": {
+            "median_crit_val": 3.004,
+            "joint_22dim_box_coverage": 0.862,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 11.271,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 4.636,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_wild_supt": {
+            "median_crit_val": 2.992,
+            "joint_22dim_box_coverage": 0.856,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 11.245,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 4.615,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_satt_supt": {
+            "median_crit_val": 3.471,
+            "joint_22dim_box_coverage": 0.936,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 12.942,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 5.398,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_bonf": {
+            "median_crit_val": 3.636,
+            "joint_22dim_box_coverage": 0.958,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 13.615,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 5.72,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          }
+        },
+        "target_95pct": {
+          "webb_supt": {
+            "median_crit_val": 3.334,
+            "joint_22dim_box_coverage": 0.924,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 12.43,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 5.13,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_wild_supt": {
+            "median_crit_val": 3.313,
+            "joint_22dim_box_coverage": 0.92,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 12.36,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 5.115,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_satt_supt": {
+            "median_crit_val": 3.965,
+            "joint_22dim_box_coverage": 0.976,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 14.604,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 6.292,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_bonf": {
+            "median_crit_val": 4.06,
+            "joint_22dim_box_coverage": 0.98,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 15.054,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 6.549,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          }
+        }
+      }
+    },
+    "4_G10_strongPT_pos": {
+      "config": {
+        "G": 10,
+        "T_years": 35,
+        "pass_through": 0.65,
+        "tau_eval": 0.25,
+        "direct_eps_true": 0.2,
+        "eps_assumed": 0.25,
+        "ar_phi": 0.5
+      },
+      "n_mc": 500,
+      "Kbar_true": 1.1665,
+      "SFR_true": 0.7084,
+      "pop_id_set": [
+        0.8225,
+        1.8471
+      ],
+      "by_target": {
+        "target_90pct": {
+          "webb_supt": {
+            "median_crit_val": 3.315,
+            "joint_22dim_box_coverage": 0.804,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 14.028,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 5.557,
+            "inner_correct_sign_rate": 0.106,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_wild_supt": {
+            "median_crit_val": 3.284,
+            "joint_22dim_box_coverage": 0.784,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 13.994,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 5.506,
+            "inner_correct_sign_rate": 0.108,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_satt_supt": {
+            "median_crit_val": 4.144,
+            "joint_22dim_box_coverage": 0.938,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 18.092,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 7.958,
+            "inner_correct_sign_rate": 0.016,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_bonf": {
+            "median_crit_val": 4.336,
+            "joint_22dim_box_coverage": 0.958,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 18.997,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 8.659,
+            "inner_correct_sign_rate": 0.008,
+            "inner_false_sign_rate": 0.0
+          }
+        },
+        "target_95pct": {
+          "webb_supt": {
+            "median_crit_val": 3.761,
+            "joint_22dim_box_coverage": 0.904,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 15.873,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 6.469,
+            "inner_correct_sign_rate": 0.044,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_wild_supt": {
+            "median_crit_val": 3.708,
+            "joint_22dim_box_coverage": 0.888,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 15.688,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 6.403,
+            "inner_correct_sign_rate": 0.046,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_satt_supt": {
+            "median_crit_val": 4.879,
+            "joint_22dim_box_coverage": 0.978,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 21.518,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 10.537,
+            "inner_correct_sign_rate": 0.004,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_bonf": {
+            "median_crit_val": 4.985,
+            "joint_22dim_box_coverage": 0.98,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 22.367,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 11.304,
+            "inner_correct_sign_rate": 0.004,
+            "inner_false_sign_rate": 0.0
+          }
+        }
+      }
+    },
+    "5_G30_strongPT_pos": {
+      "config": {
+        "G": 30,
+        "T_years": 35,
+        "pass_through": 0.65,
+        "tau_eval": 0.25,
+        "direct_eps_true": 0.2,
+        "eps_assumed": 0.25,
+        "ar_phi": 0.5
+      },
+      "n_mc": 500,
+      "Kbar_true": 1.1665,
+      "SFR_true": 0.7084,
+      "pop_id_set": [
+        0.8225,
+        1.8471
+      ],
+      "by_target": {
+        "target_90pct": {
+          "webb_supt": {
+            "median_crit_val": 2.829,
+            "joint_22dim_box_coverage": 0.856,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 7.704,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 2.982,
+            "inner_correct_sign_rate": 0.956,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_wild_supt": {
+            "median_crit_val": 2.824,
+            "joint_22dim_box_coverage": 0.844,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 7.666,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 2.969,
+            "inner_correct_sign_rate": 0.958,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_satt_supt": {
+            "median_crit_val": 3.077,
+            "joint_22dim_box_coverage": 0.89,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 8.284,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 3.171,
+            "inner_correct_sign_rate": 0.898,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_bonf": {
+            "median_crit_val": 3.227,
+            "joint_22dim_box_coverage": 0.92,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 8.619,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 3.301,
+            "inner_correct_sign_rate": 0.862,
+            "inner_false_sign_rate": 0.0
+          }
+        },
+        "target_95pct": {
+          "webb_supt": {
+            "median_crit_val": 3.105,
+            "joint_22dim_box_coverage": 0.902,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 8.332,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 3.188,
+            "inner_correct_sign_rate": 0.896,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_wild_supt": {
+            "median_crit_val": 3.099,
+            "joint_22dim_box_coverage": 0.896,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 8.278,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 3.169,
+            "inner_correct_sign_rate": 0.896,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_satt_supt": {
+            "median_crit_val": 3.43,
+            "joint_22dim_box_coverage": 0.948,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 9.075,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 3.46,
+            "inner_correct_sign_rate": 0.794,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_bonf": {
+            "median_crit_val": 3.537,
+            "joint_22dim_box_coverage": 0.956,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 9.349,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 3.553,
+            "inner_correct_sign_rate": 0.736,
+            "inner_false_sign_rate": 0.0
+          }
+        }
+      }
+    },
+    "6_G16_weakPT_pos": {
+      "config": {
+        "G": 16,
+        "T_years": 35,
+        "pass_through": 0.2,
+        "tau_eval": 0.25,
+        "direct_eps_true": 0.2,
+        "eps_assumed": 0.25,
+        "ar_phi": 0.5
+      },
+      "n_mc": 500,
+      "Kbar_true": 1.1665,
+      "SFR_true": 0.7084,
+      "pop_id_set": [
+        0.0614,
+        3.3785
+      ],
+      "by_target": {
+        "target_90pct": {
+          "webb_supt": {
+            "median_crit_val": 3.015,
+            "joint_22dim_box_coverage": 0.83,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 34.309,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 0.994,
+            "inner_median_width": 16.653,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_wild_supt": {
+            "median_crit_val": 2.996,
+            "joint_22dim_box_coverage": 0.812,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 34.244,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 0.994,
+            "inner_median_width": 16.656,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_satt_supt": {
+            "median_crit_val": 3.481,
+            "joint_22dim_box_coverage": 0.912,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 34.453,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 0.998,
+            "inner_median_width": 14.935,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_bonf": {
+            "median_crit_val": 3.652,
+            "joint_22dim_box_coverage": 0.93,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 34.453,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 0.998,
+            "inner_median_width": 13.723,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          }
+        },
+        "target_95pct": {
+          "webb_supt": {
+            "median_crit_val": 3.343,
+            "joint_22dim_box_coverage": 0.894,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 34.453,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 0.996,
+            "inner_median_width": 15.489,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_wild_supt": {
+            "median_crit_val": 3.325,
+            "joint_22dim_box_coverage": 0.878,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 34.453,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 0.996,
+            "inner_median_width": 15.466,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_satt_supt": {
+            "median_crit_val": 3.957,
+            "joint_22dim_box_coverage": 0.96,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 34.453,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 12.321,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_bonf": {
+            "median_crit_val": 4.081,
+            "joint_22dim_box_coverage": 0.968,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 34.453,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 11.795,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          }
+        }
+      }
+    },
+    "7_G10_weakPT_neg": {
+      "config": {
+        "G": 10,
+        "T_years": 35,
+        "pass_through": 0.2,
+        "tau_eval": 0.6,
+        "direct_eps_true": 0.2,
+        "eps_assumed": 0.25,
+        "ar_phi": 0.5
+      },
+      "n_mc": 500,
+      "Kbar_true": 2.5855,
+      "SFR_true": -0.5513,
+      "pop_id_set": [
+        1.4676,
+        4.7975
+      ],
+      "by_target": {
+        "target_90pct": {
+          "webb_supt": {
+            "median_crit_val": 3.33,
+            "joint_22dim_box_coverage": 0.806,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 34.453,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 0.998,
+            "inner_median_width": 12.635,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_wild_supt": {
+            "median_crit_val": 3.307,
+            "joint_22dim_box_coverage": 0.788,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 34.453,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 0.998,
+            "inner_median_width": 12.824,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_satt_supt": {
+            "median_crit_val": 4.139,
+            "joint_22dim_box_coverage": 0.932,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 34.453,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 12.397,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_bonf": {
+            "median_crit_val": 4.351,
+            "joint_22dim_box_coverage": 0.944,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 34.453,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 12.498,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          }
+        },
+        "target_95pct": {
+          "webb_supt": {
+            "median_crit_val": 3.767,
+            "joint_22dim_box_coverage": 0.89,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 34.453,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 0.998,
+            "inner_median_width": 12.251,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_wild_supt": {
+            "median_crit_val": 3.718,
+            "joint_22dim_box_coverage": 0.882,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 34.453,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 0.998,
+            "inner_median_width": 12.265,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_satt_supt": {
+            "median_crit_val": 4.844,
+            "joint_22dim_box_coverage": 0.978,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 34.453,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 12.693,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          },
+          "cr2_bonf": {
+            "median_crit_val": 5.005,
+            "joint_22dim_box_coverage": 0.984,
+            "outer_full_id_set_coverage": 1.0,
+            "outer_true_Kbar_coverage": 1.0,
+            "outer_median_width": 34.453,
+            "outer_correct_sign_rate": 0.0,
+            "outer_false_sign_rate": 0.0,
+            "inner_full_id_set_coverage": 1.0,
+            "inner_median_width": 12.826,
+            "inner_correct_sign_rate": 0.0,
+            "inner_false_sign_rate": 0.0
+          }
+        }
+      }
+    }
+  },
+  "part2_empirical_22dim_and_witnesses": {
+    "n_clusters": 16,
+    "response_dim": 22,
+    "df_satt_min_med_max": [
+      7.94,
+      9.0,
+      9.1
+    ],
+    "impact_tau0_point_est": 0.5988,
+    "impact_tau0_se_cr1_vs_cr2": [
+      0.0922,
+      0.0931
+    ],
+    "by_calibration": {
+      "target_90pct": {
+        "webb_supt": {
+          "crit_val_median": 2.907,
+          "crit_val_range": [
+            2.907,
+            2.907
+          ],
+          "impact_tau0_interval": [
+            0.33,
+            0.867
+          ],
+          "zero_in_impact_box": false,
+          "by_eps": {
+            "eps_0.00": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                27.199
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 131,
+                "Kbar_inner_inward_rounded": [
+                  0.032,
+                  22.454
+                ],
+                "Kbar_inner_exact": [
+                  0.0313,
+                  22.4542
+                ],
+                "SFR36_witness_range": [
+                  -7.0835,
+                  0.9887
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0313,
+                  "SFR_at_tau36": 0.9887,
+                  "SFR_at_tau20": 0.9937,
+                  "SFR_at_tau48": 0.985,
+                  "max_constraint_violation": 1.3877787807814457e-17,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.8667,
+                    0.8849,
+                    0.7647,
+                    0.5061,
+                    0.6285,
+                    0.7052,
+                    0.8434,
+                    0.9537,
+                    1.3265,
+                    1.447,
+                    1.2289
+                  ],
+                  "theta_y": [
+                    -0.0737,
+                    -0.1962,
+                    0.0061,
+                    0.049,
+                    0.0477,
+                    -0.034,
+                    -0.029,
+                    -0.0404,
+                    -0.0565,
+                    -0.094,
+                    -0.0085
+                  ],
+                  "k": [
+                    0.085,
+                    0.1396,
+                    -0.2246,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    0.085,
+                    0.2246,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "zeta": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 22.4542,
+                  "SFR_at_tau36": -7.0835,
+                  "SFR_at_tau20": -3.4908,
+                  "SFR_at_tau48": -9.778,
+                  "max_constraint_violation": 1.3322676295501878e-15,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.3308,
+                    0.3278,
+                    0.2521,
+                    -0.0542,
+                    -0.2244,
+                    -0.1504,
+                    -0.0288,
+                    -0.4774,
+                    -0.4498,
+                    -0.3812,
+                    -0.3771
+                  ],
+                  "theta_y": [
+                    -0.7679,
+                    -1.5914,
+                    -2.3374,
+                    -2.7504,
+                    -3.0979,
+                    -3.1322,
+                    -3.472,
+                    -2.2868,
+                    -1.1215,
+                    0.1165,
+                    2.0302
+                  ],
+                  "k": [
+                    2.3211,
+                    2.5103,
+                    2.8092,
+                    3.9973,
+                    5.2481,
+                    4.4397,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    2.3211,
+                    4.8314,
+                    7.6406,
+                    11.6379,
+                    16.886,
+                    21.3257,
+                    27.3257,
+                    33.3257,
+                    39.3257,
+                    45.3257,
+                    51.3257
+                  ],
+                  "zeta": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ]
+                }
+              }
+            },
+            "eps_0.25": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                28.163
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 131,
+                "Kbar_inner_inward_rounded": [
+                  0.0,
+                  23.768
+                ],
+                "Kbar_inner_exact": [
+                  0.0,
+                  23.7688
+                ],
+                "SFR36_witness_range": [
+                  -7.5568,
+                  1.0
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0,
+                  "SFR_at_tau36": 1.0,
+                  "SFR_at_tau20": 1.0,
+                  "SFR_at_tau48": 1.0,
+                  "max_constraint_violation": 0.0,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.5988,
+                    0.6064,
+                    0.5084,
+                    0.226,
+                    0.202,
+                    0.2774,
+                    0.4073,
+                    0.2382,
+                    0.4383,
+                    0.5329,
+                    0.4259
+                  ],
+                  "theta_y": [
+                    -0.0737,
+                    -0.1962,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25
+                  ],
+                  "k": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "zeta": [
+                    0.0737,
+                    0.1962,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 23.7688,
+                  "SFR_at_tau36": -7.5568,
+                  "SFR_at_tau20": -3.7538,
+                  "SFR_at_tau48": -10.409,
+                  "max_constraint_violation": 8.881784197001252e-16,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.3308,
+                    0.3278,
+                    0.2521,
+                    -0.0542,
+                    -0.2244,
+                    -0.1504,
+                    -0.0288,
+                    -0.4774,
+                    -0.4498,
+                    -0.3812,
+                    -0.3771
+                  ],
+                  "theta_y": [
+                    -0.7679,
+                    -1.5914,
+                    -2.3374,
+                    -2.4021,
+                    -2.8555,
+                    -3.1322,
+                    -3.4827,
+                    -1.7528,
+                    -0.2951,
+                    0.9736,
+                    2.0302
+                  ],
+                  "k": [
+                    3.0768,
+                    2.5173,
+                    2.9822,
+                    3.6471,
+                    6.0,
+                    5.0938,
+                    5.6958,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    3.0768,
+                    5.594,
+                    8.5762,
+                    12.2233,
+                    18.2233,
+                    23.3171,
+                    29.0129,
+                    35.0129,
+                    41.0129,
+                    47.0129,
+                    53.0129
+                  ],
+                  "zeta": [
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    0.25
+                  ]
+                }
+              }
+            },
+            "eps_0.50": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                29.051
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 131,
+                "Kbar_inner_inward_rounded": [
+                  0.0,
+                  24.758
+                ],
+                "Kbar_inner_exact": [
+                  0.0,
+                  24.7589
+                ],
+                "SFR36_witness_range": [
+                  -7.9132,
+                  1.0
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0,
+                  "SFR_at_tau36": 1.0,
+                  "SFR_at_tau20": 1.0,
+                  "SFR_at_tau48": 1.0,
+                  "max_constraint_violation": 0.0,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.5988,
+                    0.6064,
+                    0.5084,
+                    0.226,
+                    0.202,
+                    0.2774,
+                    0.4073,
+                    0.2382,
+                    0.4383,
+                    0.5329,
+                    0.4259
+                  ],
+                  "theta_y": [
+                    -0.0737,
+                    -0.1962,
+                    0.257,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.4985,
+                    0.5,
+                    0.5,
+                    0.5
+                  ],
+                  "k": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "zeta": [
+                    0.0737,
+                    0.1962,
+                    -0.257,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.4985,
+                    -0.5,
+                    -0.5,
+                    -0.5
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 24.7589,
+                  "SFR_at_tau36": -7.9132,
+                  "SFR_at_tau20": -3.9518,
+                  "SFR_at_tau48": -10.8843,
+                  "max_constraint_violation": 8.881784197001252e-16,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.3308,
+                    0.3278,
+                    0.2521,
+                    -0.0542,
+                    -0.2244,
+                    -0.1504,
+                    -0.0288,
+                    -0.4774,
+                    -0.4498,
+                    -0.3812,
+                    -0.3771
+                  ],
+                  "theta_y": [
+                    -0.7679,
+                    -1.5914,
+                    -2.3374,
+                    -2.0012,
+                    -2.3124,
+                    -2.9291,
+                    -3.4827,
+                    -1.4456,
+                    0.2856,
+                    1.784,
+                    2.0302
+                  ],
+                  "k": [
+                    3.8324,
+                    2.5242,
+                    3.1552,
+                    3.1383,
+                    6.0,
+                    6.0,
+                    5.6565,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    3.8324,
+                    6.3566,
+                    9.5118,
+                    12.6501,
+                    18.6501,
+                    24.6501,
+                    30.3066,
+                    36.3066,
+                    42.3066,
+                    48.3066,
+                    54.3066
+                  ],
+                  "zeta": [
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    0.5
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "cr2_wild_supt": {
+          "crit_val_median": 2.898,
+          "crit_val_range": [
+            2.898,
+            2.898
+          ],
+          "impact_tau0_interval": [
+            0.329,
+            0.869
+          ],
+          "zero_in_impact_box": false,
+          "by_eps": {
+            "eps_0.00": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                27.965
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 131,
+                "Kbar_inner_inward_rounded": [
+                  0.024,
+                  21.784
+                ],
+                "Kbar_inner_exact": [
+                  0.0231,
+                  21.7841
+                ],
+                "SFR36_witness_range": [
+                  -6.8423,
+                  0.9917
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0231,
+                  "SFR_at_tau36": 0.9917,
+                  "SFR_at_tau20": 0.9954,
+                  "SFR_at_tau48": 0.9889,
+                  "max_constraint_violation": 1.3877787807814457e-17,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.8685,
+                    0.8987,
+                    0.7832,
+                    0.5162,
+                    0.6311,
+                    0.7156,
+                    0.8675,
+                    1.0031,
+                    1.4186,
+                    1.5425,
+                    1.3019
+                  ],
+                  "theta_y": [
+                    -0.0592,
+                    -0.1408,
+                    0.0031,
+                    0.0367,
+                    0.0348,
+                    -0.0241,
+                    -0.0239,
+                    -0.0335,
+                    -0.05,
+                    -0.0748,
+                    -0.0034
+                  ],
+                  "k": [
+                    0.0682,
+                    0.0915,
+                    -0.1597,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    0.0682,
+                    0.1597,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "zeta": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 21.7841,
+                  "SFR_at_tau36": -6.8423,
+                  "SFR_at_tau20": -3.3568,
+                  "SFR_at_tau48": -9.4564,
+                  "max_constraint_violation": 1.3322676295501878e-15,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.3291,
+                    0.314,
+                    0.2336,
+                    -0.0643,
+                    -0.227,
+                    -0.1608,
+                    -0.0529,
+                    -0.5268,
+                    -0.542,
+                    -0.4767,
+                    -0.4502
+                  ],
+                  "theta_y": [
+                    -0.7824,
+                    -1.6468,
+                    -2.4319,
+                    -1.8319,
+                    -2.3388,
+                    -2.9227,
+                    -3.601,
+                    -2.4179,
+                    -0.2101,
+                    1.6946,
+                    2.1994
+                  ],
+                  "k": [
+                    2.3775,
+                    2.7356,
+                    3.0919,
+                    1.1387,
+                    6.0,
+                    6.0,
+                    5.0316,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    2.3775,
+                    5.113,
+                    8.2049,
+                    9.3436,
+                    15.3436,
+                    21.3436,
+                    26.3752,
+                    32.3752,
+                    38.3752,
+                    44.3752,
+                    50.3752
+                  ],
+                  "zeta": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ]
+                }
+              }
+            },
+            "eps_0.25": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                28.987
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 131,
+                "Kbar_inner_inward_rounded": [
+                  0.0,
+                  22.549
+                ],
+                "Kbar_inner_exact": [
+                  0.0,
+                  22.5494
+                ],
+                "SFR36_witness_range": [
+                  -7.1178,
+                  1.0
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0,
+                  "SFR_at_tau36": 1.0,
+                  "SFR_at_tau20": 1.0,
+                  "SFR_at_tau48": 1.0,
+                  "max_constraint_violation": 0.0,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.5988,
+                    0.6064,
+                    0.5084,
+                    0.226,
+                    0.202,
+                    0.2774,
+                    0.4073,
+                    0.2382,
+                    0.4383,
+                    0.5329,
+                    0.4259
+                  ],
+                  "theta_y": [
+                    -0.0592,
+                    -0.1408,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25
+                  ],
+                  "k": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "zeta": [
+                    0.0592,
+                    0.1408,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 22.5494,
+                  "SFR_at_tau36": -7.1178,
+                  "SFR_at_tau20": -3.5099,
+                  "SFR_at_tau48": -9.8237,
+                  "max_constraint_violation": 1.3322676295501878e-15,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.3291,
+                    0.314,
+                    0.2336,
+                    -0.0643,
+                    -0.227,
+                    -0.1608,
+                    -0.0529,
+                    -0.5268,
+                    -0.542,
+                    -0.4767,
+                    -0.4502
+                  ],
+                  "theta_y": [
+                    -0.7824,
+                    -1.6468,
+                    -2.4319,
+                    -1.3445,
+                    -1.714,
+                    -2.3493,
+                    -3.601,
+                    -2.1872,
+                    0.1503,
+                    2.089,
+                    2.1994
+                  ],
+                  "k": [
+                    3.1371,
+                    2.7703,
+                    3.2791,
+                    0.3623,
+                    6.0,
+                    6.0,
+                    5.908,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    3.1371,
+                    5.9075,
+                    9.1866,
+                    9.5489,
+                    15.5489,
+                    21.5489,
+                    27.4568,
+                    33.4568,
+                    39.4568,
+                    45.4568,
+                    51.4568
+                  ],
+                  "zeta": [
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    0.1004,
+                    0.25
+                  ]
+                }
+              }
+            },
+            "eps_0.50": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                29.812
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 131,
+                "Kbar_inner_inward_rounded": [
+                  0.0,
+                  23.211
+                ],
+                "Kbar_inner_exact": [
+                  0.0,
+                  23.2115
+                ],
+                "SFR36_witness_range": [
+                  -7.3561,
+                  1.0
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0,
+                  "SFR_at_tau36": 1.0,
+                  "SFR_at_tau20": 1.0,
+                  "SFR_at_tau48": 1.0,
+                  "max_constraint_violation": 0.0,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.5988,
+                    0.6064,
+                    0.5084,
+                    0.226,
+                    0.202,
+                    0.2774,
+                    0.4073,
+                    0.2382,
+                    0.4383,
+                    0.5329,
+                    0.4259
+                  ],
+                  "theta_y": [
+                    -0.0592,
+                    -0.1408,
+                    0.3515,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5
+                  ],
+                  "k": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "zeta": [
+                    0.0592,
+                    0.1408,
+                    -0.3515,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 23.2115,
+                  "SFR_at_tau36": -7.3561,
+                  "SFR_at_tau20": -3.6423,
+                  "SFR_at_tau48": -10.1415,
+                  "max_constraint_violation": 3.9968028886505635e-15,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.3291,
+                    0.314,
+                    0.2336,
+                    -0.0643,
+                    -0.227,
+                    -0.1608,
+                    -0.0529,
+                    -0.5268,
+                    -0.542,
+                    -0.4767,
+                    -0.4502
+                  ],
+                  "theta_y": [
+                    -0.7824,
+                    -1.6468,
+                    -2.3882,
+                    -0.9715,
+                    -1.2073,
+                    -1.8953,
+                    -3.3425,
+                    -1.6239,
+                    0.7632,
+                    2.089,
+                    2.1994
+                  ],
+                  "k": [
+                    3.8968,
+                    2.8051,
+                    3.3335,
+                    0.0606,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    3.8968,
+                    6.7019,
+                    10.0354,
+                    10.096,
+                    16.096,
+                    22.096,
+                    28.096,
+                    34.096,
+                    40.096,
+                    46.096,
+                    52.096
+                  ],
+                  "zeta": [
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    0.5,
+                    0.5
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "cr2_satt_supt": {
+          "crit_val_median": 3.622,
+          "crit_val_range": [
+            3.622,
+            3.622
+          ],
+          "impact_tau0_interval": [
+            0.261,
+            0.936
+          ],
+          "zero_in_impact_box": false,
+          "by_eps": {
+            "eps_0.00": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                31.334
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 131,
+                "Kbar_inner_inward_rounded": [
+                  0.0,
+                  22.227
+                ],
+                "Kbar_inner_exact": [
+                  0.0,
+                  22.2275
+                ],
+                "SFR36_witness_range": [
+                  -7.0019,
+                  1.0
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0,
+                  "SFR_at_tau36": 1.0,
+                  "SFR_at_tau20": 1.0,
+                  "SFR_at_tau48": 1.0,
+                  "max_constraint_violation": 0.0,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.5988,
+                    0.6064,
+                    0.5084,
+                    0.226,
+                    0.202,
+                    0.2774,
+                    0.4073,
+                    0.2382,
+                    0.4383,
+                    0.5329,
+                    0.4259
+                  ],
+                  "theta_y": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "k": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "zeta": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 22.2275,
+                  "SFR_at_tau36": -7.0019,
+                  "SFR_at_tau20": -3.4455,
+                  "SFR_at_tau48": -9.6692,
+                  "max_constraint_violation": 2.6645352591003757e-15,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.2617,
+                    0.241,
+                    0.1649,
+                    0.5888,
+                    -0.3343,
+                    -0.2703,
+                    -0.168,
+                    1.1943,
+                    -0.787,
+                    -0.729,
+                    -0.6692
+                  ],
+                  "theta_y": [
+                    -0.3971,
+                    -1.026,
+                    -1.802,
+                    -3.5219,
+                    -3.7863,
+                    -3.8029,
+                    -4.1592,
+                    -4.6582,
+                    -5.2583,
+                    -5.3637,
+                    -4.1158
+                  ],
+                  "k": [
+                    1.5176,
+                    2.5237,
+                    3.6063,
+                    5.1338,
+                    3.7299,
+                    4.541,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    1.5176,
+                    4.0413,
+                    7.6476,
+                    12.7814,
+                    16.5113,
+                    21.0523,
+                    27.0523,
+                    33.0523,
+                    39.0523,
+                    45.0523,
+                    51.0523
+                  ],
+                  "zeta": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ]
+                }
+              }
+            },
+            "eps_0.25": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                32.159
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 131,
+                "Kbar_inner_inward_rounded": [
+                  0.0,
+                  23.381
+                ],
+                "Kbar_inner_exact": [
+                  0.0,
+                  23.381
+                ],
+                "SFR36_witness_range": [
+                  -7.4172,
+                  1.0
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0,
+                  "SFR_at_tau36": 1.0,
+                  "SFR_at_tau20": 1.0,
+                  "SFR_at_tau48": 1.0,
+                  "max_constraint_violation": 0.0,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.5988,
+                    0.6064,
+                    0.5084,
+                    0.226,
+                    0.202,
+                    0.2774,
+                    0.4073,
+                    0.2382,
+                    0.4383,
+                    0.5329,
+                    0.4259
+                  ],
+                  "theta_y": [
+                    0.0312,
+                    0.0475,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25
+                  ],
+                  "k": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "zeta": [
+                    -0.0312,
+                    -0.0475,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 23.381,
+                  "SFR_at_tau36": -7.4172,
+                  "SFR_at_tau20": -3.6762,
+                  "SFR_at_tau48": -10.2229,
+                  "max_constraint_violation": 1.3322676295501878e-15,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.2617,
+                    0.241,
+                    0.1649,
+                    0.5888,
+                    -0.3343,
+                    -0.2703,
+                    -0.168,
+                    1.1943,
+                    -0.787,
+                    -0.729,
+                    -0.6692
+                  ],
+                  "theta_y": [
+                    -0.1872,
+                    -0.8671,
+                    -1.6669,
+                    -3.5219,
+                    -3.7863,
+                    -3.8029,
+                    -4.1592,
+                    -4.6582,
+                    -5.2583,
+                    -4.6992,
+                    -3.6993
+                  ],
+                  "k": [
+                    1.6709,
+                    2.7306,
+                    3.7583,
+                    5.4739,
+                    4.0068,
+                    5.1077,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    1.6709,
+                    4.4015,
+                    8.1597,
+                    13.6337,
+                    17.6404,
+                    22.7481,
+                    28.7481,
+                    34.7481,
+                    40.7481,
+                    46.7481,
+                    52.7481
+                  ],
+                  "zeta": [
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25
+                  ]
+                }
+              }
+            },
+            "eps_0.50": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                32.783
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 131,
+                "Kbar_inner_inward_rounded": [
+                  0.0,
+                  24.534
+                ],
+                "Kbar_inner_exact": [
+                  0.0,
+                  24.5346
+                ],
+                "SFR36_witness_range": [
+                  -7.8325,
+                  1.0
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0,
+                  "SFR_at_tau36": 1.0,
+                  "SFR_at_tau20": 1.0,
+                  "SFR_at_tau48": 1.0,
+                  "max_constraint_violation": 0.0,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.5988,
+                    0.6064,
+                    0.5084,
+                    0.226,
+                    0.202,
+                    0.2774,
+                    0.4073,
+                    0.2382,
+                    0.4383,
+                    0.5329,
+                    0.4259
+                  ],
+                  "theta_y": [
+                    0.0312,
+                    0.0475,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5
+                  ],
+                  "k": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "zeta": [
+                    -0.0312,
+                    -0.0475,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 24.5346,
+                  "SFR_at_tau36": -7.8325,
+                  "SFR_at_tau20": -3.9069,
+                  "SFR_at_tau48": -10.7766,
+                  "max_constraint_violation": 8.881784197001252e-16,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.2617,
+                    0.241,
+                    0.1649,
+                    0.5888,
+                    -0.3343,
+                    -0.2703,
+                    -0.168,
+                    1.1943,
+                    -0.787,
+                    -0.729,
+                    -0.6692
+                  ],
+                  "theta_y": [
+                    0.0227,
+                    -0.7082,
+                    -1.5318,
+                    -3.5219,
+                    -3.7863,
+                    -3.8029,
+                    -4.1592,
+                    -4.6582,
+                    -5.2583,
+                    -4.0348,
+                    -3.2829
+                  ],
+                  "k": [
+                    1.8242,
+                    2.9374,
+                    3.9103,
+                    5.8141,
+                    4.2836,
+                    5.6744,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    1.8242,
+                    4.7616,
+                    8.6719,
+                    14.486,
+                    18.7696,
+                    24.444,
+                    30.444,
+                    36.444,
+                    42.444,
+                    48.444,
+                    54.444
+                  ],
+                  "zeta": [
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "cr2_bonf": {
+          "crit_val_median": 3.751,
+          "crit_val_range": [
+            3.738,
+            3.911
+          ],
+          "impact_tau0_interval": [
+            0.248,
+            0.949
+          ],
+          "zero_in_impact_box": false,
+          "by_eps": {
+            "eps_0.00": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                31.823
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 131,
+                "Kbar_inner_inward_rounded": [
+                  0.0,
+                  23.61
+                ],
+                "Kbar_inner_exact": [
+                  0.0,
+                  23.61
+                ],
+                "SFR36_witness_range": [
+                  -7.4996,
+                  1.0
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0,
+                  "SFR_at_tau36": 1.0,
+                  "SFR_at_tau20": 1.0,
+                  "SFR_at_tau48": 1.0,
+                  "max_constraint_violation": 0.0,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.5988,
+                    0.6064,
+                    0.5084,
+                    0.226,
+                    0.202,
+                    0.2774,
+                    0.4073,
+                    0.2382,
+                    0.4383,
+                    0.5329,
+                    0.4259
+                  ],
+                  "theta_y": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "k": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "zeta": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 23.61,
+                  "SFR_at_tau36": -7.4996,
+                  "SFR_at_tau20": -3.722,
+                  "SFR_at_tau48": -10.3328,
+                  "max_constraint_violation": 1.7763568394002505e-15,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.2486,
+                    0.2284,
+                    0.1527,
+                    0.6015,
+                    -0.3518,
+                    -0.2878,
+                    -0.1869,
+                    1.2646,
+                    -0.881,
+                    -0.8296,
+                    -0.7547
+                  ],
+                  "theta_y": [
+                    -0.4204,
+                    -1.0758,
+                    -1.7953,
+                    -3.6058,
+                    -3.8707,
+                    -3.89,
+                    -4.2511,
+                    -4.8718,
+                    -5.5541,
+                    -3.9579,
+                    -2.8892
+                  ],
+                  "k": [
+                    1.6908,
+                    2.7738,
+                    3.6344,
+                    5.3701,
+                    4.0848,
+                    5.6849,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    1.6908,
+                    4.4645,
+                    8.0989,
+                    13.469,
+                    17.5539,
+                    23.2388,
+                    29.2388,
+                    35.2388,
+                    41.2388,
+                    47.2388,
+                    53.2388
+                  ],
+                  "zeta": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ]
+                }
+              }
+            },
+            "eps_0.25": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                32.673
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 131,
+                "Kbar_inner_inward_rounded": [
+                  0.0,
+                  24.722
+                ],
+                "Kbar_inner_exact": [
+                  0.0,
+                  24.7227
+                ],
+                "SFR36_witness_range": [
+                  -7.9002,
+                  1.0
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0,
+                  "SFR_at_tau36": 1.0,
+                  "SFR_at_tau20": 1.0,
+                  "SFR_at_tau48": 1.0,
+                  "max_constraint_violation": 0.0,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.5988,
+                    0.6064,
+                    0.5084,
+                    0.226,
+                    0.202,
+                    0.2774,
+                    0.4073,
+                    0.2382,
+                    0.4383,
+                    0.5329,
+                    0.4259
+                  ],
+                  "theta_y": [
+                    0.0486,
+                    0.0799,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25
+                  ],
+                  "k": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "zeta": [
+                    -0.0486,
+                    -0.0799,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 24.7227,
+                  "SFR_at_tau36": -7.9002,
+                  "SFR_at_tau20": -3.9445,
+                  "SFR_at_tau48": -10.8669,
+                  "max_constraint_violation": 2.6645352591003757e-15,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.2486,
+                    0.2284,
+                    0.1527,
+                    0.6015,
+                    -0.3518,
+                    -0.2878,
+                    -0.1869,
+                    1.2646,
+                    -0.881,
+                    -0.8296,
+                    -0.7547
+                  ],
+                  "theta_y": [
+                    -0.2142,
+                    -0.9419,
+                    -1.755,
+                    -3.6058,
+                    -3.8707,
+                    -3.89,
+                    -3.8164,
+                    -4.8718,
+                    -5.5541,
+                    -3.6874,
+                    -1.6793
+                  ],
+                  "k": [
+                    1.8671,
+                    3.0786,
+                    4.0896,
+                    5.3438,
+                    4.347,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    1.8671,
+                    4.9457,
+                    9.0353,
+                    14.379,
+                    18.726,
+                    24.726,
+                    30.726,
+                    36.726,
+                    42.726,
+                    48.726,
+                    54.726
+                  ],
+                  "zeta": [
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25
+                  ]
+                }
+              }
+            },
+            "eps_0.50": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                33.291
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 131,
+                "Kbar_inner_inward_rounded": [
+                  0.0,
+                  25.738
+                ],
+                "Kbar_inner_exact": [
+                  0.0,
+                  25.7383
+                ],
+                "SFR36_witness_range": [
+                  -8.2658,
+                  1.0
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0,
+                  "SFR_at_tau36": 1.0,
+                  "SFR_at_tau20": 1.0,
+                  "SFR_at_tau48": 1.0,
+                  "max_constraint_violation": 0.0,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.5988,
+                    0.6064,
+                    0.5084,
+                    0.226,
+                    0.202,
+                    0.2774,
+                    0.4073,
+                    0.2382,
+                    0.4383,
+                    0.5329,
+                    0.4259
+                  ],
+                  "theta_y": [
+                    0.0486,
+                    0.0799,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5
+                  ],
+                  "k": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "zeta": [
+                    -0.0486,
+                    -0.0799,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 25.7383,
+                  "SFR_at_tau36": -8.2658,
+                  "SFR_at_tau20": -4.1477,
+                  "SFR_at_tau48": -11.3544,
+                  "max_constraint_violation": 7.105427357601002e-15,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.2486,
+                    0.2284,
+                    0.1527,
+                    0.6015,
+                    -0.3518,
+                    -0.2878,
+                    -0.1869,
+                    1.2646,
+                    -0.881,
+                    -0.8296,
+                    -0.7547
+                  ],
+                  "theta_y": [
+                    -0.0144,
+                    -0.8408,
+                    -1.825,
+                    -3.6058,
+                    -3.8707,
+                    -3.89,
+                    -2.8947,
+                    -4.8718,
+                    -5.5541,
+                    -3.9156,
+                    0.3754
+                  ],
+                  "k": [
+                    2.0688,
+                    3.4923,
+                    4.8728,
+                    4.8878,
+                    4.5751,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    2.0688,
+                    5.5611,
+                    10.4338,
+                    15.3216,
+                    19.8967,
+                    25.8967,
+                    31.8967,
+                    37.8967,
+                    43.8967,
+                    49.8967,
+                    55.8967
+                  ],
+                  "zeta": [
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "target_95pct": {
+        "webb_supt": {
+          "crit_val_median": 3.242,
+          "crit_val_range": [
+            3.242,
+            3.242
+          ],
+          "impact_tau0_interval": [
+            0.3,
+            0.898
+          ],
+          "zero_in_impact_box": false,
+          "by_eps": {
+            "eps_0.00": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                29.234
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 133,
+                "Kbar_inner_inward_rounded": [
+                  0.017,
+                  23.44
+                ],
+                "Kbar_inner_exact": [
+                  0.0168,
+                  23.4406
+                ],
+                "SFR36_witness_range": [
+                  -7.4386,
+                  0.994
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0168,
+                  "SFR_at_tau36": 0.994,
+                  "SFR_at_tau20": 0.9966,
+                  "SFR_at_tau48": 0.9919,
+                  "max_constraint_violation": 6.938893903907228e-18,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.8975,
+                    0.917,
+                    0.7942,
+                    0.5383,
+                    0.6775,
+                    0.7544,
+                    0.8935,
+                    1.036,
+                    1.4285,
+                    1.5521,
+                    1.3212
+                  ],
+                  "theta_y": [
+                    -0.0338,
+                    -0.116,
+                    0.0021,
+                    0.0254,
+                    0.0276,
+                    -0.0208,
+                    -0.0151,
+                    -0.0232,
+                    -0.0331,
+                    -0.0551,
+                    -0.0072
+                  ],
+                  "k": [
+                    0.0376,
+                    0.0908,
+                    -0.1285,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    0.0376,
+                    0.1285,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "zeta": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 23.4406,
+                  "SFR_at_tau36": -7.4386,
+                  "SFR_at_tau20": -3.6881,
+                  "SFR_at_tau48": -10.2515,
+                  "max_constraint_violation": 8.881784197001252e-16,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.3308,
+                    0.3278,
+                    0.2521,
+                    -0.0542,
+                    -0.2244,
+                    -0.1504,
+                    -0.0288,
+                    -0.4774,
+                    -0.4498,
+                    -0.3812,
+                    -0.3771
+                  ],
+                  "theta_y": [
+                    -0.8078,
+                    -1.6716,
+                    -2.4865,
+                    -2.9392,
+                    -3.3165,
+                    -3.3675,
+                    -3.5847,
+                    -2.2062,
+                    -0.8695,
+                    0.4702,
+                    2.4196
+                  ],
+                  "k": [
+                    2.4421,
+                    2.6331,
+                    3.0462,
+                    4.2599,
+                    5.5708,
+                    4.8089,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    2.4421,
+                    5.0752,
+                    8.1215,
+                    12.3814,
+                    17.9522,
+                    22.761,
+                    28.761,
+                    34.761,
+                    40.761,
+                    46.761,
+                    52.761
+                  ],
+                  "zeta": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ]
+                }
+              }
+            },
+            "eps_0.25": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                30.04
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 133,
+                "Kbar_inner_inward_rounded": [
+                  0.0,
+                  24.723
+                ],
+                "Kbar_inner_exact": [
+                  0.0,
+                  24.7232
+                ],
+                "SFR36_witness_range": [
+                  -7.9004,
+                  1.0
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0,
+                  "SFR_at_tau36": 1.0,
+                  "SFR_at_tau20": 1.0,
+                  "SFR_at_tau48": 1.0,
+                  "max_constraint_violation": 0.0,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.5988,
+                    0.6064,
+                    0.5084,
+                    0.226,
+                    0.202,
+                    0.2774,
+                    0.4073,
+                    0.2382,
+                    0.4383,
+                    0.5329,
+                    0.4259
+                  ],
+                  "theta_y": [
+                    -0.0338,
+                    -0.116,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25
+                  ],
+                  "k": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "zeta": [
+                    0.0338,
+                    0.116,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 24.7232,
+                  "SFR_at_tau36": -7.9004,
+                  "SFR_at_tau20": -3.9446,
+                  "SFR_at_tau48": -10.8672,
+                  "max_constraint_violation": 1.3322676295501878e-15,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.3308,
+                    0.3278,
+                    0.2521,
+                    -0.0542,
+                    -0.2244,
+                    -0.1504,
+                    -0.0288,
+                    -0.4774,
+                    -0.4498,
+                    -0.3812,
+                    -0.3771
+                  ],
+                  "theta_y": [
+                    -0.8078,
+                    -1.6716,
+                    -2.4865,
+                    -2.5261,
+                    -2.9032,
+                    -3.3675,
+                    -3.7258,
+                    -1.8988,
+                    -0.1557,
+                    1.3861,
+                    2.4196
+                  ],
+                  "k": [
+                    3.1978,
+                    2.64,
+                    3.2193,
+                    3.714,
+                    6.0,
+                    5.9319,
+                    5.8391,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    3.1978,
+                    5.8378,
+                    9.0571,
+                    12.7711,
+                    18.7711,
+                    24.703,
+                    30.5422,
+                    36.5422,
+                    42.5422,
+                    48.5422,
+                    54.5422
+                  ],
+                  "zeta": [
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    0.25
+                  ]
+                }
+              }
+            },
+            "eps_0.50": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                30.747
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 133,
+                "Kbar_inner_inward_rounded": [
+                  0.0,
+                  25.488
+                ],
+                "Kbar_inner_exact": [
+                  0.0,
+                  25.4885
+                ],
+                "SFR36_witness_range": [
+                  -8.1758,
+                  1.0
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0,
+                  "SFR_at_tau36": 1.0,
+                  "SFR_at_tau20": 1.0,
+                  "SFR_at_tau48": 1.0,
+                  "max_constraint_violation": 0.0,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.5988,
+                    0.6064,
+                    0.5084,
+                    0.226,
+                    0.202,
+                    0.2774,
+                    0.4073,
+                    0.2382,
+                    0.4383,
+                    0.5329,
+                    0.4259
+                  ],
+                  "theta_y": [
+                    -0.0338,
+                    -0.116,
+                    0.4061,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5
+                  ],
+                  "k": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "zeta": [
+                    0.0338,
+                    0.116,
+                    -0.4061,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 25.4885,
+                  "SFR_at_tau36": -8.1758,
+                  "SFR_at_tau20": -4.0977,
+                  "SFR_at_tau48": -11.2345,
+                  "max_constraint_violation": 8.881784197001252e-16,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.3308,
+                    0.3278,
+                    0.2521,
+                    -0.0542,
+                    -0.2244,
+                    -0.1504,
+                    -0.0288,
+                    -0.4774,
+                    -0.4498,
+                    -0.3812,
+                    -0.3771
+                  ],
+                  "theta_y": [
+                    -0.8078,
+                    -1.6716,
+                    -2.4865,
+                    -2.1815,
+                    -2.4157,
+                    -2.9301,
+                    -3.5081,
+                    -1.4077,
+                    0.3547,
+                    2.0241,
+                    2.4196
+                  ],
+                  "k": [
+                    3.9536,
+                    2.6469,
+                    3.3923,
+                    3.3752,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    3.9536,
+                    6.6004,
+                    9.9927,
+                    13.3679,
+                    19.3679,
+                    25.3679,
+                    31.3679,
+                    37.3679,
+                    43.3679,
+                    49.3679,
+                    55.3679
+                  ],
+                  "zeta": [
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    0.5
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "cr2_wild_supt": {
+          "crit_val_median": 3.211,
+          "crit_val_range": [
+            3.211,
+            3.211
+          ],
+          "impact_tau0_interval": [
+            0.299,
+            0.898
+          ],
+          "zero_in_impact_box": false,
+          "by_eps": {
+            "eps_0.00": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                29.711
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 133,
+                "Kbar_inner_inward_rounded": [
+                  0.009,
+                  22.507
+                ],
+                "Kbar_inner_exact": [
+                  0.0089,
+                  22.5076
+                ],
+                "SFR36_witness_range": [
+                  -7.1027,
+                  0.9968
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0089,
+                  "SFR_at_tau36": 0.9968,
+                  "SFR_at_tau20": 0.9982,
+                  "SFR_at_tau48": 0.9957,
+                  "max_constraint_violation": 3.469446951953614e-18,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.8976,
+                    0.9302,
+                    0.8129,
+                    0.5475,
+                    0.6774,
+                    0.7629,
+                    0.9172,
+                    1.0856,
+                    1.5244,
+                    1.6514,
+                    1.3964
+                  ],
+                  "theta_y": [
+                    -0.0202,
+                    -0.0595,
+                    0.0005,
+                    0.0137,
+                    0.0145,
+                    -0.0104,
+                    -0.0091,
+                    -0.0139,
+                    -0.0209,
+                    -0.0316,
+                    -0.0026
+                  ],
+                  "k": [
+                    0.0225,
+                    0.043,
+                    -0.0655,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    0.0225,
+                    0.0655,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "zeta": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 22.5076,
+                  "SFR_at_tau36": -7.1027,
+                  "SFR_at_tau20": -3.5015,
+                  "SFR_at_tau48": -9.8036,
+                  "max_constraint_violation": 8.881784197001252e-16,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.3291,
+                    0.314,
+                    0.2336,
+                    -0.0643,
+                    -0.227,
+                    -0.1608,
+                    -0.0529,
+                    -0.5268,
+                    -0.542,
+                    -0.4767,
+                    -0.4502
+                  ],
+                  "theta_y": [
+                    -0.8214,
+                    -1.7281,
+                    -2.5821,
+                    -1.8802,
+                    -2.3108,
+                    -2.8204,
+                    -3.8419,
+                    -2.6444,
+                    -0.3106,
+                    2.0061,
+                    2.5832
+                  ],
+                  "k": [
+                    2.4959,
+                    2.8695,
+                    3.3363,
+                    0.9806,
+                    6.0,
+                    6.0,
+                    5.9864,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    2.4959,
+                    5.3654,
+                    8.7018,
+                    9.6824,
+                    15.6824,
+                    21.6824,
+                    27.6688,
+                    33.6688,
+                    39.6688,
+                    45.6688,
+                    51.6688
+                  ],
+                  "zeta": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ]
+                }
+              }
+            },
+            "eps_0.25": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                30.596
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 133,
+                "Kbar_inner_inward_rounded": [
+                  0.0,
+                  23.17
+                ],
+                "Kbar_inner_exact": [
+                  0.0,
+                  23.1706
+                ],
+                "SFR36_witness_range": [
+                  -7.3414,
+                  1.0
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0,
+                  "SFR_at_tau36": 1.0,
+                  "SFR_at_tau20": 1.0,
+                  "SFR_at_tau48": 1.0,
+                  "max_constraint_violation": 0.0,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.5988,
+                    0.6064,
+                    0.5084,
+                    0.226,
+                    0.202,
+                    0.2774,
+                    0.4073,
+                    0.2382,
+                    0.4383,
+                    0.5329,
+                    0.4259
+                  ],
+                  "theta_y": [
+                    -0.0202,
+                    -0.0595,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25
+                  ],
+                  "k": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "zeta": [
+                    0.0202,
+                    0.0595,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 23.1706,
+                  "SFR_at_tau36": -7.3414,
+                  "SFR_at_tau20": -3.6341,
+                  "SFR_at_tau48": -10.1219,
+                  "max_constraint_violation": 8.881784197001252e-16,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.3291,
+                    0.314,
+                    0.2336,
+                    -0.0643,
+                    -0.227,
+                    -0.1608,
+                    -0.0529,
+                    -0.5268,
+                    -0.542,
+                    -0.4767,
+                    -0.4502
+                  ],
+                  "theta_y": [
+                    -0.8214,
+                    -1.7281,
+                    -2.5821,
+                    -1.5151,
+                    -1.8028,
+                    -2.3338,
+                    -3.5341,
+                    -2.0584,
+                    0.3112,
+                    2.4469,
+                    2.5832
+                  ],
+                  "k": [
+                    3.2556,
+                    2.9044,
+                    3.5235,
+                    0.576,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    3.2556,
+                    6.1599,
+                    9.6834,
+                    10.2595,
+                    16.2595,
+                    22.2595,
+                    28.2595,
+                    34.2595,
+                    40.2595,
+                    46.2595,
+                    52.2595
+                  ],
+                  "zeta": [
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    0.0183,
+                    0.25
+                  ]
+                }
+              }
+            },
+            "eps_0.50": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                31.206
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 133,
+                "Kbar_inner_inward_rounded": [
+                  0.0,
+                  23.832
+                ],
+                "Kbar_inner_exact": [
+                  0.0,
+                  23.8321
+                ],
+                "SFR36_witness_range": [
+                  -7.5796,
+                  1.0
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0,
+                  "SFR_at_tau36": 1.0,
+                  "SFR_at_tau20": 1.0,
+                  "SFR_at_tau48": 1.0,
+                  "max_constraint_violation": 0.0,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.5988,
+                    0.6064,
+                    0.5084,
+                    0.226,
+                    0.202,
+                    0.2774,
+                    0.4073,
+                    0.2382,
+                    0.4383,
+                    0.5329,
+                    0.4259
+                  ],
+                  "theta_y": [
+                    -0.0202,
+                    -0.0595,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5
+                  ],
+                  "k": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "zeta": [
+                    0.0202,
+                    0.0595,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 23.8321,
+                  "SFR_at_tau36": -7.5796,
+                  "SFR_at_tau20": -3.7664,
+                  "SFR_at_tau48": -10.4394,
+                  "max_constraint_violation": 8.881784197001252e-16,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.3291,
+                    0.314,
+                    0.2336,
+                    -0.0643,
+                    -0.227,
+                    -0.1608,
+                    -0.0529,
+                    -0.5268,
+                    -0.542,
+                    -0.4767,
+                    -0.4502
+                  ],
+                  "theta_y": [
+                    -0.8214,
+                    -1.7281,
+                    -2.5821,
+                    -1.1519,
+                    -1.2966,
+                    -1.8486,
+                    -3.2214,
+                    -1.4668,
+                    0.937,
+                    2.4469,
+                    2.5832
+                  ],
+                  "k": [
+                    4.0152,
+                    2.9392,
+                    3.7107,
+                    0.1773,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    4.0152,
+                    6.9544,
+                    10.6651,
+                    10.8424,
+                    16.8424,
+                    22.8424,
+                    28.8424,
+                    34.8424,
+                    40.8424,
+                    46.8424,
+                    52.8424
+                  ],
+                  "zeta": [
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    0.4768,
+                    0.5
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "cr2_satt_supt": {
+          "crit_val_median": 4.147,
+          "crit_val_range": [
+            4.147,
+            4.147
+          ],
+          "impact_tau0_interval": [
+            0.212,
+            0.985
+          ],
+          "zero_in_impact_box": false,
+          "by_eps": {
+            "eps_0.00": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                33.282
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 133,
+                "Kbar_inner_inward_rounded": [
+                  0.0,
+                  27.144
+                ],
+                "Kbar_inner_exact": [
+                  0.0,
+                  27.1447
+                ],
+                "SFR36_witness_range": [
+                  -8.7721,
+                  1.0
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0,
+                  "SFR_at_tau36": 1.0,
+                  "SFR_at_tau20": 1.0,
+                  "SFR_at_tau48": 1.0,
+                  "max_constraint_violation": 0.0,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.5988,
+                    0.6064,
+                    0.5084,
+                    0.226,
+                    0.202,
+                    0.2774,
+                    0.4073,
+                    0.2382,
+                    0.4383,
+                    0.5329,
+                    0.4259
+                  ],
+                  "theta_y": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "k": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "zeta": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 27.1447,
+                  "SFR_at_tau36": -8.7721,
+                  "SFR_at_tau20": -4.4289,
+                  "SFR_at_tau48": -12.0294,
+                  "max_constraint_violation": 8.881784197001252e-16,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.2128,
+                    0.188,
+                    0.1152,
+                    0.6413,
+                    -0.412,
+                    -0.3496,
+                    -0.2513,
+                    1.3328,
+                    -0.9645,
+                    -0.9118,
+                    -0.8277
+                  ],
+                  "theta_y": [
+                    -0.4667,
+                    -1.1559,
+                    -2.0466,
+                    -3.8679,
+                    -4.1614,
+                    -4.1966,
+                    -2.3011,
+                    -5.0788,
+                    -3.9384,
+                    -2.8815,
+                    2.6812
+                  ],
+                  "k": [
+                    2.1926,
+                    3.4935,
+                    5.3429,
+                    4.956,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    2.1926,
+                    5.6861,
+                    11.029,
+                    15.985,
+                    21.985,
+                    27.985,
+                    33.985,
+                    39.985,
+                    45.985,
+                    51.985,
+                    57.985
+                  ],
+                  "zeta": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ]
+                }
+              }
+            },
+            "eps_0.25": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                34.081
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 133,
+                "Kbar_inner_inward_rounded": [
+                  0.0,
+                  28.123
+                ],
+                "Kbar_inner_exact": [
+                  0.0,
+                  28.1238
+                ],
+                "SFR36_witness_range": [
+                  -9.1246,
+                  1.0
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0,
+                  "SFR_at_tau36": 1.0,
+                  "SFR_at_tau20": 1.0,
+                  "SFR_at_tau48": 1.0,
+                  "max_constraint_violation": 0.0,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.5988,
+                    0.6064,
+                    0.5084,
+                    0.226,
+                    0.202,
+                    0.2774,
+                    0.4073,
+                    0.2382,
+                    0.4383,
+                    0.5329,
+                    0.4259
+                  ],
+                  "theta_y": [
+                    0.0966,
+                    0.1838,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25
+                  ],
+                  "k": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "zeta": [
+                    -0.0966,
+                    -0.1838,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 28.1238,
+                  "SFR_at_tau36": -9.1246,
+                  "SFR_at_tau20": -4.6248,
+                  "SFR_at_tau48": -12.4994,
+                  "max_constraint_violation": 1.3322676295501878e-15,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.2128,
+                    0.188,
+                    0.1152,
+                    0.6413,
+                    -0.412,
+                    -0.3496,
+                    -0.2513,
+                    1.3328,
+                    -0.9645,
+                    -0.9118,
+                    -0.8277
+                  ],
+                  "theta_y": [
+                    -0.242,
+                    -0.9987,
+                    -2.0124,
+                    -3.8679,
+                    -4.1614,
+                    -4.1966,
+                    -1.6714,
+                    -4.6505,
+                    -3.8304,
+                    -3.0651,
+                    3.7327
+                  ],
+                  "k": [
+                    2.3113,
+                    3.8248,
+                    6.0,
+                    5.0132,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    2.3113,
+                    6.1362,
+                    12.1362,
+                    17.1493,
+                    23.1493,
+                    29.1493,
+                    35.1493,
+                    41.1493,
+                    47.1493,
+                    53.1493,
+                    59.1493
+                  ],
+                  "zeta": [
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.0935
+                  ]
+                }
+              }
+            },
+            "eps_0.50": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                34.453
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 133,
+                "Kbar_inner_inward_rounded": [
+                  0.0,
+                  28.965
+                ],
+                "Kbar_inner_exact": [
+                  0.0,
+                  28.9659
+                ],
+                "SFR36_witness_range": [
+                  -9.4277,
+                  1.0
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0,
+                  "SFR_at_tau36": 1.0,
+                  "SFR_at_tau20": 1.0,
+                  "SFR_at_tau48": 1.0,
+                  "max_constraint_violation": 0.0,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.5988,
+                    0.6064,
+                    0.5084,
+                    0.226,
+                    0.202,
+                    0.2774,
+                    0.4073,
+                    0.2382,
+                    0.4383,
+                    0.5329,
+                    0.4259
+                  ],
+                  "theta_y": [
+                    0.0966,
+                    0.1838,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5
+                  ],
+                  "k": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "zeta": [
+                    -0.0966,
+                    -0.1838,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 28.9659,
+                  "SFR_at_tau36": -9.4277,
+                  "SFR_at_tau20": -4.7932,
+                  "SFR_at_tau48": -12.9036,
+                  "max_constraint_violation": 1.7763568394002505e-15,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.2128,
+                    0.188,
+                    0.1152,
+                    0.6413,
+                    -0.412,
+                    -0.3496,
+                    -0.2513,
+                    1.3328,
+                    -0.9645,
+                    -0.9118,
+                    -0.8277
+                  ],
+                  "theta_y": [
+                    -0.0004,
+                    -0.783,
+                    -1.7907,
+                    -3.8679,
+                    -4.1614,
+                    -3.9945,
+                    -2.0003,
+                    -4.0152,
+                    -3.365,
+                    -2.4094,
+                    2.9717
+                  ],
+                  "k": [
+                    2.351,
+                    3.9508,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    2.351,
+                    6.3018,
+                    12.3018,
+                    18.3018,
+                    24.3018,
+                    30.3018,
+                    36.3018,
+                    42.3018,
+                    48.3018,
+                    54.3018,
+                    60.3018
+                  ],
+                  "zeta": [
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "cr2_bonf": {
+          "crit_val_median": 4.21,
+          "crit_val_range": [
+            4.193,
+            4.419
+          ],
+          "impact_tau0_interval": [
+            0.205,
+            0.992
+          ],
+          "zero_in_impact_box": false,
+          "by_eps": {
+            "eps_0.00": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                33.501
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 133,
+                "Kbar_inner_inward_rounded": [
+                  0.0,
+                  27.633
+                ],
+                "Kbar_inner_exact": [
+                  0.0,
+                  27.6334
+                ],
+                "SFR36_witness_range": [
+                  -8.948,
+                  1.0
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0,
+                  "SFR_at_tau36": 1.0,
+                  "SFR_at_tau20": 1.0,
+                  "SFR_at_tau48": 1.0,
+                  "max_constraint_violation": 0.0,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.5988,
+                    0.6064,
+                    0.5084,
+                    0.226,
+                    0.202,
+                    0.2774,
+                    0.4073,
+                    0.2382,
+                    0.4383,
+                    0.5329,
+                    0.4259
+                  ],
+                  "theta_y": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "k": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "zeta": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 27.6334,
+                  "SFR_at_tau36": -8.948,
+                  "SFR_at_tau20": -4.5267,
+                  "SFR_at_tau48": -12.2641,
+                  "max_constraint_violation": 8.881784197001252e-16,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.2056,
+                    0.1822,
+                    0.1092,
+                    0.6474,
+                    -0.4192,
+                    -0.3566,
+                    -0.2593,
+                    1.3969,
+                    -1.0517,
+                    -1.0066,
+                    -0.9077
+                  ],
+                  "theta_y": [
+                    -0.4587,
+                    -1.1579,
+                    -2.0803,
+                    -3.9079,
+                    -4.1963,
+                    -4.2313,
+                    -1.9479,
+                    -4.9112,
+                    -3.8525,
+                    -2.7816,
+                    4.0576
+                  ],
+                  "k": [
+                    2.2307,
+                    3.6541,
+                    5.6936,
+                    4.995,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    2.2307,
+                    5.8849,
+                    11.5785,
+                    16.5735,
+                    22.5735,
+                    28.5735,
+                    34.5735,
+                    40.5735,
+                    46.5735,
+                    52.5735,
+                    58.5735
+                  ],
+                  "zeta": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ]
+                }
+              }
+            },
+            "eps_0.25": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                34.269
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 133,
+                "Kbar_inner_inward_rounded": [
+                  0.0,
+                  28.577
+                ],
+                "Kbar_inner_exact": [
+                  0.0,
+                  28.5774
+                ],
+                "SFR36_witness_range": [
+                  -9.2879,
+                  1.0
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0,
+                  "SFR_at_tau36": 1.0,
+                  "SFR_at_tau20": 1.0,
+                  "SFR_at_tau48": 1.0,
+                  "max_constraint_violation": 0.0,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.5988,
+                    0.6064,
+                    0.5084,
+                    0.226,
+                    0.202,
+                    0.2774,
+                    0.4073,
+                    0.2382,
+                    0.4383,
+                    0.5329,
+                    0.4259
+                  ],
+                  "theta_y": [
+                    0.1063,
+                    0.1987,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25
+                  ],
+                  "k": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "zeta": [
+                    -0.1063,
+                    -0.1987,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 28.5774,
+                  "SFR_at_tau36": -9.2879,
+                  "SFR_at_tau20": -4.7155,
+                  "SFR_at_tau48": -12.7172,
+                  "max_constraint_violation": 8.881784197001252e-16,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.2056,
+                    0.1822,
+                    0.1092,
+                    0.6474,
+                    -0.4192,
+                    -0.3566,
+                    -0.2593,
+                    1.3969,
+                    -1.0517,
+                    -1.0066,
+                    -0.9077
+                  ],
+                  "theta_y": [
+                    -0.2104,
+                    -0.9291,
+                    -1.9117,
+                    -3.9079,
+                    -4.1963,
+                    -4.2313,
+                    -2.0947,
+                    -4.1751,
+                    -3.3387,
+                    -2.6258,
+                    3.522
+                  ],
+                  "k": [
+                    2.239,
+                    3.7498,
+                    6.0,
+                    5.8624,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    2.239,
+                    5.9888,
+                    11.9888,
+                    17.8512,
+                    23.8512,
+                    29.8512,
+                    35.8512,
+                    41.8512,
+                    47.8512,
+                    53.8512,
+                    59.8512
+                  ],
+                  "zeta": [
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25,
+                    -0.25
+                  ]
+                }
+              }
+            },
+            "eps_0.50": {
+              "certified_outer_conservative_rounded": [
+                0.0,
+                34.453
+              ],
+              "inner_witnesses": {
+                "feasible": true,
+                "n_feasible_candidates": 133,
+                "Kbar_inner_inward_rounded": [
+                  0.0,
+                  29.389
+                ],
+                "Kbar_inner_exact": [
+                  0.0,
+                  29.3897
+                ],
+                "SFR36_witness_range": [
+                  -9.5803,
+                  1.0
+                ],
+                "proves_sign_ambiguity_at_36pct": true,
+                "proves_sign_ambiguity_all_20_to_48pct": true,
+                "witness_min_Kbar": {
+                  "Kbar": 0.0,
+                  "SFR_at_tau36": 1.0,
+                  "SFR_at_tau20": 1.0,
+                  "SFR_at_tau48": 1.0,
+                  "max_constraint_violation": 0.0,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.5988,
+                    0.6064,
+                    0.5084,
+                    0.226,
+                    0.202,
+                    0.2774,
+                    0.4073,
+                    0.2382,
+                    0.4383,
+                    0.5329,
+                    0.4259
+                  ],
+                  "theta_y": [
+                    0.1063,
+                    0.1987,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5
+                  ],
+                  "k": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "K_cum": [
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0,
+                    -0.0
+                  ],
+                  "zeta": [
+                    -0.1063,
+                    -0.1987,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5
+                  ]
+                },
+                "witness_max_Kbar": {
+                  "Kbar": 29.3897,
+                  "SFR_at_tau36": -9.5803,
+                  "SFR_at_tau20": -4.8779,
+                  "SFR_at_tau48": -13.1071,
+                  "max_constraint_violation": 1.7763568394002505e-15,
+                  "verified_feasible_1e8": true,
+                  "theta_tau": [
+                    0.2056,
+                    0.1822,
+                    0.1092,
+                    0.6474,
+                    -0.4192,
+                    -0.3566,
+                    -0.2593,
+                    1.3969,
+                    -1.0517,
+                    -1.0066,
+                    -0.9077
+                  ],
+                  "theta_y": [
+                    -0.013,
+                    -0.8313,
+                    -1.7831,
+                    -3.9079,
+                    -4.1963,
+                    -3.69,
+                    -1.6845,
+                    -4.0918,
+                    -3.4873,
+                    -1.5428,
+                    4.0576
+                  ],
+                  "k": [
+                    2.4949,
+                    4.2629,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "K_cum": [
+                    2.4949,
+                    6.7579,
+                    12.7579,
+                    18.7579,
+                    24.7579,
+                    30.7579,
+                    36.7579,
+                    42.7579,
+                    48.7579,
+                    54.7579,
+                    60.7579
+                  ],
+                  "zeta": [
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.5,
+                    -0.2291
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "part3_eight_verification_checks": {
+    "check1_forecast_timing": {
+      "n_matched_total": 384,
+      "n_strict_preann_origin": 375,
+      "pct_strict_preann_origin": 97.66,
+      "n_fallback_rows": 9,
+      "fallback_rows": [
+        {
+          "iso3": "CAN",
+          "year": 1991,
+          "t_ann": 1987,
+          "used_orig": 1990
+        },
+        {
+          "iso3": "CAN",
+          "year": 1992,
+          "t_ann": 1987,
+          "used_orig": 1990
+        },
+        {
+          "iso3": "CAN",
+          "year": 1993,
+          "t_ann": 1990,
+          "used_orig": 1990
+        },
+        {
+          "iso3": "USA",
+          "year": 1991,
+          "t_ann": 1990,
+          "used_orig": 1990
+        },
+        {
+          "iso3": "USA",
+          "year": 1992,
+          "t_ann": 1990,
+          "used_orig": 1990
+        },
+        {
+          "iso3": "USA",
+          "year": 1993,
+          "t_ann": 1990,
+          "used_orig": 1990
+        },
+        {
+          "iso3": "USA",
+          "year": 1994,
+          "t_ann": 1990,
+          "used_orig": 1990
+        },
+        {
+          "iso3": "USA",
+          "year": 1995,
+          "t_ann": 1990,
+          "used_orig": 1990
+        },
+        {
+          "iso3": "USA",
+          "year": 1998,
+          "t_ann": 1993,
+          "used_orig": 1993
+        }
+      ],
+      "full_matched_N384": {
+        "base": {
+          "beta": -0.674,
+          "se_cl": 0.356
+        },
+        "pre_ann_weo": {
+          "beta": -0.44,
+          "se_cl": 0.317
+        },
+        "pre_impl_weo": {
+          "beta": -0.221,
+          "se_cl": 0.364
+        }
+      },
+      "zero_fallback_strict_N375": {
+        "base": {
+          "beta": -0.64,
+          "se_cl": 0.373
+        },
+        "pre_ann_weo": {
+          "beta": -0.415,
+          "se_cl": 0.326
+        },
+        "pre_impl_weo": {
+          "beta": -0.212,
+          "se_cl": 0.368
+        }
+      },
+      "zero_fallback_excl_revisions": {
+        "n_obs": 371,
+        "pre_ann_weo": {
+          "beta": -0.418,
+          "se_cl": 0.326
+        }
+      }
+    },
+    "check2_fiscal_accounting_observed_vs_residual": {
+      "directly_observed_institutional_series": [
+        "tax_total (OECD Revenue Statistics S13, % GDP)",
+        "socx_cash_gdp (OECD SOCX cash social expenditure, % GDP)",
+        "gov_rev_gdp, gov_exp_gdp, gov_prim_exp_gdp, gov_int_gdp, gov_pb_gdp (IMF DataMapper WEO/PFMH, % GDP)"
+      ],
+      "accounting_residual_series": [
+        "gov_fb_gdp = gov_rev_gdp - gov_exp_gdp (IMF overall balance identity)",
+        "nontax_rev_gdp = gov_rev_gdp - tax_total (non-tax revenue + IMF-OECD scope wedge)",
+        "other_prim_exp_gdp = gov_prim_exp_gdp - socx_cash_gdp (non-social primary expenditure residual)"
+      ],
+      "interpretation_note": "Zero identity gaps verify exact common-sample accounting consistency; non-social primary outlays and non-tax revenue are constructed as accounting residuals reconciling IMF and OECD sources rather than independent third-source series.",
+      "cofog_independent_overlap_check": {
+        "level_overlap_rows": 418,
+        "level_corr_residual_vs_cofog_nonsoc": 0.8332,
+        "T10_lp_common_N": 217,
+        "T10_lp_common_G": 15,
+        "T10_estimates": {
+          "cum10_other_prim_exp_gdp": {
+            "est": -3.987,
+            "se_cr2": 5.759,
+            "p_webb": 0.525,
+            "ci90_webb": [
+              -12.481,
+              4.687
+            ]
+          },
+          "cum10_cofog_nonsoc_gdp": {
+            "est": -2.46,
+            "se_cr2": 5.237,
+            "p_webb": 0.651,
+            "ci90_webb": [
+              -10.737,
+              5.831
+            ]
+          },
+          "cum10_gov_prim_exp_gdp": {
+            "est": -2.687,
+            "se_cr2": 6.221,
+            "p_webb": 0.702,
+            "ci90_webb": [
+              -11.837,
+              6.574
+            ]
+          }
+        }
+      }
+    },
+    "check3_global_spline_null_hypotheses": {
+      "exact_2df_null_hypothesis": "H0: beta_lin = beta_curv = 0 (response is constant / invariant across initial tax-to-GDP)",
+      "exact_1df_null_hypothesis": "H0: beta_curv = 0 (no cubic departure from a linear slope in initial tax-to-GDP)",
+      "results_common_sample_G96_N1251": {
+        "rev_normalized_log_pct": {
+          "wald_2df_constant_response": 9.454,
+          "p_2df_constant_response": 0.0089,
+          "wald_1df_pure_curvature": 5.823,
+          "p_1df_pure_curvature": 0.0158
+        },
+        "gdp_normalized_pct_Y0": {
+          "wald_2df_constant_response": 2.826,
+          "p_2df_constant_response": 0.2434,
+          "wald_1df_pure_curvature": 1.866,
+          "p_1df_pure_curvature": 0.172
+        },
+        "tax_gdp_cum_pp": {
+          "wald_2df_constant_response": 3.51,
+          "p_2df_constant_response": 0.1729,
+          "wald_1df_pure_curvature": 2.676,
+          "p_1df_pure_curvature": 0.1019
+        },
+        "real_pc_100usd": {
+          "wald_2df_constant_response": 3.04,
+          "p_2df_constant_response": 0.2187,
+          "wald_1df_pure_curvature": 2.377,
+          "p_1df_pure_curvature": 0.1231
+        }
+      }
+    },
+    "check4_5_witness_feasibility_and_rounding": {
+      "max_constraint_violation_across_all_24_witness_pairs": 7.105427357601002e-15,
+      "all_witnesses_verified_below_1e8": true,
+      "all_24_calibration_eps_pairs_prove_sign_ambiguity_at_36pct": true,
+      "highs_primal_dual_tolerance": 1e-09,
+      "outer_rounding_policy": "Conservative outward (floor lower, ceil upper to 3 decimals)",
+      "inner_rounding_policy": "Conservative inward (ceil lower, floor upper to 3 decimals)"
+    },
+    "check6_structural_censoring_consistency": {
+      "all_6_foresight_models_consistent": true,
+      "models": {
+        "A_full_sample_1978_2014": {
+          "T30": 37.5,
+          "T30_ci90": [
+            26.0,
+            80.0
+          ],
+          "cens_pct": 5.4,
+          "consistent": true
+        },
+        "B_matched_1990_2014_base": {
+          "T30": 51.5,
+          "T30_ci90": [
+            29.5,
+            80.0
+          ],
+          "cens_pct": 27.6,
+          "consistent": true
+        },
+        "C_preann_1990_2014_weo": {
+          "T30": 58.5,
+          "T30_ci90": [
+            31.5,
+            80.0
+          ],
+          "cens_pct": 38.3,
+          "consistent": true
+        },
+        "C_matched_1990_2014_weo": {
+          "T30": 80.0,
+          "T30_ci90": [
+            34.5,
+            80.0
+          ],
+          "cens_pct": 56.3,
+          "consistent": true
+        },
+        "D_matched_1990_2014_weo_stress": {
+          "T30": 80.0,
+          "T30_ci90": [
+            41.5,
+            80.0
+          ],
+          "cens_pct": 70.0,
+          "consistent": true
+        },
+        "C_unantic_1990_2014_weo": {
+          "T30": 80.0,
+          "T30_ci90": [
+            34.0,
+            80.0
+          ],
+          "cens_pct": 61.9,
+          "consistent": true
+        }
+      }
+    },
+    "check7_welfare_unit_alignment": {
+      "liability_unit_formula": "sum_{h=0}^T (beta * exp(g0))^h * L_h, where L_h is % of contemporaneous baseline GDP Y_{t+h,0} = Y_{t-1} exp(g0*h) => exact discounted % of pre-reform GDP Y_{t-1}",
+      "fiscal_flow_unit_formula": "100 * sum_{h=0}^T beta^h * (X^real_{t+h} - X^real_{t-1}) / Y_{t-1} => exact discounted % of pre-reform GDP Y_{t-1} (actual real GDP growth already embedded in X^real)",
+      "units_aligned": true,
+      "common_sample_sizes": {
+        "T1": 534,
+        "T5": 534,
+        "T10": 454
+      }
+    },
+    "check8_reproducibility_crosscheck": {
+      "recomputed_vs_saved_max_diff": 0.0,
+      "all_reproduced_within_001": true,
+      "diffs": {
+        "global_rev_wald_diff": 0.0,
+        "global_gdp_wald_diff": 0.0,
+        "foresight_base_h1_diff": 0.0,
+        "foresight_preann_h1_diff": 0.0
+      }
+    }
+  }
+}

@@ -106,6 +106,7 @@ def test_mccormick_outer_flags_zero_in_impact_box():
     "jpube_final_foresight.json",
     "jpube_final_partial_id.json",
     "jpube_final_welfare_and_checks.json",
+    "jpube_submission_audit.json",
 ])
 def test_final_jpube_jsons_exist_and_finite(fname):
     p = RES_DIR / fname
@@ -205,3 +206,39 @@ def test_priority4_and_6_afg_accounting_and_tost():
     assert tost_d10["tost_by_margin"]["pm_5pct"]["equivalent_at_90pct_CI"] is False
     assert tost_d10["tost_by_margin"]["pm_10pct"]["equivalent_at_90pct_CI"] is False
     assert tost_d10["tost_by_margin"]["pm_15pct"]["equivalent_at_90pct_CI"] is True
+
+
+def test_submission_audit_22dim_calibration_witnesses_and_checks():
+    d = json.loads((RES_DIR / "jpube_submission_audit.json").read_text())
+    # 1. All 7 22-dim designs x 500 reps present; CR2-Satterthwaite & CR2-Bonferroni achieve nominal coverage
+    mc22 = d["part1_mc_22dim_small_cluster"]
+    assert len(mc22) == 7
+    for nm, r in mc22.items():
+        assert r["n_mc"] == 500
+        for m in ("cr2_satt_supt", "cr2_bonf"):
+            assert r["by_target"]["target_90pct"][m]["joint_22dim_box_coverage"] >= 0.88
+            assert r["by_target"]["target_95pct"][m]["joint_22dim_box_coverage"] >= 0.94
+            assert r["by_target"]["target_90pct"][m]["outer_full_id_set_coverage"] == 1.0
+            assert r["by_target"]["target_90pct"][m]["outer_false_sign_rate"] == 0.0
+    # 2. Empirical AFG-16 verified feasible inner witnesses prove sign ambiguity at 36% & across [20%, 48%]
+    emp = d["part2_empirical_22dim_and_witnesses"]["by_calibration"]
+    for m in ("webb_supt", "cr2_wild_supt", "cr2_satt_supt", "cr2_bonf"):
+        for eps_k in ("eps_0.00", "eps_0.25", "eps_0.50"):
+            w90 = emp["target_90pct"][m]["by_eps"][eps_k]["inner_witnesses"]
+            w95 = emp["target_95pct"][m]["by_eps"][eps_k]["inner_witnesses"]
+            assert w90["feasible"] and w95["feasible"]
+            assert w90["proves_sign_ambiguity_at_36pct"] is True
+            assert w95["proves_sign_ambiguity_at_36pct"] is True
+            assert w90["witness_min_Kbar"]["max_constraint_violation"] < 1e-8
+            assert w90["witness_max_Kbar"]["max_constraint_violation"] < 1e-8
+            assert w95["witness_min_Kbar"]["max_constraint_violation"] < 1e-8
+            assert w95["witness_max_Kbar"]["max_constraint_violation"] < 1e-8
+            # 95% box strictly contains 90% box => inner witness span is monotone
+            assert w95["Kbar_inner_exact"][0] <= w90["Kbar_inner_exact"][0] + 1e-6
+            assert w95["Kbar_inner_exact"][1] >= w90["Kbar_inner_exact"][1] - 1e-6
+    # 3. All 8 verification checks passed
+    c8 = d["part3_eight_verification_checks"]
+    assert c8["check4_5_witness_feasibility_and_rounding"]["all_witnesses_verified_below_1e8"] is True
+    assert c8["check6_structural_censoring_consistency"]["all_6_foresight_models_consistent"] is True
+    assert c8["check7_welfare_unit_alignment"]["units_aligned"] is True
+    assert c8["check8_reproducibility_crosscheck"]["all_reproduced_within_001"] is True
