@@ -2,7 +2,7 @@
 and four distinct fiscal optima.
 
 Implements the structural & decision-certification layer for:
-  "Beyond the Laffer Curve: Causal Identification of Long-Run Fiscal Capacity"
+  "Beyond the Laffer Curve: How Governments Shape Their Fiscal Capacity"
 
 Components:
   1. ``compute_endogenous_budget_surfaces``: Decouples productive public spending

@@ -1,4 +1,4 @@
-# Beyond the Laffer Curve: What Tax Reforms Reveal about Fiscal Capacity and Welfare
+# Beyond the Laffer Curve: How Governments Shape Their Fiscal Capacity
 
 ## Abstract
 

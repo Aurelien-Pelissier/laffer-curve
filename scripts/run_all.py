@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Master reproducible analysis runner for:
-  "Beyond the Laffer Curve: Causal Identification of Long-Run Fiscal Capacity"
+  "Beyond the Laffer Curve: How Governments Shape Their Fiscal Capacity"
 
 Executes the full empirical, Bayesian, structural, and validation pipeline:
   1. Phase 1: Panel Local Projections with direct 4-factor estimation across

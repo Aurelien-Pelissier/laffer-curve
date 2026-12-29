@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "laffer-curve"
 version = "1.1.0"
-description = "Beyond the Laffer Curve: What Tax Reforms Reveal about Fiscal Capacity and Welfare"
+description = "Beyond the Laffer Curve: How Governments Shape Their Fiscal Capacity"
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [
