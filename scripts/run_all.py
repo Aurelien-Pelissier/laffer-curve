@@ -31,6 +31,7 @@ from __future__ import annotations
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import json
 import multiprocessing
+import os
 from pathlib import Path
 import sys
 import time
@@ -480,6 +481,65 @@ def _run_oos_worker(job: dict[str, Any]) -> dict[str, Any]:
     return {"type": "oos", "split": split, "name": name, "elapsed": time.time() - ts, "result": out}
 
 
+def write_theory_witness() -> None:
+    # Analytical theory verifiers: Prop 2a (rate-decay), Prop 2b (unit-area timing!), Prop 1b (envelope bound), Corollary 1
+    mw = memory_reversal_witness()
+    mw_ua = unit_area_memory_reversal_witness()
+    k_oecd_th = unit_area_memory_kernel(30, impact=0.65, total_delayed_drag=1.60, rho=0.70)
+    k_tilt_th = unit_area_memory_kernel(30, impact=0.15, total_delayed_drag=3.20, rho=0.86)
+    k_t_demo = exponential_memory_kernel(30, impact=0.8, memory_weight=1.4, rho=0.82, growth_slope=0.0)
+    k_g_demo = exponential_memory_kernel(30, impact=0.5, memory_weight=2.2, rho=0.78, growth_slope=0.0)
+    phi_crit = critical_phi_g_horizon_invariant(k_t_demo, k_g_demo)
+    k_tr = exponential_memory_kernel(30, impact=2.5, memory_weight=0.4, rho=0.82, growth_slope=0.0)
+    k_gr = exponential_memory_kernel(30, impact=0.3, memory_weight=1.6, rho=0.82, growth_slope=0.0)
+    sc_diffs = check_log_rev_single_crossing(np.linspace(0.05, 0.90, 86), k_t_demo[:12], np.zeros(12), kind="wedge")
+    theory_out = {
+        "memory_witness": {
+            "tau0": mw.tau0,
+            "impact_c0": mw.impact,
+            "drag_amp_c1": mw.drag_amp,
+            "growth_trend_c2": 0.0,
+            "rho_fast": mw.rho_fast,
+            "rho_slow": mw.rho_slow,
+            "horizons": mw.horizons,
+            "tau_star_fast": mw.tau_star_fast,
+            "tau_star_slow": mw.tau_star_slow,
+            "sfr_at_tau0_fast": mw.sfr_at_tau0_fast,
+            "sfr_at_tau0_slow": mw.sfr_at_tau0_slow,
+        },
+        "unit_area_memory_witness": mw_ua,
+        "envelope_theorem_verification": {
+            "contraction_oecd_phi1": check_public_capital_contraction(
+                np.linspace(0.05, 0.80, 76), 0.36, k_oecd_th, phi_inv=1.0,
+                inv0_share=0.0324, delta_g=0.05, eta_g=0.156, kind="quadratic", gamma=1.1,
+            ),
+            "bound_oecd_phi0074": dynamic_envelope_sensitivity_bound(
+                0.36, k_oecd_th, phi_inv=0.074, inv0_share=0.0324, delta_g=0.05, eta_g=0.156, kind="quadratic", gamma=1.1,
+            ),
+            "bound_oecd_phi025": dynamic_envelope_sensitivity_bound(
+                0.36, k_oecd_th, phi_inv=0.25, inv0_share=0.0324, delta_g=0.05, eta_g=0.156, kind="quadratic", gamma=1.1,
+            ),
+            "bound_oecd_phi050": dynamic_envelope_sensitivity_bound(
+                0.36, k_oecd_th, phi_inv=0.50, inv0_share=0.0324, delta_g=0.05, eta_g=0.156, kind="quadratic", gamma=1.1,
+            ),
+            "bound_high_tilt_breakdown": dynamic_envelope_sensitivity_bound(
+                0.28, k_tilt_th, phi_inv=0.80, inv0_share=0.015, delta_g=0.02, eta_g=0.22, kind="linear", gamma=0.0,
+            ),
+        },
+        "single_crossing_max_diff_T10_to_11": float(np.max(sc_diffs)),
+        "regime_flip_demo": {
+            "phi_g_critical": phi_crit,
+            "horizons": [0, 1, 5, 10, 20, 30],
+            "tau_star_left_shift_phi0": [solve_optimal_tau(k_t_demo[: H + 1], k_g_demo[: H + 1], phi_g=0.0, kind="wedge")[0] for H in [0, 1, 5, 10, 20, 30]],
+            "tau_star_flat_phicrit": [solve_optimal_tau(k_t_demo[: H + 1], k_g_demo[: H + 1], phi_g=phi_crit, kind="wedge")[0] for H in [0, 1, 5, 10, 20, 30]],
+            "tau_star_right_shift_interior": [solve_optimal_tau(k_tr[: H + 1], k_gr[: H + 1], phi_g=1.0, kind="wedge")[0] for H in [0, 1, 5, 10, 20, 30]],
+        },
+    }
+    (RES_DIR / "theory_witness.json").write_text(json.dumps(theory_out, indent=2) + "\n")
+    print(f"  Pure-rho witness: fast(rho={mw.rho_fast}) T30={100*mw.tau_star_fast[-1]:.2f}% (SFR={mw.sfr_at_tau0_fast[-1]:+.3f}) | "
+          f"slow(rho={mw.rho_slow}) T30={100*mw.tau_star_slow[-1]:.2f}% (SFR={mw.sfr_at_tau0_slow[-1]:+.3f})", flush=True)
+
+
 def main() -> None:
     resume_flag = "--resume" in sys.argv
     t0_all = time.time()
@@ -547,62 +607,7 @@ def main() -> None:
     (RES_DIR / "econometric_audits.json").write_text(json.dumps(audits_compact, indent=2) + "\n")
     print(f"  Audits done in {time.time()-t_aud:.1f}s | IPWRA AUC={audits['ipwra_jorda_taylor']['propensity_diagnostics']['roc_auc']:.3f}", flush=True)
 
-    # Analytical theory verifiers: Prop 2a (rate-decay), Prop 2b (unit-area timing!), Prop 1b (envelope bound), Corollary 1
-    mw = memory_reversal_witness()
-    mw_ua = unit_area_memory_reversal_witness()
-    k_oecd_th = unit_area_memory_kernel(30, impact=0.65, total_delayed_drag=1.60, rho=0.70)
-    k_tilt_th = unit_area_memory_kernel(30, impact=0.15, total_delayed_drag=3.20, rho=0.86)
-    k_t_demo = exponential_memory_kernel(30, impact=0.8, memory_weight=1.4, rho=0.82, growth_slope=0.0)
-    k_g_demo = exponential_memory_kernel(30, impact=0.5, memory_weight=2.2, rho=0.78, growth_slope=0.0)
-    phi_crit = critical_phi_g_horizon_invariant(k_t_demo, k_g_demo)
-    k_tr = exponential_memory_kernel(30, impact=2.5, memory_weight=0.4, rho=0.82, growth_slope=0.0)
-    k_gr = exponential_memory_kernel(30, impact=0.3, memory_weight=1.6, rho=0.82, growth_slope=0.0)
-    sc_diffs = check_log_rev_single_crossing(np.linspace(0.05, 0.90, 86), k_t_demo[:12], np.zeros(12), kind="wedge")
-    theory_out = {
-        "memory_witness": {
-            "tau0": mw.tau0,
-            "impact_c0": mw.impact,
-            "drag_amp_c1": mw.drag_amp,
-            "growth_trend_c2": 0.0,
-            "rho_fast": mw.rho_fast,
-            "rho_slow": mw.rho_slow,
-            "horizons": mw.horizons,
-            "tau_star_fast": mw.tau_star_fast,
-            "tau_star_slow": mw.tau_star_slow,
-            "sfr_at_tau0_fast": mw.sfr_at_tau0_fast,
-            "sfr_at_tau0_slow": mw.sfr_at_tau0_slow,
-        },
-        "unit_area_memory_witness": mw_ua,
-        "envelope_theorem_verification": {
-            "contraction_oecd_phi1": check_public_capital_contraction(
-                np.linspace(0.05, 0.80, 76), 0.36, k_oecd_th, phi_inv=1.0,
-                inv0_share=0.0324, delta_g=0.05, eta_g=0.156, kind="quadratic", gamma=1.1,
-            ),
-            "bound_oecd_phi0074": dynamic_envelope_sensitivity_bound(
-                0.36, k_oecd_th, phi_inv=0.074, inv0_share=0.0324, delta_g=0.05, eta_g=0.156, kind="quadratic", gamma=1.1,
-            ),
-            "bound_oecd_phi025": dynamic_envelope_sensitivity_bound(
-                0.36, k_oecd_th, phi_inv=0.25, inv0_share=0.0324, delta_g=0.05, eta_g=0.156, kind="quadratic", gamma=1.1,
-            ),
-            "bound_oecd_phi050": dynamic_envelope_sensitivity_bound(
-                0.36, k_oecd_th, phi_inv=0.50, inv0_share=0.0324, delta_g=0.05, eta_g=0.156, kind="quadratic", gamma=1.1,
-            ),
-            "bound_high_tilt_breakdown": dynamic_envelope_sensitivity_bound(
-                0.28, k_tilt_th, phi_inv=0.80, inv0_share=0.015, delta_g=0.02, eta_g=0.22, kind="linear", gamma=0.0,
-            ),
-        },
-        "single_crossing_max_diff_T10_to_11": float(np.max(sc_diffs)),
-        "regime_flip_demo": {
-            "phi_g_critical": phi_crit,
-            "horizons": [0, 1, 5, 10, 20, 30],
-            "tau_star_left_shift_phi0": [solve_optimal_tau(k_t_demo[: H + 1], k_g_demo[: H + 1], phi_g=0.0, kind="wedge")[0] for H in [0, 1, 5, 10, 20, 30]],
-            "tau_star_flat_phicrit": [solve_optimal_tau(k_t_demo[: H + 1], k_g_demo[: H + 1], phi_g=phi_crit, kind="wedge")[0] for H in [0, 1, 5, 10, 20, 30]],
-            "tau_star_right_shift_interior": [solve_optimal_tau(k_tr[: H + 1], k_gr[: H + 1], phi_g=1.0, kind="wedge")[0] for H in [0, 1, 5, 10, 20, 30]],
-        },
-    }
-    (RES_DIR / "theory_witness.json").write_text(json.dumps(theory_out, indent=2) + "\n")
-    print(f"  Pure-rho witness: fast(rho={mw.rho_fast}) T30={100*mw.tau_star_fast[-1]:.2f}% (SFR={mw.sfr_at_tau0_fast[-1]:+.3f}) | "
-          f"slow(rho={mw.rho_slow}) T30={100*mw.tau_star_slow[-1]:.2f}% (SFR={mw.sfr_at_tau0_slow[-1]:+.3f})", flush=True)
+    write_theory_witness()
 
     print("=== [2/5] Stage-1 Observational Panel NUTS (full + 1999/2007/2014 splits) ===", flush=True)
     import jax.numpy as jnp
@@ -723,7 +728,7 @@ def main() -> None:
     cert_slices: dict[str, Any] = {}
 
     mp_ctx = multiprocessing.get_context("spawn")
-    with ProcessPoolExecutor(max_workers=24, mp_context=mp_ctx) as pool:
+    with ProcessPoolExecutor(max_workers=min(int(os.environ.get("LAFFER_WORKERS","2")), 24), mp_context=mp_ctx) as pool:
         futs = []
         for nm, src, cmode, fsmode, cutm, kind, umem, msc, lam, ow, crel, sd, is_prim, nout, ndiag, nw, ns, ecert in stage2_specs:
             cp = cache_dir / f"full_{nm}.json"

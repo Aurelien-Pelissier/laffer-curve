@@ -632,29 +632,29 @@
           "n_obs_common": 534,
           "gross_tax_rev_D": {
             "n_obs": 534,
-            "est": 0.805,
-            "se_cr2": 0.16,
-            "p_cr2": 0.0008,
+            "est": 0.81,
+            "se_cr2": 0.158,
+            "p_cr2": 0.0007,
             "ci90_webb": [
-              0.534,
-              1.063
+              0.543,
+              1.066
             ]
           },
           "induced_soc_transfers": {
             "n_obs": 534,
             "est": 0.167,
             "se_cr2": 0.111,
-            "p_cr2": 0.1672,
+            "p_cr2": 0.1673,
             "ci90_webb": [
               -0.016,
-              0.345
+              0.346
             ]
           },
           "induced_interest": {
             "n_obs": 534,
             "est": 0.048,
             "se_cr2": 0.164,
-            "p_cr2": 0.7777,
+            "p_cr2": 0.7782,
             "ci90_webb": [
               -0.204,
               0.293
@@ -662,21 +662,21 @@
           },
           "net_F_soc_and_int": {
             "n_obs": 534,
-            "est": 0.591,
-            "se_cr2": 0.25,
-            "p_cr2": 0.0433,
+            "est": 0.596,
+            "se_cr2": 0.249,
+            "p_cr2": 0.0413,
             "ci90_webb": [
-              0.183,
-              0.995
+              0.188,
+              1.006
             ]
           },
           "imf_overall_balance_FB": {
             "n_obs": 534,
             "est": -0.031,
             "se_cr2": 0.796,
-            "p_cr2": 0.9699,
+            "p_cr2": 0.9703,
             "ci90_webb": [
-              -1.203,
+              -1.202,
               1.157
             ]
           },
@@ -684,7 +684,7 @@
             "n_obs": 534,
             "est": 0.017,
             "se_cr2": 0.748,
-            "p_cr2": 0.9825,
+            "p_cr2": 0.9822,
             "ci90_webb": [
               -1.102,
               1.168
@@ -692,117 +692,22 @@
           },
           "nontax_revenue": {
             "n_obs": 534,
-            "est": -0.142,
-            "se_cr2": 0.242,
-            "p_cr2": 0.5706,
+            "est": -0.148,
+            "se_cr2": 0.241,
+            "p_cr2": 0.5534,
             "ci90_webb": [
-              -0.497,
-              0.208
+              -0.501,
+              0.203
             ]
           },
           "non_social_prim_exp": {
             "n_obs": 534,
-            "est": 0.479,
-            "se_cr2": 0.742,
-            "p_cr2": 0.535,
+            "est": 0.478,
+            "se_cr2": 0.741,
+            "p_cr2": 0.5358,
             "ci90_webb": [
               -0.665,
-              1.576
-            ]
-          },
-          "exact_identity_gaps": {
-            "F_minus_D_minus_Esoc_minus_Eint": 0.0,
-            "FB_minus_F_minus_NT_plus_OExp": -0.0,
-            "PB_minus_FB_minus_Eint": 0.0
-          },
-          "diff_FB_minus_Fsocint": {
-            "est": -0.621,
-            "ci90_sync_webb": [
-              -1.719,
-              0.493
-            ]
-          }
-        },
-        "5": {
-          "n_obs_common": 534,
-          "gross_tax_rev_D": {
-            "n_obs": 534,
-            "est": 0.537,
-            "se_cr2": 0.868,
-            "p_cr2": 0.5514,
-            "ci90_webb": [
-              -0.88,
-              1.951
-            ]
-          },
-          "induced_soc_transfers": {
-            "n_obs": 534,
-            "est": 0.974,
-            "se_cr2": 0.386,
-            "p_cr2": 0.0333,
-            "ci90_webb": [
-              0.331,
-              1.613
-            ]
-          },
-          "induced_interest": {
-            "n_obs": 534,
-            "est": -0.213,
-            "se_cr2": 0.489,
-            "p_cr2": 0.673,
-            "ci90_webb": [
-              -0.963,
-              0.514
-            ]
-          },
-          "net_F_soc_and_int": {
-            "n_obs": 534,
-            "est": -0.224,
-            "se_cr2": 1.181,
-            "p_cr2": 0.8542,
-            "ci90_webb": [
-              -2.126,
-              1.577
-            ]
-          },
-          "imf_overall_balance_FB": {
-            "n_obs": 534,
-            "est": 0.712,
-            "se_cr2": 1.547,
-            "p_cr2": 0.6565,
-            "ci90_webb": [
-              -1.708,
-              3.042
-            ]
-          },
-          "imf_primary_balance_PB": {
-            "n_obs": 534,
-            "est": 0.499,
-            "se_cr2": 1.419,
-            "p_cr2": 0.7335,
-            "ci90_webb": [
-              -1.727,
-              2.657
-            ]
-          },
-          "nontax_revenue": {
-            "n_obs": 534,
-            "est": -1.089,
-            "se_cr2": 0.762,
-            "p_cr2": 0.1873,
-            "ci90_webb": [
-              -2.19,
-              -0.002
-            ]
-          },
-          "non_social_prim_exp": {
-            "n_obs": 534,
-            "est": -2.024,
-            "se_cr2": 1.46,
-            "p_cr2": 0.1998,
-            "ci90_webb": [
-              -4.179,
-              0.08
+              1.574
             ]
           },
           "exact_identity_gaps": {
@@ -811,10 +716,105 @@
             "PB_minus_FB_minus_Eint": 0.0
           },
           "diff_FB_minus_Fsocint": {
-            "est": 0.935,
+            "est": -0.626,
             "ci90_sync_webb": [
-              -0.601,
-              2.562
+              -1.722,
+              0.483
+            ]
+          }
+        },
+        "5": {
+          "n_obs_common": 534,
+          "gross_tax_rev_D": {
+            "n_obs": 534,
+            "est": 0.569,
+            "se_cr2": 0.871,
+            "p_cr2": 0.53,
+            "ci90_webb": [
+              -0.855,
+              1.997
+            ]
+          },
+          "induced_soc_transfers": {
+            "n_obs": 534,
+            "est": 0.975,
+            "se_cr2": 0.387,
+            "p_cr2": 0.0333,
+            "ci90_webb": [
+              0.332,
+              1.614
+            ]
+          },
+          "induced_interest": {
+            "n_obs": 534,
+            "est": -0.214,
+            "se_cr2": 0.489,
+            "p_cr2": 0.6721,
+            "ci90_webb": [
+              -0.965,
+              0.513
+            ]
+          },
+          "net_F_soc_and_int": {
+            "n_obs": 534,
+            "est": -0.192,
+            "se_cr2": 1.186,
+            "p_cr2": 0.8753,
+            "ci90_webb": [
+              -2.097,
+              1.62
+            ]
+          },
+          "imf_overall_balance_FB": {
+            "n_obs": 534,
+            "est": 0.711,
+            "se_cr2": 1.548,
+            "p_cr2": 0.6571,
+            "ci90_webb": [
+              -1.712,
+              3.043
+            ]
+          },
+          "imf_primary_balance_PB": {
+            "n_obs": 534,
+            "est": 0.497,
+            "se_cr2": 1.421,
+            "p_cr2": 0.7345,
+            "ci90_webb": [
+              -1.734,
+              2.657
+            ]
+          },
+          "nontax_revenue": {
+            "n_obs": 534,
+            "est": -1.123,
+            "se_cr2": 0.756,
+            "p_cr2": 0.1722,
+            "ci90_webb": [
+              -2.222,
+              -0.041
+            ]
+          },
+          "non_social_prim_exp": {
+            "n_obs": 534,
+            "est": -2.026,
+            "se_cr2": 1.461,
+            "p_cr2": 0.1995,
+            "ci90_webb": [
+              -4.178,
+              0.082
+            ]
+          },
+          "exact_identity_gaps": {
+            "F_minus_D_minus_Esoc_minus_Eint": 0.0,
+            "FB_minus_F_minus_NT_plus_OExp": -0.0,
+            "PB_minus_FB_minus_Eint": 0.0
+          },
+          "diff_FB_minus_Fsocint": {
+            "est": 0.903,
+            "ci90_sync_webb": [
+              -0.614,
+              2.506
             ]
           }
         },
@@ -822,82 +822,82 @@
           "n_obs_common": 454,
           "gross_tax_rev_D": {
             "n_obs": 454,
-            "est": 0.199,
-            "se_cr2": 2.237,
-            "p_cr2": 0.9315,
+            "est": 0.192,
+            "se_cr2": 2.243,
+            "p_cr2": 0.9341,
             "ci90_webb": [
-              -3.397,
-              3.669
+              -3.428,
+              3.692
             ]
           },
           "induced_soc_transfers": {
             "n_obs": 454,
-            "est": 2.399,
+            "est": 2.4,
             "se_cr2": 1.297,
-            "p_cr2": 0.1036,
+            "p_cr2": 0.1035,
             "ci90_webb": [
-              0.427,
-              4.416
+              0.429,
+              4.418
             ]
           },
           "induced_interest": {
             "n_obs": 454,
             "est": 0.263,
             "se_cr2": 1.044,
-            "p_cr2": 0.8082,
+            "p_cr2": 0.8077,
             "ci90_webb": [
-              -1.306,
-              1.814
+              -1.305,
+              1.813
             ]
           },
           "net_F_soc_and_int": {
             "n_obs": 454,
-            "est": -2.463,
-            "se_cr2": 2.822,
-            "p_cr2": 0.4096,
+            "est": -2.471,
+            "se_cr2": 2.82,
+            "p_cr2": 0.4078,
             "ci90_webb": [
-              -7.032,
-              2.052
+              -7.033,
+              1.995
             ]
           },
           "imf_overall_balance_FB": {
             "n_obs": 454,
-            "est": 4.597,
-            "se_cr2": 3.342,
-            "p_cr2": 0.2083,
+            "est": 4.595,
+            "se_cr2": 3.345,
+            "p_cr2": 0.2088,
             "ci90_webb": [
-              -0.627,
-              9.502
+              -0.638,
+              9.506
             ]
           },
           "imf_primary_balance_PB": {
             "n_obs": 454,
-            "est": 4.86,
-            "se_cr2": 3.276,
-            "p_cr2": 0.1783,
+            "est": 4.858,
+            "se_cr2": 3.28,
+            "p_cr2": 0.1789,
             "ci90_webb": [
-              -0.063,
-              9.542
+              -0.069,
+              9.549
             ]
           },
           "nontax_revenue": {
             "n_obs": 454,
-            "est": -0.858,
-            "se_cr2": 2.214,
-            "p_cr2": 0.7091,
+            "est": -0.856,
+            "se_cr2": 2.204,
+            "p_cr2": 0.7084,
             "ci90_webb": [
-              -4.16,
-              2.429
+              -4.157,
+              2.425
             ]
           },
           "non_social_prim_exp": {
             "n_obs": 454,
-            "est": -7.918,
-            "se_cr2": 4.426,
-            "p_cr2": 0.1135,
+            "est": -7.922,
+            "se_cr2": 4.427,
+            "p_cr2": 0.1134,
             "ci90_webb": [
-              -14.046,
-              -1.835
+              -14.045,
+              -1.839
             ]
           },
           "exact_identity_gaps": {
@@ -906,10 +906,10 @@
             "PB_minus_FB_minus_Eint": -0.0
           },
           "diff_FB_minus_Fsocint": {
-            "est": 7.06,
+            "est": 7.066,
             "ci90_sync_webb": [
-              2.711,
-              11.346
+              2.713,
+              11.344
             ]
           }
         }
@@ -919,19 +919,19 @@
           "n_obs_common": 534,
           "gross_tax_rev_D": {
             "n_obs": 534,
-            "est": 1.01,
-            "se_cr2": 0.314,
-            "p_cr2": 0.0091,
+            "est": 1.012,
+            "se_cr2": 0.315,
+            "p_cr2": 0.0092,
             "ci90_webb": [
-              0.507,
-              1.477
+              0.509,
+              1.478
             ]
           },
           "induced_soc_transfers": {
             "n_obs": 534,
-            "est": 0.311,
+            "est": 0.312,
             "se_cr2": 0.164,
-            "p_cr2": 0.0861,
+            "p_cr2": 0.0863,
             "ci90_webb": [
               0.03,
               0.578
@@ -941,7 +941,7 @@
             "n_obs": 534,
             "est": 0.055,
             "se_cr2": 0.204,
-            "p_cr2": 0.7933,
+            "p_cr2": 0.794,
             "ci90_webb": [
               -0.253,
               0.388
@@ -949,52 +949,52 @@
           },
           "net_F_soc_and_int": {
             "n_obs": 534,
-            "est": 0.644,
-            "se_cr2": 0.405,
-            "p_cr2": 0.1425,
+            "est": 0.645,
+            "se_cr2": 0.406,
+            "p_cr2": 0.1423,
             "ci90_webb": [
-              -0.013,
-              1.272
+              -0.018,
+              1.273
             ]
           },
           "imf_overall_balance_FB": {
             "n_obs": 534,
-            "est": -0.835,
+            "est": -0.834,
             "se_cr2": 1.085,
-            "p_cr2": 0.4592,
+            "p_cr2": 0.4595,
             "ci90_webb": [
-              -2.454,
+              -2.455,
               0.783
             ]
           },
           "imf_primary_balance_PB": {
             "n_obs": 534,
             "est": -0.78,
-            "se_cr2": 1.127,
-            "p_cr2": 0.5046,
+            "se_cr2": 1.128,
+            "p_cr2": 0.5048,
             "ci90_webb": [
-              -2.448,
-              0.905
+              -2.45,
+              0.906
             ]
           },
           "nontax_revenue": {
             "n_obs": 534,
-            "est": -0.426,
+            "est": -0.428,
             "se_cr2": 0.534,
-            "p_cr2": 0.4434,
+            "p_cr2": 0.4411,
             "ci90_webb": [
-              -1.206,
-              0.349
+              -1.205,
+              0.346
             ]
           },
           "non_social_prim_exp": {
             "n_obs": 534,
-            "est": 1.053,
+            "est": 1.051,
             "se_cr2": 1.193,
-            "p_cr2": 0.398,
+            "p_cr2": 0.3986,
             "ci90_webb": [
-              -0.755,
-              2.797
+              -0.756,
+              2.795
             ]
           },
           "exact_identity_gaps": {
@@ -1003,10 +1003,10 @@
             "PB_minus_FB_minus_Eint": 0.0
           },
           "diff_FB_minus_Fsocint": {
-            "est": -1.479,
+            "est": -1.48,
             "ci90_sync_webb": [
-              -2.85,
-              -0.098
+              -2.846,
+              -0.104
             ]
           }
         },
@@ -1014,94 +1014,94 @@
           "n_obs_common": 534,
           "gross_tax_rev_D": {
             "n_obs": 534,
-            "est": 1.726,
-            "se_cr2": 1.784,
-            "p_cr2": 0.3559,
+            "est": 1.746,
+            "se_cr2": 1.789,
+            "p_cr2": 0.3522,
             "ci90_webb": [
-              -1.133,
-              4.498
+              -1.143,
+              4.53
             ]
           },
           "induced_soc_transfers": {
             "n_obs": 534,
-            "est": 1.333,
+            "est": 1.334,
             "se_cr2": 0.696,
-            "p_cr2": 0.0845,
+            "p_cr2": 0.0843,
             "ci90_webb": [
-              0.164,
+              0.165,
               2.444
             ]
           },
           "induced_interest": {
             "n_obs": 534,
-            "est": -0.018,
+            "est": -0.019,
             "se_cr2": 0.616,
-            "p_cr2": 0.9779,
+            "p_cr2": 0.9766,
             "ci90_webb": [
-              -0.942,
-              0.97
+              -0.943,
+              0.969
             ]
           },
           "net_F_soc_and_int": {
             "n_obs": 534,
-            "est": 0.41,
-            "se_cr2": 2.138,
-            "p_cr2": 0.8517,
+            "est": 0.43,
+            "se_cr2": 2.139,
+            "p_cr2": 0.8447,
             "ci90_webb": [
-              -3.138,
-              3.796
+              -3.125,
+              3.827
             ]
           },
           "imf_overall_balance_FB": {
             "n_obs": 534,
-            "est": -0.916,
-            "se_cr2": 2.215,
+            "est": -0.917,
+            "se_cr2": 2.218,
             "p_cr2": 0.688,
             "ci90_webb": [
-              -4.473,
-              2.545
+              -4.491,
+              2.553
             ]
           },
           "imf_primary_balance_PB": {
             "n_obs": 534,
-            "est": -0.933,
-            "se_cr2": 2.251,
-            "p_cr2": 0.6872,
+            "est": -0.936,
+            "se_cr2": 2.255,
+            "p_cr2": 0.687,
             "ci90_webb": [
-              -4.399,
-              2.512
+              -4.417,
+              2.517
             ]
           },
           "nontax_revenue": {
             "n_obs": 534,
-            "est": -1.334,
-            "se_cr2": 1.533,
-            "p_cr2": 0.4046,
+            "est": -1.357,
+            "se_cr2": 1.532,
+            "p_cr2": 0.3965,
             "ci90_webb": [
-              -3.535,
-              0.892
+              -3.556,
+              0.87
             ]
           },
           "non_social_prim_exp": {
             "n_obs": 534,
-            "est": -0.008,
-            "se_cr2": 2.189,
-            "p_cr2": 0.9971,
+            "est": -0.01,
+            "se_cr2": 2.19,
+            "p_cr2": 0.9966,
             "ci90_webb": [
-              -3.309,
-              3.171
+              -3.31,
+              3.17
             ]
           },
           "exact_identity_gaps": {
-            "F_minus_D_minus_Esoc_minus_Eint": 0.0,
+            "F_minus_D_minus_Esoc_minus_Eint": -0.0,
             "FB_minus_F_minus_NT_plus_OExp": -0.0,
             "PB_minus_FB_minus_Eint": 0.0
           },
           "diff_FB_minus_Fsocint": {
-            "est": -1.326,
+            "est": -1.347,
             "ci90_sync_webb": [
-              -3.987,
-              1.522
+              -3.993,
+              1.492
             ]
           }
         },
@@ -1109,82 +1109,82 @@
           "n_obs_common": 454,
           "gross_tax_rev_D": {
             "n_obs": 454,
-            "est": 2.823,
-            "se_cr2": 4.312,
-            "p_cr2": 0.5302,
+            "est": 2.785,
+            "se_cr2": 4.308,
+            "p_cr2": 0.5352,
             "ci90_webb": [
-              -3.992,
-              9.41
+              -4.014,
+              9.391
             ]
           },
           "induced_soc_transfers": {
             "n_obs": 454,
-            "est": 3.422,
-            "se_cr2": 2.092,
-            "p_cr2": 0.1388,
+            "est": 3.424,
+            "se_cr2": 2.091,
+            "p_cr2": 0.1384,
             "ci90_webb": [
-              0.145,
-              6.729
+              0.147,
+              6.725
             ]
           },
           "induced_interest": {
             "n_obs": 454,
             "est": -0.252,
-            "se_cr2": 1.925,
-            "p_cr2": 0.899,
+            "se_cr2": 1.924,
+            "p_cr2": 0.8989,
             "ci90_webb": [
               -3.155,
-              2.714
+              2.713
             ]
           },
           "net_F_soc_and_int": {
             "n_obs": 454,
-            "est": -0.347,
-            "se_cr2": 6.097,
-            "p_cr2": 0.9559,
+            "est": -0.387,
+            "se_cr2": 6.09,
+            "p_cr2": 0.9508,
             "ci90_webb": [
-              -9.78,
-              8.919
+              -9.823,
+              8.904
             ]
           },
           "imf_overall_balance_FB": {
             "n_obs": 454,
-            "est": -0.068,
-            "se_cr2": 4.582,
-            "p_cr2": 0.9885,
+            "est": -0.074,
+            "se_cr2": 4.58,
+            "p_cr2": 0.9874,
             "ci90_webb": [
-              -7.267,
-              7.149
+              -7.256,
+              7.147
             ]
           },
           "imf_primary_balance_PB": {
             "n_obs": 454,
-            "est": -0.32,
-            "se_cr2": 4.473,
-            "p_cr2": 0.9447,
+            "est": -0.326,
+            "se_cr2": 4.475,
+            "p_cr2": 0.9436,
             "ci90_webb": [
-              -7.342,
-              6.852
+              -7.348,
+              6.843
             ]
           },
           "nontax_revenue": {
             "n_obs": 454,
-            "est": -1.494,
-            "se_cr2": 3.778,
-            "p_cr2": 0.7023,
+            "est": -1.466,
+            "se_cr2": 3.794,
+            "p_cr2": 0.7087,
             "ci90_webb": [
-              -6.885,
-              3.681
+              -6.92,
+              3.733
             ]
           },
           "non_social_prim_exp": {
             "n_obs": 454,
-            "est": -1.774,
-            "se_cr2": 5.035,
-            "p_cr2": 0.7333,
+            "est": -1.779,
+            "se_cr2": 5.032,
+            "p_cr2": 0.7324,
             "ci90_webb": [
-              -9.621,
-              5.796
+              -9.617,
+              5.786
             ]
           },
           "exact_identity_gaps": {
@@ -1193,10 +1193,10 @@
             "PB_minus_FB_minus_Eint": -0.0
           },
           "diff_FB_minus_Fsocint": {
-            "est": 0.28,
+            "est": 0.313,
             "ci90_sync_webb": [
-              -6.665,
-              7.54
+              -6.594,
+              7.529
             ]
           }
         }
@@ -1206,82 +1206,177 @@
           "n_obs_common": 534,
           "gross_tax_rev_D": {
             "n_obs": 534,
-            "est": 0.545,
+            "est": 0.538,
             "se_cr2": 0.433,
-            "p_cr2": 0.24,
+            "p_cr2": 0.2453,
             "ci90_webb": [
-              -0.137,
-              1.241
+              -0.142,
+              1.236
             ]
           },
           "induced_soc_transfers": {
             "n_obs": 534,
             "est": 0.243,
-            "se_cr2": 0.2,
-            "p_cr2": 0.2567,
+            "se_cr2": 0.201,
+            "p_cr2": 0.2566,
             "ci90_webb": [
               -0.094,
-              0.562
+              0.563
             ]
           },
           "induced_interest": {
             "n_obs": 534,
-            "est": 0.008,
+            "est": 0.007,
             "se_cr2": 0.199,
-            "p_cr2": 0.9692,
+            "p_cr2": 0.971,
             "ci90_webb": [
-              -0.3,
+              -0.301,
               0.323
             ]
           },
           "net_F_soc_and_int": {
             "n_obs": 534,
-            "est": 0.294,
-            "se_cr2": 0.49,
-            "p_cr2": 0.5631,
+            "est": 0.287,
+            "se_cr2": 0.488,
+            "p_cr2": 0.5705,
             "ci90_webb": [
-              -0.494,
-              1.059
+              -0.5,
+              1.049
             ]
           },
           "imf_overall_balance_FB": {
             "n_obs": 534,
             "est": -2.213,
-            "se_cr2": 2.038,
-            "p_cr2": 0.3059,
+            "se_cr2": 2.039,
+            "p_cr2": 0.3062,
             "ci90_webb": [
-              -5.061,
-              0.774
+              -5.065,
+              0.777
             ]
           },
           "imf_primary_balance_PB": {
             "n_obs": 534,
             "est": -2.205,
-            "se_cr2": 2.064,
-            "p_cr2": 0.3133,
+            "se_cr2": 2.066,
+            "p_cr2": 0.3136,
             "ci90_webb": [
-              -5.062,
-              0.778
+              -5.066,
+              0.777
             ]
           },
           "nontax_revenue": {
             "n_obs": 534,
-            "est": 0.351,
-            "se_cr2": 0.521,
-            "p_cr2": 0.5172,
+            "est": 0.357,
+            "se_cr2": 0.525,
+            "p_cr2": 0.5136,
             "ci90_webb": [
-              -0.397,
-              1.111
+              -0.388,
+              1.121
             ]
           },
           "non_social_prim_exp": {
             "n_obs": 534,
-            "est": 2.858,
-            "se_cr2": 2.332,
-            "p_cr2": 0.2516,
+            "est": 2.857,
+            "se_cr2": 2.333,
+            "p_cr2": 0.2518,
             "ci90_webb": [
-              -0.269,
-              5.829
+              -0.27,
+              5.831
+            ]
+          },
+          "exact_identity_gaps": {
+            "F_minus_D_minus_Esoc_minus_Eint": 0.0,
+            "FB_minus_F_minus_NT_plus_OExp": -0.0,
+            "PB_minus_FB_minus_Eint": 0.0
+          },
+          "diff_FB_minus_Fsocint": {
+            "est": -2.5,
+            "ci90_sync_webb": [
+              -5.233,
+              0.293
+            ]
+          }
+        },
+        "5": {
+          "n_obs_common": 534,
+          "gross_tax_rev_D": {
+            "n_obs": 534,
+            "est": 1.809,
+            "se_cr2": 2.228,
+            "p_cr2": 0.4385,
+            "ci90_webb": [
+              -1.739,
+              5.313
+            ]
+          },
+          "induced_soc_transfers": {
+            "n_obs": 534,
+            "est": 1.111,
+            "se_cr2": 1.001,
+            "p_cr2": 0.2966,
+            "ci90_webb": [
+              -0.5,
+              2.676
+            ]
+          },
+          "induced_interest": {
+            "n_obs": 534,
+            "est": 0.573,
+            "se_cr2": 0.943,
+            "p_cr2": 0.5591,
+            "ci90_webb": [
+              -0.852,
+              1.977
+            ]
+          },
+          "net_F_soc_and_int": {
+            "n_obs": 534,
+            "est": 0.125,
+            "se_cr2": 2.949,
+            "p_cr2": 0.9671,
+            "ci90_webb": [
+              -4.433,
+              4.648
+            ]
+          },
+          "imf_overall_balance_FB": {
+            "n_obs": 534,
+            "est": -3.234,
+            "se_cr2": 3.195,
+            "p_cr2": 0.3388,
+            "ci90_webb": [
+              -8.249,
+              2.004
+            ]
+          },
+          "imf_primary_balance_PB": {
+            "n_obs": 534,
+            "est": -2.661,
+            "se_cr2": 3.191,
+            "p_cr2": 0.4266,
+            "ci90_webb": [
+              -7.66,
+              2.695
+            ]
+          },
+          "nontax_revenue": {
+            "n_obs": 534,
+            "est": 0.59,
+            "se_cr2": 1.376,
+            "p_cr2": 0.6785,
+            "ci90_webb": [
+              -1.624,
+              2.758
+            ]
+          },
+          "non_social_prim_exp": {
+            "n_obs": 534,
+            "est": 3.949,
+            "se_cr2": 3.126,
+            "p_cr2": 0.2392,
+            "ci90_webb": [
+              -0.823,
+              8.42
             ]
           },
           "exact_identity_gaps": {
@@ -1290,105 +1385,10 @@
             "PB_minus_FB_minus_Eint": 0.0
           },
           "diff_FB_minus_Fsocint": {
-            "est": -2.507,
+            "est": -3.359,
             "ci90_sync_webb": [
-              -5.244,
-              0.295
-            ]
-          }
-        },
-        "5": {
-          "n_obs_common": 534,
-          "gross_tax_rev_D": {
-            "n_obs": 534,
-            "est": 1.828,
-            "se_cr2": 2.238,
-            "p_cr2": 0.4357,
-            "ci90_webb": [
-              -1.734,
-              5.325
-            ]
-          },
-          "induced_soc_transfers": {
-            "n_obs": 534,
-            "est": 1.11,
-            "se_cr2": 1.0,
-            "p_cr2": 0.2968,
-            "ci90_webb": [
-              -0.501,
-              2.678
-            ]
-          },
-          "induced_interest": {
-            "n_obs": 534,
-            "est": 0.575,
-            "se_cr2": 0.943,
-            "p_cr2": 0.5578,
-            "ci90_webb": [
-              -0.848,
-              1.98
-            ]
-          },
-          "net_F_soc_and_int": {
-            "n_obs": 534,
-            "est": 0.144,
-            "se_cr2": 2.968,
-            "p_cr2": 0.9625,
-            "ci90_webb": [
-              -4.448,
-              4.666
-            ]
-          },
-          "imf_overall_balance_FB": {
-            "n_obs": 534,
-            "est": -3.232,
-            "se_cr2": 3.191,
-            "p_cr2": 0.3384,
-            "ci90_webb": [
-              -8.243,
-              2.002
-            ]
-          },
-          "imf_primary_balance_PB": {
-            "n_obs": 534,
-            "est": -2.657,
-            "se_cr2": 3.185,
-            "p_cr2": 0.4264,
-            "ci90_webb": [
-              -7.657,
-              2.691
-            ]
-          },
-          "nontax_revenue": {
-            "n_obs": 534,
-            "est": 0.573,
-            "se_cr2": 1.367,
-            "p_cr2": 0.6853,
-            "ci90_webb": [
-              -1.634,
-              2.73
-            ]
-          },
-          "non_social_prim_exp": {
-            "n_obs": 534,
-            "est": 3.948,
-            "se_cr2": 3.122,
-            "p_cr2": 0.2387,
-            "ci90_webb": [
-              -0.819,
-              8.413
-            ]
-          },
-          "exact_identity_gaps": {
-            "F_minus_D_minus_Esoc_minus_Eint": 0.0,
-            "FB_minus_F_minus_NT_plus_OExp": -0.0,
-            "PB_minus_FB_minus_Eint": 0.0
-          },
-          "diff_FB_minus_Fsocint": {
-            "est": -3.376,
-            "ci90_sync_webb": [
-              -7.267,
-              0.681
+              -7.216,
+              0.669
             ]
           }
         },
@@ -1396,82 +1396,82 @@
           "n_obs_common": 454,
           "gross_tax_rev_D": {
             "n_obs": 454,
-            "est": 3.017,
-            "se_cr2": 4.14,
-            "p_cr2": 0.4864,
+            "est": 2.967,
+            "se_cr2": 4.125,
+            "p_cr2": 0.4918,
             "ci90_webb": [
-              -3.895,
-              9.229
+              -3.97,
+              9.169
             ]
           },
           "induced_soc_transfers": {
             "n_obs": 454,
-            "est": 3.45,
-            "se_cr2": 2.955,
-            "p_cr2": 0.2757,
+            "est": 3.452,
+            "se_cr2": 2.953,
+            "p_cr2": 0.2751,
             "ci90_webb": [
-              -0.85,
-              7.93
+              -0.844,
+              7.936
             ]
           },
           "induced_interest": {
             "n_obs": 454,
-            "est": -1.133,
-            "se_cr2": 2.931,
-            "p_cr2": 0.7089,
+            "est": -1.138,
+            "se_cr2": 2.929,
+            "p_cr2": 0.7075,
             "ci90_webb": [
-              -5.239,
-              2.919
+              -5.244,
+              2.915
             ]
           },
           "net_F_soc_and_int": {
             "n_obs": 454,
-            "est": 0.7,
-            "se_cr2": 7.354,
-            "p_cr2": 0.9264,
+            "est": 0.652,
+            "se_cr2": 7.333,
+            "p_cr2": 0.9312,
             "ci90_webb": [
-              -10.427,
-              11.171
+              -10.434,
+              11.117
             ]
           },
           "imf_overall_balance_FB": {
             "n_obs": 454,
-            "est": -3.169,
-            "se_cr2": 6.98,
-            "p_cr2": 0.6615,
+            "est": -3.172,
+            "se_cr2": 6.973,
+            "p_cr2": 0.6609,
             "ci90_webb": [
-              -13.931,
-              7.64
+              -13.923,
+              7.646
             ]
           },
           "imf_primary_balance_PB": {
             "n_obs": 454,
-            "est": -4.302,
+            "est": -4.309,
             "se_cr2": 6.062,
-            "p_cr2": 0.4974,
+            "p_cr2": 0.4967,
             "ci90_webb": [
-              -13.738,
-              5.211
+              -13.758,
+              5.186
             ]
           },
           "nontax_revenue": {
             "n_obs": 454,
-            "est": 1.542,
-            "se_cr2": 2.628,
-            "p_cr2": 0.5729,
+            "est": 1.581,
+            "se_cr2": 2.665,
+            "p_cr2": 0.5689,
             "ci90_webb": [
-              -2.829,
-              5.911
+              -2.827,
+              6.004
             ]
           },
           "non_social_prim_exp": {
             "n_obs": 454,
-            "est": 5.412,
-            "se_cr2": 5.733,
-            "p_cr2": 0.372,
+            "est": 5.405,
+            "se_cr2": 5.729,
+            "p_cr2": 0.3722,
             "ci90_webb": [
-              -3.593,
-              13.76
+              -3.582,
+              13.752
             ]
           },
           "exact_identity_gaps": {
@@ -1480,10 +1480,10 @@
             "PB_minus_FB_minus_Eint": -0.0
           },
           "diff_FB_minus_Fsocint": {
-            "est": -3.869,
+            "est": -3.824,
             "ci90_sync_webb": [
-              -10.853,
-              3.593
+              -10.767,
+              3.616
             ]
           }
         }
@@ -1493,272 +1493,82 @@
           "n_obs_common": 534,
           "gross_tax_rev_D": {
             "n_obs": 534,
-            "est": 2.323,
-            "se_cr2": 0.884,
-            "p_cr2": 0.0307,
+            "est": 2.314,
+            "se_cr2": 0.879,
+            "p_cr2": 0.0304,
             "ci90_webb": [
-              0.927,
-              3.781
+              0.928,
+              3.767
             ]
           },
           "induced_soc_transfers": {
             "n_obs": 534,
-            "est": 0.758,
-            "se_cr2": 0.643,
-            "p_cr2": 0.2727,
+            "est": 0.761,
+            "se_cr2": 0.644,
+            "p_cr2": 0.2718,
             "ci90_webb": [
               -0.236,
-              1.783
+              1.784
             ]
           },
           "induced_interest": {
             "n_obs": 534,
             "est": 0.257,
             "se_cr2": 0.47,
-            "p_cr2": 0.6002,
+            "p_cr2": 0.5998,
             "ci90_webb": [
-              -0.467,
+              -0.465,
               1.006
             ]
           },
           "net_F_soc_and_int": {
             "n_obs": 534,
-            "est": 1.308,
-            "se_cr2": 1.422,
-            "p_cr2": 0.3849,
+            "est": 1.296,
+            "se_cr2": 1.421,
+            "p_cr2": 0.3886,
             "ci90_webb": [
-              -1.09,
-              3.624
+              -1.085,
+              3.59
             ]
           },
           "imf_overall_balance_FB": {
             "n_obs": 534,
-            "est": 2.012,
-            "se_cr2": 1.079,
-            "p_cr2": 0.0998,
+            "est": 2.006,
+            "se_cr2": 1.078,
+            "p_cr2": 0.1004,
             "ci90_webb": [
-              0.268,
-              3.748
+              0.267,
+              3.738
             ]
           },
           "imf_primary_balance_PB": {
             "n_obs": 534,
-            "est": 2.269,
-            "se_cr2": 1.09,
-            "p_cr2": 0.0714,
+            "est": 2.263,
+            "se_cr2": 1.089,
+            "p_cr2": 0.0719,
             "ci90_webb": [
-              0.596,
-              3.939
+              0.588,
+              3.933
             ]
           },
           "nontax_revenue": {
             "n_obs": 534,
-            "est": -0.941,
-            "se_cr2": 1.061,
-            "p_cr2": 0.4013,
+            "est": -0.944,
+            "se_cr2": 1.058,
+            "p_cr2": 0.3988,
             "ci90_webb": [
-              -2.502,
-              0.628
+              -2.496,
+              0.623
             ]
           },
           "non_social_prim_exp": {
             "n_obs": 534,
-            "est": -1.645,
-            "se_cr2": 2.063,
-            "p_cr2": 0.4485,
+            "est": -1.654,
+            "se_cr2": 2.065,
+            "p_cr2": 0.4467,
             "ci90_webb": [
-              -4.64,
-              1.42
-            ]
-          },
-          "exact_identity_gaps": {
-            "F_minus_D_minus_Esoc_minus_Eint": 0.0,
-            "FB_minus_F_minus_NT_plus_OExp": 0.0,
-            "PB_minus_FB_minus_Eint": -0.0
-          },
-          "diff_FB_minus_Fsocint": {
-            "est": 0.704,
-            "ci90_sync_webb": [
-              -1.757,
-              3.172
-            ]
-          }
-        },
-        "5": {
-          "n_obs_common": 534,
-          "gross_tax_rev_D": {
-            "n_obs": 534,
-            "est": 5.618,
-            "se_cr2": 5.131,
-            "p_cr2": 0.3054,
-            "ci90_webb": [
-              -2.53,
-              14.107
-            ]
-          },
-          "induced_soc_transfers": {
-            "n_obs": 534,
-            "est": 2.672,
-            "se_cr2": 1.638,
-            "p_cr2": 0.1415,
-            "ci90_webb": [
-              0.128,
-              5.242
-            ]
-          },
-          "induced_interest": {
-            "n_obs": 534,
-            "est": -2.27,
-            "se_cr2": 1.616,
-            "p_cr2": 0.1976,
-            "ci90_webb": [
-              -4.817,
-              0.31
-            ]
-          },
-          "net_F_soc_and_int": {
-            "n_obs": 534,
-            "est": 5.217,
-            "se_cr2": 6.139,
-            "p_cr2": 0.4201,
-            "ci90_webb": [
-              -4.633,
-              15.036
-            ]
-          },
-          "imf_overall_balance_FB": {
-            "n_obs": 534,
-            "est": 11.064,
-            "se_cr2": 4.924,
-            "p_cr2": 0.0548,
-            "ci90_webb": [
-              2.998,
-              18.662
-            ]
-          },
-          "imf_primary_balance_PB": {
-            "n_obs": 534,
-            "est": 8.794,
-            "se_cr2": 5.408,
-            "p_cr2": 0.1425,
-            "ci90_webb": [
-              0.407,
-              17.021
-            ]
-          },
-          "nontax_revenue": {
-            "n_obs": 534,
-            "est": -4.81,
-            "se_cr2": 3.423,
-            "p_cr2": 0.1976,
-            "ci90_webb": [
-              -10.057,
-              0.293
-            ]
-          },
-          "non_social_prim_exp": {
-            "n_obs": 534,
-            "est": -10.658,
-            "se_cr2": 7.38,
-            "p_cr2": 0.1867,
-            "ci90_webb": [
-              -21.293,
-              -0.084
-            ]
-          },
-          "exact_identity_gaps": {
-            "F_minus_D_minus_Esoc_minus_Eint": 0.0,
-            "FB_minus_F_minus_NT_plus_OExp": 0.0,
-            "PB_minus_FB_minus_Eint": -0.0
-          },
-          "diff_FB_minus_Fsocint": {
-            "est": 5.847,
-            "ci90_sync_webb": [
-              -3.773,
-              16.196
-            ]
-          }
-        },
-        "10": {
-          "n_obs_common": 454,
-          "gross_tax_rev_D": {
-            "n_obs": 454,
-            "est": 3.485,
-            "se_cr2": 13.879,
-            "p_cr2": 0.8074,
-            "ci90_webb": [
-              -18.886,
-              26.291
-            ]
-          },
-          "induced_soc_transfers": {
-            "n_obs": 454,
-            "est": 7.029,
-            "se_cr2": 4.903,
-            "p_cr2": 0.186,
-            "ci90_webb": [
-              -0.65,
-              14.668
-            ]
-          },
-          "induced_interest": {
-            "n_obs": 454,
-            "est": -7.834,
-            "se_cr2": 2.953,
-            "p_cr2": 0.0267,
-            "ci90_webb": [
-              -12.838,
-              -2.831
-            ]
-          },
-          "net_F_soc_and_int": {
-            "n_obs": 454,
-            "est": 4.291,
-            "se_cr2": 16.873,
-            "p_cr2": 0.8051,
-            "ci90_webb": [
-              -22.897,
-              30.89
-            ]
-          },
-          "imf_overall_balance_FB": {
-            "n_obs": 454,
-            "est": 11.907,
-            "se_cr2": 14.076,
-            "p_cr2": 0.4198,
-            "ci90_webb": [
-              -10.703,
-              33.821
-            ]
-          },
-          "imf_primary_balance_PB": {
-            "n_obs": 454,
-            "est": 4.073,
-            "se_cr2": 12.366,
-            "p_cr2": 0.7495,
-            "ci90_webb": [
-              -14.961,
-              22.774
-            ]
-          },
-          "nontax_revenue": {
-            "n_obs": 454,
-            "est": -12.438,
-            "se_cr2": 10.156,
-            "p_cr2": 0.2522,
-            "ci90_webb": [
-              -28.044,
-              3.225
-            ]
-          },
-          "non_social_prim_exp": {
-            "n_obs": 454,
-            "est": -20.054,
-            "se_cr2": 13.098,
-            "p_cr2": 0.1606,
-            "ci90_webb": [
-              -40.666,
-              0.639
+              -4.653,
+              1.417
             ]
           },
           "exact_identity_gaps": {
@@ -1767,10 +1577,200 @@
             "PB_minus_FB_minus_Eint": -0.0
           },
           "diff_FB_minus_Fsocint": {
-            "est": 7.616,
+            "est": 0.71,
             "ci90_sync_webb": [
-              -9.32,
-              24.311
+              -1.754,
+              3.177
+            ]
+          }
+        },
+        "5": {
+          "n_obs_common": 534,
+          "gross_tax_rev_D": {
+            "n_obs": 534,
+            "est": 5.569,
+            "se_cr2": 5.078,
+            "p_cr2": 0.3047,
+            "ci90_webb": [
+              -2.456,
+              14.016
+            ]
+          },
+          "induced_soc_transfers": {
+            "n_obs": 534,
+            "est": 2.682,
+            "se_cr2": 1.64,
+            "p_cr2": 0.1405,
+            "ci90_webb": [
+              0.128,
+              5.257
+            ]
+          },
+          "induced_interest": {
+            "n_obs": 534,
+            "est": -2.269,
+            "se_cr2": 1.614,
+            "p_cr2": 0.1973,
+            "ci90_webb": [
+              -4.804,
+              0.304
+            ]
+          },
+          "net_F_soc_and_int": {
+            "n_obs": 534,
+            "est": 5.156,
+            "se_cr2": 6.094,
+            "p_cr2": 0.422,
+            "ci90_webb": [
+              -4.624,
+              14.802
+            ]
+          },
+          "imf_overall_balance_FB": {
+            "n_obs": 534,
+            "est": 11.018,
+            "se_cr2": 4.915,
+            "p_cr2": 0.0552,
+            "ci90_webb": [
+              2.973,
+              18.618
+            ]
+          },
+          "imf_primary_balance_PB": {
+            "n_obs": 534,
+            "est": 8.749,
+            "se_cr2": 5.397,
+            "p_cr2": 0.1436,
+            "ci90_webb": [
+              0.348,
+              16.928
+            ]
+          },
+          "nontax_revenue": {
+            "n_obs": 534,
+            "est": -4.806,
+            "se_cr2": 3.384,
+            "p_cr2": 0.1933,
+            "ci90_webb": [
+              -9.966,
+              0.266
+            ]
+          },
+          "non_social_prim_exp": {
+            "n_obs": 534,
+            "est": -10.668,
+            "se_cr2": 7.385,
+            "p_cr2": 0.1866,
+            "ci90_webb": [
+              -21.316,
+              -0.093
+            ]
+          },
+          "exact_identity_gaps": {
+            "F_minus_D_minus_Esoc_minus_Eint": 0.0,
+            "FB_minus_F_minus_NT_plus_OExp": 0.0,
+            "PB_minus_FB_minus_Eint": -0.0
+          },
+          "diff_FB_minus_Fsocint": {
+            "est": 5.862,
+            "ci90_sync_webb": [
+              -3.848,
+              16.232
+            ]
+          }
+        },
+        "10": {
+          "n_obs_common": 454,
+          "gross_tax_rev_D": {
+            "n_obs": 454,
+            "est": 3.227,
+            "se_cr2": 13.674,
+            "p_cr2": 0.8188,
+            "ci90_webb": [
+              -18.75,
+              25.729
+            ]
+          },
+          "induced_soc_transfers": {
+            "n_obs": 454,
+            "est": 7.054,
+            "se_cr2": 4.902,
+            "p_cr2": 0.1844,
+            "ci90_webb": [
+              -0.597,
+              14.688
+            ]
+          },
+          "induced_interest": {
+            "n_obs": 454,
+            "est": -7.818,
+            "se_cr2": 2.953,
+            "p_cr2": 0.0269,
+            "ci90_webb": [
+              -12.818,
+              -2.812
+            ]
+          },
+          "net_F_soc_and_int": {
+            "n_obs": 454,
+            "est": 3.991,
+            "se_cr2": 16.631,
+            "p_cr2": 0.8158,
+            "ci90_webb": [
+              -22.885,
+              30.223
+            ]
+          },
+          "imf_overall_balance_FB": {
+            "n_obs": 454,
+            "est": 11.791,
+            "se_cr2": 14.062,
+            "p_cr2": 0.4238,
+            "ci90_webb": [
+              -10.807,
+              33.733
+            ]
+          },
+          "imf_primary_balance_PB": {
+            "n_obs": 454,
+            "est": 3.972,
+            "se_cr2": 12.35,
+            "p_cr2": 0.7552,
+            "ci90_webb": [
+              -15.086,
+              22.662
+            ]
+          },
+          "nontax_revenue": {
+            "n_obs": 454,
+            "est": -12.309,
+            "se_cr2": 10.139,
+            "p_cr2": 0.2561,
+            "ci90_webb": [
+              -27.882,
+              3.243
+            ]
+          },
+          "non_social_prim_exp": {
+            "n_obs": 454,
+            "est": -20.108,
+            "se_cr2": 13.096,
+            "p_cr2": 0.1595,
+            "ci90_webb": [
+              -40.706,
+              0.555
+            ]
+          },
+          "exact_identity_gaps": {
+            "F_minus_D_minus_Esoc_minus_Eint": -0.0,
+            "FB_minus_F_minus_NT_plus_OExp": 0.0,
+            "PB_minus_FB_minus_Eint": -0.0
+          },
+          "diff_FB_minus_Fsocint": {
+            "est": 7.8,
+            "ci90_sync_webb": [
+              -9.234,
+              24.58
             ]
           }
         }
@@ -1780,11 +1780,11 @@
           "n_obs_common": 534,
           "gross_tax_rev_D": {
             "n_obs": 534,
-            "est": 0.111,
-            "se_cr2": 0.548,
-            "p_cr2": 0.8479,
+            "est": 0.125,
+            "se_cr2": 0.541,
+            "p_cr2": 0.8268,
             "ci90_webb": [
-              -0.717,
+              -0.695,
               0.94
             ]
           },
@@ -1792,69 +1792,69 @@
             "n_obs": 534,
             "est": -0.018,
             "se_cr2": 0.294,
-            "p_cr2": 0.9544,
+            "p_cr2": 0.9542,
             "ci90_webb": [
-              -0.472,
-              0.439
+              -0.473,
+              0.44
             ]
           },
           "induced_interest": {
             "n_obs": 534,
             "est": 0.086,
             "se_cr2": 0.268,
-            "p_cr2": 0.7616,
+            "p_cr2": 0.7621,
             "ci90_webb": [
-              -0.252,
-              0.427
+              -0.253,
+              0.428
             ]
           },
           "net_F_soc_and_int": {
             "n_obs": 534,
-            "est": 0.043,
-            "se_cr2": 0.549,
-            "p_cr2": 0.9413,
+            "est": 0.057,
+            "se_cr2": 0.544,
+            "p_cr2": 0.921,
             "ci90_webb": [
-              -0.854,
-              0.931
+              -0.83,
+              0.93
             ]
           },
           "imf_overall_balance_FB": {
             "n_obs": 534,
             "est": 0.514,
-            "se_cr2": 0.936,
-            "p_cr2": 0.6082,
+            "se_cr2": 0.935,
+            "p_cr2": 0.6074,
             "ci90_webb": [
-              -0.944,
-              1.971
+              -0.942,
+              1.97
             ]
           },
           "imf_primary_balance_PB": {
             "n_obs": 534,
             "est": 0.6,
-            "se_cr2": 0.773,
-            "p_cr2": 0.4751,
+            "se_cr2": 0.772,
+            "p_cr2": 0.4739,
             "ci90_webb": [
-              -0.728,
-              1.898
+              -0.726,
+              1.897
             ]
           },
           "nontax_revenue": {
             "n_obs": 534,
-            "est": 0.643,
-            "se_cr2": 1.021,
-            "p_cr2": 0.5582,
+            "est": 0.629,
+            "se_cr2": 1.018,
+            "p_cr2": 0.5651,
             "ci90_webb": [
-              -0.789,
-              2.024
+              -0.803,
+              2.003
             ]
           },
           "non_social_prim_exp": {
             "n_obs": 534,
             "est": 0.172,
             "se_cr2": 0.876,
-            "p_cr2": 0.8525,
+            "p_cr2": 0.8524,
             "ci90_webb": [
-              -1.418,
+              -1.419,
               1.713
             ]
           },
@@ -1864,10 +1864,10 @@
             "PB_minus_FB_minus_Eint": -0.0
           },
           "diff_FB_minus_Fsocint": {
-            "est": 0.471,
+            "est": 0.457,
             "ci90_sync_webb": [
-              -1.444,
-              2.366
+              -1.457,
+              2.335
             ]
           }
         },
@@ -1875,12 +1875,12 @@
           "n_obs_common": 534,
           "gross_tax_rev_D": {
             "n_obs": 534,
-            "est": -3.895,
-            "se_cr2": 2.616,
-            "p_cr2": 0.2003,
+            "est": -3.837,
+            "se_cr2": 2.597,
+            "p_cr2": 0.2034,
             "ci90_webb": [
-              -7.925,
-              0.273
+              -7.819,
+              0.298
             ]
           },
           "induced_soc_transfers": {
@@ -1896,61 +1896,61 @@
           "induced_interest": {
             "n_obs": 534,
             "est": 0.045,
-            "se_cr2": 1.672,
-            "p_cr2": 0.9795,
+            "se_cr2": 1.673,
+            "p_cr2": 0.9797,
             "ci90_webb": [
-              -2.078,
-              2.161
+              -2.079,
+              2.16
             ]
           },
           "net_F_soc_and_int": {
             "n_obs": 534,
-            "est": -4.932,
-            "se_cr2": 1.87,
-            "p_cr2": 0.0491,
+            "est": -4.873,
+            "se_cr2": 1.863,
+            "p_cr2": 0.0504,
             "ci90_webb": [
-              -8.041,
-              -1.753
+              -7.952,
+              -1.706
             ]
           },
           "imf_overall_balance_FB": {
             "n_obs": 534,
-            "est": 1.423,
-            "se_cr2": 1.666,
-            "p_cr2": 0.4344,
+            "est": 1.424,
+            "se_cr2": 1.66,
+            "p_cr2": 0.4327,
             "ci90_webb": [
-              -1.188,
-              4.153
+              -1.178,
+              4.152
             ]
           },
           "imf_primary_balance_PB": {
             "n_obs": 534,
-            "est": 1.468,
-            "se_cr2": 1.717,
-            "p_cr2": 0.434,
+            "est": 1.469,
+            "se_cr2": 1.72,
+            "p_cr2": 0.4344,
             "ci90_webb": [
-              -1.124,
-              4.117
+              -1.126,
+              4.116
             ]
           },
           "nontax_revenue": {
             "n_obs": 534,
-            "est": 0.612,
-            "se_cr2": 3.348,
-            "p_cr2": 0.8626,
+            "est": 0.554,
+            "se_cr2": 3.337,
+            "p_cr2": 0.8751,
             "ci90_webb": [
-              -3.832,
-              5.133
+              -3.895,
+              5.077
             ]
           },
           "non_social_prim_exp": {
             "n_obs": 534,
             "est": -5.744,
-            "se_cr2": 3.221,
+            "se_cr2": 3.222,
             "p_cr2": 0.1385,
             "ci90_webb": [
               -10.224,
-              -1.097
+              -1.096
             ]
           },
           "exact_identity_gaps": {
@@ -1959,10 +1959,10 @@
             "PB_minus_FB_minus_Eint": 0.0
           },
           "diff_FB_minus_Fsocint": {
-            "est": 6.355,
+            "est": 6.298,
             "ci90_sync_webb": [
-              2.553,
-              10.167
+              2.547,
+              10.075
             ]
           }
         },
@@ -1970,82 +1970,82 @@
           "n_obs_common": 454,
           "gross_tax_rev_D": {
             "n_obs": 454,
-            "est": -7.3,
-            "se_cr2": 4.561,
-            "p_cr2": 0.1766,
+            "est": -7.248,
+            "se_cr2": 4.542,
+            "p_cr2": 0.1777,
             "ci90_webb": [
-              -14.767,
-              0.115
+              -14.75,
+              0.135
             ]
           },
           "induced_soc_transfers": {
             "n_obs": 454,
-            "est": 1.94,
-            "se_cr2": 2.291,
-            "p_cr2": 0.4397,
+            "est": 1.938,
+            "se_cr2": 2.293,
+            "p_cr2": 0.4405,
             "ci90_webb": [
-              -1.554,
-              5.495
+              -1.561,
+              5.487
             ]
           },
           "induced_interest": {
             "n_obs": 454,
             "est": 1.543,
             "se_cr2": 3.016,
-            "p_cr2": 0.633,
+            "p_cr2": 0.6329,
             "ci90_webb": [
-              -2.568,
-              5.38
+              -2.566,
+              5.376
             ]
           },
           "net_F_soc_and_int": {
             "n_obs": 454,
-            "est": -10.783,
-            "se_cr2": 3.722,
-            "p_cr2": 0.0383,
+            "est": -10.729,
+            "se_cr2": 3.718,
+            "p_cr2": 0.0388,
             "ci90_webb": [
-              -16.725,
-              -4.662
+              -16.649,
+              -4.63
             ]
           },
           "imf_overall_balance_FB": {
             "n_obs": 454,
-            "est": 10.079,
-            "se_cr2": 3.651,
-            "p_cr2": 0.0445,
+            "est": 10.089,
+            "se_cr2": 3.663,
+            "p_cr2": 0.0448,
             "ci90_webb": [
-              4.097,
-              15.749
+              4.08,
+              15.765
             ]
           },
           "imf_primary_balance_PB": {
             "n_obs": 454,
-            "est": 11.622,
-            "se_cr2": 5.232,
-            "p_cr2": 0.0828,
+            "est": 11.632,
+            "se_cr2": 5.248,
+            "p_cr2": 0.0833,
             "ci90_webb": [
-              4.006,
-              18.752
+              4.008,
+              18.778
             ]
           },
           "nontax_revenue": {
             "n_obs": 454,
-            "est": 3.234,
-            "se_cr2": 9.043,
-            "p_cr2": 0.7368,
+            "est": 3.192,
+            "se_cr2": 8.99,
+            "p_cr2": 0.7385,
             "ci90_webb": [
-              -7.89,
-              14.497
+              -7.881,
+              14.441
             ]
           },
           "non_social_prim_exp": {
             "n_obs": 454,
-            "est": -17.628,
-            "se_cr2": 11.407,
-            "p_cr2": 0.1891,
+            "est": -17.626,
+            "se_cr2": 11.4,
+            "p_cr2": 0.1889,
             "ci90_webb": [
-              -31.08,
-              -3.41
+              -31.07,
+              -3.42
             ]
           },
           "exact_identity_gaps": {
@@ -2054,10 +2054,10 @@
             "PB_minus_FB_minus_Eint": 0.0
           },
           "diff_FB_minus_Fsocint": {
-            "est": 20.862,
+            "est": 20.818,
             "ci90_sync_webb": [
-              13.67,
-              27.536
+              13.541,
+              27.478
             ]
           }
         }
@@ -2067,21 +2067,21 @@
           "n_obs_common": 534,
           "gross_tax_rev_D": {
             "n_obs": 534,
-            "est": 2.072,
-            "se_cr2": 1.278,
-            "p_cr2": 0.2282,
+            "est": 2.098,
+            "se_cr2": 1.287,
+            "p_cr2": 0.2262,
             "ci90_webb": [
-              0.373,
-              3.784
+              0.398,
+              3.814
             ]
           },
           "induced_soc_transfers": {
             "n_obs": 534,
-            "est": 0.023,
-            "se_cr2": 1.029,
-            "p_cr2": 0.9841,
+            "est": 0.021,
+            "se_cr2": 1.03,
+            "p_cr2": 0.9855,
             "ci90_webb": [
-              -1.282,
+              -1.285,
               1.235
             ]
           },
@@ -2091,153 +2091,58 @@
             "se_cr2": 0.485,
             "p_cr2": 0.0622,
             "ci90_webb": [
-              0.84,
+              0.841,
               2.444
             ]
           },
           "net_F_soc_and_int": {
             "n_obs": 534,
-            "est": 0.412,
-            "se_cr2": 1.41,
-            "p_cr2": 0.7939,
+            "est": 0.44,
+            "se_cr2": 1.414,
+            "p_cr2": 0.7811,
             "ci90_webb": [
-              -1.938,
-              2.778
+              -1.912,
+              2.808
             ]
           },
           "imf_overall_balance_FB": {
             "n_obs": 534,
-            "est": 0.363,
-            "se_cr2": 2.254,
-            "p_cr2": 0.885,
+            "est": 0.368,
+            "se_cr2": 2.256,
+            "p_cr2": 0.8833,
             "ci90_webb": [
-              -2.359,
-              3.128
+              -2.357,
+              3.134
             ]
           },
           "imf_primary_balance_PB": {
             "n_obs": 534,
-            "est": 2.0,
-            "se_cr2": 2.287,
-            "p_cr2": 0.4622,
+            "est": 2.006,
+            "se_cr2": 2.288,
+            "p_cr2": 0.4613,
             "ci90_webb": [
-              -0.727,
-              4.908
+              -0.722,
+              4.916
             ]
           },
           "nontax_revenue": {
             "n_obs": 534,
-            "est": -1.429,
-            "se_cr2": 1.568,
-            "p_cr2": 0.4458,
+            "est": -1.448,
+            "se_cr2": 1.576,
+            "p_cr2": 0.4427,
             "ci90_webb": [
-              -3.566,
-              0.824
+              -3.592,
+              0.811
             ]
           },
           "non_social_prim_exp": {
             "n_obs": 534,
-            "est": -1.38,
-            "se_cr2": 2.113,
-            "p_cr2": 0.572,
+            "est": -1.376,
+            "se_cr2": 2.109,
+            "p_cr2": 0.5724,
             "ci90_webb": [
-              -4.439,
-              1.832
-            ]
-          },
-          "exact_identity_gaps": {
-            "F_minus_D_minus_Esoc_minus_Eint": 0.0,
-            "FB_minus_F_minus_NT_plus_OExp": -0.0,
-            "PB_minus_FB_minus_Eint": 0.0
-          },
-          "diff_FB_minus_Fsocint": {
-            "est": -0.05,
-            "ci90_sync_webb": [
-              -3.096,
-              2.989
-            ]
-          }
-        },
-        "5": {
-          "n_obs_common": 534,
-          "gross_tax_rev_D": {
-            "n_obs": 534,
-            "est": 2.559,
-            "se_cr2": 7.022,
-            "p_cr2": 0.7457,
-            "ci90_webb": [
-              -6.227,
-              11.11
-            ]
-          },
-          "induced_soc_transfers": {
-            "n_obs": 534,
-            "est": 0.68,
-            "se_cr2": 3.352,
-            "p_cr2": 0.8554,
-            "ci90_webb": [
-              -2.803,
-              3.911
-            ]
-          },
-          "induced_interest": {
-            "n_obs": 534,
-            "est": 4.941,
-            "se_cr2": 1.601,
-            "p_cr2": 0.0739,
-            "ci90_webb": [
-              2.776,
-              7.156
-            ]
-          },
-          "net_F_soc_and_int": {
-            "n_obs": 534,
-            "est": -3.062,
-            "se_cr2": 5.442,
-            "p_cr2": 0.6226,
-            "ci90_webb": [
-              -10.986,
-              4.532
-            ]
-          },
-          "imf_overall_balance_FB": {
-            "n_obs": 534,
-            "est": -4.316,
-            "se_cr2": 5.978,
-            "p_cr2": 0.5352,
-            "ci90_webb": [
-              -11.005,
-              2.943
-            ]
-          },
-          "imf_primary_balance_PB": {
-            "n_obs": 534,
-            "est": 0.624,
-            "se_cr2": 6.872,
-            "p_cr2": 0.9348,
-            "ci90_webb": [
-              -7.007,
-              8.944
-            ]
-          },
-          "nontax_revenue": {
-            "n_obs": 534,
-            "est": -2.012,
-            "se_cr2": 4.814,
-            "p_cr2": 0.711,
-            "ci90_webb": [
-              -9.004,
-              5.328
-            ]
-          },
-          "non_social_prim_exp": {
-            "n_obs": 534,
-            "est": -0.758,
-            "se_cr2": 7.599,
-            "p_cr2": 0.9284,
-            "ci90_webb": [
-              -10.471,
-              9.03
+              -4.425,
+              1.833
             ]
           },
           "exact_identity_gaps": {
@@ -2246,93 +2151,93 @@
             "PB_minus_FB_minus_Eint": 0.0
           },
           "diff_FB_minus_Fsocint": {
-            "est": -1.254,
+            "est": -0.072,
             "ci90_sync_webb": [
-              -13.118,
-              10.476
+              -3.138,
+              2.967
             ]
           }
         },
-        "10": {
-          "n_obs_common": 454,
+        "5": {
+          "n_obs_common": 534,
           "gross_tax_rev_D": {
-            "n_obs": 454,
-            "est": 9.105,
-            "se_cr2": 9.773,
-            "p_cr2": 0.4164,
+            "n_obs": 534,
+            "est": 2.727,
+            "se_cr2": 7.056,
+            "p_cr2": 0.7313,
             "ci90_webb": [
-              -7.003,
-              24.909
+              -6.014,
+              11.278
             ]
           },
           "induced_soc_transfers": {
-            "n_obs": 454,
-            "est": 1.211,
-            "se_cr2": 10.783,
-            "p_cr2": 0.9173,
+            "n_obs": 534,
+            "est": 0.673,
+            "se_cr2": 3.355,
+            "p_cr2": 0.8569,
             "ci90_webb": [
-              -11.608,
-              13.669
+              -2.815,
+              3.906
             ]
           },
           "induced_interest": {
-            "n_obs": 454,
-            "est": 14.437,
-            "se_cr2": 3.658,
-            "p_cr2": 0.0258,
+            "n_obs": 534,
+            "est": 4.938,
+            "se_cr2": 1.601,
+            "p_cr2": 0.074,
             "ci90_webb": [
-              9.43,
-              19.468
+              2.776,
+              7.159
             ]
           },
           "net_F_soc_and_int": {
-            "n_obs": 454,
-            "est": -6.542,
-            "se_cr2": 13.966,
-            "p_cr2": 0.6696,
+            "n_obs": 534,
+            "est": -2.885,
+            "se_cr2": 5.479,
+            "p_cr2": 0.6439,
             "ci90_webb": [
-              -27.303,
-              14.649
+              -10.814,
+              4.74
             ]
           },
           "imf_overall_balance_FB": {
-            "n_obs": 454,
-            "est": 2.569,
-            "se_cr2": 12.197,
-            "p_cr2": 0.8459,
+            "n_obs": 534,
+            "est": -4.281,
+            "se_cr2": 5.992,
+            "p_cr2": 0.5391,
             "ci90_webb": [
-              -14.781,
-              20.735
+              -10.992,
+              2.985
             ]
           },
           "imf_primary_balance_PB": {
-            "n_obs": 454,
-            "est": 17.006,
-            "se_cr2": 13.204,
-            "p_cr2": 0.2831,
+            "n_obs": 534,
+            "est": 0.657,
+            "se_cr2": 6.886,
+            "p_cr2": 0.9315,
             "ci90_webb": [
-              -0.053,
-              35.593
+              -6.984,
+              9.004
             ]
           },
           "nontax_revenue": {
-            "n_obs": 454,
-            "est": 5.009,
-            "se_cr2": 12.138,
-            "p_cr2": 0.706,
+            "n_obs": 534,
+            "est": -2.149,
+            "se_cr2": 4.855,
+            "p_cr2": 0.6953,
             "ci90_webb": [
-              -11.695,
-              21.874
+              -9.154,
+              5.189
             ]
           },
           "non_social_prim_exp": {
-            "n_obs": 454,
-            "est": -4.102,
-            "se_cr2": 11.319,
-            "p_cr2": 0.7397,
+            "n_obs": 534,
+            "est": -0.753,
+            "se_cr2": 7.601,
+            "p_cr2": 0.9289,
             "ci90_webb": [
-              -20.571,
-              12.351
+              -10.475,
+              9.052
             ]
           },
           "exact_identity_gaps": {
@@ -2341,10 +2246,105 @@
             "PB_minus_FB_minus_Eint": 0.0
           },
           "diff_FB_minus_Fsocint": {
-            "est": 9.111,
+            "est": -1.397,
             "ci90_sync_webb": [
-              -5.826,
-              24.054
+              -13.263,
+              10.373
+            ]
+          }
+        },
+        "10": {
+          "n_obs_common": 454,
+          "gross_tax_rev_D": {
+            "n_obs": 454,
+            "est": 9.286,
+            "se_cr2": 9.68,
+            "p_cr2": 0.4042,
+            "ci90_webb": [
+              -6.592,
+              25.055
+            ]
+          },
+          "induced_soc_transfers": {
+            "n_obs": 454,
+            "est": 1.193,
+            "se_cr2": 10.786,
+            "p_cr2": 0.9185,
+            "ci90_webb": [
+              -11.627,
+              13.652
+            ]
+          },
+          "induced_interest": {
+            "n_obs": 454,
+            "est": 14.432,
+            "se_cr2": 3.656,
+            "p_cr2": 0.0258,
+            "ci90_webb": [
+              9.427,
+              19.461
+            ]
+          },
+          "net_F_soc_and_int": {
+            "n_obs": 454,
+            "est": -6.339,
+            "se_cr2": 13.869,
+            "p_cr2": 0.6769,
+            "ci90_webb": [
+              -26.857,
+              14.689
+            ]
+          },
+          "imf_overall_balance_FB": {
+            "n_obs": 454,
+            "est": 2.645,
+            "se_cr2": 12.198,
+            "p_cr2": 0.8415,
+            "ci90_webb": [
+              -14.674,
+              20.854
+            ]
+          },
+          "imf_primary_balance_PB": {
+            "n_obs": 454,
+            "est": 17.077,
+            "se_cr2": 13.204,
+            "p_cr2": 0.2814,
+            "ci90_webb": [
+              0.05,
+              35.621
+            ]
+          },
+          "nontax_revenue": {
+            "n_obs": 454,
+            "est": 4.908,
+            "se_cr2": 12.098,
+            "p_cr2": 0.7106,
+            "ci90_webb": [
+              -11.774,
+              21.777
+            ]
+          },
+          "non_social_prim_exp": {
+            "n_obs": 454,
+            "est": -4.075,
+            "se_cr2": 11.317,
+            "p_cr2": 0.7413,
+            "ci90_webb": [
+              -20.556,
+              12.401
+            ]
+          },
+          "exact_identity_gaps": {
+            "F_minus_D_minus_Esoc_minus_Eint": 0.0,
+            "FB_minus_F_minus_NT_plus_OExp": -0.0,
+            "PB_minus_FB_minus_Eint": 0.0
+          },
+          "diff_FB_minus_Fsocint": {
+            "est": 8.984,
+            "ci90_sync_webb": [
+              -5.83,
+              24.007
             ]
           }
         }
@@ -2354,68 +2354,68 @@
       "afg_tax_total_imp": {
         "1": {
           "gross_tax_rev_D": {
-            "flow_pt": 0.805,
+            "flow_pt": 0.81,
             "cost_util_dedup_median": 1.337,
             "cost_util_dedup_ci90": [
               1.197,
               1.491
             ],
-            "v_star_joint_median": 1.661,
+            "v_star_joint_median": 1.651,
             "P_pos_joint": {
-              "v_1.5": 0.313,
-              "v_2.0": 0.763,
-              "v_3.0": 0.9905,
+              "v_1.5": 0.321,
+              "v_2.0": 0.778,
+              "v_3.0": 0.9935,
               "v_5.0": 1.0
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -0.567,
-                0.289
+                -0.554,
+                0.291
               ],
               "v_2.0": [
-                -0.293,
-                0.813
+                -0.273,
+                0.814
               ],
               "v_3.0": [
-                0.246,
-                1.86
+                0.276,
+                1.864
               ],
               "v_5.0": [
-                1.334,
-                3.99
+                1.369,
+                3.996
               ]
             }
           },
           "net_F_soc_and_int": {
-            "flow_pt": 0.591,
+            "flow_pt": 0.596,
             "cost_util_dedup_median": 1.337,
             "cost_util_dedup_ci90": [
               1.197,
               1.491
             ],
-            "v_star_joint_median": 2.263,
+            "v_star_joint_median": 2.244,
             "P_pos_joint": {
-              "v_1.5": 0.1145,
-              "v_2.0": 0.3755,
-              "v_3.0": 0.7,
-              "v_5.0": 0.89
+              "v_1.5": 0.117,
+              "v_2.0": 0.383,
+              "v_3.0": 0.7095,
+              "v_5.0": 0.897
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -1.087,
-                0.175
+                -1.079,
+                0.186
               ],
               "v_2.0": [
-                -0.986,
-                0.665
+                -0.975,
+                0.67
               ],
               "v_3.0": [
-                -0.803,
-                1.662
+                -0.783,
+                1.677
               ],
               "v_5.0": [
-                -0.434,
-                3.641
+                -0.403,
+                3.67
               ]
             }
           },
@@ -2428,10 +2428,10 @@
             ],
             "v_star_joint_median": null,
             "P_pos_joint": {
-              "v_1.5": 0.1325,
-              "v_2.0": 0.2305,
+              "v_1.5": 0.133,
+              "v_2.0": 0.231,
               "v_3.0": 0.3235,
-              "v_5.0": 0.401
+              "v_5.0": 0.4005
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
@@ -2439,56 +2439,56 @@
                 0.396
               ],
               "v_2.0": [
-                -3.788,
-                0.966
+                -3.786,
+                0.967
               ],
               "v_3.0": [
-                -4.994,
-                2.109
+                -4.989,
+                2.111
               ],
               "v_5.0": [
-                -7.389,
-                4.41
+                -7.392,
+                4.409
               ]
             }
           }
         },
         "5": {
           "gross_tax_rev_D": {
-            "flow_pt": 0.537,
+            "flow_pt": 0.569,
             "cost_util_dedup_median": 3.86,
             "cost_util_dedup_ci90": [
               3.173,
               4.623
             ],
-            "v_star_joint_median": 7.189,
+            "v_star_joint_median": 6.785,
             "P_pos_joint": {
-              "v_1.5": 0.0085,
-              "v_2.0": 0.05,
-              "v_3.0": 0.1885,
-              "v_5.0": 0.3915
+              "v_1.5": 0.009,
+              "v_2.0": 0.057,
+              "v_3.0": 0.204,
+              "v_5.0": 0.4055
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -5.311,
-                -0.908
+                -5.285,
+                -0.852
               ],
               "v_2.0": [
-                -5.698,
-                -0.0
+                -5.663,
+                0.064
               ],
               "v_3.0": [
-                -6.525,
-                1.97
+                -6.417,
+                2.067
               ],
               "v_5.0": [
-                -8.105,
-                5.804
+                -7.987,
+                6.029
               ]
             }
           },
           "net_F_soc_and_int": {
-            "flow_pt": -0.224,
+            "flow_pt": -0.192,
             "cost_util_dedup_median": 3.86,
             "cost_util_dedup_ci90": [
               3.173,
@@ -2496,100 +2496,100 @@
             ],
             "v_star_joint_median": null,
             "P_pos_joint": {
-              "v_1.5": 0.0065,
-              "v_2.0": 0.0255,
-              "v_3.0": 0.0905,
-              "v_5.0": 0.1955
+              "v_1.5": 0.007,
+              "v_2.0": 0.029,
+              "v_3.0": 0.0955,
+              "v_5.0": 0.2035
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -7.203,
-                -1.398
+                -7.167,
+                -1.352
               ],
               "v_2.0": [
-                -8.258,
-                -0.663
+                -8.215,
+                -0.596
               ],
               "v_3.0": [
-                -10.344,
-                0.883
+                -10.326,
+                0.98
               ],
               "v_5.0": [
-                -14.618,
-                4.009
+                -14.455,
+                4.274
               ]
             }
           },
           "imf_overall_balance_FB": {
-            "flow_pt": 0.712,
+            "flow_pt": 0.711,
             "cost_util_dedup_median": 3.86,
             "cost_util_dedup_ci90": [
               3.173,
               4.623
             ],
-            "v_star_joint_median": 5.422,
+            "v_star_joint_median": 5.43,
             "P_pos_joint": {
-              "v_1.5": 0.1025,
-              "v_2.0": 0.216,
-              "v_3.0": 0.3625,
-              "v_5.0": 0.5115
+              "v_1.5": 0.102,
+              "v_2.0": 0.2165,
+              "v_3.0": 0.363,
+              "v_5.0": 0.512
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -6.655,
-                0.882
+                -6.653,
+                0.88
               ],
               "v_2.0": [
-                -7.459,
-                2.389
+                -7.461,
+                2.391
               ],
               "v_3.0": [
-                -9.146,
-                5.386
+                -9.15,
+                5.405
               ],
               "v_5.0": [
-                -12.553,
-                11.528
+                -12.554,
+                11.548
               ]
             }
           }
         },
         "10": {
           "gross_tax_rev_D": {
-            "flow_pt": 0.199,
+            "flow_pt": 0.192,
             "cost_util_dedup_median": 6.282,
             "cost_util_dedup_ci90": [
               5.131,
               7.729
             ],
-            "v_star_joint_median": 31.567,
+            "v_star_joint_median": 32.718,
             "P_pos_joint": {
-              "v_1.5": 0.033,
-              "v_2.0": 0.0855,
+              "v_1.5": 0.0325,
+              "v_2.0": 0.085,
               "v_3.0": 0.1885,
-              "v_5.0": 0.3015
+              "v_5.0": 0.3025
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -11.563,
-                -0.549
+                -11.575,
+                -0.57
               ],
               "v_2.0": [
-                -13.082,
+                -13.128,
                 1.215
               ],
               "v_3.0": [
-                -16.22,
-                4.965
+                -16.296,
+                4.947
               ],
               "v_5.0": [
-                -22.928,
-                12.257
+                -23.023,
+                12.3
               ]
             }
           },
           "net_F_soc_and_int": {
-            "flow_pt": -2.463,
+            "flow_pt": -2.471,
             "cost_util_dedup_median": 6.282,
             "cost_util_dedup_ci90": [
               5.131,
@@ -2599,30 +2599,30 @@
             "P_pos_joint": {
               "v_1.5": 0.0045,
               "v_2.0": 0.0185,
-              "v_3.0": 0.0495,
+              "v_3.0": 0.048,
               "v_5.0": 0.09
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -17.136,
-                -3.067
+                -17.128,
+                -3.071
               ],
               "v_2.0": [
-                -20.549,
-                -2.072
+                -20.558,
+                -2.085
               ],
               "v_3.0": [
-                -27.632,
-                -0.145
+                -27.592,
+                -0.248
               ],
               "v_5.0": [
-                -41.768,
-                3.942
+                -41.76,
+                3.755
               ]
             }
           },
           "imf_overall_balance_FB": {
-            "flow_pt": 4.597,
+            "flow_pt": 4.595,
             "cost_util_dedup_median": 6.282,
             "cost_util_dedup_ci90": [
               5.131,
@@ -2630,27 +2630,27 @@
             ],
             "v_star_joint_median": 1.367,
             "P_pos_joint": {
-              "v_1.5": 0.538,
-              "v_2.0": 0.666,
-              "v_3.0": 0.776,
-              "v_5.0": 0.8475
+              "v_1.5": 0.5375,
+              "v_2.0": 0.6655,
+              "v_3.0": 0.7755,
+              "v_5.0": 0.847
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -7.228,
-                7.983
+                -7.246,
+                7.999
               ],
               "v_2.0": [
-                -7.452,
-                12.709
+                -7.446,
+                12.712
               ],
               "v_3.0": [
-                -8.052,
-                22.168
+                -8.071,
+                22.162
               ],
               "v_5.0": [
-                -9.509,
-                41.221
+                -9.492,
+                41.215
               ]
             }
           }
@@ -2659,73 +2659,73 @@
       "afg_tax_direct_imp": {
         "1": {
           "gross_tax_rev_D": {
-            "flow_pt": 1.01,
+            "flow_pt": 1.012,
             "cost_util_dedup_median": 1.207,
             "cost_util_dedup_ci90": [
               1.079,
               1.406
             ],
-            "v_star_joint_median": 1.195,
+            "v_star_joint_median": 1.193,
             "P_pos_joint": {
-              "v_1.5": 0.729,
-              "v_2.0": 0.8965,
-              "v_3.0": 0.977,
+              "v_1.5": 0.732,
+              "v_2.0": 0.896,
+              "v_3.0": 0.9775,
               "v_5.0": 0.996
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -0.487,
-                1.026
+                -0.484,
+                1.029
               ],
               "v_2.0": [
-                -0.221,
-                1.756
+                -0.213,
+                1.762
               ],
               "v_3.0": [
-                0.308,
-                3.237
+                0.299,
+                3.242
               ],
               "v_5.0": [
-                1.319,
-                6.19
+                1.307,
+                6.196
               ]
             }
           },
           "net_F_soc_and_int": {
-            "flow_pt": 0.644,
+            "flow_pt": 0.645,
             "cost_util_dedup_median": 1.207,
             "cost_util_dedup_ci90": [
               1.079,
               1.406
             ],
-            "v_star_joint_median": 1.874,
+            "v_star_joint_median": 1.871,
             "P_pos_joint": {
-              "v_1.5": 0.3445,
-              "v_2.0": 0.5455,
+              "v_1.5": 0.3435,
+              "v_2.0": 0.545,
               "v_3.0": 0.7295,
-              "v_5.0": 0.8345
+              "v_5.0": 0.8355
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -1.261,
-                0.667
+                -1.255,
+                0.671
               ],
               "v_2.0": [
-                -1.266,
-                1.314
+                -1.263,
+                1.324
               ],
               "v_3.0": [
-                -1.271,
-                2.587
+                -1.267,
+                2.596
               ],
               "v_5.0": [
-                -1.311,
-                5.142
+                -1.304,
+                5.149
               ]
             }
           },
           "imf_overall_balance_FB": {
-            "flow_pt": -0.835,
+            "flow_pt": -0.834,
             "cost_util_dedup_median": 1.207,
             "cost_util_dedup_ci90": [
               1.079,
@@ -2734,99 +2734,99 @@
             "v_star_joint_median": null,
             "P_pos_joint": {
               "v_1.5": 0.0425,
-              "v_2.0": 0.081,
-              "v_3.0": 0.139,
-              "v_5.0": 0.1875
+              "v_2.0": 0.0815,
+              "v_3.0": 0.1395,
+              "v_5.0": 0.188
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -4.9,
-                -0.065
+                -4.901,
+                -0.064
               ],
               "v_2.0": [
                 -6.108,
                 0.329
               ],
               "v_3.0": [
-                -8.551,
-                1.127
+                -8.553,
+                1.129
               ],
               "v_5.0": [
-                -13.485,
-                2.733
+                -13.489,
+                2.742
               ]
             }
           }
         },
         "5": {
           "gross_tax_rev_D": {
-            "flow_pt": 1.726,
+            "flow_pt": 1.746,
             "cost_util_dedup_median": 3.395,
             "cost_util_dedup_ci90": [
               2.75,
               4.449
             ],
-            "v_star_joint_median": 1.967,
+            "v_star_joint_median": 1.945,
             "P_pos_joint": {
-              "v_1.5": 0.3645,
-              "v_2.0": 0.488,
-              "v_3.0": 0.6305,
-              "v_5.0": 0.73
+              "v_1.5": 0.3675,
+              "v_2.0": 0.493,
+              "v_3.0": 0.6345,
+              "v_5.0": 0.7305
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
                 -5.382,
-                3.355
+                3.371
               ],
               "v_2.0": [
-                -5.921,
-                5.569
+                -5.897,
+                5.604
               ],
               "v_3.0": [
-                -7.036,
-                10.121
+                -6.999,
+                10.228
               ],
               "v_5.0": [
-                -9.254,
-                19.072
+                -9.176,
+                19.311
               ]
             }
           },
           "net_F_soc_and_int": {
-            "flow_pt": 0.41,
+            "flow_pt": 0.43,
             "cost_util_dedup_median": 3.395,
             "cost_util_dedup_ci90": [
               2.75,
               4.449
             ],
-            "v_star_joint_median": 8.282,
+            "v_star_joint_median": 7.896,
             "P_pos_joint": {
-              "v_1.5": 0.1805,
-              "v_2.0": 0.266,
-              "v_3.0": 0.352,
-              "v_5.0": 0.4425
+              "v_1.5": 0.184,
+              "v_2.0": 0.269,
+              "v_3.0": 0.355,
+              "v_5.0": 0.447
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -8.28,
-                2.224
+                -8.273,
+                2.259
               ],
               "v_2.0": [
-                -9.839,
-                4.098
+                -9.827,
+                4.14
               ],
               "v_3.0": [
-                -13.132,
-                7.777
+                -13.076,
+                7.883
               ],
               "v_5.0": [
-                -19.439,
-                15.368
+                -19.29,
+                15.575
               ]
             }
           },
           "imf_overall_balance_FB": {
-            "flow_pt": -0.916,
+            "flow_pt": -0.917,
             "cost_util_dedup_median": 3.395,
             "cost_util_dedup_ci90": [
               2.75,
@@ -2834,67 +2834,67 @@
             ],
             "v_star_joint_median": null,
             "P_pos_joint": {
-              "v_1.5": 0.068,
+              "v_1.5": 0.069,
               "v_2.0": 0.1125,
               "v_3.0": 0.1695,
               "v_5.0": 0.2365
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -10.157,
-                0.327
+                -10.175,
+                0.337
               ],
               "v_2.0": [
-                -12.412,
-                1.566
+                -12.414,
+                1.575
               ],
               "v_3.0": [
-                -17.023,
-                4.044
+                -17.048,
+                4.037
               ],
               "v_5.0": [
-                -25.939,
-                9.03
+                -25.993,
+                9.029
               ]
             }
           }
         },
         "10": {
           "gross_tax_rev_D": {
-            "flow_pt": 2.823,
+            "flow_pt": 2.785,
             "cost_util_dedup_median": 5.466,
             "cost_util_dedup_ci90": [
               4.309,
               7.406
             ],
-            "v_star_joint_median": 1.936,
+            "v_star_joint_median": 1.963,
             "P_pos_joint": {
-              "v_1.5": 0.414,
-              "v_2.0": 0.4925,
-              "v_3.0": 0.5635,
+              "v_1.5": 0.412,
+              "v_2.0": 0.487,
+              "v_3.0": 0.562,
               "v_5.0": 0.6285
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -11.919,
-                8.412
+                -11.945,
+                8.357
               ],
               "v_2.0": [
-                -13.861,
-                12.994
+                -13.902,
+                13.005
               ],
               "v_3.0": [
-                -17.818,
-                22.712
+                -17.915,
+                22.63
               ],
               "v_5.0": [
-                -25.797,
-                41.588
+                -26.078,
+                41.52
               ]
             }
           },
           "net_F_soc_and_int": {
-            "flow_pt": -0.347,
+            "flow_pt": -0.387,
             "cost_util_dedup_median": 5.466,
             "cost_util_dedup_ci90": [
               4.309,
@@ -2903,31 +2903,31 @@
             "v_star_joint_median": null,
             "P_pos_joint": {
               "v_1.5": 0.245,
-              "v_2.0": 0.2895,
-              "v_3.0": 0.352,
-              "v_5.0": 0.407
+              "v_2.0": 0.284,
+              "v_3.0": 0.35,
+              "v_5.0": 0.4055
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -20.532,
-                7.944
+                -20.522,
+                7.929
               ],
               "v_2.0": [
-                -25.338,
-                12.358
+                -25.414,
+                12.268
               ],
               "v_3.0": [
-                -35.024,
-                21.262
+                -35.153,
+                21.28
               ],
               "v_5.0": [
-                -54.641,
-                39.048
+                -54.778,
+                38.911
               ]
             }
           },
           "imf_overall_balance_FB": {
-            "flow_pt": -0.068,
+            "flow_pt": -0.074,
             "cost_util_dedup_median": 5.466,
             "cost_util_dedup_ci90": [
               4.309,
@@ -2935,27 +2935,27 @@
             ],
             "v_star_joint_median": null,
             "P_pos_joint": {
-              "v_1.5": 0.2055,
+              "v_1.5": 0.205,
               "v_2.0": 0.256,
-              "v_3.0": 0.3245,
-              "v_5.0": 0.3895
+              "v_3.0": 0.324,
+              "v_5.0": 0.389
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -16.929,
-                5.314
+                -16.95,
+                5.31
               ],
               "v_2.0": [
-                -20.387,
-                8.916
+                -20.389,
+                8.869
               ],
               "v_3.0": [
-                -27.558,
-                15.883
+                -27.564,
+                15.877
               ],
               "v_5.0": [
-                -42.178,
-                29.891
+                -42.132,
+                29.844
               ]
             }
           }
@@ -2964,68 +2964,68 @@
       "afg_tax_personal_imp": {
         "1": {
           "gross_tax_rev_D": {
-            "flow_pt": 0.545,
+            "flow_pt": 0.538,
             "cost_util_dedup_median": 1.316,
             "cost_util_dedup_ci90": [
               1.096,
               1.486
             ],
-            "v_star_joint_median": 2.415,
+            "v_star_joint_median": 2.446,
             "P_pos_joint": {
-              "v_1.5": 0.232,
-              "v_2.0": 0.417,
-              "v_3.0": 0.6055,
-              "v_5.0": 0.742
+              "v_1.5": 0.228,
+              "v_2.0": 0.4075,
+              "v_3.0": 0.6015,
+              "v_5.0": 0.736
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -1.533,
-                0.563
+                -1.534,
+                0.552
               ],
               "v_2.0": [
-                -1.589,
-                1.18
+                -1.6,
+                1.167
               ],
               "v_3.0": [
-                -1.758,
-                2.405
+                -1.769,
+                2.384
               ],
               "v_5.0": [
-                -2.044,
-                4.877
+                -2.076,
+                4.857
               ]
             }
           },
           "net_F_soc_and_int": {
-            "flow_pt": 0.294,
+            "flow_pt": 0.287,
             "cost_util_dedup_median": 1.316,
             "cost_util_dedup_ci90": [
               1.096,
               1.486
             ],
-            "v_star_joint_median": 4.477,
+            "v_star_joint_median": 4.586,
             "P_pos_joint": {
-              "v_1.5": 0.118,
-              "v_2.0": 0.232,
-              "v_3.0": 0.3885,
-              "v_5.0": 0.5275
+              "v_1.5": 0.1145,
+              "v_2.0": 0.2255,
+              "v_3.0": 0.3825,
+              "v_5.0": 0.521
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -2.075,
-                0.308
+                -2.08,
+                0.294
               ],
               "v_2.0": [
-                -2.329,
-                0.822
+                -2.339,
+                0.796
               ],
               "v_3.0": [
-                -2.825,
-                1.859
+                -2.82,
+                1.822
               ],
               "v_5.0": [
-                -3.749,
-                3.962
+                -3.795,
+                3.925
               ]
             }
           },
@@ -3045,93 +3045,93 @@
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -8.881,
-                -0.182
+                -8.887,
+                -0.176
               ],
               "v_2.0": [
-                -11.403,
-                0.2
+                -11.408,
+                0.208
               ],
               "v_3.0": [
-                -16.47,
-                0.988
+                -16.476,
+                0.999
               ],
               "v_5.0": [
-                -26.563,
-                2.562
+                -26.568,
+                2.569
               ]
             }
           }
         },
         "5": {
           "gross_tax_rev_D": {
-            "flow_pt": 1.828,
+            "flow_pt": 1.809,
             "cost_util_dedup_median": 3.967,
             "cost_util_dedup_ci90": [
               2.955,
               4.776
             ],
-            "v_star_joint_median": 2.17,
+            "v_star_joint_median": 2.193,
             "P_pos_joint": {
-              "v_1.5": 0.359,
-              "v_2.0": 0.4685,
-              "v_3.0": 0.585,
-              "v_5.0": 0.679
+              "v_1.5": 0.3555,
+              "v_2.0": 0.467,
+              "v_3.0": 0.579,
+              "v_5.0": 0.677
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -6.622,
-                4.109
+                -6.663,
+                4.073
               ],
               "v_2.0": [
-                -7.505,
-                6.783
+                -7.517,
+                6.716
               ],
               "v_3.0": [
-                -9.268,
-                12.082
+                -9.28,
+                11.993
               ],
               "v_5.0": [
-                -12.765,
-                22.764
+                -12.694,
+                22.612
               ]
             }
           },
           "net_F_soc_and_int": {
-            "flow_pt": 0.144,
+            "flow_pt": 0.125,
             "cost_util_dedup_median": 3.967,
             "cost_util_dedup_ci90": [
               2.955,
               4.776
             ],
-            "v_star_joint_median": 27.547,
+            "v_star_joint_median": 31.734,
             "P_pos_joint": {
-              "v_1.5": 0.1965,
-              "v_2.0": 0.265,
-              "v_3.0": 0.3405,
-              "v_5.0": 0.41
+              "v_1.5": 0.19,
+              "v_2.0": 0.261,
+              "v_3.0": 0.336,
+              "v_5.0": 0.4065
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -10.647,
-                3.219
+                -10.655,
+                3.171
               ],
               "v_2.0": [
-                -12.791,
-                5.471
+                -12.761,
+                5.442
               ],
               "v_3.0": [
-                -17.249,
-                10.217
+                -17.206,
+                10.096
               ],
               "v_5.0": [
-                -26.17,
-                19.591
+                -26.026,
+                19.449
               ]
             }
           },
           "imf_overall_balance_FB": {
-            "flow_pt": -3.232,
+            "flow_pt": -3.234,
             "cost_util_dedup_median": 3.967,
             "cost_util_dedup_ci90": [
               2.955,
@@ -3141,98 +3141,98 @@
             "P_pos_joint": {
               "v_1.5": 0.0305,
               "v_2.0": 0.051,
-              "v_3.0": 0.083,
-              "v_5.0": 0.1195
+              "v_3.0": 0.084,
+              "v_5.0": 0.12
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -16.373,
-                -1.002
+                -16.401,
+                -0.995
               ],
               "v_2.0": [
-                -20.557,
-                0.019
+                -20.571,
+                0.016
               ],
               "v_3.0": [
-                -28.672,
-                2.02
+                -28.714,
+                2.034
               ],
               "v_5.0": [
-                -44.853,
-                6.017
+                -44.917,
+                6.006
               ]
             }
           }
         },
         "10": {
           "gross_tax_rev_D": {
-            "flow_pt": 3.017,
+            "flow_pt": 2.967,
             "cost_util_dedup_median": 6.544,
             "cost_util_dedup_ci90": [
               4.643,
               8.047
             ],
-            "v_star_joint_median": 2.169,
+            "v_star_joint_median": 2.205,
             "P_pos_joint": {
-              "v_1.5": 0.3595,
-              "v_2.0": 0.4625,
-              "v_3.0": 0.5685,
-              "v_5.0": 0.6495
+              "v_1.5": 0.354,
+              "v_2.0": 0.4575,
+              "v_3.0": 0.5645,
+              "v_5.0": 0.645
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -12.282,
-                7.353
+                -12.358,
+                7.18
               ],
               "v_2.0": [
-                -14.335,
-                11.984
+                -14.418,
+                11.776
               ],
               "v_3.0": [
-                -18.453,
-                21.091
+                -18.602,
+                20.927
               ],
               "v_5.0": [
-                -26.44,
-                39.461
+                -26.226,
+                39.342
               ]
             }
           },
           "net_F_soc_and_int": {
-            "flow_pt": 0.7,
+            "flow_pt": 0.652,
             "cost_util_dedup_median": 6.544,
             "cost_util_dedup_ci90": [
               4.643,
               8.047
             ],
-            "v_star_joint_median": 9.348,
+            "v_star_joint_median": 10.036,
             "P_pos_joint": {
-              "v_1.5": 0.3065,
-              "v_2.0": 0.3555,
-              "v_3.0": 0.407,
-              "v_5.0": 0.4525
+              "v_1.5": 0.3035,
+              "v_2.0": 0.3515,
+              "v_3.0": 0.405,
+              "v_5.0": 0.4485
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -22.031,
-                10.465
+                -22.136,
+                10.343
               ],
               "v_2.0": [
-                -27.325,
-                15.788
+                -27.382,
+                15.658
               ],
               "v_3.0": [
-                -37.828,
-                26.801
+                -37.775,
+                26.547
               ],
               "v_5.0": [
-                -58.813,
-                49.073
+                -58.987,
+                48.461
               ]
             }
           },
           "imf_overall_balance_FB": {
-            "flow_pt": -3.169,
+            "flow_pt": -3.172,
             "cost_util_dedup_median": 6.544,
             "cost_util_dedup_ci90": [
               4.643,
@@ -3240,27 +3240,27 @@
             ],
             "v_star_joint_median": null,
             "P_pos_joint": {
-              "v_1.5": 0.1425,
-              "v_2.0": 0.169,
-              "v_3.0": 0.2125,
+              "v_1.5": 0.1415,
+              "v_2.0": 0.1675,
+              "v_3.0": 0.2135,
               "v_5.0": 0.255
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -27.586,
-                4.973
+                -27.566,
+                4.952
               ],
               "v_2.0": [
-                -34.395,
-                8.759
+                -34.396,
+                8.75
               ],
               "v_3.0": [
-                -48.128,
-                16.563
+                -48.075,
+                16.564
               ],
               "v_5.0": [
-                -75.615,
-                31.775
+                -75.66,
+                31.846
               ]
             }
           }
@@ -3269,303 +3269,303 @@
       "afg_tax_corporate_imp": {
         "1": {
           "gross_tax_rev_D": {
-            "flow_pt": 2.323,
+            "flow_pt": 2.314,
             "cost_util_dedup_median": 1.141,
             "cost_util_dedup_ci90": [
               1.021,
               1.431
             ],
-            "v_star_joint_median": 0.491,
+            "v_star_joint_median": 0.493,
             "P_pos_joint": {
-              "v_1.5": 0.9625,
+              "v_1.5": 0.963,
               "v_2.0": 0.976,
               "v_3.0": 0.989,
               "v_5.0": 0.994
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                0.166,
-                4.517
+                0.162,
+                4.496
               ],
               "v_2.0": [
-                0.645,
-                6.396
+                0.649,
+                6.37
               ],
               "v_3.0": [
-                1.614,
-                10.15
+                1.572,
+                10.108
               ],
               "v_5.0": [
-                3.442,
-                17.724
+                3.42,
+                17.655
               ]
             }
           },
           "net_F_soc_and_int": {
-            "flow_pt": 1.308,
+            "flow_pt": 1.296,
             "cost_util_dedup_median": 1.141,
             "cost_util_dedup_ci90": [
               1.021,
               1.431
             ],
-            "v_star_joint_median": 0.872,
+            "v_star_joint_median": 0.88,
             "P_pos_joint": {
-              "v_1.5": 0.638,
-              "v_2.0": 0.686,
-              "v_3.0": 0.7275,
-              "v_5.0": 0.7635
+              "v_1.5": 0.635,
+              "v_2.0": 0.6845,
+              "v_3.0": 0.7245,
+              "v_5.0": 0.759
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -2.804,
-                4.269
+                -2.815,
+                4.234
               ],
               "v_2.0": [
-                -3.325,
-                6.067
+                -3.373,
+                6.041
               ],
               "v_3.0": [
-                -4.434,
-                9.675
+                -4.473,
+                9.63
               ],
               "v_5.0": [
-                -6.591,
-                16.914
+                -6.626,
+                16.83
               ]
             }
           },
           "imf_overall_balance_FB": {
-            "flow_pt": 2.012,
+            "flow_pt": 2.006,
             "cost_util_dedup_median": 1.141,
             "cost_util_dedup_ci90": [
               1.021,
               1.431
             ],
-            "v_star_joint_median": 0.567,
+            "v_star_joint_median": 0.569,
             "P_pos_joint": {
-              "v_1.5": 0.86,
-              "v_2.0": 0.9,
-              "v_3.0": 0.9325,
+              "v_1.5": 0.8585,
+              "v_2.0": 0.9005,
+              "v_3.0": 0.9315,
               "v_5.0": 0.953
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
                 -0.792,
-                4.443
+                4.434
               ],
               "v_2.0": [
-                -0.681,
-                6.296
+                -0.68,
+                6.28
               ],
               "v_3.0": [
-                -0.405,
-                10.001
+                -0.399,
+                9.99
               ],
               "v_5.0": [
-                0.19,
-                17.52
+                0.167,
+                17.462
               ]
             }
           }
         },
         "5": {
           "gross_tax_rev_D": {
-            "flow_pt": 5.618,
+            "flow_pt": 5.569,
             "cost_util_dedup_median": 2.908,
             "cost_util_dedup_ci90": [
               2.335,
               4.358
             ],
-            "v_star_joint_median": 0.518,
+            "v_star_joint_median": 0.522,
             "P_pos_joint": {
-              "v_1.5": 0.7605,
-              "v_2.0": 0.7915,
+              "v_1.5": 0.7595,
+              "v_2.0": 0.789,
               "v_3.0": 0.824,
-              "v_5.0": 0.8435
+              "v_5.0": 0.844
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -6.979,
-                18.15
+                -6.98,
+                17.912
               ],
               "v_2.0": [
-                -8.272,
-                25.173
+                -8.12,
+                24.866
               ],
               "v_3.0": [
-                -10.555,
-                39.237
+                -10.754,
+                38.729
               ],
               "v_5.0": [
-                -15.642,
-                67.682
+                -15.582,
+                66.848
               ]
             }
           },
           "net_F_soc_and_int": {
-            "flow_pt": 5.217,
+            "flow_pt": 5.156,
             "cost_util_dedup_median": 2.908,
             "cost_util_dedup_ci90": [
               2.335,
               4.358
             ],
-            "v_star_joint_median": 0.557,
+            "v_star_joint_median": 0.564,
             "P_pos_joint": {
-              "v_1.5": 0.698,
-              "v_2.0": 0.7265,
-              "v_3.0": 0.755,
-              "v_5.0": 0.7765
+              "v_1.5": 0.6955,
+              "v_2.0": 0.7245,
+              "v_3.0": 0.752,
+              "v_5.0": 0.7745
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -10.352,
-                19.506
+                -10.293,
+                19.275
               ],
               "v_2.0": [
-                -12.809,
-                26.97
+                -12.856,
+                26.593
               ],
               "v_3.0": [
-                -17.467,
-                41.841
+                -17.553,
+                41.247
               ],
               "v_5.0": [
-                -27.055,
-                71.507
+                -27.032,
+                70.835
               ]
             }
           },
           "imf_overall_balance_FB": {
-            "flow_pt": 11.064,
+            "flow_pt": 11.018,
             "cost_util_dedup_median": 2.908,
             "cost_util_dedup_ci90": [
               2.335,
               4.358
             ],
-            "v_star_joint_median": 0.263,
+            "v_star_joint_median": 0.264,
             "P_pos_joint": {
-              "v_1.5": 0.976,
-              "v_2.0": 0.9865,
+              "v_1.5": 0.9755,
+              "v_2.0": 0.9845,
               "v_3.0": 0.989,
               "v_5.0": 0.991
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                1.459,
-                24.854
+                1.426,
+                24.765
               ],
               "v_2.0": [
-                3.047,
-                34.102
+                2.975,
+                33.977
               ],
               "v_3.0": [
-                6.14,
-                52.922
+                6.033,
+                52.707
               ],
               "v_5.0": [
-                12.317,
-                90.273
+                11.883,
+                89.9
               ]
             }
           }
         },
         "10": {
           "gross_tax_rev_D": {
-            "flow_pt": 3.485,
+            "flow_pt": 3.227,
             "cost_util_dedup_median": 4.615,
             "cost_util_dedup_ci90": [
               3.542,
               7.251
             ],
-            "v_star_joint_median": 1.324,
+            "v_star_joint_median": 1.43,
             "P_pos_joint": {
-              "v_1.5": 0.497,
-              "v_2.0": 0.5175,
-              "v_3.0": 0.5425,
-              "v_5.0": 0.5615
+              "v_1.5": 0.487,
+              "v_2.0": 0.5085,
+              "v_3.0": 0.535,
+              "v_5.0": 0.5555
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -33.433,
-                34.352
+                -32.968,
+                33.813
               ],
               "v_2.0": [
-                -42.558,
-                47.653
+                -42.332,
+                46.608
               ],
               "v_3.0": [
-                -61.188,
-                74.048
+                -61.136,
+                72.889
               ],
               "v_5.0": [
-                -98.695,
-                126.392
+                -98.312,
+                124.349
               ]
             }
           },
           "net_F_soc_and_int": {
-            "flow_pt": 4.291,
+            "flow_pt": 3.991,
             "cost_util_dedup_median": 4.615,
             "cost_util_dedup_ci90": [
               3.542,
               7.251
             ],
-            "v_star_joint_median": 1.076,
+            "v_star_joint_median": 1.156,
             "P_pos_joint": {
-              "v_1.5": 0.5125,
-              "v_2.0": 0.5355,
-              "v_3.0": 0.5515,
-              "v_5.0": 0.565
+              "v_1.5": 0.5055,
+              "v_2.0": 0.5255,
+              "v_3.0": 0.546,
+              "v_5.0": 0.5595
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -39.901,
-                40.963
+                -39.728,
+                40.148
               ],
               "v_2.0": [
-                -51.302,
-                56.437
+                -51.087,
+                55.141
               ],
               "v_3.0": [
-                -74.494,
-                87.307
+                -74.481,
+                85.184
               ],
               "v_5.0": [
-                -120.503,
-                149.457
+                -120.51,
+                145.665
               ]
             }
           },
           "imf_overall_balance_FB": {
-            "flow_pt": 11.907,
+            "flow_pt": 11.791,
             "cost_util_dedup_median": 4.615,
             "cost_util_dedup_ci90": [
               3.542,
               7.251
             ],
-            "v_star_joint_median": 0.388,
+            "v_star_joint_median": 0.391,
             "P_pos_joint": {
-              "v_1.5": 0.704,
-              "v_2.0": 0.7205,
-              "v_3.0": 0.7395,
-              "v_5.0": 0.754
+              "v_1.5": 0.7025,
+              "v_2.0": 0.718,
+              "v_3.0": 0.7385,
+              "v_5.0": 0.752
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -20.937,
-                45.895
+                -21.059,
+                45.73
               ],
               "v_2.0": [
-                -26.355,
-                62.732
+                -26.54,
+                62.416
               ],
               "v_3.0": [
-                -37.192,
-                96.475
+                -37.502,
+                96.002
               ],
               "v_5.0": [
-                -58.861,
-                164.236
+                -58.999,
+                163.578
               ]
             }
           }
@@ -3574,68 +3574,68 @@
       "afg_tax_goods_imp": {
         "1": {
           "gross_tax_rev_D": {
-            "flow_pt": 0.111,
+            "flow_pt": 0.125,
             "cost_util_dedup_median": 1.636,
             "cost_util_dedup_ci90": [
               1.539,
               1.783
             ],
-            "v_star_joint_median": 14.737,
+            "v_star_joint_median": 13.087,
             "P_pos_joint": {
               "v_1.5": 0.031,
-              "v_2.0": 0.0785,
-              "v_3.0": 0.193,
-              "v_5.0": 0.328
+              "v_2.0": 0.081,
+              "v_3.0": 0.198,
+              "v_5.0": 0.3365
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -2.717,
-                -0.207
+                -2.679,
+                -0.203
               ],
               "v_2.0": [
-                -3.076,
-                0.27
+                -3.025,
+                0.277
               ],
               "v_3.0": [
-                -3.786,
-                1.191
+                -3.708,
+                1.194
               ],
               "v_5.0": [
-                -5.213,
-                3.103
+                -5.072,
+                3.088
               ]
             }
           },
           "net_F_soc_and_int": {
-            "flow_pt": 0.043,
+            "flow_pt": 0.057,
             "cost_util_dedup_median": 1.636,
             "cost_util_dedup_ci90": [
               1.539,
               1.783
             ],
-            "v_star_joint_median": null,
+            "v_star_joint_median": 28.699,
             "P_pos_joint": {
-              "v_1.5": 0.023,
-              "v_2.0": 0.079,
-              "v_3.0": 0.1685,
-              "v_5.0": 0.2915
+              "v_1.5": 0.0235,
+              "v_2.0": 0.081,
+              "v_3.0": 0.1765,
+              "v_5.0": 0.2975
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -2.951,
-                -0.26
+                -2.906,
+                -0.249
               ],
               "v_2.0": [
-                -3.365,
-                0.205
+                -3.321,
+                0.213
               ],
               "v_3.0": [
-                -4.218,
-                1.127
+                -4.133,
+                1.132
               ],
               "v_5.0": [
-                -5.914,
-                2.957
+                -5.778,
+                2.976
               ]
             }
           },
@@ -3651,31 +3651,31 @@
               "v_1.5": 0.3215,
               "v_2.0": 0.411,
               "v_3.0": 0.4945,
-              "v_5.0": 0.568
+              "v_5.0": 0.5695
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -3.098,
-                1.335
+                -3.095,
+                1.334
               ],
               "v_2.0": [
-                -3.562,
-                2.327
+                -3.557,
+                2.324
               ],
               "v_3.0": [
-                -4.478,
-                4.292
+                -4.47,
+                4.288
               ],
               "v_5.0": [
-                -6.343,
-                8.223
+                -6.336,
+                8.218
               ]
             }
           }
         },
         "5": {
           "gross_tax_rev_D": {
-            "flow_pt": -3.895,
+            "flow_pt": -3.837,
             "cost_util_dedup_median": 4.832,
             "cost_util_dedup_ci90": [
               4.477,
@@ -3686,29 +3686,29 @@
               "v_1.5": 0.0,
               "v_2.0": 0.0045,
               "v_3.0": 0.0125,
-              "v_5.0": 0.027
+              "v_5.0": 0.028
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -16.75,
-                -4.402
+                -16.599,
+                -4.344
               ],
               "v_2.0": [
-                -20.669,
-                -4.251
+                -20.478,
+                -4.223
               ],
               "v_3.0": [
-                -28.535,
-                -3.962
+                -28.287,
+                -3.871
               ],
               "v_5.0": [
-                -44.383,
-                -3.362
+                -43.99,
+                -3.26
               ]
             }
           },
           "net_F_soc_and_int": {
-            "flow_pt": -4.932,
+            "flow_pt": -4.873,
             "cost_util_dedup_median": 4.832,
             "cost_util_dedup_ci90": [
               4.477,
@@ -3719,64 +3719,64 @@
               "v_1.5": 0.0,
               "v_2.0": 0.0,
               "v_3.0": 0.0,
-              "v_5.0": 0.0005
+              "v_5.0": 0.0
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -16.961,
-                -7.429
+                -16.805,
+                -7.342
               ],
               "v_2.0": [
-                -20.949,
-                -8.268
+                -20.786,
+                -8.228
               ],
               "v_3.0": [
-                -28.975,
-                -10.018
+                -28.739,
+                -9.933
               ],
               "v_5.0": [
-                -45.082,
-                -13.526
+                -44.635,
+                -13.313
               ]
             }
           },
           "imf_overall_balance_FB": {
-            "flow_pt": 1.423,
+            "flow_pt": 1.424,
             "cost_util_dedup_median": 4.832,
             "cost_util_dedup_ci90": [
               4.477,
               5.533
             ],
-            "v_star_joint_median": 3.396,
+            "v_star_joint_median": 3.393,
             "P_pos_joint": {
-              "v_1.5": 0.159,
-              "v_2.0": 0.2835,
-              "v_3.0": 0.456,
+              "v_1.5": 0.1575,
+              "v_2.0": 0.283,
+              "v_3.0": 0.4575,
               "v_5.0": 0.6105
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -6.742,
-                1.413
+                -6.72,
+                1.4
               ],
               "v_2.0": [
-                -7.326,
-                3.469
+                -7.314,
+                3.453
               ],
               "v_3.0": [
-                -8.568,
+                -8.527,
                 7.611
               ],
               "v_5.0": [
-                -10.96,
-                15.965
+                -10.915,
+                15.941
               ]
             }
           }
         },
         "10": {
           "gross_tax_rev_D": {
-            "flow_pt": -7.3,
+            "flow_pt": -7.248,
             "cost_util_dedup_median": 7.935,
             "cost_util_dedup_ci90": [
               7.167,
@@ -3786,30 +3786,30 @@
             "P_pos_joint": {
               "v_1.5": 0.0005,
               "v_2.0": 0.0045,
-              "v_3.0": 0.013,
+              "v_3.0": 0.0135,
               "v_5.0": 0.0225
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -30.416,
-                -7.768
+                -30.197,
+                -7.77
               ],
               "v_2.0": [
-                -37.675,
-                -7.712
+                -37.416,
+                -7.714
               ],
               "v_3.0": [
-                -52.366,
-                -7.659
+                -52.145,
+                -7.615
               ],
               "v_5.0": [
-                -81.808,
-                -7.425
+                -81.46,
+                -7.377
               ]
             }
           },
           "net_F_soc_and_int": {
-            "flow_pt": -10.783,
+            "flow_pt": -10.729,
             "cost_util_dedup_median": 7.935,
             "cost_util_dedup_ci90": [
               7.167,
@@ -3824,25 +3824,25 @@
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -33.297,
-                -14.945
+                -33.114,
+                -14.854
               ],
               "v_2.0": [
-                -41.627,
-                -17.345
+                -41.471,
+                -17.239
               ],
               "v_3.0": [
-                -58.296,
-                -21.971
+                -58.058,
+                -21.8
               ],
               "v_5.0": [
-                -91.746,
-                -30.999
+                -91.421,
+                -31.139
               ]
             }
           },
           "imf_overall_balance_FB": {
-            "flow_pt": 10.079,
+            "flow_pt": 10.089,
             "cost_util_dedup_median": 7.935,
             "cost_util_dedup_ci90": [
               7.167,
@@ -3850,27 +3850,27 @@
             ],
             "v_star_joint_median": 0.787,
             "P_pos_joint": {
-              "v_1.5": 0.895,
-              "v_2.0": 0.951,
+              "v_1.5": 0.896,
+              "v_2.0": 0.9505,
               "v_3.0": 0.9815,
               "v_5.0": 0.9945
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -1.945,
-                15.512
+                -1.953,
+                15.548
               ],
               "v_2.0": [
-                0.075,
-                23.356
+                0.051,
+                23.393
               ],
               "v_3.0": [
-                4.114,
-                39.045
+                4.079,
+                39.15
               ],
               "v_5.0": [
-                12.273,
-                70.447
+                12.223,
+                70.598
               ]
             }
           }
@@ -3879,141 +3879,141 @@
       "afg_tax_property_imp": {
         "1": {
           "gross_tax_rev_D": {
-            "flow_pt": 2.072,
+            "flow_pt": 2.098,
             "cost_util_dedup_median": 0.997,
             "cost_util_dedup_ci90": [
               0.913,
               1.528
             ],
-            "v_star_joint_median": 0.481,
+            "v_star_joint_median": 0.475,
             "P_pos_joint": {
-              "v_1.5": 0.8775,
-              "v_2.0": 0.917,
-              "v_3.0": 0.9495,
-              "v_5.0": 0.963
+              "v_1.5": 0.883,
+              "v_2.0": 0.923,
+              "v_3.0": 0.9505,
+              "v_5.0": 0.9655
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -0.65,
-                4.617
+                -0.609,
+                4.657
               ],
               "v_2.0": [
-                -0.429,
-                6.505
+                -0.404,
+                6.571
               ],
               "v_3.0": [
-                -0.022,
-                10.272
+                0.036,
+                10.371
               ],
               "v_5.0": [
-                0.787,
-                17.815
+                0.819,
+                17.95
               ]
             }
           },
           "net_F_soc_and_int": {
-            "flow_pt": 0.412,
+            "flow_pt": 0.44,
             "cost_util_dedup_median": 0.997,
             "cost_util_dedup_ci90": [
               0.913,
               1.528
             ],
-            "v_star_joint_median": 2.421,
+            "v_star_joint_median": 2.267,
             "P_pos_joint": {
-              "v_1.5": 0.404,
-              "v_2.0": 0.4525,
-              "v_3.0": 0.503,
-              "v_5.0": 0.552
+              "v_1.5": 0.4125,
+              "v_2.0": 0.4625,
+              "v_3.0": 0.5165,
+              "v_5.0": 0.5575
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -3.999,
-                3.065
+                -3.949,
+                3.115
               ],
               "v_2.0": [
-                -4.91,
-                4.442
+                -4.878,
+                4.517
               ],
               "v_3.0": [
-                -6.862,
-                7.188
+                -6.782,
+                7.304
               ],
               "v_5.0": [
-                -10.726,
-                12.739
+                -10.583,
+                12.925
               ]
             }
           },
           "imf_overall_balance_FB": {
-            "flow_pt": 0.363,
+            "flow_pt": 0.368,
             "cost_util_dedup_median": 0.997,
             "cost_util_dedup_ci90": [
               0.913,
               1.528
             ],
-            "v_star_joint_median": 2.748,
+            "v_star_joint_median": 2.71,
             "P_pos_joint": {
-              "v_1.5": 0.428,
-              "v_2.0": 0.4695,
-              "v_3.0": 0.5,
-              "v_5.0": 0.5355
+              "v_1.5": 0.4285,
+              "v_2.0": 0.4705,
+              "v_3.0": 0.502,
+              "v_5.0": 0.537
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -4.632,
-                3.591
+                -4.625,
+                3.604
               ],
               "v_2.0": [
-                -5.813,
-                5.143
+                -5.804,
+                5.151
               ],
               "v_3.0": [
-                -8.164,
-                8.248
+                -8.144,
+                8.267
               ],
               "v_5.0": [
-                -12.826,
-                14.52
+                -12.832,
+                14.556
               ]
             }
           }
         },
         "5": {
           "gross_tax_rev_D": {
-            "flow_pt": 2.559,
+            "flow_pt": 2.727,
             "cost_util_dedup_median": 2.153,
             "cost_util_dedup_ci90": [
               1.837,
               4.845
             ],
-            "v_star_joint_median": 0.841,
+            "v_star_joint_median": 0.79,
             "P_pos_joint": {
-              "v_1.5": 0.526,
-              "v_2.0": 0.554,
-              "v_3.0": 0.577,
-              "v_5.0": 0.5965
+              "v_1.5": 0.535,
+              "v_2.0": 0.5625,
+              "v_3.0": 0.584,
+              "v_5.0": 0.607
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -12.17,
-                13.965
+                -11.913,
+                14.197
               ],
               "v_2.0": [
-                -15.182,
-                19.487
+                -14.854,
+                19.744
               ],
               "v_3.0": [
-                -21.359,
-                30.661
+                -20.875,
+                31.206
               ],
               "v_5.0": [
-                -33.826,
-                52.98
+                -33.051,
+                53.692
               ]
             }
           },
           "net_F_soc_and_int": {
-            "flow_pt": -3.062,
+            "flow_pt": -2.885,
             "cost_util_dedup_median": 2.153,
             "cost_util_dedup_ci90": [
               1.837,
@@ -4021,32 +4021,32 @@
             ],
             "v_star_joint_median": null,
             "P_pos_joint": {
-              "v_1.5": 0.163,
-              "v_2.0": 0.1865,
-              "v_3.0": 0.21,
-              "v_5.0": 0.229
+              "v_1.5": 0.171,
+              "v_2.0": 0.1975,
+              "v_3.0": 0.22,
+              "v_5.0": 0.241
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -19.416,
-                4.22
+                -19.16,
+                4.435
               ],
               "v_2.0": [
-                -24.685,
-                6.478
+                -24.433,
+                6.939
               ],
               "v_3.0": [
-                -35.756,
-                11.124
+                -35.326,
+                11.567
               ],
               "v_5.0": [
-                -57.661,
-                20.2
+                -56.771,
+                21.156
               ]
             }
           },
           "imf_overall_balance_FB": {
-            "flow_pt": -4.316,
+            "flow_pt": -4.281,
             "cost_util_dedup_median": 2.153,
             "cost_util_dedup_ci90": [
               1.837,
@@ -4054,67 +4054,67 @@
             ],
             "v_star_joint_median": null,
             "P_pos_joint": {
-              "v_1.5": 0.0885,
-              "v_2.0": 0.108,
-              "v_3.0": 0.128,
-              "v_5.0": 0.143
+              "v_1.5": 0.089,
+              "v_2.0": 0.1105,
+              "v_3.0": 0.1295,
+              "v_5.0": 0.146
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -19.639,
-                1.702
+                -19.6,
+                1.82
               ],
               "v_2.0": [
-                -25.213,
-                3.041
+                -25.186,
+                3.196
               ],
               "v_3.0": [
-                -35.965,
-                6.024
+                -35.873,
+                6.116
               ],
               "v_5.0": [
-                -57.824,
-                12.117
+                -57.616,
+                12.449
               ]
             }
           }
         },
         "10": {
           "gross_tax_rev_D": {
-            "flow_pt": 9.105,
+            "flow_pt": 9.286,
             "cost_util_dedup_median": 3.25,
             "cost_util_dedup_ci90": [
               2.685,
               8.012
             ],
-            "v_star_joint_median": 0.357,
+            "v_star_joint_median": 0.35,
             "P_pos_joint": {
-              "v_1.5": 0.7325,
-              "v_2.0": 0.755,
-              "v_3.0": 0.7765,
-              "v_5.0": 0.794
+              "v_1.5": 0.741,
+              "v_2.0": 0.76,
+              "v_3.0": 0.7855,
+              "v_5.0": 0.803
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -15.889,
-                33.418
+                -15.648,
+                33.434
               ],
               "v_2.0": [
-                -19.507,
-                45.707
+                -18.692,
+                46.004
               ],
               "v_3.0": [
-                -26.503,
-                70.917
+                -25.339,
+                71.181
               ],
               "v_5.0": [
-                -40.053,
-                121.06
+                -38.646,
+                121.127
               ]
             }
           },
           "net_F_soc_and_int": {
-            "flow_pt": -6.542,
+            "flow_pt": -6.339,
             "cost_util_dedup_median": 3.25,
             "cost_util_dedup_ci90": [
               2.685,
@@ -4122,60 +4122,60 @@
             ],
             "v_star_joint_median": null,
             "P_pos_joint": {
-              "v_1.5": 0.2415,
-              "v_2.0": 0.253,
-              "v_3.0": 0.2765,
-              "v_5.0": 0.2935
+              "v_1.5": 0.243,
+              "v_2.0": 0.26,
+              "v_3.0": 0.279,
+              "v_5.0": 0.2965
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -45.597,
-                17.437
+                -44.918,
+                17.582
               ],
               "v_2.0": [
-                -58.998,
-                24.772
+                -58.09,
+                24.823
               ],
               "v_3.0": [
-                -86.434,
-                39.168
+                -84.919,
+                39.543
               ],
               "v_5.0": [
-                -140.159,
-                67.817
+                -138.145,
+                68.852
               ]
             }
           },
           "imf_overall_balance_FB": {
-            "flow_pt": 2.569,
+            "flow_pt": 2.645,
             "cost_util_dedup_median": 3.25,
             "cost_util_dedup_ci90": [
               2.685,
               8.012
             ],
-            "v_star_joint_median": 1.265,
+            "v_star_joint_median": 1.229,
             "P_pos_joint": {
-              "v_1.5": 0.505,
-              "v_2.0": 0.5315,
-              "v_3.0": 0.548,
-              "v_5.0": 0.569
+              "v_1.5": 0.508,
+              "v_2.0": 0.5335,
+              "v_3.0": 0.5515,
+              "v_5.0": 0.572
             },
             "DeltaW_ci90_joint": {
               "v_1.5": [
-                -26.023,
-                27.247
+                -25.949,
+                27.351
               ],
               "v_2.0": [
-                -33.411,
-                37.525
+                -33.228,
+                37.67
               ],
               "v_3.0": [
-                -48.451,
-                58.117
+                -48.156,
+                58.327
               ],
               "v_5.0": [
-                -77.653,
-                99.27
+                -77.29,
+                99.711
               ]
             }
           }
@@ -4188,267 +4188,267 @@
       "afg_aug_common_1979_2009": {
         "Abar_3_1": {
           "n_obs": 496,
-          "level_pp_per_yr": -0.589,
+          "level_pp_per_yr": -0.593,
           "level_ci90_webb": [
-            -0.94,
-            -0.238
+            -0.944,
+            -0.24
           ],
-          "level_p_webb": 0.0175,
-          "level_p_cr2": 0.0233,
-          "log_pp_per_yr": -0.555,
+          "level_p_webb": 0.0165,
+          "level_p_cr2": 0.0227,
+          "log_pp_per_yr": -0.558,
           "log_ci90_webb": [
-            -0.877,
-            -0.245
+            -0.882,
+            -0.248
           ],
-          "log_p_webb": 0.0155,
-          "log_p_cr2": 0.0204
+          "log_p_webb": 0.015,
+          "log_p_cr2": 0.0199
         },
         "Abar_5_1": {
           "n_obs": 496,
-          "level_pp_per_yr": -0.894,
+          "level_pp_per_yr": -0.898,
           "level_ci90_webb": [
-            -1.483,
-            -0.31
+            -1.488,
+            -0.314
           ],
           "level_p_webb": 0.033,
-          "level_p_cr2": 0.043,
-          "log_pp_per_yr": -0.825,
+          "level_p_cr2": 0.0423,
+          "log_pp_per_yr": -0.828,
           "log_ci90_webb": [
-            -1.349,
-            -0.311
+            -1.356,
+            -0.312
           ],
-          "log_p_webb": 0.02,
-          "log_p_cr2": 0.0341
+          "log_p_webb": 0.0205,
+          "log_p_cr2": 0.0337
         },
         "Abar_8_1": {
           "n_obs": 496,
-          "level_pp_per_yr": -1.07,
+          "level_pp_per_yr": -1.075,
           "level_ci90_webb": [
-            -1.966,
-            -0.205
+            -1.968,
+            -0.207
           ],
-          "level_p_webb": 0.0575,
-          "level_p_cr2": 0.0979,
-          "log_pp_per_yr": -0.988,
+          "level_p_webb": 0.058,
+          "level_p_cr2": 0.0964,
+          "log_pp_per_yr": -0.991,
           "log_ci90_webb": [
-            -1.641,
-            -0.281
+            -1.645,
+            -0.282
           ],
           "log_p_webb": 0.0325,
-          "log_p_cr2": 0.0644
+          "log_p_cr2": 0.0635
         },
         "Abar_10_1": {
           "n_obs": 496,
-          "level_pp_per_yr": -1.099,
+          "level_pp_per_yr": -1.105,
           "level_ci90_webb": [
-            -2.192,
-            -0.088
+            -2.195,
+            -0.1
           ],
-          "level_p_webb": 0.101,
-          "level_p_cr2": 0.1541,
-          "log_pp_per_yr": -1.009,
+          "level_p_webb": 0.099,
+          "level_p_cr2": 0.1511,
+          "log_pp_per_yr": -1.013,
           "log_ci90_webb": [
-            -1.905,
-            -0.107
+            -1.904,
+            -0.111
           ],
-          "log_p_webb": 0.0835,
-          "log_p_cr2": 0.1081
+          "log_p_webb": 0.081,
+          "log_p_cr2": 0.1058
         }
       },
       "adler16_common_1979_2009": {
         "Abar_3_1": {
           "n_obs": 496,
-          "level_pp_per_yr": -0.445,
+          "level_pp_per_yr": -0.447,
           "level_ci90_webb": [
-            -0.802,
-            -0.086
+            -0.803,
+            -0.087
           ],
-          "level_p_webb": 0.057,
-          "level_p_cr2": 0.1061,
-          "log_pp_per_yr": -0.42,
+          "level_p_webb": 0.0565,
+          "level_p_cr2": 0.1052,
+          "log_pp_per_yr": -0.422,
           "log_ci90_webb": [
-            -0.743,
-            -0.112
+            -0.744,
+            -0.11
           ],
           "log_p_webb": 0.04,
-          "log_p_cr2": 0.0924
+          "log_p_cr2": 0.0918
         },
         "Abar_5_1": {
           "n_obs": 496,
           "level_pp_per_yr": -0.764,
           "level_ci90_webb": [
             -1.523,
-            -0.018
+            -0.015
           ],
-          "level_p_webb": 0.11,
-          "level_p_cr2": 0.1584,
-          "log_pp_per_yr": -0.711,
+          "level_p_webb": 0.111,
+          "level_p_cr2": 0.1588,
+          "log_pp_per_yr": -0.71,
           "log_ci90_webb": [
-            -1.318,
-            -0.066
+            -1.32,
+            -0.064
           ],
-          "log_p_webb": 0.0715,
-          "log_p_cr2": 0.1202
+          "log_p_webb": 0.073,
+          "log_p_cr2": 0.121
         },
         "Abar_8_1": {
           "n_obs": 496,
-          "level_pp_per_yr": -1.092,
+          "level_pp_per_yr": -1.088,
           "level_ci90_webb": [
-            -2.271,
-            0.049
+            -2.265,
+            0.053
           ],
-          "level_p_webb": 0.141,
-          "level_p_cr2": 0.2069,
-          "log_pp_per_yr": -1.012,
+          "level_p_webb": 0.142,
+          "level_p_cr2": 0.2085,
+          "log_pp_per_yr": -1.007,
           "log_ci90_webb": [
-            -1.891,
-            -0.131
+            -1.888,
+            -0.126
           ],
-          "log_p_webb": 0.0655,
-          "log_p_cr2": 0.1322
+          "log_p_webb": 0.068,
+          "log_p_cr2": 0.1338
         },
         "Abar_10_1": {
           "n_obs": 496,
-          "level_pp_per_yr": -1.121,
+          "level_pp_per_yr": -1.116,
           "level_ci90_webb": [
-            -2.559,
-            0.299
+            -2.555,
+            0.298
           ],
-          "level_p_webb": 0.209,
-          "level_p_cr2": 0.2633,
-          "log_pp_per_yr": -1.027,
+          "level_p_webb": 0.21,
+          "level_p_cr2": 0.265,
+          "log_pp_per_yr": -1.021,
           "log_ci90_webb": [
-            -2.029,
-            0.036
+            -2.025,
+            0.042
           ],
-          "log_p_webb": 0.1305,
-          "log_p_cr2": 0.1715
+          "log_p_webb": 0.1315,
+          "log_p_cr2": 0.1731
         }
       },
       "adler17_common_1979_2009": {
         "Abar_3_1": {
           "n_obs": 527,
-          "level_pp_per_yr": -0.425,
+          "level_pp_per_yr": -0.427,
           "level_ci90_webb": [
-            -0.764,
-            -0.091
+            -0.768,
+            -0.093
           ],
-          "level_p_webb": 0.045,
-          "level_p_cr2": 0.0987,
-          "log_pp_per_yr": -0.396,
+          "level_p_webb": 0.044,
+          "level_p_cr2": 0.0975,
+          "log_pp_per_yr": -0.398,
           "log_ci90_webb": [
-            -0.702,
-            -0.083
+            -0.704,
+            -0.085
           ],
-          "log_p_webb": 0.0475,
-          "log_p_cr2": 0.0904
+          "log_p_webb": 0.047,
+          "log_p_cr2": 0.0894
         },
         "Abar_5_1": {
           "n_obs": 527,
           "level_pp_per_yr": -0.686,
           "level_ci90_webb": [
-            -1.388,
-            0.008
+            -1.387,
+            0.006
           ],
           "level_p_webb": 0.122,
-          "level_p_cr2": 0.1839,
+          "level_p_cr2": 0.1836,
           "log_pp_per_yr": -0.635,
           "log_ci90_webb": [
             -1.252,
-            -0.047
+            -0.05
           ],
-          "log_p_webb": 0.0985,
-          "log_p_cr2": 0.1468
+          "log_p_webb": 0.099,
+          "log_p_cr2": 0.147
         },
         "Abar_8_1": {
           "n_obs": 527,
-          "level_pp_per_yr": -0.973,
+          "level_pp_per_yr": -0.971,
           "level_ci90_webb": [
-            -2.083,
-            0.172
+            -2.084,
+            0.175
           ],
-          "level_p_webb": 0.1695,
-          "level_p_cr2": 0.2332,
-          "log_pp_per_yr": -0.901,
+          "level_p_webb": 0.1705,
+          "level_p_cr2": 0.2341,
+          "log_pp_per_yr": -0.898,
           "log_ci90_webb": [
-            -1.76,
-            -0.006
+            -1.755,
+            -0.003
           ],
-          "log_p_webb": 0.091,
-          "log_p_cr2": 0.1585
+          "log_p_webb": 0.0915,
+          "log_p_cr2": 0.1595
         },
         "Abar_10_1": {
           "n_obs": 527,
-          "level_pp_per_yr": -1.01,
+          "level_pp_per_yr": -1.006,
           "level_ci90_webb": [
-            -2.327,
-            0.324
+            -2.317,
+            0.322
           ],
-          "level_p_webb": 0.2325,
-          "level_p_cr2": 0.2853,
-          "log_pp_per_yr": -0.92,
+          "level_p_webb": 0.233,
+          "level_p_cr2": 0.2862,
+          "log_pp_per_yr": -0.916,
           "log_ci90_webb": [
-            -1.949,
-            0.077
+            -1.942,
+            0.078
           ],
-          "log_p_webb": 0.1505,
-          "log_p_cr2": 0.1974
+          "log_p_webb": 0.152,
+          "log_p_cr2": 0.1982
         }
       }
     },
     "tost_equivalence_and_mdes": {
       "AFG_unbalanced_D10": {
-        "est_pct_R0": 0.116,
-        "se": 6.627,
+        "est_pct_R0": 0.29,
+        "se": 6.634,
         "df": 15.0,
-        "mde_80pct_power_alpha10": 17.36,
-        "mde_80pct_power_alpha05": 19.87,
-        "min_equiv_margin_90pct_CI": 11.73,
-        "min_equiv_margin_80pct_CI": 9.0,
+        "mde_80pct_power_alpha10": 17.38,
+        "mde_80pct_power_alpha05": 19.89,
+        "min_equiv_margin_90pct_CI": 11.92,
+        "min_equiv_margin_80pct_CI": 9.18,
         "tost_by_margin": {
           "pm_2pct": {
-            "p_tost": 0.39,
+            "p_tost": 0.4001,
             "equivalent_at_90pct_CI": false,
             "equivalent_at_alpha10_onesided": false
           },
           "pm_5pct": {
-            "p_tost": 0.2362,
+            "p_tost": 0.2443,
             "equivalent_at_90pct_CI": false,
             "equivalent_at_alpha10_onesided": false
           },
           "pm_10pct": {
-            "p_tost": 0.0783,
+            "p_tost": 0.082,
             "equivalent_at_90pct_CI": false,
             "equivalent_at_alpha10_onesided": true
           },
           "pm_15pct": {
-            "p_tost": 0.0201,
+            "p_tost": 0.0212,
             "equivalent_at_90pct_CI": true,
             "equivalent_at_alpha10_onesided": true
           }
         }
       },
       "AFG_common_level_Q10": {
-        "est_pct_R0": 2.898,
-        "se": 7.584,
+        "est_pct_R0": 2.894,
+        "se": 7.586,
         "df": 7.97,
-        "mde_80pct_power_alpha10": 20.85,
-        "mde_80pct_power_alpha05": 24.24,
+        "mde_80pct_power_alpha10": 20.86,
+        "mde_80pct_power_alpha05": 24.25,
         "min_equiv_margin_90pct_CI": 17.01,
         "min_equiv_margin_80pct_CI": 13.49,
         "tost_by_margin": {
           "pm_2pct": {
-            "p_tost": 0.5457,
+            "p_tost": 0.5455,
             "equivalent_at_90pct_CI": false,
             "equivalent_at_alpha10_onesided": false
           },
           "pm_5pct": {
-            "p_tost": 0.3943,
+            "p_tost": 0.3942,
             "equivalent_at_90pct_CI": false,
             "equivalent_at_alpha10_onesided": false
           },
           "pm_10pct": {
-            "p_tost": 0.1883,
+            "p_tost": 0.1882,
             "equivalent_at_90pct_CI": false,
             "equivalent_at_alpha10_onesided": false
           },
@@ -4460,78 +4460,78 @@
         }
       },
       "AFG_unbalanced_A10_1": {
-        "est_pct_R0": -1.823,
-        "se": 6.324,
+        "est_pct_R0": -1.669,
+        "se": 6.331,
         "df": 15.0,
-        "mde_80pct_power_alpha10": 16.57,
-        "mde_80pct_power_alpha05": 18.96,
-        "min_equiv_margin_90pct_CI": 12.91,
-        "min_equiv_margin_80pct_CI": 10.3,
+        "mde_80pct_power_alpha10": 16.58,
+        "mde_80pct_power_alpha05": 18.98,
+        "min_equiv_margin_90pct_CI": 12.77,
+        "min_equiv_margin_80pct_CI": 10.16,
         "tost_by_margin": {
           "pm_2pct": {
-            "p_tost": 0.489,
+            "p_tost": 0.4795,
             "equivalent_at_90pct_CI": false,
             "equivalent_at_alpha10_onesided": false
           },
           "pm_5pct": {
-            "p_tost": 0.3114,
+            "p_tost": 0.3032,
             "equivalent_at_90pct_CI": false,
             "equivalent_at_alpha10_onesided": false
           },
           "pm_10pct": {
-            "p_tost": 0.1078,
+            "p_tost": 0.104,
             "equivalent_at_90pct_CI": false,
             "equivalent_at_alpha10_onesided": false
           },
           "pm_15pct": {
-            "p_tost": 0.0274,
+            "p_tost": 0.0262,
             "equivalent_at_90pct_CI": true,
             "equivalent_at_alpha10_onesided": true
           }
         }
       },
       "Adler17_common_level_Q10": {
-        "est_pct_R0": -1.061,
-        "se": 11.138,
+        "est_pct_R0": -1.025,
+        "se": 11.142,
         "df": 8.41,
-        "mde_80pct_power_alpha10": 30.46,
-        "mde_80pct_power_alpha05": 35.34,
-        "min_equiv_margin_90pct_CI": 21.64,
-        "min_equiv_margin_80pct_CI": 16.55,
+        "mde_80pct_power_alpha10": 30.47,
+        "mde_80pct_power_alpha05": 35.36,
+        "min_equiv_margin_90pct_CI": 21.62,
+        "min_equiv_margin_80pct_CI": 16.52,
         "tost_by_margin": {
           "pm_2pct": {
-            "p_tost": 0.4674,
+            "p_tost": 0.4662,
             "equivalent_at_90pct_CI": false,
             "equivalent_at_alpha10_onesided": false
           },
           "pm_5pct": {
-            "p_tost": 0.3662,
+            "p_tost": 0.365,
             "equivalent_at_90pct_CI": false,
             "equivalent_at_alpha10_onesided": false
           },
           "pm_10pct": {
-            "p_tost": 0.2222,
+            "p_tost": 0.2214,
             "equivalent_at_90pct_CI": false,
             "equivalent_at_alpha10_onesided": false
           },
           "pm_15pct": {
-            "p_tost": 0.1222,
+            "p_tost": 0.1218,
             "equivalent_at_90pct_CI": false,
             "equivalent_at_alpha10_onesided": false
           }
         }
       },
       "AFG_unbalanced_D1": {
-        "est_pct_R0": 1.939,
-        "se": 0.444,
+        "est_pct_R0": 1.96,
+        "se": 0.44,
         "df": 15.0,
-        "mde_80pct_power_alpha10": 1.16,
-        "mde_80pct_power_alpha05": 1.33,
-        "min_equiv_margin_90pct_CI": 2.72,
-        "min_equiv_margin_80pct_CI": 2.53,
+        "mde_80pct_power_alpha10": 1.15,
+        "mde_80pct_power_alpha05": 1.32,
+        "min_equiv_margin_90pct_CI": 2.73,
+        "min_equiv_margin_80pct_CI": 2.55,
         "tost_by_margin": {
           "pm_2pct": {
-            "p_tost": 0.4463,
+            "p_tost": 0.464,
             "equivalent_at_90pct_CI": false,
             "equivalent_at_alpha10_onesided": false
           },
@@ -4562,85 +4562,85 @@
             "p_webb": 0.003
           },
           "5": {
-            "beta": -1.085,
-            "se_cl": 0.704,
-            "p_webb": 0.144
+            "beta": -1.084,
+            "se_cl": 0.705,
+            "p_webb": 0.145
           },
           "10": {
             "beta": -1.358,
-            "se_cl": 1.165,
-            "p_webb": 0.259
+            "se_cl": 1.167,
+            "p_webb": 0.26
           }
         },
         "D_T": {
           "1": {
-            "est": 1.939,
+            "est": 1.96,
             "ci90_webb": [
-              1.223,
-              2.67
+              1.244,
+              2.668
             ],
             "p_webb": 0.0007
           },
           "5": {
-            "est": 0.713,
+            "est": 0.823,
             "ci90_webb": [
-              -3.423,
-              4.922
+              -3.437,
+              4.937
             ],
-            "p_webb": 0.7807
+            "p_webb": 0.762
           },
           "10": {
-            "est": 0.116,
+            "est": 0.29,
             "ci90_webb": [
-              -10.798,
-              11.463
+              -10.979,
+              10.806
             ],
-            "p_webb": 0.9853
+            "p_webb": 0.9613
           }
         }
       },
       "gdp_weighted": {
         "gdp": {
           "1": {
-            "beta": -1.322,
-            "se_cl": 0.476,
+            "beta": -1.323,
+            "se_cl": 0.477,
             "p_webb": 0.001
           },
           "5": {
-            "beta": -1.278,
-            "se_cl": 0.555,
+            "beta": -1.28,
+            "se_cl": 0.557,
             "p_webb": 0.021
           },
           "10": {
             "beta": -3.174,
-            "se_cl": 1.253,
+            "se_cl": 1.257,
             "p_webb": 0.001
           }
         },
         "D_T": {
           "1": {
-            "est": 0.863,
+            "est": 0.909,
             "ci90_webb": [
-              -0.701,
-              2.598
+              -0.779,
+              2.578
             ],
-            "p_webb": 0.4133
+            "p_webb": 0.4
           },
           "5": {
-            "est": -5.742,
+            "est": -5.584,
             "ci90_webb": [
-              -15.127,
-              4.266
+              -15.477,
+              4.173
             ],
-            "p_webb": 0.3587
+            "p_webb": 0.37
           },
           "10": {
-            "est": -14.532,
+            "est": -14.224,
             "ci90_webb": [
-              -35.069,
-              7.442
+              -35.949,
+              7.547
             ],
-            "p_webb": 0.31
+            "p_webb": 0.3193
           }
         }
       },
@@ -4648,134 +4648,134 @@
         "gdp": {
           "1": {
             "beta": -1.005,
-            "se_cl": 0.337,
+            "se_cl": 0.338,
             "p_webb": 0.002
           },
           "5": {
-            "beta": -1.162,
-            "se_cl": 0.642,
-            "p_webb": 0.091
+            "beta": -1.163,
+            "se_cl": 0.643,
+            "p_webb": 0.092
           },
           "10": {
-            "beta": -2.52,
-            "se_cl": 1.229,
-            "p_webb": 0.032
+            "beta": -2.519,
+            "se_cl": 1.231,
+            "p_webb": 0.033
           }
         },
         "D_T": {
           "1": {
-            "est": 1.562,
+            "est": 1.598,
             "ci90_webb": [
-              0.359,
-              2.707
+              0.389,
+              2.796
             ],
-            "p_webb": 0.0433
+            "p_webb": 0.0333
           },
           "5": {
-            "est": -1.446,
+            "est": -1.292,
             "ci90_webb": [
-              -8.304,
-              5.567
+              -8.188,
+              5.64
             ],
-            "p_webb": 0.7687
+            "p_webb": 0.7853
           },
           "10": {
-            "est": -5.817,
+            "est": -5.553,
             "ci90_webb": [
-              -23.173,
-              11.815
+              -23.254,
+              12.338
             ],
-            "p_webb": 0.6107
+            "p_webb": 0.6127
           }
         }
       },
       "population_weighted": {
         "gdp": {
           "1": {
-            "beta": -1.224,
-            "se_cl": 0.455,
+            "beta": -1.225,
+            "se_cl": 0.456,
             "p_webb": 0.001
           },
           "5": {
-            "beta": -1.142,
-            "se_cl": 0.572,
+            "beta": -1.143,
+            "se_cl": 0.573,
             "p_webb": 0.055
           },
           "10": {
-            "beta": -2.904,
-            "se_cl": 1.293,
+            "beta": -2.903,
+            "se_cl": 1.298,
             "p_webb": 0.011
           }
         },
         "D_T": {
           "1": {
-            "est": 1.076,
+            "est": 1.128,
             "ci90_webb": [
-              -0.534,
-              2.673
+              -0.47,
+              2.734
             ],
-            "p_webb": 0.278
+            "p_webb": 0.292
           },
           "5": {
-            "est": -4.154,
+            "est": -3.972,
             "ci90_webb": [
-              -13.684,
-              5.084
+              -13.303,
+              5.289
             ],
-            "p_webb": 0.4893
+            "p_webb": 0.4933
           },
           "10": {
-            "est": -11.186,
+            "est": -10.855,
             "ci90_webb": [
-              -32.839,
-              10.805
+              -32.151,
+              11.287
             ],
-            "p_webb": 0.4473
+            "p_webb": 0.448
           }
         }
       },
       "inv_shock_var_weighted": {
         "gdp": {
           "1": {
-            "beta": -1.349,
-            "se_cl": 0.424,
-            "p_webb": 0.004
+            "beta": -1.35,
+            "se_cl": 0.425,
+            "p_webb": 0.005
           },
           "5": {
-            "beta": -1.868,
-            "se_cl": 0.73,
+            "beta": -1.869,
+            "se_cl": 0.731,
             "p_webb": 0.008
           },
           "10": {
-            "beta": -1.309,
-            "se_cl": 1.061,
+            "beta": -1.308,
+            "se_cl": 1.065,
             "p_webb": 0.237
           }
         },
         "D_T": {
           "1": {
-            "est": 1.482,
+            "est": 1.533,
             "ci90_webb": [
-              0.086,
-              2.914
+              0.162,
+              2.921
             ],
-            "p_webb": 0.106
+            "p_webb": 0.0847
           },
           "5": {
-            "est": -1.871,
+            "est": -1.675,
             "ci90_webb": [
-              -9.304,
-              5.52
+              -8.994,
+              5.727
             ],
-            "p_webb": 0.6807
+            "p_webb": 0.7013
           },
           "10": {
-            "est": 4.217,
+            "est": 4.491,
             "ci90_webb": [
-              -11.622,
-              19.279
+              -10.648,
+              20.289
             ],
-            "p_webb": 0.656
+            "p_webb": 0.638
           }
         }
       }
@@ -4784,38 +4784,38 @@
       "regime_heterogeneity_T10_family": [
         {
           "test": "afg_high_vs_low_debt70",
-          "diff_T10": -25.31,
-          "p_raw_webb": 0.0505,
+          "diff_T10": -24.91,
+          "p_raw_webb": 0.0525,
           "q_bh_fdr": 0.2628,
-          "p_holm_fwer": 0.4545
+          "p_holm_fwer": 0.4725
         },
         {
           "test": "afg_fiscal_stress_pb",
-          "diff_T10": -7.48,
-          "p_raw_webb": 0.6425,
-          "q_bh_fdr": 0.8261,
+          "diff_T10": -7.53,
+          "p_raw_webb": 0.6415,
+          "q_bh_fdr": 0.8248,
           "p_holm_fwer": 1.0
         },
         {
           "test": "afg_slack_vs_expansion",
-          "diff_T10": 0.89,
-          "p_raw_webb": 0.937,
-          "q_bh_fdr": 0.937,
+          "diff_T10": 0.86,
+          "p_raw_webb": 0.936,
+          "q_bh_fdr": 0.936,
           "p_holm_fwer": 1.0
         },
         {
           "test": "afg_hikes_vs_cuts",
-          "diff_T10": -10.76,
-          "p_raw_webb": 0.829,
-          "q_bh_fdr": 0.9326,
+          "diff_T10": -10.16,
+          "p_raw_webb": 0.837,
+          "q_bh_fdr": 0.936,
           "p_holm_fwer": 1.0
         },
         {
           "test": "afg_multiyear_vs_singleyear",
-          "diff_T10": 15.92,
-          "p_raw_webb": 0.075,
+          "diff_T10": 15.88,
+          "p_raw_webb": 0.074,
           "q_bh_fdr": 0.2628,
-          "p_holm_fwer": 0.6
+          "p_holm_fwer": 0.592
         },
         {
           "test": "gfa_global_deficit_vs_structural",
@@ -4828,7 +4828,7 @@
           "test": "gfa_AE_deficit_vs_structural",
           "diff_T10": 7.89,
           "p_raw_webb": 0.5945,
-          "q_bh_fdr": 0.8261,
+          "q_bh_fdr": 0.8248,
           "p_holm_fwer": 1.0
         },
         {
@@ -4849,47 +4849,47 @@
       "tax_instrument_family_CR2": [
         {
           "instrument": "afg_tax_direct_imp",
-          "T1_p_cr2": 0.0252,
-          "T1_q_bh": 0.116,
-          "T1_p_holm": 0.1261,
-          "T10_p_cr2": 0.3408,
-          "T10_q_bh": 0.568,
+          "T1_p_cr2": 0.0253,
+          "T1_q_bh": 0.1168,
+          "T1_p_holm": 0.1266,
+          "T10_p_cr2": 0.3466,
+          "T10_q_bh": 0.5777,
           "T10_p_holm": 1.0
         },
         {
           "instrument": "afg_tax_personal_imp",
-          "T1_p_cr2": 0.0696,
-          "T1_q_bh": 0.116,
-          "T1_p_holm": 0.2088,
-          "T10_p_cr2": 0.2047,
-          "T10_q_bh": 0.568,
+          "T1_p_cr2": 0.0735,
+          "T1_q_bh": 0.1186,
+          "T1_p_holm": 0.2204,
+          "T10_p_cr2": 0.2157,
+          "T10_q_bh": 0.5777,
           "T10_p_holm": 1.0
         },
         {
           "instrument": "afg_tax_corporate_imp",
-          "T1_p_cr2": 0.0471,
-          "T1_q_bh": 0.116,
-          "T1_p_holm": 0.1885,
-          "T10_p_cr2": 0.5983,
-          "T10_q_bh": 0.5983,
+          "T1_p_cr2": 0.0467,
+          "T1_q_bh": 0.1168,
+          "T1_p_holm": 0.1869,
+          "T10_p_cr2": 0.5981,
+          "T10_q_bh": 0.5981,
           "T10_p_holm": 1.0
         },
         {
           "instrument": "afg_tax_goods_imp",
-          "T1_p_cr2": 0.9711,
-          "T1_q_bh": 0.9711,
-          "T1_p_holm": 0.9711,
-          "T10_p_cr2": 0.2957,
-          "T10_q_bh": 0.568,
+          "T1_p_cr2": 0.9931,
+          "T1_q_bh": 0.9931,
+          "T1_p_holm": 0.9931,
+          "T10_p_cr2": 0.3036,
+          "T10_q_bh": 0.5777,
           "T10_p_holm": 1.0
         },
         {
           "instrument": "afg_tax_property_imp",
-          "T1_p_cr2": 0.0954,
-          "T1_q_bh": 0.1192,
-          "T1_p_holm": 0.2088,
-          "T10_p_cr2": 0.4671,
-          "T10_q_bh": 0.5839,
+          "T1_p_cr2": 0.0948,
+          "T1_q_bh": 0.1186,
+          "T1_p_holm": 0.2204,
+          "T10_p_cr2": 0.4674,
+          "T10_q_bh": 0.5842,
           "T10_p_holm": 1.0
         }
       ]

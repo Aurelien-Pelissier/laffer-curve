@@ -1,0 +1,150 @@
+"""Run from an extracted copy. All analysis takes place in a new work directory."""
+import argparse
+import csv
+import hashlib
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+import json
+
+ROOT = Path(__file__).resolve().parent
+ENV = dict(os.environ, PYTHONHASHSEED="0", PYTHONUTF8="1", MPLBACKEND="Agg", OMP_NUM_THREADS="1",
+           OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
+           XLA_FLAGS="--xla_force_host_platform_device_count=4 --xla_cpu_multi_thread_eigen=false")
+# The workflow uses draws created inside each run, never a stale external directory.
+ENV.pop("LAFFER_NUTS_DRAWS_DIR", None)
+ENV.setdefault("LAFFER_WORKERS", "3")
+STAGES = ("all", "foundational_audits", "imf_global_validation", "final_consolidation",
+          "prosperity_welfare", "jpube_phase1", "jpube_phase3", "jpube_phase4", "jpube_phase5",
+          "jpube_final_global", "jpube_final_foresight", "jpube_final_partial_id",
+          "jpube_final_welfare_and_checks", "jpube_submission_audit")
+
+
+def verify():
+    lines = (ROOT / "SHA256SUMS").read_text("utf-8").splitlines()
+    for line in lines:
+        digest, name = line.split("  ", 1)
+        with (ROOT / name).open("rb") as f:
+            if hashlib.file_digest(f, "sha256").hexdigest() != digest:
+                raise SystemExit("Checksum failure for " + name)
+    print(f"Verified {len(lines)} packaged files", flush=True)
+
+
+def check_inputs():
+    with (ROOT/"docs/inputs.csv").open(encoding="utf8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    bad = [r["path"] for r in rows if not (ROOT/r["path"]).is_file()
+           or hashlib.sha256((ROOT/r["path"]).read_bytes()).hexdigest() != r["sha256"]]
+    if bad:
+        raise SystemExit("Use the full replication archive. Missing or different inputs\n" + "\n".join(bad))
+    print(f"Verified {len(rows)} analysis inputs.", flush=True)
+
+
+def run(cwd, *cmd, output=None):
+    print("Running", *cmd, flush=True)
+    subprocess.run(cmd, cwd=cwd, env=ENV, check=True, stdout=output)
+
+
+def fit(repo, panels_only):
+    for name in ("scripts", "src", "tests", "data/raw"):
+        shutil.copytree(ROOT/name, repo/name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    for name in ("requirements.txt", "pyproject.toml", "README.md"):
+        shutil.copy2(ROOT/name, repo/name)
+    (repo/"results").mkdir()
+    run(repo, sys.executable, "scripts/build_panel.py")
+    for stage in (("jpube_phase1",) if panels_only else STAGES):
+        run(repo, sys.executable, f"scripts/run_{stage}.py")
+    if not panels_only:
+        run(repo, sys.executable, "-m", "pytest", "-q")
+
+
+def draw(repo, work):
+    run(ROOT, sys.executable, "scripts/render_figures.py", work, "--repo", repo)
+    for name in ("bounds", "mixture"):
+        with (work/f"{name}.txt").open("w", encoding="utf8") as f:
+            run(ROOT, sys.executable, f"scripts/check_{name}.py", repo, output=f)
+
+
+def compile_pdf(work):
+    for name in ("main.tex", "structure.tex", "references.bib"):
+        shutil.copy2(ROOT/"paper"/name, work/name)
+    for i in range(4):
+        run(work, "pdflatex", "-no-shell-escape", "-halt-on-error", "-interaction=nonstopmode", "main.tex")
+        if i == 0:
+            run(work, "bibtex", "main")
+    report = (work/"main.log").read_text("utf8", errors="replace")
+    if "undefined references" in report or "undefined citations" in report:
+        raise RuntimeError("Check references in main.log")
+
+def compare(repo, panels_only=False):
+    """Compare numeric and non-numeric JSON leaves, ignoring object key order."""
+    import math
+    def flatten(obj, key=()):
+        if isinstance(obj, dict):
+            for name, item in obj.items():
+                yield from flatten(item, key+(name,))
+        elif isinstance(obj, list):
+            for index, item in enumerate(obj):
+                yield from flatten(item, key+(str(index),))
+        else:
+            yield key, obj
+    def same(a, b):
+        if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+            return math.isclose(a, b, rel_tol=1e-7, abs_tol=1e-8) or (math.isnan(a) and math.isnan(b))
+        return a == b
+    rows = []
+    for src in sorted((ROOT/"data/processed").glob("*.*")):
+        target = repo/"data/processed"/src.name
+        rows.append((src.name, 1, int(not target.exists() or src.read_bytes() != target.read_bytes())))
+    for src in sorted((ROOT/"results").glob("*.json")):
+        if panels_only and not src.name.startswith("jpube_phase1"):
+            continue
+        target = repo/"results"/src.name
+        ref = dict(flatten(json.loads(src.read_bytes())))
+        new = dict(flatten(json.loads(target.read_bytes()))) if target.exists() else {}
+        n = sum(not same(ref[k], new[k]) for k in ref.keys() & new.keys()) + len(ref.keys() ^ new.keys())
+        rows.append((src.name, len(ref), n))
+    out = repo.parent/"comparison.csv"
+    with out.open("w", encoding="utf8", newline="") as f:
+        csv.writer(f).writerows([("file", "reference_items", "different_or_missing"), *rows])
+    print(f"{sum(r[2] > 0 for r in rows)} files differ. See {out}", flush=True)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("action", choices=("verify", "tests", "figures", "paper", "panels", "full", "compare"))
+    p.add_argument("--work", type=Path, help="New output directory. For compare use a completed full run.")
+    args = p.parse_args()
+    work = (args.work or Path("work-"+args.action)).resolve()
+    if args.action in ("verify", "panels", "full"):
+        if (ROOT/"SHA256SUMS").exists():
+            verify()
+        check_inputs()
+    if args.action == "verify":
+        return
+    if args.action == "tests":
+        run(ROOT, sys.executable, "-m", "pytest", "-q")
+        return
+    if args.action == "compare":
+        if not (work/"laffer-curve/results").is_dir():
+            p.error("Supply --work with the path of a completed full run")
+        compare(work/"laffer-curve")
+        return
+    work.mkdir(exist_ok=False, parents=True)
+    repo = ROOT
+    if args.action in ("panels", "full"):
+        repo = work/"laffer-curve"
+        fit(repo, args.action == "panels")
+        compare(repo, args.action == "panels")
+        if args.action == "panels":
+            return
+    draw(repo, work)
+    if args.action == "paper":
+        compile_pdf(work)
+
+
+if __name__ == "__main__":
+    main()

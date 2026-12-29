@@ -1,6 +1,90 @@
 {
   "matched_sample_adler_vs_proxy_core16": {
-    "sample": "Identical 16 core OECD countries, 1978-2019, identical imf_ctrls",
+    "adler16_direct_D_T_imf_ctrls_plus_shocklag": {
+      "1": {
+        "D_cum_pct": 1.52,
+        "ci90_webb": [
+          0.62,
+          2.44
+        ],
+        "freq_pos_webb": 0.999
+      },
+      "3": {
+        "D_cum_pct": 0.33,
+        "ci90_webb": [
+          -2.09,
+          2.73
+        ],
+        "freq_pos_webb": 0.57
+      },
+      "5": {
+        "D_cum_pct": -2.17,
+        "ci90_webb": [
+          -6.89,
+          2.41
+        ],
+        "freq_pos_webb": 0.223
+      },
+      "8": {
+        "D_cum_pct": -5.82,
+        "ci90_webb": [
+          -15.18,
+          2.94
+        ],
+        "freq_pos_webb": 0.142
+      },
+      "10": {
+        "D_cum_pct": -6.68,
+        "ci90_webb": [
+          -19.98,
+          5.82
+        ],
+        "freq_pos_webb": 0.193
+      }
+    },
+    "adler16_direct_D_T_base_ctrls_plus_shocklag": {
+      "1": {
+        "D_cum_pct": 1.97,
+        "ci90_webb": [
+          1.01,
+          2.97
+        ],
+        "freq_pos_webb": 1.0
+      },
+      "3": {
+        "D_cum_pct": 1.82,
+        "ci90_webb": [
+          -1.0,
+          4.65
+        ],
+        "freq_pos_webb": 0.837
+      },
+      "5": {
+        "D_cum_pct": 0.48,
+        "ci90_webb": [
+          -5.16,
+          6.01
+        ],
+        "freq_pos_webb": 0.55
+      },
+      "8": {
+        "D_cum_pct": -1.87,
+        "ci90_webb": [
+          -12.37,
+          8.5
+        ],
+        "freq_pos_webb": 0.383
+      },
+      "10": {
+        "D_cum_pct": -1.64,
+        "ci90_webb": [
+          -16.11,
+          12.33
+        ],
+        "freq_pos_webb": 0.423
+      }
+    },
+    "sample": "Identical 16 core OECD countries, 1978-2019, identical pre-trend-augmented imf_ctrls",
     "corr_adler_tax_vs_ext_proxy": 0.811,
     "n_nz_adler_tax_core16": 202,
     "n_nz_proxy_tax_core16": 191,
@@ -16,23 +100,23 @@
         "se_cl": 0.12
       },
       "3": {
-        "beta": 0.23,
+        "beta": 0.24,
         "se_dk": 0.2,
         "se_cl": 0.1
       },
       "5": {
-        "beta": 0.24,
-        "se_dk": 0.31,
-        "se_cl": 0.18
+        "beta": 0.25,
+        "se_dk": 0.3,
+        "se_cl": 0.17
       },
       "8": {
-        "beta": 0.58,
+        "beta": 0.59,
         "se_dk": 0.3,
         "se_cl": 0.27
       },
       "10": {
         "beta": 0.66,
-        "se_dk": 0.33,
+        "se_dk": 0.32,
         "se_cl": 0.38
       }
     },
@@ -43,17 +127,17 @@
         "se_cl": 0.07
       },
       "1": {
-        "beta": 0.29,
+        "beta": 0.3,
         "se_dk": 0.1,
         "se_cl": 0.09
       },
       "3": {
-        "beta": -0.09,
+        "beta": -0.08,
         "se_dk": 0.12,
         "se_cl": 0.09
       },
       "5": {
-        "beta": -0.24,
+        "beta": -0.23,
         "se_dk": 0.23,
         "se_cl": 0.09
       },
@@ -63,7 +147,7 @@
         "se_cl": 0.16
       },
       "10": {
-        "beta": -0.41,
+        "beta": -0.42,
         "se_dk": 0.22,
         "se_cl": 0.26
       }
@@ -97,7 +181,7 @@
       "10": {
         "beta": -2.69,
         "se_dk": 0.98,
-        "se_cl": 0.9
+        "se_cl": 0.91
       }
     },
     "proxy16_gdp_pc": {
@@ -134,514 +218,430 @@
     },
     "adler16_direct_D_T_imf_ctrls": {
       "1": {
-        "D_cum_pct": 1.46,
+        "D_cum_pct": 1.47,
         "ci90_webb": [
-          0.5,
+          0.51,
           2.39
         ],
         "freq_pos_webb": 0.998
       },
       "3": {
-        "D_cum_pct": 0.07,
+        "D_cum_pct": 0.11,
         "ci90_webb": [
-          -2.45,
-          2.5
+          -2.4,
+          2.56
         ],
-        "freq_pos_webb": 0.514
+        "freq_pos_webb": 0.52
       },
       "5": {
-        "D_cum_pct": -2.61,
+        "D_cum_pct": -2.53,
         "ci90_webb": [
-          -7.44,
-          2.03
+          -7.38,
+          2.11
         ],
-        "freq_pos_webb": 0.19
+        "freq_pos_webb": 0.196
       },
       "8": {
-        "D_cum_pct": -6.45,
+        "D_cum_pct": -6.28,
         "ci90_webb": [
-          -15.81,
-          2.52
+          -15.73,
+          2.69
         ],
-        "freq_pos_webb": 0.125
+        "freq_pos_webb": 0.131
       },
       "10": {
-        "D_cum_pct": -7.31,
+        "D_cum_pct": -7.11,
         "ci90_webb": [
-          -20.38,
-          4.98
+          -20.23,
+          5.27
         ],
-        "freq_pos_webb": 0.17
-      }
-    },
-    "adler16_direct_D_T_imf_ctrls_plus_shocklag": {
-      "1": {
-        "D_cum_pct": 1.52,
-        "ci90_webb": [
-          0.61,
-          2.44
-        ],
-        "freq_pos_webb": 0.999
-      },
-      "3": {
-        "D_cum_pct": 0.29,
-        "ci90_webb": [
-          -2.13,
-          2.7
-        ],
-        "freq_pos_webb": 0.561
-      },
-      "5": {
-        "D_cum_pct": -2.24,
-        "ci90_webb": [
-          -6.92,
-          2.31
-        ],
-        "freq_pos_webb": 0.214
-      },
-      "8": {
-        "D_cum_pct": -5.99,
-        "ci90_webb": [
-          -15.36,
-          2.75
-        ],
-        "freq_pos_webb": 0.136
-      },
-      "10": {
-        "D_cum_pct": -6.87,
-        "ci90_webb": [
-          -20.09,
-          5.64
-        ],
-        "freq_pos_webb": 0.187
-      }
-    },
-    "adler16_direct_D_T_base_ctrls_plus_shocklag": {
-      "1": {
-        "D_cum_pct": 1.96,
-        "ci90_webb": [
-          1.01,
-          2.97
-        ],
-        "freq_pos_webb": 1.0
-      },
-      "3": {
-        "D_cum_pct": 1.79,
-        "ci90_webb": [
-          -1.02,
-          4.62
-        ],
-        "freq_pos_webb": 0.833
-      },
-      "5": {
-        "D_cum_pct": 0.41,
-        "ci90_webb": [
-          -5.21,
-          5.97
-        ],
-        "freq_pos_webb": 0.542
-      },
-      "8": {
-        "D_cum_pct": -2.04,
-        "ci90_webb": [
-          -12.56,
-          8.37
-        ],
-        "freq_pos_webb": 0.375
-      },
-      "10": {
-        "D_cum_pct": -1.83,
-        "ci90_webb": [
-          -16.19,
-          12.16
-        ],
-        "freq_pos_webb": 0.412
+        "freq_pos_webb": 0.176
       }
     },
     "proxy16_direct_D_T_imf_ctrls": {
       "1": {
-        "D_cum_pct": 0.16,
+        "D_cum_pct": 0.18,
         "ci90_webb": [
-          -0.88,
-          1.2
+          -0.85,
+          1.21
         ],
-        "freq_pos_webb": 0.591
+        "freq_pos_webb": 0.604
       },
       "3": {
-        "D_cum_pct": -2.07,
+        "D_cum_pct": -2.0,
         "ci90_webb": [
-          -4.46,
-          0.31
+          -4.4,
+          0.37
         ],
-        "freq_pos_webb": 0.079
+        "freq_pos_webb": 0.085
       },
       "5": {
-        "D_cum_pct": -5.09,
+        "D_cum_pct": -4.95,
         "ci90_webb": [
-          -8.66,
-          -1.56
+          -8.47,
+          -1.42
         ],
-        "freq_pos_webb": 0.008
+        "freq_pos_webb": 0.01
       },
       "8": {
-        "D_cum_pct": -9.71,
+        "D_cum_pct": -9.48,
         "ci90_webb": [
-          -14.96,
-          -4.42
+          -14.72,
+          -4.21
         ],
         "freq_pos_webb": 0.001
       },
       "10": {
-        "D_cum_pct": -13.46,
+        "D_cum_pct": -13.24,
         "ci90_webb": [
-          -20.51,
-          -6.34
+          -20.25,
+          -6.09
         ],
-        "freq_pos_webb": 0.0
+        "freq_pos_webb": 0.001
       }
     },
     "adler16_fieller": {
       "1": {
         "G_clusters": 16,
-        "point_ratio_pct": 65.1,
+        "point_ratio_pct": 65.2,
         "ci_lo_pct": 41.1,
-        "ci_hi_pct": 147.0,
+        "ci_hi_pct": 147.4,
         "topology": "bounded_interval",
-        "F_num": 9.37,
+        "F_num": 9.4,
         "F_den": 5.82
       },
       "5": {
         "G_clusters": 16,
-        "point_ratio_pct": 27.9,
-        "ci_lo_pct": 16.0,
-        "ci_hi_pct": 99.9,
+        "point_ratio_pct": 28.2,
+        "ci_lo_pct": 16.3,
+        "ci_hi_pct": 102.0,
         "topology": "bounded_interval",
-        "F_num": 7.23,
+        "F_num": 7.37,
         "F_den": 4.26
       },
       "10": {
         "G_clusters": 16,
-        "point_ratio_pct": 23.4,
-        "ci_lo_pct": 10.2,
-        "ci_hi_pct": 152.3,
+        "point_ratio_pct": 23.7,
+        "ci_lo_pct": 10.5,
+        "ci_hi_pct": 155.4,
         "topology": "bounded_interval",
-        "F_num": 6.56,
+        "F_num": 6.7,
         "F_den": 3.78
       }
     },
     "proxy16_fieller": {
       "1": {
         "G_clusters": 16,
-        "point_ratio_pct": 48.5,
-        "ci_lo_pct": 17.9,
-        "ci_hi_pct": 119.0,
+        "point_ratio_pct": 48.8,
+        "ci_lo_pct": 18.3,
+        "ci_hi_pct": 119.5,
         "topology": "bounded_interval",
-        "F_num": 5.72,
+        "F_num": 5.78,
         "F_den": 6.28
       },
       "5": {
         "G_clusters": 16,
-        "point_ratio_pct": 8.5,
-        "ci_lo_pct": -17.5,
-        "ci_hi_pct": 58.2,
+        "point_ratio_pct": 9.4,
+        "ci_lo_pct": -15.0,
+        "ci_hi_pct": 62.6,
         "topology": "bounded_interval",
-        "F_num": 0.83,
-        "F_den": 3.81
+        "F_num": 1.0,
+        "F_den": 3.82
       },
       "10": {
         "G_clusters": 16,
-        "point_ratio_pct": -9.8,
+        "point_ratio_pct": -9.0,
         "ci_lo_pct": null,
         "ci_hi_pct": null,
         "topology": "entire_real_line",
-        "F_num": 0.66,
-        "F_den": 2.04
+        "F_num": 0.57,
+        "F_den": 2.05
       }
     },
-    "adler16_fs5_lw_shrinkage": 0.406,
-    "adler16_fs5_cond_num": 20.1
+    "adler16_fs5_lw_shrinkage": 0.404,
+    "adler16_fs5_cond_num": 20.3
   },
   "causal_adler_exact_summary": {
-    "tau_star_1": 63.0,
-    "tau_star_5": 39.5,
-    "tau_star_10": 34.0,
-    "tau_star_20": 33.5,
+    "tau_star_1": 62.0,
+    "tau_star_5": 39.0,
+    "tau_star_10": 33.5,
     "tau_star_30": 35.0,
-    "tau_star_50": 38.0,
     "ci90_30": [
       24.5,
       80.0
     ],
-    "cens_30_pct": 5.3,
-    "prob_left_30_vs_1": 0.929,
-    "max_r_hat": 1.0047,
+    "cens_30_pct": 5.4,
+    "prob_left_30_vs_1": 0.939,
+    "max_r_hat": 1.0069,
     "n_divergences": 0,
+    "tau_star_20": 33.5,
+    "tau_star_50": 37.5,
     "n_cut_outer": 32,
     "n_diag_outer": 3,
-    "fs_post_q50": [
-      0.605,
-      0.64,
-      0.542,
-      0.342,
-      0.569,
-      0.617,
-      0.622
-    ],
     "fs_post_q05": [
-      0.484,
-      0.466,
-      0.343,
-      0.098,
-      0.251,
-      0.259,
-      0.189
+      0.494,
+      0.47,
+      0.319,
+      0.099,
+      0.246,
+      0.29,
+      0.207
+    ],
+    "fs_post_q50": [
+      0.601,
+      0.643,
+      0.547,
+      0.342,
+      0.57,
+      0.629,
+      0.639
     ],
     "fs_post_q95": [
-      0.716,
-      0.815,
+      0.71,
+      0.811,
       0.776,
-      0.607,
-      0.868,
-      0.974,
-      1.049
+      0.595,
+      0.895,
+      0.971,
+      1.045
     ]
   },
   "reproducibility_check_5_models": {
-    "stage1_seed11_rhat": 1.0019,
+    "stage1_seed11_rhat": 1.0023,
     "stage1_divergences": 0,
-    "causal_aug_markov_T30": 43.5,
-    "causal_base_afg_T30": 36.5,
-    "causal_unantic_T30": 38.0,
-    "causal_imf_ext_T30": 34.5,
-    "causal_us_rr_T30": 40.5,
+    "causal_aug_markov_T30": 44.0,
+    "causal_base_afg_T30": 37.0,
+    "causal_imf_ext_T30": 35.0,
+    "causal_unantic_T30": 38.5,
+    "causal_us_rr_T30": 43.0,
     "all_five_match_table_bit_for_bit": true
   },
   "joint_tier3_dinkelbach": {
     "dinkelbach_exact_audit": {
       "n_total_draw_country_checks": 19200,
-      "n_margin_negative": 9,
-      "max_interior_kbar_gap": 2.5982198645524424e-05,
+      "n_margin_negative": 5,
+      "max_interior_kbar_gap": 1.1687851321981468e-05,
       "by_country_primary": {
         "AUS": {
-          "min_boundary_margin": 0.703,
+          "min_boundary_margin": 0.7544,
           "n_draws_margin_neg": 0,
           "max_interior_kbar_gap_lo": 0.0,
           "max_interior_kbar_gap_hi": 0.0,
           "env_bounds_z0": [
-            0.8833,
-            0.9892
+            0.8958,
+            0.9925
           ],
           "exact_dinkelbach_bounds_z0": [
-            0.8833,
-            0.9892
+            0.8958,
+            0.9925
           ],
           "prob_diff_lo": 0.0,
           "prob_diff_hi": 0.0
         },
         "AUT": {
-          "min_boundary_margin": 0.5955,
+          "min_boundary_margin": 0.6351,
           "n_draws_margin_neg": 0,
           "max_interior_kbar_gap_lo": 0.0,
           "max_interior_kbar_gap_hi": 0.0,
           "env_bounds_z0": [
-            0.09,
-            0.4892
+            0.0783,
+            0.4592
           ],
           "exact_dinkelbach_bounds_z0": [
-            0.09,
-            0.4892
+            0.0783,
+            0.4592
           ],
           "prob_diff_lo": 0.0,
           "prob_diff_hi": 0.0
         },
         "BEL": {
-          "min_boundary_margin": 0.6455,
+          "min_boundary_margin": 0.7064,
           "n_draws_margin_neg": 0,
           "max_interior_kbar_gap_lo": 0.0,
           "max_interior_kbar_gap_hi": 0.0,
           "env_bounds_z0": [
-            0.0925,
-            0.2917
+            0.08,
+            0.2717
           ],
           "exact_dinkelbach_bounds_z0": [
-            0.0925,
-            0.2917
+            0.08,
+            0.2717
           ],
           "prob_diff_lo": 0.0,
           "prob_diff_hi": 0.0
         },
         "CAN": {
-          "min_boundary_margin": 0.9179,
+          "min_boundary_margin": 0.888,
           "n_draws_margin_neg": 0,
           "max_interior_kbar_gap_lo": 0.0,
           "max_interior_kbar_gap_hi": 0.0,
           "env_bounds_z0": [
-            0.37,
-            0.7725
+            0.3758,
+            0.76
           ],
           "exact_dinkelbach_bounds_z0": [
-            0.37,
-            0.7725
+            0.3758,
+            0.76
           ],
           "prob_diff_lo": 0.0,
           "prob_diff_hi": 0.0
         },
         "DEU": {
-          "min_boundary_margin": 0.9422,
+          "min_boundary_margin": 0.9462,
           "n_draws_margin_neg": 0,
           "max_interior_kbar_gap_lo": 0.0,
           "max_interior_kbar_gap_hi": 0.0,
           "env_bounds_z0": [
-            0.4625,
-            0.9033
+            0.4433,
+            0.91
           ],
           "exact_dinkelbach_bounds_z0": [
-            0.4625,
-            0.9033
+            0.4433,
+            0.91
           ],
           "prob_diff_lo": 0.0,
           "prob_diff_hi": 0.0
         },
         "DNK": {
-          "min_boundary_margin": 0.6608,
+          "min_boundary_margin": 0.5342,
           "n_draws_margin_neg": 0,
           "max_interior_kbar_gap_lo": 0.0,
           "max_interior_kbar_gap_hi": 0.0,
           "env_bounds_z0": [
-            0.2475,
-            0.7692
+            0.2525,
+            0.7792
           ],
           "exact_dinkelbach_bounds_z0": [
-            0.2475,
-            0.7692
+            0.2525,
+            0.7792
           ],
           "prob_diff_lo": 0.0,
           "prob_diff_hi": 0.0
         },
         "ESP": {
-          "min_boundary_margin": 0.99,
+          "min_boundary_margin": 0.9897,
           "n_draws_margin_neg": 0,
           "max_interior_kbar_gap_lo": 0.0,
           "max_interior_kbar_gap_hi": 0.0,
           "env_bounds_z0": [
-            0.8425,
-            0.9917
+            0.8392,
+            0.9925
           ],
           "exact_dinkelbach_bounds_z0": [
-            0.8425,
-            0.9917
+            0.8392,
+            0.9925
           ],
           "prob_diff_lo": 0.0,
           "prob_diff_hi": 0.0
         },
         "FIN": {
-          "min_boundary_margin": 0.7098,
+          "min_boundary_margin": 0.6816,
           "n_draws_margin_neg": 0,
           "max_interior_kbar_gap_lo": 0.0,
           "max_interior_kbar_gap_hi": 0.0,
           "env_bounds_z0": [
-            0.3642,
-            0.8433
+            0.36,
+            0.8467
           ],
           "exact_dinkelbach_bounds_z0": [
-            0.3642,
-            0.8433
+            0.36,
+            0.8467
           ],
           "prob_diff_lo": 0.0,
           "prob_diff_hi": 0.0
         },
         "FRA": {
-          "min_boundary_margin": 0.8024,
+          "min_boundary_margin": 0.7432,
           "n_draws_margin_neg": 0,
           "max_interior_kbar_gap_lo": 0.0,
           "max_interior_kbar_gap_hi": 0.0,
           "env_bounds_z0": [
-            0.5067,
+            0.51,
             0.975
           ],
           "exact_dinkelbach_bounds_z0": [
-            0.5067,
+            0.51,
             0.975
           ],
           "prob_diff_lo": 0.0,
           "prob_diff_hi": 0.0
         },
         "GBR": {
-          "min_boundary_margin": 0.9547,
+          "min_boundary_margin": 0.9318,
           "n_draws_margin_neg": 0,
           "max_interior_kbar_gap_lo": 0.0,
           "max_interior_kbar_gap_hi": 0.0,
           "env_bounds_z0": [
-            0.7433,
-            0.9858
+            0.7617,
+            0.9917
           ],
           "exact_dinkelbach_bounds_z0": [
-            0.7433,
-            0.9858
+            0.7617,
+            0.9917
           ],
           "prob_diff_lo": 0.0,
           "prob_diff_hi": 0.0
         },
         "IRL": {
-          "min_boundary_margin": -0.1667,
-          "n_draws_margin_neg": 9,
-          "max_interior_kbar_gap_lo": 2.6e-05,
+          "min_boundary_margin": -0.1204,
+          "n_draws_margin_neg": 5,
+          "max_interior_kbar_gap_lo": 1.2e-05,
           "max_interior_kbar_gap_hi": 0.0,
           "env_bounds_z0": [
-            0.5442,
-            0.9058
+            0.5242,
+            0.8833
           ],
           "exact_dinkelbach_bounds_z0": [
-            0.5442,
-            0.9058
+            0.5242,
+            0.8833
           ],
           "prob_diff_lo": 0.0,
           "prob_diff_hi": 0.0
         },
         "ITA": {
-          "min_boundary_margin": 0.8184,
+          "min_boundary_margin": 0.7776,
           "n_draws_margin_neg": 0,
           "max_interior_kbar_gap_lo": 0.0,
           "max_interior_kbar_gap_hi": 0.0,
           "env_bounds_z0": [
-            0.5675,
-            0.9567
+            0.585,
+            0.9483
           ],
           "exact_dinkelbach_bounds_z0": [
-            0.5675,
-            0.9567
+            0.585,
+            0.9483
           ],
           "prob_diff_lo": 0.0,
           "prob_diff_hi": 0.0
         },
         "JPN": {
-          "min_boundary_margin": 0.8642,
+          "min_boundary_margin": 0.7337,
           "n_draws_margin_neg": 0,
           "max_interior_kbar_gap_lo": 0.0,
           "max_interior_kbar_gap_hi": 0.0,
           "env_bounds_z0": [
-            0.505,
-            0.7975
+            0.5333,
+            0.8083
           ],
           "exact_dinkelbach_bounds_z0": [
-            0.505,
-            0.7975
+            0.5333,
+            0.8083
           ],
           "prob_diff_lo": 0.0,
           "prob_diff_hi": 0.0
         },
         "PRT": {
-          "min_boundary_margin": 0.9548,
+          "min_boundary_margin": 0.9659,
           "n_draws_margin_neg": 0,
           "max_interior_kbar_gap_lo": 0.0,
           "max_interior_kbar_gap_hi": 0.0,
           "env_bounds_z0": [
-            0.6075,
-            0.9208
+            0.6033,
+            0.9308
           ],
           "exact_dinkelbach_bounds_z0": [
-            0.6075,
-            0.9208
+            0.6033,
+            0.9308
           ],
           "prob_diff_lo": 0.0,
           "prob_diff_hi": 0.0
@@ -652,28 +652,28 @@
           "max_interior_kbar_gap_lo": 0.0,
           "max_interior_kbar_gap_hi": 0.0,
           "env_bounds_z0": [
-            0.2992,
-            0.7183
+            0.2942,
+            0.7125
           ],
           "exact_dinkelbach_bounds_z0": [
-            0.2992,
-            0.7183
+            0.2942,
+            0.7125
           ],
           "prob_diff_lo": 0.0,
           "prob_diff_hi": 0.0
         },
         "USA": {
-          "min_boundary_margin": 0.4801,
+          "min_boundary_margin": 0.4145,
           "n_draws_margin_neg": 0,
           "max_interior_kbar_gap_lo": 0.0,
           "max_interior_kbar_gap_hi": 0.0,
           "env_bounds_z0": [
-            0.8842,
-            0.9892
+            0.885,
+            0.9867
           ],
           "exact_dinkelbach_bounds_z0": [
-            0.8842,
-            0.9892
+            0.885,
+            0.9867
           ],
           "prob_diff_lo": 0.0,
           "prob_diff_hi": 0.0
@@ -780,48 +780,48 @@
         "by_country": {
           "AUS": {
             "bounds": [
-              0.925,
-              0.963
+              0.932,
+              0.968
             ],
             "zone_80": "pos",
             "zone_90": "pos"
           },
           "AUT": {
             "bounds": [
-              0.091,
-              0.448
+              0.098,
+              0.427
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "BEL": {
             "bounds": [
-              0.086,
-              0.347
+              0.083,
+              0.354
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "CAN": {
             "bounds": [
-              0.189,
-              0.737
+              0.204,
+              0.755
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "DEU": {
             "bounds": [
-              0.527,
-              0.742
+              0.53,
+              0.727
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "DNK": {
             "bounds": [
-              0.37,
-              0.551
+              0.367,
+              0.576
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
@@ -836,72 +836,72 @@
           },
           "FIN": {
             "bounds": [
-              0.498,
-              0.613
+              0.504,
+              0.601
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "FRA": {
             "bounds": [
-              0.653,
-              0.754
+              0.651,
+              0.733
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "GBR": {
             "bounds": [
-              0.847,
-              0.877
+              0.861,
+              0.909
             ],
             "zone_80": "pos",
             "zone_90": "ambig"
           },
           "IRL": {
             "bounds": [
-              0.666,
-              0.847
+              0.646,
+              0.882
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "ITA": {
             "bounds": [
-              0.665,
-              0.756
+              0.677,
+              0.745
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "JPN": {
             "bounds": [
-              0.397,
-              0.698
+              0.406,
+              0.735
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "PRT": {
             "bounds": [
-              0.685,
-              0.795
+              0.677,
+              0.813
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "SWE": {
             "bounds": [
-              0.399,
-              0.567
+              0.41,
+              0.548
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "USA": {
             "bounds": [
-              0.828,
-              0.94
+              0.845,
+              0.943
             ],
             "zone_80": "pos",
             "zone_90": "ambig"
@@ -932,48 +932,48 @@
         "by_country": {
           "AUS": {
             "bounds": [
-              0.925,
-              0.988
+              0.932,
+              0.989
             ],
             "zone_80": "pos",
             "zone_90": "pos"
           },
           "AUT": {
             "bounds": [
-              0.091,
-              0.598
+              0.098,
+              0.58
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "BEL": {
             "bounds": [
-              0.086,
-              0.434
+              0.083,
+              0.438
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "CAN": {
             "bounds": [
-              0.189,
-              0.847
+              0.204,
+              0.859
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "DEU": {
             "bounds": [
-              0.527,
-              0.86
+              0.53,
+              0.852
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "DNK": {
             "bounds": [
-              0.37,
-              0.713
+              0.367,
+              0.739
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
@@ -981,78 +981,78 @@
           "ESP": {
             "bounds": [
               0.887,
-              0.989
+              0.988
             ],
             "zone_80": "pos",
             "zone_90": "ambig"
           },
           "FIN": {
             "bounds": [
-              0.498,
-              0.748
+              0.504,
+              0.761
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "FRA": {
             "bounds": [
-              0.653,
-              0.89
+              0.651,
+              0.882
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "GBR": {
             "bounds": [
-              0.847,
-              0.956
+              0.861,
+              0.966
             ],
             "zone_80": "pos",
             "zone_90": "ambig"
           },
           "IRL": {
             "bounds": [
-              0.666,
-              0.938
+              0.646,
+              0.95
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "ITA": {
             "bounds": [
-              0.665,
-              0.873
+              0.677,
+              0.858
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "JPN": {
             "bounds": [
-              0.397,
-              0.792
+              0.406,
+              0.828
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "PRT": {
             "bounds": [
-              0.685,
-              0.889
+              0.677,
+              0.9
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "SWE": {
             "bounds": [
-              0.399,
-              0.695
+              0.41,
+              0.688
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "USA": {
             "bounds": [
-              0.828,
+              0.845,
               0.977
             ],
             "zone_80": "pos",
@@ -1084,48 +1084,48 @@
         "by_country": {
           "AUS": {
             "bounds": [
-              0.925,
-              0.994
+              0.932,
+              0.993
             ],
             "zone_80": "pos",
             "zone_90": "pos"
           },
           "AUT": {
             "bounds": [
-              0.091,
-              0.689
+              0.098,
+              0.672
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "BEL": {
             "bounds": [
-              0.086,
-              0.489
+              0.083,
+              0.497
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "CAN": {
             "bounds": [
-              0.189,
-              0.9
+              0.204,
+              0.902
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "DEU": {
             "bounds": [
-              0.527,
-              0.913
+              0.53,
+              0.912
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "DNK": {
             "bounds": [
-              0.37,
-              0.793
+              0.367,
+              0.812
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
@@ -1133,78 +1133,78 @@
           "ESP": {
             "bounds": [
               0.887,
-              0.996
+              0.993
             ],
             "zone_80": "pos",
             "zone_90": "ambig"
           },
           "FIN": {
             "bounds": [
-              0.498,
-              0.832
+              0.504,
+              0.834
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "FRA": {
             "bounds": [
-              0.653,
-              0.946
+              0.651,
+              0.939
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "GBR": {
             "bounds": [
-              0.847,
-              0.978
+              0.861,
+              0.985
             ],
             "zone_80": "pos",
             "zone_90": "ambig"
           },
           "IRL": {
             "bounds": [
-              0.666,
-              0.973
+              0.646,
+              0.971
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "ITA": {
             "bounds": [
-              0.665,
-              0.916
+              0.677,
+              0.907
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "JPN": {
             "bounds": [
-              0.397,
-              0.845
+              0.406,
+              0.869
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "PRT": {
             "bounds": [
-              0.685,
-              0.927
+              0.677,
+              0.929
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "SWE": {
             "bounds": [
-              0.399,
-              0.769
+              0.41,
+              0.767
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "USA": {
             "bounds": [
-              0.828,
+              0.845,
               0.988
             ],
             "zone_80": "pos",
@@ -1236,48 +1236,48 @@
         "by_country": {
           "AUS": {
             "bounds": [
-              0.925,
-              0.999
+              0.932,
+              1.0
             ],
             "zone_80": "pos",
             "zone_90": "pos"
           },
           "AUT": {
             "bounds": [
-              0.091,
-              0.861
+              0.098,
+              0.848
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "BEL": {
             "bounds": [
-              0.086,
-              0.687
+              0.083,
+              0.682
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "CAN": {
             "bounds": [
-              0.189,
-              0.971
+              0.204,
+              0.963
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "DEU": {
             "bounds": [
-              0.527,
-              0.976
+              0.53,
+              0.984
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "DNK": {
             "bounds": [
-              0.37,
-              0.939
+              0.367,
+              0.947
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
@@ -1292,31 +1292,31 @@
           },
           "FIN": {
             "bounds": [
-              0.498,
-              0.943
+              0.504,
+              0.952
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "FRA": {
             "bounds": [
-              0.653,
-              0.994
+              0.651,
+              0.995
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "GBR": {
             "bounds": [
-              0.847,
-              0.998
+              0.861,
+              0.999
             ],
             "zone_80": "pos",
             "zone_90": "ambig"
           },
           "IRL": {
             "bounds": [
-              0.666,
+              0.646,
               0.999
             ],
             "zone_80": "ambig",
@@ -1324,40 +1324,40 @@
           },
           "ITA": {
             "bounds": [
-              0.665,
-              0.986
+              0.677,
+              0.984
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "JPN": {
             "bounds": [
-              0.397,
-              0.952
+              0.406,
+              0.954
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "PRT": {
             "bounds": [
-              0.685,
-              0.983
+              0.677,
+              0.988
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "SWE": {
             "bounds": [
-              0.399,
-              0.918
+              0.41,
+              0.908
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "USA": {
             "bounds": [
-              0.828,
-              0.999
+              0.845,
+              1.0
             ],
             "zone_80": "pos",
             "zone_90": "ambig"
@@ -1383,87 +1383,87 @@
         "by_country": {
           "AUS": {
             "bounds": [
-              0.883,
-              0.999
+              0.873,
+              1.0
             ],
             "zone_80": "pos",
             "zone_90": "ambig"
           },
           "AUT": {
             "bounds": [
-              0.018,
-              0.91
+              0.02,
+              0.906
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "BEL": {
             "bounds": [
-              0.018,
-              0.77
+              0.027,
+              0.767
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "CAN": {
             "bounds": [
-              0.109,
-              0.983
+              0.112,
+              0.98
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "DEU": {
             "bounds": [
-              0.337,
-              0.988
+              0.342,
+              0.995
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "DNK": {
             "bounds": [
-              0.181,
-              0.973
+              0.192,
+              0.968
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "ESP": {
             "bounds": [
-              0.787,
-              0.999
+              0.759,
+              1.0
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "FIN": {
             "bounds": [
-              0.302,
-              0.968
+              0.317,
+              0.978
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "FRA": {
             "bounds": [
-              0.419,
-              0.998
+              0.438,
+              0.996
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "GBR": {
             "bounds": [
-              0.714,
-              0.997
+              0.71,
+              1.0
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "IRL": {
             "bounds": [
-              0.515,
+              0.491,
               0.999
             ],
             "zone_80": "ambig",
@@ -1471,40 +1471,40 @@
           },
           "ITA": {
             "bounds": [
-              0.487,
-              0.993
+              0.508,
+              0.988
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "JPN": {
             "bounds": [
-              0.271,
-              0.972
+              0.277,
+              0.981
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "PRT": {
             "bounds": [
-              0.497,
-              0.993
+              0.511,
+              0.991
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "SWE": {
             "bounds": [
-              0.233,
-              0.953
+              0.253,
+              0.955
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "USA": {
             "bounds": [
-              0.723,
-              0.998
+              0.712,
+              1.0
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
@@ -1530,7 +1530,7 @@
         "by_country": {
           "AUS": {
             "bounds": [
-              0.883,
+              0.873,
               1.0
             ],
             "zone_80": "pos",
@@ -1538,31 +1538,31 @@
           },
           "AUT": {
             "bounds": [
-              0.018,
-              0.987
+              0.02,
+              0.984
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "BEL": {
             "bounds": [
-              0.018,
-              0.954
+              0.027,
+              0.97
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "CAN": {
             "bounds": [
-              0.109,
-              0.999
+              0.112,
+              1.0
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "DEU": {
             "bounds": [
-              0.337,
+              0.342,
               1.0
             ],
             "zone_80": "ambig",
@@ -1570,15 +1570,15 @@
           },
           "DNK": {
             "bounds": [
-              0.181,
-              0.994
+              0.192,
+              0.996
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "ESP": {
             "bounds": [
-              0.787,
+              0.759,
               1.0
             ],
             "zone_80": "ambig",
@@ -1586,7 +1586,7 @@
           },
           "FIN": {
             "bounds": [
-              0.302,
+              0.317,
               0.998
             ],
             "zone_80": "ambig",
@@ -1594,7 +1594,7 @@
           },
           "FRA": {
             "bounds": [
-              0.419,
+              0.438,
               1.0
             ],
             "zone_80": "ambig",
@@ -1602,7 +1602,7 @@
           },
           "GBR": {
             "bounds": [
-              0.714,
+              0.71,
               1.0
             ],
             "zone_80": "ambig",
@@ -1610,7 +1610,7 @@
           },
           "IRL": {
             "bounds": [
-              0.515,
+              0.491,
               1.0
             ],
             "zone_80": "ambig",
@@ -1618,7 +1618,7 @@
           },
           "ITA": {
             "bounds": [
-              0.487,
+              0.508,
               1.0
             ],
             "zone_80": "ambig",
@@ -1626,15 +1626,15 @@
           },
           "JPN": {
             "bounds": [
-              0.271,
-              0.999
+              0.277,
+              1.0
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "PRT": {
             "bounds": [
-              0.497,
+              0.511,
               1.0
             ],
             "zone_80": "ambig",
@@ -1642,15 +1642,15 @@
           },
           "SWE": {
             "bounds": [
-              0.233,
-              0.995
+              0.253,
+              0.993
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "USA": {
             "bounds": [
-              0.723,
+              0.712,
               1.0
             ],
             "zone_80": "ambig",
@@ -1677,7 +1677,7 @@
         "by_country": {
           "AUS": {
             "bounds": [
-              0.883,
+              0.873,
               1.0
             ],
             "zone_80": "pos",
@@ -1685,7 +1685,7 @@
           },
           "AUT": {
             "bounds": [
-              0.018,
+              0.02,
               1.0
             ],
             "zone_80": "ambig",
@@ -1693,7 +1693,7 @@
           },
           "BEL": {
             "bounds": [
-              0.018,
+              0.027,
               1.0
             ],
             "zone_80": "ambig",
@@ -1701,7 +1701,7 @@
           },
           "CAN": {
             "bounds": [
-              0.109,
+              0.112,
               1.0
             ],
             "zone_80": "ambig",
@@ -1709,7 +1709,7 @@
           },
           "DEU": {
             "bounds": [
-              0.337,
+              0.342,
               1.0
             ],
             "zone_80": "ambig",
@@ -1717,7 +1717,7 @@
           },
           "DNK": {
             "bounds": [
-              0.181,
+              0.192,
               1.0
             ],
             "zone_80": "ambig",
@@ -1725,7 +1725,7 @@
           },
           "ESP": {
             "bounds": [
-              0.787,
+              0.759,
               1.0
             ],
             "zone_80": "ambig",
@@ -1733,7 +1733,7 @@
           },
           "FIN": {
             "bounds": [
-              0.302,
+              0.317,
               1.0
             ],
             "zone_80": "ambig",
@@ -1741,7 +1741,7 @@
           },
           "FRA": {
             "bounds": [
-              0.419,
+              0.438,
               1.0
             ],
             "zone_80": "ambig",
@@ -1749,7 +1749,7 @@
           },
           "GBR": {
             "bounds": [
-              0.714,
+              0.71,
               1.0
             ],
             "zone_80": "ambig",
@@ -1757,7 +1757,7 @@
           },
           "IRL": {
             "bounds": [
-              0.515,
+              0.491,
               1.0
             ],
             "zone_80": "ambig",
@@ -1765,7 +1765,7 @@
           },
           "ITA": {
             "bounds": [
-              0.487,
+              0.508,
               1.0
             ],
             "zone_80": "ambig",
@@ -1773,7 +1773,7 @@
           },
           "JPN": {
             "bounds": [
-              0.271,
+              0.277,
               1.0
             ],
             "zone_80": "ambig",
@@ -1781,7 +1781,7 @@
           },
           "PRT": {
             "bounds": [
-              0.497,
+              0.511,
               1.0
             ],
             "zone_80": "ambig",
@@ -1789,7 +1789,7 @@
           },
           "SWE": {
             "bounds": [
-              0.233,
+              0.253,
               1.0
             ],
             "zone_80": "ambig",
@@ -1797,7 +1797,7 @@
           },
           "USA": {
             "bounds": [
-              0.723,
+              0.712,
               1.0
             ],
             "zone_80": "ambig",
@@ -1824,55 +1824,55 @@
         "by_country": {
           "AUS": {
             "bounds": [
-              0.761,
-              0.963
+              0.762,
+              0.968
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "AUT": {
             "bounds": [
-              0.091,
-              0.591
+              0.098,
+              0.574
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "BEL": {
             "bounds": [
-              0.086,
-              0.622
+              0.083,
+              0.612
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "CAN": {
             "bounds": [
-              0.189,
-              0.737
+              0.204,
+              0.758
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "DEU": {
             "bounds": [
-              0.527,
-              0.742
+              0.53,
+              0.727
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "DNK": {
             "bounds": [
-              0.37,
-              0.551
+              0.367,
+              0.576
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "ESP": {
             "bounds": [
-              0.695,
+              0.671,
               0.958
             ],
             "zone_80": "ambig",
@@ -1880,72 +1880,72 @@
           },
           "FIN": {
             "bounds": [
-              0.498,
-              0.613
+              0.504,
+              0.601
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "FRA": {
             "bounds": [
-              0.572,
-              0.754
+              0.587,
+              0.733
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "GBR": {
             "bounds": [
-              0.701,
-              0.877
+              0.715,
+              0.909
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "IRL": {
             "bounds": [
-              0.666,
-              0.853
+              0.646,
+              0.882
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "ITA": {
             "bounds": [
-              0.61,
-              0.756
+              0.597,
+              0.745
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "JPN": {
             "bounds": [
-              0.397,
-              0.698
+              0.406,
+              0.735
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "PRT": {
             "bounds": [
-              0.685,
-              0.795
+              0.677,
+              0.813
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "SWE": {
             "bounds": [
-              0.399,
-              0.568
+              0.41,
+              0.592
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "USA": {
             "bounds": [
-              0.828,
-              0.94
+              0.842,
+              0.943
             ],
             "zone_80": "pos",
             "zone_90": "ambig"
@@ -1969,87 +1969,87 @@
         "by_country": {
           "AUS": {
             "bounds": [
-              0.649,
-              0.999
+              0.652,
+              1.0
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "AUT": {
             "bounds": [
-              0.018,
-              0.91
+              0.02,
+              0.906
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "BEL": {
             "bounds": [
-              0.018,
-              0.77
+              0.027,
+              0.773
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "CAN": {
             "bounds": [
-              0.109,
-              0.983
+              0.112,
+              0.98
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "DEU": {
             "bounds": [
-              0.337,
-              0.988
+              0.342,
+              0.995
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "DNK": {
             "bounds": [
-              0.181,
-              0.973
+              0.192,
+              0.968
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "ESP": {
             "bounds": [
-              0.561,
-              0.999
+              0.529,
+              1.0
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "FIN": {
             "bounds": [
-              0.302,
-              0.968
+              0.317,
+              0.978
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "FRA": {
             "bounds": [
-              0.419,
-              0.998
+              0.422,
+              0.996
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "GBR": {
             "bounds": [
-              0.549,
-              0.997
+              0.568,
+              1.0
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "IRL": {
             "bounds": [
-              0.515,
+              0.491,
               0.999
             ],
             "zone_80": "ambig",
@@ -2057,40 +2057,40 @@
           },
           "ITA": {
             "bounds": [
-              0.48,
-              0.993
+              0.459,
+              0.988
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "JPN": {
             "bounds": [
-              0.271,
-              0.972
+              0.277,
+              0.981
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "PRT": {
             "bounds": [
-              0.497,
-              0.993
+              0.511,
+              0.991
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "SWE": {
             "bounds": [
-              0.233,
-              0.953
+              0.253,
+              0.955
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "USA": {
             "bounds": [
-              0.723,
-              0.998
+              0.712,
+              1.0
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
@@ -2114,7 +2114,7 @@
         "by_country": {
           "AUS": {
             "bounds": [
-              0.649,
+              0.652,
               1.0
             ],
             "zone_80": "ambig",
@@ -2122,31 +2122,31 @@
           },
           "AUT": {
             "bounds": [
-              0.018,
-              0.987
+              0.02,
+              0.984
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "BEL": {
             "bounds": [
-              0.018,
-              0.954
+              0.027,
+              0.97
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "CAN": {
             "bounds": [
-              0.109,
-              0.999
+              0.112,
+              1.0
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "DEU": {
             "bounds": [
-              0.337,
+              0.342,
               1.0
             ],
             "zone_80": "ambig",
@@ -2154,15 +2154,15 @@
           },
           "DNK": {
             "bounds": [
-              0.181,
-              0.994
+              0.192,
+              0.996
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "ESP": {
             "bounds": [
-              0.561,
+              0.529,
               1.0
             ],
             "zone_80": "ambig",
@@ -2170,7 +2170,7 @@
           },
           "FIN": {
             "bounds": [
-              0.302,
+              0.317,
               0.998
             ],
             "zone_80": "ambig",
@@ -2178,7 +2178,7 @@
           },
           "FRA": {
             "bounds": [
-              0.419,
+              0.422,
               1.0
             ],
             "zone_80": "ambig",
@@ -2186,7 +2186,7 @@
           },
           "GBR": {
             "bounds": [
-              0.549,
+              0.568,
               1.0
             ],
             "zone_80": "ambig",
@@ -2194,7 +2194,7 @@
           },
           "IRL": {
             "bounds": [
-              0.515,
+              0.491,
               1.0
             ],
             "zone_80": "ambig",
@@ -2202,7 +2202,7 @@
           },
           "ITA": {
             "bounds": [
-              0.48,
+              0.459,
               1.0
             ],
             "zone_80": "ambig",
@@ -2210,15 +2210,15 @@
           },
           "JPN": {
             "bounds": [
-              0.271,
-              0.999
+              0.277,
+              1.0
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "PRT": {
             "bounds": [
-              0.497,
+              0.511,
               1.0
             ],
             "zone_80": "ambig",
@@ -2226,15 +2226,15 @@
           },
           "SWE": {
             "bounds": [
-              0.233,
-              0.995
+              0.253,
+              0.993
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "USA": {
             "bounds": [
-              0.723,
+              0.712,
               1.0
             ],
             "zone_80": "ambig",
@@ -2244,8 +2244,8 @@
       },
       "core_proxy_param_z0": {
         "counts_80": {
-          "pos": 0,
-          "ambig": 16,
+          "pos": 1,
+          "ambig": 15,
           "neg": 0
         },
         "counts_90": {
@@ -2253,46 +2253,48 @@
           "ambig": 16,
           "neg": 0
         },
-        "pos_80": [],
+        "pos_80": [
+          "USA"
+        ],
         "neg_80": [],
         "pos_90": [],
         "by_country": {
           "AUS": {
             "bounds": [
-              0.719,
-              0.963
+              0.738,
+              0.968
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "AUT": {
             "bounds": [
-              0.189,
-              0.448
+              0.183,
+              0.427
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "BEL": {
             "bounds": [
-              0.133,
-              0.434
+              0.137,
+              0.438
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "CAN": {
             "bounds": [
-              0.189,
-              0.737
+              0.204,
+              0.755
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "DEU": {
             "bounds": [
-              0.522,
-              0.742
+              0.53,
+              0.727
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
@@ -2300,14 +2302,14 @@
           "DNK": {
             "bounds": [
               0.401,
-              0.551
+              0.576
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "ESP": {
             "bounds": [
-              0.598,
+              0.612,
               0.958
             ],
             "zone_80": "ambig",
@@ -2315,74 +2317,74 @@
           },
           "FIN": {
             "bounds": [
-              0.434,
-              0.613
+              0.457,
+              0.601
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "FRA": {
             "bounds": [
-              0.421,
-              0.754
+              0.419,
+              0.733
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "GBR": {
             "bounds": [
-              0.635,
-              0.877
+              0.67,
+              0.909
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "IRL": {
             "bounds": [
-              0.666,
-              0.847
+              0.646,
+              0.882
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "ITA": {
             "bounds": [
-              0.512,
-              0.733
+              0.508,
+              0.745
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "JPN": {
             "bounds": [
-              0.397,
-              0.698
+              0.406,
+              0.735
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "PRT": {
             "bounds": [
-              0.592,
-              0.795
+              0.587,
+              0.813
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "SWE": {
             "bounds": [
-              0.428,
-              0.567
+              0.425,
+              0.548
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "USA": {
             "bounds": [
-              0.799,
-              0.94
+              0.823,
+              0.943
             ],
-            "zone_80": "ambig",
+            "zone_80": "pos",
             "zone_90": "ambig"
           }
         }
@@ -2404,64 +2406,64 @@
         "by_country": {
           "AUS": {
             "bounds": [
-              0.57,
-              0.999
+              0.613,
+              1.0
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "AUT": {
             "bounds": [
-              0.09,
-              0.91
+              0.078,
+              0.906
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "BEL": {
             "bounds": [
-              0.067,
-              0.77
+              0.074,
+              0.767
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "CAN": {
             "bounds": [
-              0.109,
-              0.983
+              0.112,
+              0.98
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "DEU": {
             "bounds": [
-              0.337,
-              0.988
+              0.344,
+              0.995
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "DNK": {
             "bounds": [
-              0.234,
-              0.973
+              0.225,
+              0.968
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "ESP": {
             "bounds": [
-              0.419,
-              0.999
+              0.44,
+              1.0
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "FIN": {
             "bounds": [
-              0.287,
-              0.968
+              0.294,
+              0.978
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
@@ -2469,22 +2471,22 @@
           "FRA": {
             "bounds": [
               0.222,
-              0.998
+              0.996
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "GBR": {
             "bounds": [
-              0.43,
-              0.997
+              0.47,
+              1.0
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "IRL": {
             "bounds": [
-              0.544,
+              0.524,
               0.999
             ],
             "zone_80": "ambig",
@@ -2492,40 +2494,40 @@
           },
           "ITA": {
             "bounds": [
-              0.364,
-              0.993
+              0.342,
+              0.988
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "JPN": {
             "bounds": [
-              0.271,
-              0.972
+              0.277,
+              0.981
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "PRT": {
             "bounds": [
-              0.448,
-              0.993
+              0.414,
+              0.991
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "SWE": {
             "bounds": [
-              0.287,
-              0.953
+              0.291,
+              0.955
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
           },
           "USA": {
             "bounds": [
-              0.69,
-              0.998
+              0.712,
+              1.0
             ],
             "zone_80": "ambig",
             "zone_90": "ambig"
@@ -2535,145 +2537,131 @@
     },
     "per_model_T30_z0": {
       "causal_aug_primary": {
-        "AUS": 0.9425,
-        "AUT": 0.1892,
-        "BEL": 0.15,
-        "CAN": 0.5233,
-        "DEU": 0.6317,
-        "DNK": 0.4008,
-        "ESP": 0.91,
+        "AUS": 0.9392,
+        "AUT": 0.1833,
+        "BEL": 0.1442,
+        "CAN": 0.5375,
+        "DEU": 0.6142,
+        "DNK": 0.4158,
+        "ESP": 0.9133,
         "FIN": 0.5075,
-        "FRA": 0.7075,
-        "GBR": 0.8467,
-        "IRL": 0.6658,
-        "ITA": 0.7325,
-        "JPN": 0.6117,
-        "PRT": 0.7292,
-        "SWE": 0.4283,
-        "USA": 0.9325
+        "FRA": 0.6875,
+        "GBR": 0.875,
+        "IRL": 0.6458,
+        "ITA": 0.6992,
+        "JPN": 0.6242,
+        "PRT": 0.735,
+        "SWE": 0.425,
+        "USA": 0.9425
       },
       "causal_adler_exact": {
-        "AUS": 0.9617,
-        "AUT": 0.0908,
-        "BEL": 0.0858,
-        "CAN": 0.3725,
-        "DEU": 0.56,
-        "DNK": 0.37,
-        "ESP": 0.9133,
-        "FIN": 0.4983,
-        "FRA": 0.6683,
-        "GBR": 0.8633,
-        "IRL": 0.6775,
-        "ITA": 0.7558,
-        "JPN": 0.5508,
-        "PRT": 0.685,
-        "SWE": 0.3992,
-        "USA": 0.9175
+        "AUS": 0.945,
+        "AUT": 0.0983,
+        "BEL": 0.0833,
+        "CAN": 0.3442,
+        "DEU": 0.5517,
+        "DNK": 0.3675,
+        "ESP": 0.8867,
+        "FIN": 0.5042,
+        "FRA": 0.6742,
+        "GBR": 0.8608,
+        "IRL": 0.6708,
+        "ITA": 0.7233,
+        "JPN": 0.5292,
+        "PRT": 0.6775,
+        "SWE": 0.41,
+        "USA": 0.9292
       },
       "causal_aug_markov": {
-        "AUS": 0.925,
-        "AUT": 0.4483,
-        "BEL": 0.3467,
-        "CAN": 0.7367,
-        "DEU": 0.7417,
-        "DNK": 0.525,
-        "ESP": 0.8875,
-        "FIN": 0.6125,
-        "FRA": 0.7542,
-        "GBR": 0.8617,
-        "IRL": 0.765,
-        "ITA": 0.72,
-        "JPN": 0.6983,
-        "PRT": 0.795,
-        "SWE": 0.5667,
-        "USA": 0.94
+        "AUS": 0.9317,
+        "AUT": 0.4267,
+        "BEL": 0.3542,
+        "CAN": 0.755,
+        "DEU": 0.7267,
+        "DNK": 0.5508,
+        "ESP": 0.8925,
+        "FIN": 0.6008,
+        "FRA": 0.7242,
+        "GBR": 0.8925,
+        "IRL": 0.7475,
+        "ITA": 0.7258,
+        "JPN": 0.735,
+        "PRT": 0.7817,
+        "SWE": 0.5483,
+        "USA": 0.9333
       },
       "causal_base_afg": {
-        "AUS": 0.9633,
-        "AUT": 0.2058,
-        "BEL": 0.2342,
-        "CAN": 0.1892,
-        "DEU": 0.5275,
-        "DNK": 0.5508,
-        "ESP": 0.9583,
-        "FIN": 0.52,
-        "FRA": 0.6533,
-        "GBR": 0.8775,
-        "IRL": 0.8467,
-        "ITA": 0.665,
-        "JPN": 0.3967,
-        "PRT": 0.7817,
-        "SWE": 0.45,
-        "USA": 0.8283
+        "AUS": 0.9683,
+        "AUT": 0.2117,
+        "BEL": 0.2283,
+        "CAN": 0.2042,
+        "DEU": 0.53,
+        "DNK": 0.5758,
+        "ESP": 0.9575,
+        "FIN": 0.5475,
+        "FRA": 0.6508,
+        "GBR": 0.9092,
+        "IRL": 0.8825,
+        "ITA": 0.6775,
+        "JPN": 0.4058,
+        "PRT": 0.8133,
+        "SWE": 0.4467,
+        "USA": 0.845
       },
       "causal_unantic": {
-        "AUS": 0.9508,
-        "AUT": 0.1975,
-        "BEL": 0.1333,
-        "CAN": 0.5617,
-        "DEU": 0.6567,
-        "DNK": 0.4183,
-        "ESP": 0.9017,
-        "FIN": 0.5617,
-        "FRA": 0.7183,
-        "GBR": 0.8675,
-        "IRL": 0.6842,
-        "ITA": 0.7225,
-        "JPN": 0.6192,
-        "PRT": 0.73,
-        "SWE": 0.4883,
-        "USA": 0.93
+        "AUS": 0.9608,
+        "AUT": 0.2042,
+        "BEL": 0.1367,
+        "CAN": 0.5433,
+        "DEU": 0.6558,
+        "DNK": 0.4408,
+        "ESP": 0.925,
+        "FIN": 0.5792,
+        "FRA": 0.7333,
+        "GBR": 0.8858,
+        "IRL": 0.6958,
+        "ITA": 0.745,
+        "JPN": 0.6408,
+        "PRT": 0.7508,
+        "SWE": 0.4742,
+        "USA": 0.94
       },
       "causal_imf_ext": {
-        "AUS": 0.7192,
-        "AUT": 0.4017,
-        "BEL": 0.4342,
-        "CAN": 0.5683,
-        "DEU": 0.5217,
-        "DNK": 0.4017,
-        "ESP": 0.5975,
-        "FIN": 0.4342,
-        "FRA": 0.4208,
-        "GBR": 0.635,
-        "IRL": 0.7983,
-        "ITA": 0.5125,
-        "JPN": 0.6275,
-        "PRT": 0.5917,
-        "SWE": 0.4583,
-        "USA": 0.7992
+        "AUS": 0.7375,
+        "AUT": 0.4058,
+        "BEL": 0.4375,
+        "CAN": 0.5867,
+        "DEU": 0.545,
+        "DNK": 0.4008,
+        "ESP": 0.6117,
+        "FIN": 0.4567,
+        "FRA": 0.4192,
+        "GBR": 0.67,
+        "IRL": 0.7758,
+        "ITA": 0.5083,
+        "JPN": 0.6417,
+        "PRT": 0.5867,
+        "SWE": 0.4642,
+        "USA": 0.8233
       },
       "causal_us_rr": {
-        "AUS": 0.7608,
-        "AUT": 0.5908,
-        "BEL": 0.6217,
-        "CAN": 0.7308,
-        "DEU": 0.6658,
-        "DNK": 0.535,
-        "ESP": 0.695,
-        "FIN": 0.5725,
-        "FRA": 0.5717,
-        "GBR": 0.7008,
-        "IRL": 0.8533,
-        "ITA": 0.61,
-        "JPN": 0.6983,
-        "PRT": 0.6942,
-        "SWE": 0.5683,
-        "USA": 0.8308
+        "AUS": 0.7617,
+        "AUT": 0.5742,
+        "BEL": 0.6117,
+        "CAN": 0.7583,
+        "DEU": 0.6708,
+        "DNK": 0.5658,
+        "ESP": 0.6708,
+        "FIN": 0.5825,
+        "FRA": 0.5867,
+        "GBR": 0.715,
+        "IRL": 0.8492,
+        "ITA": 0.5967,
+        "JPN": 0.6958,
+        "PRT": 0.7017,
+        "SWE": 0.5917,
+        "USA": 0.8417
       }
-    },
-    "pooled_mixture_T30": {
-      "core_exact_median_pct": 37.5,
-      "core_exact_ci90_pct": [
-        26.0,
-        80.0
-      ],
-      "core_exact_cens_pct": 6.6,
-      "wide_exact_median_pct": 38.0,
-      "wide_exact_ci90_pct": [
-        25.0,
-        80.0
-      ],
-      "wide_exact_cens_pct": 9.7
     }
   },
   "mckay_wolf_webb_bootstrap": {
@@ -2684,205 +2672,205 @@
       {
         "ridge_lambda": 0.01,
         "weights_point": [
-          1.367,
-          0.794,
-          -0.145
+          1.353,
+          0.784,
+          -0.128
         ],
         "weights_ci90": [
           [
-            0.47,
-            2.45
+            0.48,
+            2.43
           ],
           [
-            -0.86,
-            1.38
+            -0.84,
+            1.37
           ],
           [
-            -1.14,
+            -1.11,
             0.82
           ]
         ],
-        "tau_rmse_point_pp": 0.327,
+        "tau_rmse_point_pp": 0.318,
         "tau_rmse_ci90_pp": [
-          0.191,
-          0.607
+          0.187,
+          0.601
         ],
-        "gdp_h5_point": -2.4,
+        "gdp_h5_point": -2.39,
         "gdp_h5_ci90": [
-          -4.5,
-          0.92
+          -4.49,
+          0.91
         ],
-        "gdp_h10_point": -3.25,
+        "gdp_h10_point": -3.23,
         "gdp_h10_ci90": [
-          -6.53,
-          2.38
+          -6.46,
+          2.41
         ],
-        "D10_point_pct": 0.52,
+        "D10_point_pct": 0.81,
         "D10_ci90_pct": [
-          -19.53,
-          31.5
+          -19.38,
+          31.28
         ],
-        "D10_freq_pos_webb": 0.722,
-        "breakeven_T10_point_pct": 37.3,
-        "breakeven_T10_boot_median_pct": 48.7,
+        "D10_freq_pos_webb": 0.724,
+        "breakeven_T10_point_pct": 37.7,
+        "breakeven_T10_boot_median_pct": 48.8,
         "breakeven_T10_boot_ci90_cond": [
-          18.7,
-          279.9
+          18.6,
+          282.5
         ],
-        "frac_boot_den_positive": 0.904,
-        "frac_boot_be_censored_gt80": 0.31
+        "frac_boot_den_positive": 0.906,
+        "frac_boot_be_censored_gt80": 0.311
       },
       {
         "ridge_lambda": 0.1,
         "weights_point": [
-          1.256,
-          0.803,
-          -0.085
+          1.242,
+          0.796,
+          -0.071
         ],
         "weights_ci90": [
           [
             0.5,
-            2.18
+            2.17
           ],
           [
-            -0.63,
+            -0.61,
             1.27
           ],
           [
-            -1.01,
-            0.79
+            -0.97,
+            0.81
           ]
         ],
-        "tau_rmse_point_pp": 0.329,
+        "tau_rmse_point_pp": 0.32,
         "tau_rmse_ci90_pp": [
-          0.196,
-          0.612
+          0.193,
+          0.602
         ],
-        "gdp_h5_point": -2.38,
+        "gdp_h5_point": -2.37,
         "gdp_h5_ci90": [
-          -4.41,
-          0.77
+          -4.44,
+          0.74
         ],
-        "gdp_h10_point": -3.21,
+        "gdp_h10_point": -3.2,
         "gdp_h10_ci90": [
-          -6.33,
-          1.99
+          -6.4,
+          1.92
         ],
-        "D10_point_pct": 0.23,
+        "D10_point_pct": 0.52,
         "D10_ci90_pct": [
-          -19.21,
-          28.78
+          -19.2,
+          28.74
         ],
-        "D10_freq_pos_webb": 0.713,
-        "breakeven_T10_point_pct": 37.1,
+        "D10_freq_pos_webb": 0.714,
+        "breakeven_T10_point_pct": 37.5,
         "breakeven_T10_boot_median_pct": 47.7,
         "breakeven_T10_boot_ci90_cond": [
-          18.4,
-          256.3
+          18.6,
+          251.3
         ],
-        "frac_boot_den_positive": 0.91,
-        "frac_boot_be_censored_gt80": 0.298
+        "frac_boot_den_positive": 0.914,
+        "frac_boot_be_censored_gt80": 0.294
       },
       {
         "ridge_lambda": 0.25,
         "weights_point": [
-          1.123,
-          0.796,
-          -0.003
+          1.112,
+          0.791,
+          0.008
         ],
         "weights_ci90": [
           [
             0.49,
-            1.91
+            1.89
           ],
           [
-            -0.45,
-            1.19
+            -0.44,
+            1.18
           ],
           [
-            -0.88,
-            0.76
+            -0.83,
+            0.77
           ]
         ],
-        "tau_rmse_point_pp": 0.336,
+        "tau_rmse_point_pp": 0.328,
         "tau_rmse_ci90_pp": [
-          0.209,
-          0.623
+          0.204,
+          0.619
         ],
-        "gdp_h5_point": -2.34,
+        "gdp_h5_point": -2.33,
         "gdp_h5_ci90": [
           -4.31,
-          0.65
+          0.63
         ],
-        "gdp_h10_point": -3.14,
+        "gdp_h10_point": -3.13,
         "gdp_h10_ci90": [
-          -6.33,
-          1.68
+          -6.31,
+          1.66
         ],
-        "D10_point_pct": -0.13,
+        "D10_point_pct": 0.15,
         "D10_ci90_pct": [
           -19.53,
-          26.95
+          26.76
         ],
-        "D10_freq_pos_webb": 0.694,
-        "breakeven_T10_point_pct": 36.8,
-        "breakeven_T10_boot_median_pct": 46.5,
+        "D10_freq_pos_webb": 0.695,
+        "breakeven_T10_point_pct": 37.1,
+        "breakeven_T10_boot_median_pct": 46.6,
         "breakeven_T10_boot_ci90_cond": [
-          17.5,
-          233.9
+          17.8,
+          237.2
         ],
-        "frac_boot_den_positive": 0.913,
-        "frac_boot_be_censored_gt80": 0.287
+        "frac_boot_den_positive": 0.915,
+        "frac_boot_be_censored_gt80": 0.288
       },
       {
         "ridge_lambda": 0.5,
         "weights_point": [
-          0.977,
-          0.772,
-          0.091
+          0.968,
+          0.769,
+          0.099
         ],
         "weights_ci90": [
           [
             0.46,
-            1.63
+            1.62
           ],
           [
-            -0.28,
+            -0.25,
             1.08
           ],
           [
-            -0.76,
+            -0.73,
             0.71
           ]
         ],
-        "tau_rmse_point_pp": 0.353,
+        "tau_rmse_point_pp": 0.344,
         "tau_rmse_ci90_pp": [
-          0.232,
-          0.649
+          0.228,
+          0.647
         ],
         "gdp_h5_point": -2.26,
         "gdp_h5_ci90": [
-          -4.18,
-          0.57
+          -4.17,
+          0.56
         ],
-        "gdp_h10_point": -3.03,
+        "gdp_h10_point": -3.02,
         "gdp_h10_ci90": [
           -6.21,
-          1.52
+          1.48
         ],
-        "D10_point_pct": -0.52,
+        "D10_point_pct": -0.25,
         "D10_ci90_pct": [
-          -18.73,
-          25.2
+          -18.83,
+          24.84
         ],
-        "D10_freq_pos_webb": 0.673,
-        "breakeven_T10_point_pct": 36.3,
-        "breakeven_T10_boot_median_pct": 45.2,
+        "D10_freq_pos_webb": 0.672,
+        "breakeven_T10_point_pct": 36.7,
+        "breakeven_T10_boot_median_pct": 45.4,
         "breakeven_T10_boot_ci90_cond": [
-          17.2,
-          217.0
+          17.3,
+          221.3
         ],
-        "frac_boot_den_positive": 0.91,
+        "frac_boot_den_positive": 0.911,
         "frac_boot_be_censored_gt80": 0.281
       }
     ]
@@ -2982,7 +2970,7 @@
       },
       "pooled31_wdi_tax_D_T": {
         "1": {
-          "D_cum_pct": 4.09,
+          "D_cum_pct": 4.1,
           "ci90_webb": [
             0.94,
             7.23
@@ -2990,18 +2978,18 @@
           "freq_pos_webb": 0.994
         },
         "5": {
-          "D_cum_pct": 11.2,
+          "D_cum_pct": 11.23,
           "ci90_webb": [
-            0.82,
-            21.82
+            0.83,
+            21.88
           ],
-          "freq_pos_webb": 0.966
+          "freq_pos_webb": 0.967
         },
         "10": {
-          "D_cum_pct": 11.31,
+          "D_cum_pct": 11.37,
           "ci90_webb": [
-            -9.79,
-            32.5
+            -9.74,
+            32.6
           ],
           "freq_pos_webb": 0.8
         }
@@ -3356,44 +3344,44 @@
           "n_obs": 2350,
           "n_countries": 119,
           "beta": 0.042,
-          "se_dk": 0.022,
+          "se_dk": 0.023,
           "se_cl": 0.025,
-          "p_dk": 0.0588,
-          "p_webb": 0.0925,
-          "freq_pos_webb": 0.958
+          "p_dk": 0.0663,
+          "p_webb": 0.096,
+          "freq_pos_webb": 0.955
         },
         {
           "h": 1,
           "n_obs": 2215,
           "n_countries": 117,
-          "beta": 0.086,
+          "beta": 0.085,
           "se_dk": 0.032,
           "se_cl": 0.033,
-          "p_dk": 0.0079,
-          "p_webb": 0.012,
+          "p_dk": 0.0089,
+          "p_webb": 0.0125,
           "freq_pos_webb": 0.993
         },
         {
           "h": 3,
           "n_obs": 1971,
           "n_countries": 114,
-          "beta": 0.096,
+          "beta": 0.095,
           "se_dk": 0.053,
           "se_cl": 0.046,
-          "p_dk": 0.0696,
-          "p_webb": 0.0405,
-          "freq_pos_webb": 0.983
+          "p_dk": 0.0737,
+          "p_webb": 0.0425,
+          "freq_pos_webb": 0.982
         },
         {
           "h": 5,
           "n_obs": 1743,
           "n_countries": 107,
-          "beta": 0.141,
+          "beta": 0.14,
           "se_dk": 0.053,
           "se_cl": 0.055,
-          "p_dk": 0.0078,
+          "p_dk": 0.0084,
           "p_webb": 0.0095,
-          "freq_pos_webb": 0.995
+          "freq_pos_webb": 0.994
         },
         {
           "h": 10,
@@ -3402,33 +3390,33 @@
           "beta": 0.145,
           "se_dk": 0.093,
           "se_cl": 0.09,
-          "p_dk": 0.1187,
-          "p_webb": 0.1085,
-          "freq_pos_webb": 0.94
+          "p_dk": 0.1191,
+          "p_webb": 0.1095,
+          "freq_pos_webb": 0.939
         }
       ],
       "wdi_pure_tax_all_D_T": {
         "1": {
-          "D_cum_pct": 0.75,
+          "D_cum_pct": 0.74,
           "ci90_webb": [
-            0.0,
-            1.49
+            -0.0,
+            1.48
           ],
-          "freq_pos_webb": 0.951
+          "freq_pos_webb": 0.947
         },
         "5": {
-          "D_cum_pct": 3.25,
+          "D_cum_pct": 3.23,
           "ci90_webb": [
-            0.52,
-            5.92
+            0.48,
+            5.89
           ],
           "freq_pos_webb": 0.977
         },
         "10": {
-          "D_cum_pct": 8.6,
+          "D_cum_pct": 8.55,
           "ci90_webb": [
-            2.59,
-            14.43
+            2.51,
+            14.38
           ],
           "freq_pos_webb": 0.995
         }
@@ -3445,70 +3433,70 @@
         "5": {
           "D_cum_pct": -0.14,
           "ci90_webb": [
-            -3.1,
+            -3.11,
             2.77
           ],
-          "freq_pos_webb": 0.462
+          "freq_pos_webb": 0.461
         },
         "10": {
           "D_cum_pct": -1.66,
           "ci90_webb": [
-            -8.08,
+            -8.07,
             4.5
           ],
-          "freq_pos_webb": 0.358
+          "freq_pos_webb": 0.357
         }
       },
       "wdi_pure_tax_em_D_T": {
         "1": {
-          "D_cum_pct": 1.52,
+          "D_cum_pct": 1.49,
           "ci90_webb": [
-            0.62,
-            2.44
+            0.59,
+            2.41
           ],
-          "freq_pos_webb": 0.997
+          "freq_pos_webb": 0.996
         },
         "5": {
-          "D_cum_pct": 6.86,
+          "D_cum_pct": 6.78,
           "ci90_webb": [
-            3.25,
-            10.5
+            3.2,
+            10.4
           ],
           "freq_pos_webb": 1.0
         },
         "10": {
-          "D_cum_pct": 13.61,
+          "D_cum_pct": 13.46,
           "ci90_webb": [
-            5.01,
-            22.38
+            4.91,
+            22.15
           ],
           "freq_pos_webb": 0.999
         }
       },
       "wdi_pure_tax_nonres_D_T": {
         "1": {
-          "D_cum_pct": 0.39,
+          "D_cum_pct": 0.38,
           "ci90_webb": [
-            -0.25,
-            1.03
+            -0.27,
+            1.02
           ],
-          "freq_pos_webb": 0.836
+          "freq_pos_webb": 0.831
         },
         "5": {
-          "D_cum_pct": 2.03,
+          "D_cum_pct": 1.99,
           "ci90_webb": [
-            -0.29,
-            4.41
+            -0.34,
+            4.37
           ],
-          "freq_pos_webb": 0.929
+          "freq_pos_webb": 0.923
         },
         "10": {
-          "D_cum_pct": 5.45,
+          "D_cum_pct": 5.38,
           "ci90_webb": [
-            0.01,
-            10.85
+            -0.09,
+            10.78
           ],
-          "freq_pos_webb": 0.95
+          "freq_pos_webb": 0.948
         }
       },
       "wdi_pure_tax_ge20_vs_lt20": [
@@ -3517,41 +3505,41 @@
           "n_obs": 2350,
           "n_countries": 119,
           "tax_ge_20": {
-            "beta": -0.344,
-            "se_dk": 0.252,
-            "se_cl": 0.303,
+            "beta": -0.351,
+            "se_dk": 0.254,
+            "se_cl": 0.304,
             "n_nz": 363
           },
           "tax_lt_20": {
-            "beta": 0.501,
-            "se_dk": 0.294,
-            "se_cl": 0.265,
+            "beta": 0.498,
+            "se_dk": 0.295,
+            "se_cl": 0.266,
             "n_nz": 738
           },
-          "diff_a_minus_b": -0.844,
-          "se_dk_diff": 0.361,
-          "p_dk_diff": 0.0193,
-          "p_webb_diff": 0.011
+          "diff_a_minus_b": -0.849,
+          "se_dk_diff": 0.36,
+          "p_dk_diff": 0.0184,
+          "p_webb_diff": 0.0105
         },
         {
           "h": 1,
           "n_obs": 2215,
           "n_countries": 117,
           "tax_ge_20": {
-            "beta": -0.375,
-            "se_dk": 0.372,
-            "se_cl": 0.444,
+            "beta": -0.384,
+            "se_dk": 0.373,
+            "se_cl": 0.442,
             "n_nz": 352
           },
           "tax_lt_20": {
-            "beta": 0.941,
-            "se_dk": 0.402,
-            "se_cl": 0.306,
+            "beta": 0.94,
+            "se_dk": 0.4,
+            "se_cl": 0.305,
             "n_nz": 691
           },
-          "diff_a_minus_b": -1.316,
-          "se_dk_diff": 0.465,
-          "p_dk_diff": 0.0046,
+          "diff_a_minus_b": -1.324,
+          "se_dk_diff": 0.463,
+          "p_dk_diff": 0.0042,
           "p_webb_diff": 0.003
         },
         {
@@ -3559,63 +3547,63 @@
           "n_obs": 1971,
           "n_countries": 114,
           "tax_ge_20": {
-            "beta": -0.578,
+            "beta": -0.594,
             "se_dk": 0.57,
-            "se_cl": 0.612,
+            "se_cl": 0.611,
             "n_nz": 321
           },
           "tax_lt_20": {
-            "beta": 1.051,
-            "se_dk": 0.359,
-            "se_cl": 0.409,
+            "beta": 1.057,
+            "se_dk": 0.36,
+            "se_cl": 0.41,
             "n_nz": 613
           },
-          "diff_a_minus_b": -1.63,
-          "se_dk_diff": 0.685,
-          "p_dk_diff": 0.0173,
-          "p_webb_diff": 0.029
+          "diff_a_minus_b": -1.651,
+          "se_dk_diff": 0.682,
+          "p_dk_diff": 0.0155,
+          "p_webb_diff": 0.0275
         },
         {
           "h": 5,
           "n_obs": 1743,
           "n_countries": 107,
           "tax_ge_20": {
-            "beta": -0.257,
-            "se_dk": 0.64,
-            "se_cl": 0.669,
+            "beta": -0.272,
+            "se_dk": 0.637,
+            "se_cl": 0.668,
             "n_nz": 291
           },
           "tax_lt_20": {
-            "beta": 1.572,
-            "se_dk": 0.459,
+            "beta": 1.573,
+            "se_dk": 0.46,
             "se_cl": 0.603,
             "n_nz": 543
           },
-          "diff_a_minus_b": -1.829,
-          "se_dk_diff": 0.901,
-          "p_dk_diff": 0.0424,
-          "p_webb_diff": 0.0305
+          "diff_a_minus_b": -1.845,
+          "se_dk_diff": 0.9,
+          "p_dk_diff": 0.0404,
+          "p_webb_diff": 0.03
         },
         {
           "h": 10,
           "n_obs": 1268,
           "n_countries": 95,
           "tax_ge_20": {
-            "beta": -0.385,
-            "se_dk": 1.146,
+            "beta": -0.39,
+            "se_dk": 1.142,
             "se_cl": 0.919,
             "n_nz": 207
           },
           "tax_lt_20": {
-            "beta": 2.069,
-            "se_dk": 0.542,
+            "beta": 2.07,
+            "se_dk": 0.543,
             "se_cl": 0.875,
             "n_nz": 374
           },
-          "diff_a_minus_b": -2.454,
-          "se_dk_diff": 0.803,
-          "p_dk_diff": 0.0022,
-          "p_webb_diff": 0.032
+          "diff_a_minus_b": -2.459,
+          "se_dk_diff": 0.799,
+          "p_dk_diff": 0.0021,
+          "p_webb_diff": 0.0325
         }
       ],
       "oecd_taxrev_D_T": {
@@ -3625,23 +3613,23 @@
             -0.21,
             0.77
           ],
-          "freq_pos_webb": 0.831
+          "freq_pos_webb": 0.83
         },
         "5": {
-          "D_cum_pct": 1.38,
+          "D_cum_pct": 1.37,
           "ci90_webb": [
-            -0.38,
-            3.08
+            -0.39,
+            3.07
           ],
           "freq_pos_webb": 0.892
         },
         "10": {
-          "D_cum_pct": 1.94,
+          "D_cum_pct": 1.91,
           "ci90_webb": [
             -1.22,
-            4.8
+            4.75
           ],
-          "freq_pos_webb": 0.84
+          "freq_pos_webb": 0.839
         }
       }
     }
@@ -3683,21 +3671,21 @@
         "peak_is_strictly_self_financed": true,
         "self_financed_tau_interval_pct": [
           22.5,
-          60.5
+          61.0
         ],
-        "n_self_financed_grid_pts": 77,
+        "n_self_financed_grid_pts": 78,
         "n_total_grid_pts": 151
       },
       {
         "phi_inv": 0.5,
-        "tau_star_full_grid_pct": 37.5,
-        "tau_star_strictly_self_financed_pct": 37.5,
+        "tau_star_full_grid_pct": 38.0,
+        "tau_star_strictly_self_financed_pct": 38.0,
         "peak_is_strictly_self_financed": true,
         "self_financed_tau_interval_pct": [
           29.0,
-          48.0
+          48.5
         ],
-        "n_self_financed_grid_pts": 39,
+        "n_self_financed_grid_pts": 40,
         "n_total_grid_pts": 151
       },
       {
@@ -3719,9 +3707,9 @@
         "peak_is_strictly_self_financed": true,
         "self_financed_tau_interval_pct": [
           34.5,
-          41.5
+          42.0
         ],
-        "n_self_financed_grid_pts": 15,
+        "n_self_financed_grid_pts": 16,
         "n_total_grid_pts": 151
       }
     ]

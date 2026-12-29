@@ -11,7 +11,7 @@ build/
 .DS_Store
 *.log
 *.tmp
-# Keep lightweight processed datasets & manifests, ignore multi-MB raw downloads (reproducible via scripts/fetch_data.py)
+# The full replication archive supplies the frozen raw inputs. See docs/inputs.csv.
 data/raw/*.dta
 data/raw/*.xlsx
 data/raw/*.zip
@@ -19,3 +19,8 @@ data/raw/*.csv
 !data/raw/manifest.json
 !data/raw/manifest_welfare.json
 !data/raw/manifest_jpube.json
+
+/work-*/
+/output/
+/refit/
+/typeset/

@@ -16,20 +16,20 @@
         "afg_ipwra"
       ],
       "D_cum_range_oecd": [
-        0.16168550716359675,
-        3.05972688207563
+        0.18099504830169233,
+        3.092354377527802
       ],
       "prob_pos_oecd_norm_bounds": [
-        0.5980345767404542,
-        0.9999979680225096
+        0.609959941522719,
+        0.999998609288231
       ],
       "prob_pos_oecd_webb_bounds": [
-        0.5962981490745373,
+        0.6028014007003502,
         1.0
       ],
       "prob_pos_wide_bounds": [
-        0.5980345767404542,
-        0.9999979680225096
+        0.609959941522719,
+        0.999998609288231
       ],
       "zone_oecd_80_norm": "insufficient_evidence",
       "zone_oecd_90_norm": "insufficient_evidence",
@@ -46,20 +46,20 @@
         "afg_ipwra"
       ],
       "D_cum_range_oecd": [
-        -2.0674557032165763,
-        3.434933654087844
+        -1.996839511934175,
+        3.520572320288733
       ],
       "prob_pos_oecd_norm_bounds": [
-        0.08036110279235714,
-        0.9302766608803336
+        0.08686597321720724,
+        0.9346039903727462
       ],
       "prob_pos_oecd_webb_bounds": [
-        0.09154577288644322,
-        0.928464232116058
+        0.09854927463731866,
+        0.9319659829914958
       ],
       "prob_pos_wide_bounds": [
-        0.08036110279235714,
-        0.9302766608803336
+        0.08686597321720724,
+        0.9346039903727462
       ],
       "zone_oecd_80_norm": "insufficient_evidence",
       "zone_oecd_90_norm": "insufficient_evidence",
@@ -76,20 +76,20 @@
         "afg_ipwra"
       ],
       "D_cum_range_oecd": [
-        -5.085030410506941,
-        3.088967060914601
+        -4.949724352951977,
+        3.2498542217079054
       ],
       "prob_pos_oecd_norm_bounds": [
-        0.03768805826928783,
-        0.7791798799338432
+        0.03912530627738908,
+        0.7888324107846109
       ],
       "prob_pos_oecd_webb_bounds": [
-        0.005502751375687844,
-        0.7748874437218609
+        0.007003501750875438,
+        0.7868934467233617
       ],
       "prob_pos_wide_bounds": [
-        0.03768805826928783,
-        0.7791798799338432
+        0.03912530627738908,
+        0.7888324107846109
       ],
       "zone_oecd_80_norm": "insufficient_evidence",
       "zone_oecd_90_norm": "insufficient_evidence",
@@ -106,20 +106,20 @@
         "afg_ipwra"
       ],
       "D_cum_range_oecd": [
-        -9.70954288346754,
-        3.7550283501903245
+        -9.482406372764066,
+        4.023099011437237
       ],
       "prob_pos_oecd_norm_bounds": [
-        0.03386475203610107,
-        0.7146256836411868
+        0.0352004432754285,
+        0.7259312448406564
       ],
       "prob_pos_oecd_webb_bounds": [
         0.0,
-        0.7168584292146073
+        0.7273636818409205
       ],
       "prob_pos_wide_bounds": [
-        0.03386475203610107,
-        0.7146256836411868
+        0.0352004432754285,
+        0.7259312448406564
       ],
       "zone_oecd_80_norm": "insufficient_evidence",
       "zone_oecd_90_norm": "insufficient_evidence",
@@ -136,20 +136,20 @@
         "afg_ipwra"
       ],
       "D_cum_range_oecd": [
-        -13.458439546223808,
-        5.0652090255604865
+        -13.244959511983623,
+        5.343995828527828
       ],
       "prob_pos_oecd_norm_bounds": [
-        0.03132245714780645,
-        0.7216746299270567
+        0.031894336946031825,
+        0.7306905857967412
       ],
       "prob_pos_oecd_webb_bounds": [
         0.0,
-        0.7248624312156078
+        0.7338669334667334
       ],
       "prob_pos_wide_bounds": [
-        0.03132245714780645,
-        0.7619673696152507
+        0.031894336946031825,
+        0.7619673696152558
       ],
       "zone_oecd_80_norm": "insufficient_evidence",
       "zone_oecd_90_norm": "insufficient_evidence",
@@ -160,44 +160,44 @@
   },
   "pooled_primary_continuations_T30": {
     "fast_mean_rev_hl5": {
-      "tau_star_30_median_pct": 58.00000000000001,
-      "tau_star_30_q05_pct": 40.5,
+      "tau_star_30_median_pct": 58.50000000000001,
+      "tau_star_30_q05_pct": 41.0,
       "tau_star_30_q95_pct": 80.0,
-      "frac_censored_80": 0.15583333333333332,
-      "sfr_30_at_tau0_med": 0.36738159924936387,
-      "prob_sfr_30_pos": 0.9875
+      "frac_censored_80": 0.1375,
+      "sfr_30_at_tau0_med": 0.36691164522330805,
+      "prob_sfr_30_pos": 0.9883333333333333
     },
     "slow_mean_rev_hl10": {
-      "tau_star_30_median_pct": 45.5,
-      "tau_star_30_q05_pct": 33.5,
-      "tau_star_30_q95_pct": 72.02499999999998,
-      "frac_censored_80": 0.028333333333333332,
-      "sfr_30_at_tau0_med": 0.23859811333618783,
-      "prob_sfr_30_pos": 0.8991666666666667
+      "tau_star_30_median_pct": 46.0,
+      "tau_star_30_q05_pct": 34.5,
+      "tau_star_30_q95_pct": 69.02499999999998,
+      "frac_censored_80": 0.024166666666666666,
+      "sfr_30_at_tau0_med": 0.2353867555271864,
+      "prob_sfr_30_pos": 0.8958333333333334
     },
     "flat_permanent_level": {
-      "tau_star_30_median_pct": 34.75,
+      "tau_star_30_median_pct": 34.5,
       "tau_star_30_q05_pct": 25.5,
-      "tau_star_30_q95_pct": 54.0,
-      "frac_censored_80": 0.0075,
-      "sfr_30_at_tau0_med": -0.042522522683749134,
-      "prob_sfr_30_pos": 0.42
+      "tau_star_30_q95_pct": 52.5,
+      "frac_censored_80": 0.0025,
+      "sfr_30_at_tau0_med": -0.04652354463123373,
+      "prob_sfr_30_pos": 0.43083333333333335
     },
     "continued_sluggish": {
       "tau_star_30_median_pct": 31.5,
       "tau_star_30_q05_pct": 22.500000000000004,
-      "tau_star_30_q95_pct": 49.5,
-      "frac_censored_80": 0.005,
-      "sfr_30_at_tau0_med": -0.17804127430134187,
-      "prob_sfr_30_pos": 0.26916666666666667
+      "tau_star_30_q95_pct": 48.0,
+      "frac_censored_80": 0.0025,
+      "sfr_30_at_tau0_med": -0.17750901736098035,
+      "prob_sfr_30_pos": 0.25
     },
     "parametric_model": {
-      "tau_star_30_median_pct": 37.5,
-      "tau_star_30_q05_pct": 25.5,
+      "tau_star_30_median_pct": 37.0,
+      "tau_star_30_q05_pct": 26.0,
       "tau_star_30_q95_pct": 80.0,
-      "frac_censored_80": 0.0575,
-      "sfr_30_at_tau0_med": 0.03862704711557417,
-      "prob_sfr_30_pos": 0.5566666666666666
+      "frac_censored_80": 0.055,
+      "sfr_30_at_tau0_med": 0.028538822005809997,
+      "prob_sfr_30_pos": 0.54
     }
   },
   "pooled_core_x_cont_T30": {
@@ -206,7 +206,7 @@
       80.0
     ],
     "prob_sfr_pos_bounds": [
-      0.18416666666666667,
+      0.19083333333333333,
       1.0
     ],
     "zone_80": "insufficient_evidence",
@@ -214,7 +214,7 @@
   },
   "pooled_wide_x_cont_T30": {
     "prob_sfr_pos_bounds": [
-      0.18416666666666667,
+      0.19083333333333333,
       1.0
     ],
     "zone_80": "insufficient_evidence",
@@ -225,19 +225,19 @@
       "n_countries": 16,
       "n_same_sign": 15,
       "frac_same_sign": 0.9375,
-      "corr_eb_vs_sfr": 0.1568095417851953
+      "corr_eb_vs_sfr": 0.14570581403333124
     },
     "5": {
       "n_countries": 16,
       "n_same_sign": 9,
       "frac_same_sign": 0.5625,
-      "corr_eb_vs_sfr": 0.3164048672502332
+      "corr_eb_vs_sfr": 0.3141220950738914
     },
     "10": {
       "n_countries": 15,
       "n_same_sign": 9,
       "frac_same_sign": 0.6,
-      "corr_eb_vs_sfr": 0.42552187414114734
+      "corr_eb_vs_sfr": 0.4248463826540796
     }
   },
   "country_counts": {
@@ -317,8 +317,8 @@
       "certified_negative": 0
     },
     "tier3_prim_cont_T30_a90": {
-      "certified_positive": 0,
-      "insufficient_evidence": 16,
+      "certified_positive": 1,
+      "insufficient_evidence": 15,
       "certified_negative": 0
     },
     "tier3_core_x_cont_T30_a80": {
@@ -344,1129 +344,95 @@
   },
   "by_country": {
     "AUS": {
-      "tau_2023_pct": 29.867254,
+      "tau_2023_pct": 29.771476012350632,
       "tier1_empirical_eb": {
         "1": {
-          "D_eb": 9.594436940915923,
-          "prob_pos_eb": 0.9999997875651955,
+          "D_eb": 9.649932943702163,
+          "prob_pos_eb": 0.9999998297288681,
           "zone_80": "certified_positive",
           "zone_90": "certified_positive"
         },
         "5": {
-          "D_eb": 55.88125401019939,
-          "prob_pos_eb": 0.9999999999999938,
+          "D_eb": 56.210267092704854,
+          "prob_pos_eb": 0.9999999999999961,
           "zone_80": "certified_positive",
           "zone_90": "certified_positive"
         },
         "10": {
-          "D_eb": 76.78968882616516,
-          "prob_pos_eb": 0.9999834012732465,
+          "D_eb": 75.90977412360697,
+          "prob_pos_eb": 0.9999787062649306,
           "zone_80": "certified_positive",
           "zone_90": "certified_positive"
         }
       },
       "tier2_structural_primary": {
         "1": {
-          "sfr_med": 0.8312197908743859,
+          "sfr_med": 0.836120736091594,
           "prob_pos": 1.0,
           "zone_80": "certified_positive",
           "zone_90": "certified_positive"
         },
         "5": {
-          "sfr_med": 0.689731278881131,
-          "prob_pos": 0.9833333333333333,
+          "sfr_med": 0.6970441121041029,
+          "prob_pos": 0.9858333333333333,
           "zone_80": "certified_positive",
           "zone_90": "certified_positive"
         },
         "10": {
-          "sfr_med": 0.61650576324636,
-          "prob_pos": 0.9625,
+          "sfr_med": 0.6318203918854843,
+          "prob_pos": 0.9633333333333334,
           "zone_80": "certified_positive",
           "zone_90": "certified_positive"
         },
         "30": {
-          "sfr_med": 0.5923700719695988,
-          "prob_pos": 0.9466666666666667,
+          "sfr_med": 0.6085696446517416,
+          "prob_pos": 0.9441666666666667,
           "zone_80": "certified_positive",
           "zone_90": "certified_positive"
         }
       },
       "tier3_core_T10": {
         "bounds": [
-          0.7083333333333333,
-          0.9933333333333333
+          0.7316666666666667,
+          0.9966666666666667
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_core_param_T30": {
         "bounds": [
-          0.7233333333333334,
-          0.9658333333333333
+          0.7525,
+          0.9716666666666667
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_wide_param_T30": {
         "bounds": [
-          0.7233333333333334,
-          0.9658333333333333
+          0.7525,
+          0.9716666666666667
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_primary_cont_T30": {
         "bounds": [
-          0.8891666666666667,
-          0.9933333333333333
+          0.8991666666666667,
+          0.9975
         ],
         "by_cont": {
-          "fast_mean_rev_hl5": 0.9933333333333333,
-          "slow_mean_rev_hl10": 0.9816666666666667,
-          "flat_permanent_level": 0.935,
-          "continued_sluggish": 0.8891666666666667,
-          "parametric_model": 0.9466666666666667
+          "fast_mean_rev_hl5": 0.9975,
+          "slow_mean_rev_hl10": 0.9825,
+          "flat_permanent_level": 0.9375,
+          "continued_sluggish": 0.8991666666666667,
+          "parametric_model": 0.9441666666666667
         },
         "zone_80": "certified_positive",
         "zone_90": "insufficient_evidence"
       },
       "tier3_core_x_cont_T30": {
         "bounds": [
-          0.575,
-          0.9991666666666666
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_wide_x_cont_T30": {
-        "bounds": [
-          0.575,
-          0.9991666666666666
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      }
-    },
-    "AUT": {
-      "tau_2023_pct": 42.610018,
-      "tier1_empirical_eb": {
-        "1": {
-          "D_eb": 3.695591603125563,
-          "prob_pos_eb": 0.96910865533456,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        },
-        "5": {
-          "D_eb": -2.2851061997762936,
-          "prob_pos_eb": 0.37504165720593996,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "10": {
-          "D_eb": 2.9023860431226054,
-          "prob_pos_eb": 0.5728171410812122,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        }
-      },
-      "tier2_structural_primary": {
-        "1": {
-          "sfr_med": 0.2929091070354921,
-          "prob_pos": 0.7725,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "5": {
-          "sfr_med": -0.2942846982283269,
-          "prob_pos": 0.30833333333333335,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "10": {
-          "sfr_med": -0.5767011147507095,
-          "prob_pos": 0.17500000000000004,
-          "zone_80": "certified_negative",
-          "zone_90": "insufficient_evidence"
-        },
-        "30": {
-          "sfr_med": -0.6362237025937221,
-          "prob_pos": 0.17833333333333334,
-          "zone_80": "certified_negative",
-          "zone_90": "insufficient_evidence"
-        }
-      },
-      "tier3_core_T10": {
-        "bounds": [
-          0.16333333333333333,
-          0.7616666666666667
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_core_param_T30": {
-        "bounds": [
-          0.17833333333333334,
-          0.42666666666666664
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_wide_param_T30": {
-        "bounds": [
-          0.17833333333333334,
-          0.5791666666666666
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_primary_cont_T30": {
-        "bounds": [
-          0.08583333333333333,
-          0.43
-        ],
-        "by_cont": {
-          "fast_mean_rev_hl5": 0.43,
-          "slow_mean_rev_hl10": 0.2875,
-          "flat_permanent_level": 0.12583333333333332,
-          "continued_sluggish": 0.08583333333333333,
-          "parametric_model": 0.17833333333333334
-        },
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_core_x_cont_T30": {
-        "bounds": [
-          0.08583333333333333,
-          0.8858333333333334
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_wide_x_cont_T30": {
-        "bounds": [
-          0.08583333333333333,
-          0.8858333333333334
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      }
-    },
-    "BEL": {
-      "tau_2023_pct": 41.891726,
-      "tier1_empirical_eb": {
-        "1": {
-          "D_eb": 1.4038087999489763,
-          "prob_pos_eb": 0.8013233050810247,
-          "zone_80": "certified_positive",
-          "zone_90": "insufficient_evidence"
-        },
-        "5": {
-          "D_eb": -1.186407716065856,
-          "prob_pos_eb": 0.421922434557032,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "10": {
-          "D_eb": -6.241348702388357,
-          "prob_pos_eb": 0.24221116668749015,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        }
-      },
-      "tier2_structural_primary": {
-        "1": {
-          "sfr_med": 0.13328985188124032,
-          "prob_pos": 0.6291666666666667,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "5": {
-          "sfr_med": -0.6619565623839642,
-          "prob_pos": 0.18500000000000005,
-          "zone_80": "certified_negative",
-          "zone_90": "insufficient_evidence"
-        },
-        "10": {
-          "sfr_med": -1.01592448482544,
-          "prob_pos": 0.13,
-          "zone_80": "certified_negative",
-          "zone_90": "insufficient_evidence"
-        },
-        "30": {
-          "sfr_med": -1.0039575023051093,
-          "prob_pos": 0.14083333333333337,
-          "zone_80": "certified_negative",
-          "zone_90": "insufficient_evidence"
-        }
-      },
-      "tier3_core_T10": {
-        "bounds": [
-          0.09583333333333333,
-          0.5558333333333334
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_core_param_T30": {
-        "bounds": [
-          0.1216666666666667,
-          0.4208333333333333
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_wide_param_T30": {
-        "bounds": [
-          0.1216666666666667,
-          0.6091666666666666
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_primary_cont_T30": {
-        "bounds": [
-          0.0925,
-          0.25833333333333336
-        ],
-        "by_cont": {
-          "fast_mean_rev_hl5": 0.25833333333333336,
-          "slow_mean_rev_hl10": 0.18333333333333332,
-          "flat_permanent_level": 0.1025,
-          "continued_sluggish": 0.0925,
-          "parametric_model": 0.14083333333333334
-        },
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_core_x_cont_T30": {
-        "bounds": [
-          0.06416666666666666,
-          0.7308333333333333
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_wide_x_cont_T30": {
-        "bounds": [
-          0.06416666666666666,
-          0.7375
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      }
-    },
-    "CAN": {
-      "tau_2023_pct": 34.785133,
-      "tier1_empirical_eb": {
-        "1": {
-          "D_eb": 1.0461044876343464,
-          "prob_pos_eb": 0.7194027616618638,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "5": {
-          "D_eb": -2.148859377496165,
-          "prob_pos_eb": 0.40889647068822443,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "10": {
-          "D_eb": 1.96606376033211,
-          "prob_pos_eb": 0.5648242249224223,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        }
-      },
-      "tier2_structural_primary": {
-        "1": {
-          "sfr_med": 0.5750581974034825,
-          "prob_pos": 0.9516666666666667,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        },
-        "5": {
-          "sfr_med": 0.2271325299235045,
-          "prob_pos": 0.6916666666666667,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "10": {
-          "sfr_med": 0.07193369195138362,
-          "prob_pos": 0.5583333333333333,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "30": {
-          "sfr_med": 0.03797235769403148,
-          "prob_pos": 0.5241666666666667,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        }
-      },
-      "tier3_core_T10": {
-        "bounds": [
-          0.1875,
-          0.9366666666666666
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_core_param_T30": {
-        "bounds": [
-          0.19166666666666665,
-          0.7408333333333333
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_wide_param_T30": {
-        "bounds": [
-          0.19166666666666665,
-          0.7408333333333333
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_primary_cont_T30": {
-        "bounds": [
-          0.37,
-          0.78
-        ],
-        "by_cont": {
-          "fast_mean_rev_hl5": 0.78,
-          "slow_mean_rev_hl10": 0.6825,
-          "flat_permanent_level": 0.46416666666666667,
-          "continued_sluggish": 0.37,
-          "parametric_model": 0.5241666666666667
-        },
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_core_x_cont_T30": {
-        "bounds": [
-          0.11,
-          0.9825
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_wide_x_cont_T30": {
-        "bounds": [
-          0.11,
-          0.9825
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      }
-    },
-    "DEU": {
-      "tau_2023_pct": 37.294771,
-      "tier1_empirical_eb": {
-        "1": {
-          "D_eb": 3.2026690521516024,
-          "prob_pos_eb": 0.9122874553475351,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        },
-        "5": {
-          "D_eb": 4.907258271852681,
-          "prob_pos_eb": 0.6699897533041727,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "10": {
-          "D_eb": 8.182862831579659,
-          "prob_pos_eb": 0.6566582676013647,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        }
-      },
-      "tier2_structural_primary": {
-        "1": {
-          "sfr_med": 0.6377203665719596,
-          "prob_pos": 0.9891666666666666,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        },
-        "5": {
-          "sfr_med": 0.3278718082231027,
-          "prob_pos": 0.8200000000000001,
-          "zone_80": "certified_positive",
-          "zone_90": "insufficient_evidence"
-        },
-        "10": {
-          "sfr_med": 0.1784006940361408,
-          "prob_pos": 0.6775,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "30": {
-          "sfr_med": 0.15924626643195594,
-          "prob_pos": 0.63,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        }
-      },
-      "tier3_core_T10": {
-        "bounds": [
-          0.5125,
-          0.9466666666666667
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_core_param_T30": {
-        "bounds": [
-          0.52,
-          0.7358333333333333
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_wide_param_T30": {
-        "bounds": [
-          0.52,
-          0.7358333333333333
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_primary_cont_T30": {
-        "bounds": [
-          0.4625,
-          0.9008333333333334
-        ],
-        "by_cont": {
-          "fast_mean_rev_hl5": 0.9008333333333334,
-          "slow_mean_rev_hl10": 0.815,
-          "flat_permanent_level": 0.5633333333333334,
-          "continued_sluggish": 0.4625,
-          "parametric_model": 0.63
-        },
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_core_x_cont_T30": {
-        "bounds": [
-          0.335,
-          0.9875
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_wide_x_cont_T30": {
-        "bounds": [
-          0.335,
-          0.9875
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      }
-    },
-    "DNK": {
-      "tau_2023_pct": 43.991573,
-      "tier1_empirical_eb": {
-        "1": {
-          "D_eb": 4.31703919992433,
-          "prob_pos_eb": 0.9854159324929249,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        },
-        "5": {
-          "D_eb": -5.286397179892708,
-          "prob_pos_eb": 0.21080846645380918,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "10": {
-          "D_eb": 0.9234625914001802,
-          "prob_pos_eb": 0.5205035867800017,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        }
-      },
-      "tier2_structural_primary": {
-        "1": {
-          "sfr_med": 0.5027396421213746,
-          "prob_pos": 0.9408333333333333,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        },
-        "5": {
-          "sfr_med": 0.0752302878722127,
-          "prob_pos": 0.5666666666666667,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "10": {
-          "sfr_med": -0.13401110697153723,
-          "prob_pos": 0.39916666666666667,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "30": {
-          "sfr_med": -0.18114613203436525,
-          "prob_pos": 0.3883333333333333,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        }
-      },
-      "tier3_core_T10": {
-        "bounds": [
-          0.35,
-          0.8566666666666667
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_core_param_T30": {
-        "bounds": [
-          0.3883333333333333,
-          0.5349999999999999
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_wide_param_T30": {
-        "bounds": [
-          0.3883333333333333,
-          0.5349999999999999
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_primary_cont_T30": {
-        "bounds": [
-          0.24333333333333335,
-          0.7175
-        ],
-        "by_cont": {
-          "fast_mean_rev_hl5": 0.7175,
-          "slow_mean_rev_hl10": 0.5516666666666666,
-          "flat_permanent_level": 0.31666666666666665,
-          "continued_sluggish": 0.24333333333333335,
-          "parametric_model": 0.3883333333333333
-        },
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_core_x_cont_T30": {
-        "bounds": [
-          0.2275,
-          0.9575
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_wide_x_cont_T30": {
-        "bounds": [
-          0.2275,
-          0.9575
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      }
-    },
-    "ESP": {
-      "tau_2023_pct": 36.414221,
-      "tier1_empirical_eb": {
-        "1": {
-          "D_eb": 1.5928279036741586,
-          "prob_pos_eb": 0.7945683663550759,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "5": {
-          "D_eb": 5.244197349556012,
-          "prob_pos_eb": 0.8519766610955919,
-          "zone_80": "certified_positive",
-          "zone_90": "insufficient_evidence"
-        },
-        "10": {
-          "D_eb": 29.84786885897325,
-          "prob_pos_eb": 0.9922568781358013,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        }
-      },
-      "tier2_structural_primary": {
-        "1": {
-          "sfr_med": 0.7850446266597937,
-          "prob_pos": 1.0,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        },
-        "5": {
-          "sfr_med": 0.5973543363166598,
-          "prob_pos": 0.975,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        },
-        "10": {
-          "sfr_med": 0.5112410906420681,
-          "prob_pos": 0.9308333333333333,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        },
-        "30": {
-          "sfr_med": 0.47665373034121195,
-          "prob_pos": 0.9091666666666667,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        }
-      },
-      "tier3_core_T10": {
-        "bounds": [
-          0.5641666666666667,
-          0.9875
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_core_param_T30": {
-        "bounds": [
-          0.5974999999999999,
-          0.9575
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_wide_param_T30": {
-        "bounds": [
-          0.5974999999999999,
-          0.9575
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_primary_cont_T30": {
-        "bounds": [
-          0.8425,
-          0.9916666666666667
-        ],
-        "by_cont": {
-          "fast_mean_rev_hl5": 0.9916666666666667,
-          "slow_mean_rev_hl10": 0.9716666666666667,
-          "flat_permanent_level": 0.8975,
-          "continued_sluggish": 0.8425,
-          "parametric_model": 0.9091666666666667
-        },
-        "zone_80": "certified_positive",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_core_x_cont_T30": {
-        "bounds": [
-          0.41833333333333333,
-          0.9991666666666666
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_wide_x_cont_T30": {
-        "bounds": [
-          0.41833333333333333,
-          0.9991666666666666
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      }
-    },
-    "FIN": {
-      "tau_2023_pct": 42.757873,
-      "tier1_empirical_eb": {
-        "1": {
-          "D_eb": 1.3612722536144501,
-          "prob_pos_eb": 0.7332202451114691,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "5": {
-          "D_eb": -3.0147667271880705,
-          "prob_pos_eb": 0.36404141750839014,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        }
-      },
-      "tier2_structural_primary": {
-        "1": {
-          "sfr_med": 0.5718070658231977,
-          "prob_pos": 0.9625,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        },
-        "5": {
-          "sfr_med": 0.20984571394240584,
-          "prob_pos": 0.6808333333333334,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "10": {
-          "sfr_med": 0.027708404062534345,
-          "prob_pos": 0.5225,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "30": {
-          "sfr_med": -0.005516735372366795,
-          "prob_pos": 0.49416666666666664,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        }
-      },
-      "tier3_core_T10": {
-        "bounds": [
-          0.38916666666666666,
-          0.8733333333333333
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_core_param_T30": {
-        "bounds": [
-          0.42666666666666664,
-          0.5908333333333333
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_wide_param_T30": {
-        "bounds": [
-          0.42666666666666664,
-          0.5908333333333333
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_primary_cont_T30": {
-        "bounds": [
-          0.35583333333333333,
-          0.8033333333333333
-        ],
-        "by_cont": {
-          "fast_mean_rev_hl5": 0.8033333333333333,
-          "slow_mean_rev_hl10": 0.6616666666666666,
-          "flat_permanent_level": 0.4266666666666667,
-          "continued_sluggish": 0.35583333333333333,
-          "parametric_model": 0.49416666666666664
-        },
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_core_x_cont_T30": {
-        "bounds": [
-          0.28,
-          0.9608333333333333
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_wide_x_cont_T30": {
-        "bounds": [
-          0.28,
-          0.9608333333333333
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      }
-    },
-    "FRA": {
-      "tau_2023_pct": 43.854973,
-      "tier1_empirical_eb": {
-        "1": {
-          "D_eb": 3.0240711067755983,
-          "prob_pos_eb": 0.9902034960781549,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        },
-        "5": {
-          "D_eb": 6.253946826251014,
-          "prob_pos_eb": 0.8928065492695736,
-          "zone_80": "certified_positive",
-          "zone_90": "insufficient_evidence"
-        },
-        "10": {
-          "D_eb": 9.59900956591964,
-          "prob_pos_eb": 0.7033682226737816,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        }
-      },
-      "tier2_structural_primary": {
-        "1": {
-          "sfr_med": 0.6429713681830471,
-          "prob_pos": 0.9966666666666667,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        },
-        "5": {
-          "sfr_med": 0.3554644493641219,
-          "prob_pos": 0.8866666666666667,
-          "zone_80": "certified_positive",
-          "zone_90": "insufficient_evidence"
-        },
-        "10": {
-          "sfr_med": 0.21302360622204997,
-          "prob_pos": 0.7266666666666667,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "30": {
-          "sfr_med": 0.19059666822609506,
-          "prob_pos": 0.6916666666666667,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        }
-      },
-      "tier3_core_T10": {
-        "bounds": [
-          0.33999999999999997,
-          0.9691666666666666
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_core_param_T30": {
-        "bounds": [
-          0.4016666666666666,
-          0.725
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_wide_param_T30": {
-        "bounds": [
-          0.4016666666666666,
-          0.725
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_primary_cont_T30": {
-        "bounds": [
-          0.495,
-          0.96
-        ],
-        "by_cont": {
-          "fast_mean_rev_hl5": 0.96,
-          "slow_mean_rev_hl10": 0.8733333333333333,
-          "flat_permanent_level": 0.6058333333333333,
-          "continued_sluggish": 0.495,
-          "parametric_model": 0.6916666666666667
-        },
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_core_x_cont_T30": {
-        "bounds": [
-          0.215,
-          0.9983333333333333
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_wide_x_cont_T30": {
-        "bounds": [
-          0.215,
-          0.9983333333333333
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      }
-    },
-    "GBR": {
-      "tau_2023_pct": 34.965313,
-      "tier1_empirical_eb": {
-        "1": {
-          "D_eb": 3.8882054064821303,
-          "prob_pos_eb": 0.9437478328661757,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        },
-        "5": {
-          "D_eb": 10.6911496150868,
-          "prob_pos_eb": 0.8413998493659417,
-          "zone_80": "certified_positive",
-          "zone_90": "insufficient_evidence"
-        },
-        "10": {
-          "D_eb": 38.183161346788644,
-          "prob_pos_eb": 0.994122358339795,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        }
-      },
-      "tier2_structural_primary": {
-        "1": {
-          "sfr_med": 0.7359971491926123,
-          "prob_pos": 0.9991666666666666,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        },
-        "5": {
-          "sfr_med": 0.5141801634347686,
-          "prob_pos": 0.9616666666666667,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        },
-        "10": {
-          "sfr_med": 0.40160129482982176,
-          "prob_pos": 0.9041666666666667,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        },
-        "30": {
-          "sfr_med": 0.3776674759128178,
-          "prob_pos": 0.85,
-          "zone_80": "certified_positive",
-          "zone_90": "insufficient_evidence"
-        }
-      },
-      "tier3_core_T10": {
-        "bounds": [
-          0.6666666666666667,
-          0.985
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_core_param_T30": {
-        "bounds": [
-          0.6358333333333333,
-          0.8791666666666667
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_wide_param_T30": {
-        "bounds": [
-          0.6358333333333333,
-          0.8791666666666667
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_primary_cont_T30": {
-        "bounds": [
-          0.745,
-          0.9858333333333333
-        ],
-        "by_cont": {
-          "fast_mean_rev_hl5": 0.9858333333333333,
-          "slow_mean_rev_hl10": 0.9616666666666667,
-          "flat_permanent_level": 0.8233333333333334,
-          "continued_sluggish": 0.745,
-          "parametric_model": 0.85
-        },
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_core_x_cont_T30": {
-        "bounds": [
-          0.43083333333333335,
-          0.9966666666666667
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_wide_x_cont_T30": {
-        "bounds": [
-          0.43083333333333335,
-          0.9966666666666667
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      }
-    },
-    "IRL": {
-      "tau_2023_pct": 21.285333,
-      "tier1_empirical_eb": {
-        "1": {
-          "D_eb": 0.5436465621475919,
-          "prob_pos_eb": 0.6554446416437161,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "5": {
-          "D_eb": -5.4215648631502935,
-          "prob_pos_eb": 0.13193534794132883,
-          "zone_80": "certified_negative",
-          "zone_90": "insufficient_evidence"
-        },
-        "10": {
-          "D_eb": -11.707818897135374,
-          "prob_pos_eb": 0.04603055941114563,
-          "zone_80": "certified_negative",
-          "zone_90": "certified_negative"
-        }
-      },
-      "tier2_structural_primary": {
-        "1": {
-          "sfr_med": 0.7044213595932947,
-          "prob_pos": 1.0,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        },
-        "5": {
-          "sfr_med": 0.44913603690895265,
-          "prob_pos": 0.9299999999999999,
-          "zone_80": "certified_positive",
-          "zone_90": "certified_positive"
-        },
-        "10": {
-          "sfr_med": 0.30671998536927003,
-          "prob_pos": 0.78,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        },
-        "30": {
-          "sfr_med": 0.28263920580028024,
-          "prob_pos": 0.7224999999999999,
-          "zone_80": "insufficient_evidence",
-          "zone_90": "insufficient_evidence"
-        }
-      },
-      "tier3_core_T10": {
-        "bounds": [
-          0.7775,
-          0.9941666666666666
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_core_param_T30": {
-        "bounds": [
-          0.7216666666666667,
-          0.8683333333333334
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_wide_param_T30": {
-        "bounds": [
-          0.7216666666666667,
-          0.8708333333333333
-        ],
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_primary_cont_T30": {
-        "bounds": [
-          0.5766666666666667,
-          0.9775
-        ],
-        "by_cont": {
-          "fast_mean_rev_hl5": 0.9775,
-          "slow_mean_rev_hl10": 0.9083333333333333,
-          "flat_permanent_level": 0.6575,
-          "continued_sluggish": 0.5766666666666667,
-          "parametric_model": 0.7225
-        },
-        "zone_80": "insufficient_evidence",
-        "zone_90": "insufficient_evidence"
-      },
-      "tier3_core_x_cont_T30": {
-        "bounds": [
-          0.5766666666666667,
+          0.6175,
           1.0
         ],
         "zone_80": "insufficient_evidence",
@@ -1474,7 +440,1041 @@
       },
       "tier3_wide_x_cont_T30": {
         "bounds": [
+          0.6175,
+          1.0
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      }
+    },
+    "AUT": {
+      "tau_2023_pct": 42.608872703054594,
+      "tier1_empirical_eb": {
+        "1": {
+          "D_eb": 3.694051016998299,
+          "prob_pos_eb": 0.9688520693794851,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        },
+        "5": {
+          "D_eb": -2.2393254525439277,
+          "prob_pos_eb": 0.37701204528511667,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "10": {
+          "D_eb": 2.7910271499988655,
+          "prob_pos_eb": 0.5699638635889149,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        }
+      },
+      "tier2_structural_primary": {
+        "1": {
+          "sfr_med": 0.287687634915061,
+          "prob_pos": 0.7775,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "5": {
+          "sfr_med": -0.3017139018511938,
+          "prob_pos": 0.2925,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "10": {
+          "sfr_med": -0.6125476575371984,
+          "prob_pos": 0.17000000000000004,
+          "zone_80": "certified_negative",
+          "zone_90": "insufficient_evidence"
+        },
+        "30": {
+          "sfr_med": -0.681973195943527,
+          "prob_pos": 0.17166666666666663,
+          "zone_80": "certified_negative",
+          "zone_90": "insufficient_evidence"
+        }
+      },
+      "tier3_core_T10": {
+        "bounds": [
+          0.17000000000000004,
+          0.7358333333333333
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_core_param_T30": {
+        "bounds": [
+          0.17166666666666663,
+          0.4075
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_wide_param_T30": {
+        "bounds": [
+          0.17166666666666663,
+          0.5591666666666666
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_primary_cont_T30": {
+        "bounds": [
+          0.075,
+          0.4058333333333333
+        ],
+        "by_cont": {
+          "fast_mean_rev_hl5": 0.4058333333333333,
+          "slow_mean_rev_hl10": 0.2841666666666667,
+          "flat_permanent_level": 0.11166666666666666,
+          "continued_sluggish": 0.075,
+          "parametric_model": 0.17166666666666666
+        },
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_core_x_cont_T30": {
+        "bounds": [
+          0.075,
+          0.8883333333333333
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_wide_x_cont_T30": {
+        "bounds": [
+          0.075,
+          0.8883333333333333
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      }
+    },
+    "BEL": {
+      "tau_2023_pct": 41.41415081251407,
+      "tier1_empirical_eb": {
+        "1": {
+          "D_eb": 1.409643670298848,
+          "prob_pos_eb": 0.8020126751801033,
+          "zone_80": "certified_positive",
+          "zone_90": "insufficient_evidence"
+        },
+        "5": {
+          "D_eb": -1.0895523503556066,
+          "prob_pos_eb": 0.42849971993117253,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "10": {
+          "D_eb": -6.302941730160024,
+          "prob_pos_eb": 0.24103133491702033,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        }
+      },
+      "tier2_structural_primary": {
+        "1": {
+          "sfr_med": 0.12981987666268407,
+          "prob_pos": 0.6325000000000001,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "5": {
+          "sfr_med": -0.6052144501947143,
+          "prob_pos": 0.17583333333333329,
+          "zone_80": "certified_negative",
+          "zone_90": "insufficient_evidence"
+        },
+        "10": {
+          "sfr_med": -0.9814251970066241,
+          "prob_pos": 0.12250000000000005,
+          "zone_80": "certified_negative",
+          "zone_90": "insufficient_evidence"
+        },
+        "30": {
+          "sfr_med": -1.1110600537340094,
+          "prob_pos": 0.14,
+          "zone_80": "certified_negative",
+          "zone_90": "insufficient_evidence"
+        }
+      },
+      "tier3_core_T10": {
+        "bounds": [
+          0.11166666666666669,
+          0.5433333333333333
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_core_param_T30": {
+        "bounds": [
+          0.1283333333333333,
+          0.42833333333333334
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_wide_param_T30": {
+        "bounds": [
+          0.1283333333333333,
+          0.6041666666666667
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_primary_cont_T30": {
+        "bounds": [
+          0.07916666666666666,
+          0.2425
+        ],
+        "by_cont": {
+          "fast_mean_rev_hl5": 0.2425,
+          "slow_mean_rev_hl10": 0.18083333333333335,
+          "flat_permanent_level": 0.09916666666666667,
+          "continued_sluggish": 0.07916666666666666,
+          "parametric_model": 0.14
+        },
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_core_x_cont_T30": {
+        "bounds": [
+          0.0725,
+          0.7383333333333333
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_wide_x_cont_T30": {
+        "bounds": [
+          0.0725,
+          0.7508333333333334
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      }
+    },
+    "CAN": {
+      "tau_2023_pct": 34.11483660771057,
+      "tier1_empirical_eb": {
+        "1": {
+          "D_eb": 1.0157378670733654,
+          "prob_pos_eb": 0.7129510215400838,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "5": {
+          "D_eb": -2.22861446816996,
+          "prob_pos_eb": 0.4065411348118984,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "10": {
+          "D_eb": 2.078771988905995,
+          "prob_pos_eb": 0.5685267345529714,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        }
+      },
+      "tier2_structural_primary": {
+        "1": {
+          "sfr_med": 0.5813020420840866,
+          "prob_pos": 0.9583333333333334,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        },
+        "5": {
+          "sfr_med": 0.25221265607746246,
+          "prob_pos": 0.6916666666666667,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "10": {
+          "sfr_med": 0.09760959107061765,
+          "prob_pos": 0.5733333333333333,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "30": {
+          "sfr_med": 0.04676176320314519,
+          "prob_pos": 0.54,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        }
+      },
+      "tier3_core_T10": {
+        "bounds": [
+          0.19499999999999995,
+          0.9341666666666667
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_core_param_T30": {
+        "bounds": [
+          0.20999999999999996,
+          0.76
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_wide_param_T30": {
+        "bounds": [
+          0.20999999999999996,
+          0.76
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_primary_cont_T30": {
+        "bounds": [
+          0.37916666666666665,
+          0.7708333333333334
+        ],
+        "by_cont": {
+          "fast_mean_rev_hl5": 0.7708333333333334,
+          "slow_mean_rev_hl10": 0.685,
+          "flat_permanent_level": 0.4725,
+          "continued_sluggish": 0.37916666666666665,
+          "parametric_model": 0.54
+        },
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_core_x_cont_T30": {
+        "bounds": [
+          0.1125,
+          0.9808333333333333
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_wide_x_cont_T30": {
+        "bounds": [
+          0.1125,
+          0.9808333333333333
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      }
+    },
+    "DEU": {
+      "tau_2023_pct": 37.318376701403785,
+      "tier1_empirical_eb": {
+        "1": {
+          "D_eb": 3.210347890688194,
+          "prob_pos_eb": 0.9123442968640936,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        },
+        "5": {
+          "D_eb": 4.933377036378847,
+          "prob_pos_eb": 0.6703925775500392,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "10": {
+          "D_eb": 8.142555106427762,
+          "prob_pos_eb": 0.6563150062938138,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        }
+      },
+      "tier2_structural_primary": {
+        "1": {
+          "sfr_med": 0.6333052372755339,
+          "prob_pos": 0.9858333333333333,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        },
+        "5": {
+          "sfr_med": 0.3276324898523422,
+          "prob_pos": 0.8091666666666667,
+          "zone_80": "certified_positive",
+          "zone_90": "insufficient_evidence"
+        },
+        "10": {
+          "sfr_med": 0.1742089697833495,
+          "prob_pos": 0.6791666666666667,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "30": {
+          "sfr_med": 0.1464494153637555,
+          "prob_pos": 0.6133333333333333,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        }
+      },
+      "tier3_core_T10": {
+        "bounds": [
+          0.5058333333333334,
+          0.9483333333333334
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_core_param_T30": {
+        "bounds": [
+          0.5291666666666667,
+          0.7208333333333333
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_wide_param_T30": {
+        "bounds": [
+          0.5291666666666667,
+          0.7208333333333333
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_primary_cont_T30": {
+        "bounds": [
+          0.44333333333333336,
+          0.9058333333333334
+        ],
+        "by_cont": {
+          "fast_mean_rev_hl5": 0.9058333333333334,
+          "slow_mean_rev_hl10": 0.8075,
+          "flat_permanent_level": 0.5491666666666667,
+          "continued_sluggish": 0.44333333333333336,
+          "parametric_model": 0.6133333333333333
+        },
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_core_x_cont_T30": {
+        "bounds": [
+          0.3408333333333333,
+          0.995
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_wide_x_cont_T30": {
+        "bounds": [
+          0.3408333333333333,
+          0.995
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      }
+    },
+    "DNK": {
+      "tau_2023_pct": 44.15947838247492,
+      "tier1_empirical_eb": {
+        "1": {
+          "D_eb": 4.343000634305235,
+          "prob_pos_eb": 0.9858548357224495,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        },
+        "5": {
+          "D_eb": -5.0737633523455585,
+          "prob_pos_eb": 0.22233194143741464,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "10": {
+          "D_eb": 0.9664192343520135,
+          "prob_pos_eb": 0.5215159162337191,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        }
+      },
+      "tier2_structural_primary": {
+        "1": {
+          "sfr_med": 0.5074136697078595,
+          "prob_pos": 0.9208333333333334,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        },
+        "5": {
+          "sfr_med": 0.09073686411336218,
+          "prob_pos": 0.5974999999999999,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "10": {
+          "sfr_med": -0.09585779032708355,
+          "prob_pos": 0.4208333333333333,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "30": {
+          "sfr_med": -0.13690213513723481,
+          "prob_pos": 0.3933333333333333,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        }
+      },
+      "tier3_core_T10": {
+        "bounds": [
+          0.33166666666666667,
+          0.86
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_core_param_T30": {
+        "bounds": [
+          0.38,
+          0.5633333333333334
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_wide_param_T30": {
+        "bounds": [
+          0.38,
+          0.5633333333333334
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_primary_cont_T30": {
+        "bounds": [
+          0.24166666666666667,
+          0.7316666666666667
+        ],
+        "by_cont": {
+          "fast_mean_rev_hl5": 0.7316666666666667,
+          "slow_mean_rev_hl10": 0.575,
+          "flat_permanent_level": 0.3308333333333333,
+          "continued_sluggish": 0.24166666666666667,
+          "parametric_model": 0.3933333333333333
+        },
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_core_x_cont_T30": {
+        "bounds": [
+          0.22083333333333333,
+          0.9608333333333333
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_wide_x_cont_T30": {
+        "bounds": [
+          0.22083333333333333,
+          0.9608333333333333
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      }
+    },
+    "ESP": {
+      "tau_2023_pct": 36.43959216457098,
+      "tier1_empirical_eb": {
+        "1": {
+          "D_eb": 1.5997364904754239,
+          "prob_pos_eb": 0.795509879334195,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "5": {
+          "D_eb": 5.328262968194199,
+          "prob_pos_eb": 0.8563651474874073,
+          "zone_80": "certified_positive",
+          "zone_90": "insufficient_evidence"
+        },
+        "10": {
+          "D_eb": 29.778177690890118,
+          "prob_pos_eb": 0.9922518252153023,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        }
+      },
+      "tier2_structural_primary": {
+        "1": {
+          "sfr_med": 0.7869289814261549,
+          "prob_pos": 0.9991666666666666,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        },
+        "5": {
+          "sfr_med": 0.6006670567556128,
+          "prob_pos": 0.975,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        },
+        "10": {
+          "sfr_med": 0.5148537273101647,
+          "prob_pos": 0.9491666666666667,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        },
+        "30": {
+          "sfr_med": 0.4911147898626218,
+          "prob_pos": 0.9125,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        }
+      },
+      "tier3_core_T10": {
+        "bounds": [
           0.5766666666666667,
+          0.99
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_core_param_T30": {
+        "bounds": [
+          0.6116666666666667,
+          0.9575
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_wide_param_T30": {
+        "bounds": [
+          0.6116666666666667,
+          0.9575
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_primary_cont_T30": {
+        "bounds": [
+          0.8383333333333334,
+          0.9925
+        ],
+        "by_cont": {
+          "fast_mean_rev_hl5": 0.9925,
+          "slow_mean_rev_hl10": 0.975,
+          "flat_permanent_level": 0.9016666666666666,
+          "continued_sluggish": 0.8383333333333334,
+          "parametric_model": 0.9125
+        },
+        "zone_80": "certified_positive",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_core_x_cont_T30": {
+        "bounds": [
+          0.43916666666666665,
+          1.0
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_wide_x_cont_T30": {
+        "bounds": [
+          0.43916666666666665,
+          1.0
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      }
+    },
+    "FIN": {
+      "tau_2023_pct": 42.7829211505674,
+      "tier1_empirical_eb": {
+        "1": {
+          "D_eb": 1.3774845668773597,
+          "prob_pos_eb": 0.7357764358657478,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "5": {
+          "D_eb": -2.927835627026213,
+          "prob_pos_eb": 0.36738229066665884,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        }
+      },
+      "tier2_structural_primary": {
+        "1": {
+          "sfr_med": 0.5886589683790826,
+          "prob_pos": 0.9633333333333334,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        },
+        "5": {
+          "sfr_med": 0.22833951621611823,
+          "prob_pos": 0.6941666666666666,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "10": {
+          "sfr_med": 0.0465091835101412,
+          "prob_pos": 0.54,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "30": {
+          "sfr_med": -0.009898042751217608,
+          "prob_pos": 0.49583333333333335,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        }
+      },
+      "tier3_core_T10": {
+        "bounds": [
+          0.4008333333333334,
+          0.885
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_core_param_T30": {
+        "bounds": [
+          0.4408333333333333,
+          0.5858333333333333
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_wide_param_T30": {
+        "bounds": [
+          0.4408333333333333,
+          0.5858333333333333
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_primary_cont_T30": {
+        "bounds": [
+          0.35333333333333333,
+          0.805
+        ],
+        "by_cont": {
+          "fast_mean_rev_hl5": 0.805,
+          "slow_mean_rev_hl10": 0.6808333333333333,
+          "flat_permanent_level": 0.42333333333333334,
+          "continued_sluggish": 0.35333333333333333,
+          "parametric_model": 0.49583333333333335
+        },
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_core_x_cont_T30": {
+        "bounds": [
+          0.28833333333333333,
+          0.97
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_wide_x_cont_T30": {
+        "bounds": [
+          0.28833333333333333,
+          0.97
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      }
+    },
+    "FRA": {
+      "tau_2023_pct": 43.79947197894691,
+      "tier1_empirical_eb": {
+        "1": {
+          "D_eb": 3.026027178648036,
+          "prob_pos_eb": 0.9900671255912615,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        },
+        "5": {
+          "D_eb": 6.33910943177688,
+          "prob_pos_eb": 0.894895643830613,
+          "zone_80": "certified_positive",
+          "zone_90": "insufficient_evidence"
+        },
+        "10": {
+          "D_eb": 9.470370850327704,
+          "prob_pos_eb": 0.700460764614363,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        }
+      },
+      "tier2_structural_primary": {
+        "1": {
+          "sfr_med": 0.6501729026130092,
+          "prob_pos": 0.9975,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        },
+        "5": {
+          "sfr_med": 0.355653140232829,
+          "prob_pos": 0.8875,
+          "zone_80": "certified_positive",
+          "zone_90": "insufficient_evidence"
+        },
+        "10": {
+          "sfr_med": 0.21757246306213687,
+          "prob_pos": 0.7233333333333334,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "30": {
+          "sfr_med": 0.1901849547155229,
+          "prob_pos": 0.6775,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        }
+      },
+      "tier3_core_T10": {
+        "bounds": [
+          0.3616666666666667,
+          0.9616666666666667
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_core_param_T30": {
+        "bounds": [
+          0.40249999999999997,
+          0.7191666666666667
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_wide_param_T30": {
+        "bounds": [
+          0.40249999999999997,
+          0.7191666666666667
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_primary_cont_T30": {
+        "bounds": [
+          0.49333333333333335,
+          0.9616666666666667
+        ],
+        "by_cont": {
+          "fast_mean_rev_hl5": 0.9616666666666667,
+          "slow_mean_rev_hl10": 0.8808333333333334,
+          "flat_permanent_level": 0.6033333333333334,
+          "continued_sluggish": 0.49333333333333335,
+          "parametric_model": 0.6775
+        },
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_core_x_cont_T30": {
+        "bounds": [
+          0.21583333333333332,
+          0.9916666666666667
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_wide_x_cont_T30": {
+        "bounds": [
+          0.21583333333333332,
+          0.9916666666666667
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      }
+    },
+    "GBR": {
+      "tau_2023_pct": 34.41056914345511,
+      "tier1_empirical_eb": {
+        "1": {
+          "D_eb": 3.826732572644964,
+          "prob_pos_eb": 0.9392361361343247,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        },
+        "5": {
+          "D_eb": 10.523520687789132,
+          "prob_pos_eb": 0.8348556632160082,
+          "zone_80": "certified_positive",
+          "zone_90": "insufficient_evidence"
+        },
+        "10": {
+          "D_eb": 37.364910947642755,
+          "prob_pos_eb": 0.9927345114886452,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        }
+      },
+      "tier2_structural_primary": {
+        "1": {
+          "sfr_med": 0.7513682601881952,
+          "prob_pos": 0.9991666666666666,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        },
+        "5": {
+          "sfr_med": 0.5397980287988344,
+          "prob_pos": 0.9808333333333333,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        },
+        "10": {
+          "sfr_med": 0.4196274757115838,
+          "prob_pos": 0.9333333333333333,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        },
+        "30": {
+          "sfr_med": 0.3879526938470434,
+          "prob_pos": 0.8791666666666667,
+          "zone_80": "certified_positive",
+          "zone_90": "insufficient_evidence"
+        }
+      },
+      "tier3_core_T10": {
+        "bounds": [
+          0.6941666666666666,
+          0.9925
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_core_param_T30": {
+        "bounds": [
+          0.6725,
+          0.9116666666666666
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_wide_param_T30": {
+        "bounds": [
+          0.6725,
+          0.9116666666666666
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_primary_cont_T30": {
+        "bounds": [
+          0.765,
+          0.9933333333333333
+        ],
+        "by_cont": {
+          "fast_mean_rev_hl5": 0.9933333333333333,
+          "slow_mean_rev_hl10": 0.9758333333333333,
+          "flat_permanent_level": 0.8608333333333333,
+          "continued_sluggish": 0.765,
+          "parametric_model": 0.8791666666666667
+        },
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_core_x_cont_T30": {
+        "bounds": [
+          0.4716666666666667,
+          1.0
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_wide_x_cont_T30": {
+        "bounds": [
+          0.4716666666666667,
+          1.0
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      }
+    },
+    "IRL": {
+      "tau_2023_pct": 21.44501456515804,
+      "tier1_empirical_eb": {
+        "1": {
+          "D_eb": 0.5362932622520837,
+          "prob_pos_eb": 0.6533221255952943,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "5": {
+          "D_eb": -5.443277452682511,
+          "prob_pos_eb": 0.1315888706204671,
+          "zone_80": "certified_negative",
+          "zone_90": "insufficient_evidence"
+        },
+        "10": {
+          "D_eb": -11.729902298350952,
+          "prob_pos_eb": 0.04512045226944968,
+          "zone_80": "certified_negative",
+          "zone_90": "certified_negative"
+        }
+      },
+      "tier2_structural_primary": {
+        "1": {
+          "sfr_med": 0.7112548526892895,
+          "prob_pos": 1.0,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        },
+        "5": {
+          "sfr_med": 0.44783318503231184,
+          "prob_pos": 0.9141666666666667,
+          "zone_80": "certified_positive",
+          "zone_90": "certified_positive"
+        },
+        "10": {
+          "sfr_med": 0.2997872284376512,
+          "prob_pos": 0.765,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        },
+        "30": {
+          "sfr_med": 0.24346716459200787,
+          "prob_pos": 0.6975,
+          "zone_80": "insufficient_evidence",
+          "zone_90": "insufficient_evidence"
+        }
+      },
+      "tier3_core_T10": {
+        "bounds": [
+          0.765,
+          0.995
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_core_param_T30": {
+        "bounds": [
+          0.6975,
+          0.9025
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_wide_param_T30": {
+        "bounds": [
+          0.6975,
+          0.9025
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_primary_cont_T30": {
+        "bounds": [
+          0.5575,
+          0.9741666666666666
+        ],
+        "by_cont": {
+          "fast_mean_rev_hl5": 0.9741666666666666,
+          "slow_mean_rev_hl10": 0.8858333333333334,
+          "flat_permanent_level": 0.6508333333333334,
+          "continued_sluggish": 0.5575,
+          "parametric_model": 0.6975
+        },
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_core_x_cont_T30": {
+        "bounds": [
+          0.5575,
+          1.0
+        ],
+        "zone_80": "insufficient_evidence",
+        "zone_90": "insufficient_evidence"
+      },
+      "tier3_wide_x_cont_T30": {
+        "bounds": [
+          0.5575,
           1.0
         ],
         "zone_80": "insufficient_evidence",
@@ -1482,511 +1482,511 @@
       }
     },
     "ITA": {
-      "tau_2023_pct": 41.523746,
+      "tau_2023_pct": 41.543451518302135,
       "tier1_empirical_eb": {
         "1": {
-          "D_eb": 2.5080810625474497,
-          "prob_pos_eb": 0.9582801294122822,
+          "D_eb": 2.5235484077107015,
+          "prob_pos_eb": 0.9592487948071705,
           "zone_80": "certified_positive",
           "zone_90": "certified_positive"
         },
         "5": {
-          "D_eb": 5.472098682122242,
-          "prob_pos_eb": 0.8185302699303836,
+          "D_eb": 5.614418185623237,
+          "prob_pos_eb": 0.8260679764915325,
           "zone_80": "certified_positive",
           "zone_90": "insufficient_evidence"
         },
         "10": {
-          "D_eb": 13.792082381538144,
-          "prob_pos_eb": 0.9880168207173023,
+          "D_eb": 13.933822515917528,
+          "prob_pos_eb": 0.9889583427813164,
           "zone_80": "certified_positive",
           "zone_90": "certified_positive"
         }
       },
       "tier2_structural_primary": {
         "1": {
-          "sfr_med": 0.7051206597198226,
-          "prob_pos": 0.9966666666666667,
+          "sfr_med": 0.710233883656108,
+          "prob_pos": 0.9925,
           "zone_80": "certified_positive",
           "zone_90": "certified_positive"
         },
         "5": {
-          "sfr_med": 0.4453707648351741,
-          "prob_pos": 0.8916666666666666,
+          "sfr_med": 0.4473652684025148,
+          "prob_pos": 0.8775,
           "zone_80": "certified_positive",
           "zone_90": "insufficient_evidence"
         },
         "10": {
-          "sfr_med": 0.2989761099640904,
-          "prob_pos": 0.7783333333333333,
+          "sfr_med": 0.3066526560104269,
+          "prob_pos": 0.7666666666666666,
           "zone_80": "insufficient_evidence",
           "zone_90": "insufficient_evidence"
         },
         "30": {
-          "sfr_med": 0.2567227151077649,
-          "prob_pos": 0.7233333333333334,
+          "sfr_med": 0.2550465029955714,
+          "prob_pos": 0.6950000000000001,
           "zone_80": "insufficient_evidence",
           "zone_90": "insufficient_evidence"
         }
       },
       "tier3_core_T10": {
         "bounds": [
-          0.48083333333333333,
-          0.9366666666666666
+          0.46499999999999997,
+          0.9316666666666666
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_core_param_T30": {
         "bounds": [
-          0.5025,
-          0.7233333333333334
+          0.49416666666666664,
+          0.7366666666666667
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_wide_param_T30": {
         "bounds": [
-          0.5025,
-          0.7233333333333334
+          0.49416666666666664,
+          0.7366666666666667
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_primary_cont_T30": {
         "bounds": [
-          0.5616666666666666,
-          0.9483333333333334
+          0.5741666666666667,
+          0.9325
         ],
         "by_cont": {
-          "fast_mean_rev_hl5": 0.9483333333333334,
-          "slow_mean_rev_hl10": 0.8716666666666667,
+          "fast_mean_rev_hl5": 0.9325,
+          "slow_mean_rev_hl10": 0.8541666666666666,
           "flat_permanent_level": 0.66,
-          "continued_sluggish": 0.5616666666666666,
-          "parametric_model": 0.7233333333333334
+          "continued_sluggish": 0.5741666666666667,
+          "parametric_model": 0.695
         },
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_core_x_cont_T30": {
         "bounds": [
-          0.355,
-          0.99
+          0.33916666666666667,
+          0.9866666666666667
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_wide_x_cont_T30": {
         "bounds": [
-          0.355,
-          0.99
+          0.33916666666666667,
+          0.9866666666666667
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       }
     },
     "JPN": {
-      "tau_2023_pct": 33.733304,
+      "tau_2023_pct": 32.281903999223985,
       "tier1_empirical_eb": {
         "1": {
-          "D_eb": -0.04277881006782369,
-          "prob_pos_eb": 0.4940430774489851,
+          "D_eb": -0.0680993889408743,
+          "prob_pos_eb": 0.4904898716136271,
           "zone_80": "insufficient_evidence",
           "zone_90": "insufficient_evidence"
         },
         "5": {
-          "D_eb": -11.271373330222634,
-          "prob_pos_eb": 0.2363738932190318,
+          "D_eb": -11.304920335284509,
+          "prob_pos_eb": 0.23549425003918523,
           "zone_80": "insufficient_evidence",
           "zone_90": "insufficient_evidence"
         },
         "10": {
-          "D_eb": -4.299406583404123,
-          "prob_pos_eb": 0.43475424878333524,
+          "D_eb": -4.514632553599723,
+          "prob_pos_eb": 0.43088714852945265,
           "zone_80": "insufficient_evidence",
           "zone_90": "insufficient_evidence"
         }
       },
       "tier2_structural_primary": {
         "1": {
-          "sfr_med": 0.670682383105158,
-          "prob_pos": 0.9758333333333333,
+          "sfr_med": 0.6878324525582988,
+          "prob_pos": 0.9841666666666666,
           "zone_80": "certified_positive",
           "zone_90": "certified_positive"
         },
         "5": {
-          "sfr_med": 0.3834627433506722,
-          "prob_pos": 0.7441666666666666,
+          "sfr_med": 0.4194804522167147,
+          "prob_pos": 0.7758333333333334,
           "zone_80": "insufficient_evidence",
           "zone_90": "insufficient_evidence"
         },
         "10": {
-          "sfr_med": 0.23806580577074912,
-          "prob_pos": 0.6358333333333333,
+          "sfr_med": 0.2929175289757423,
+          "prob_pos": 0.6816666666666666,
           "zone_80": "insufficient_evidence",
           "zone_90": "insufficient_evidence"
         },
         "30": {
-          "sfr_med": 0.1994517839771538,
-          "prob_pos": 0.6158333333333333,
+          "sfr_med": 0.252820878447255,
+          "prob_pos": 0.6316666666666666,
           "zone_80": "insufficient_evidence",
           "zone_90": "insufficient_evidence"
         }
       },
       "tier3_core_T10": {
         "bounds": [
-          0.40249999999999997,
-          0.9091666666666667
+          0.4041666666666667,
+          0.9216666666666666
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_core_param_T30": {
         "bounds": [
-          0.40249999999999997,
-          0.7008333333333333
+          0.4091666666666667,
+          0.7458333333333333
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_wide_param_T30": {
         "bounds": [
-          0.40249999999999997,
-          0.7025
+          0.4091666666666667,
+          0.7458333333333333
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_primary_cont_T30": {
         "bounds": [
-          0.5083333333333333,
-          0.8041666666666667
+          0.54,
+          0.8266666666666667
         ],
         "by_cont": {
-          "fast_mean_rev_hl5": 0.8041666666666667,
-          "slow_mean_rev_hl10": 0.7166666666666667,
-          "flat_permanent_level": 0.5675,
-          "continued_sluggish": 0.5083333333333333,
-          "parametric_model": 0.6158333333333333
+          "fast_mean_rev_hl5": 0.8266666666666667,
+          "slow_mean_rev_hl10": 0.7533333333333333,
+          "flat_permanent_level": 0.6141666666666666,
+          "continued_sluggish": 0.54,
+          "parametric_model": 0.6316666666666667
         },
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_core_x_cont_T30": {
         "bounds": [
-          0.2725,
-          0.9766666666666667
+          0.2808333333333333,
+          0.9825
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_wide_x_cont_T30": {
         "bounds": [
-          0.2725,
-          0.9766666666666667
+          0.2808333333333333,
+          0.9825
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       }
     },
     "PRT": {
-      "tau_2023_pct": 35.256237,
+      "tau_2023_pct": 35.28210592673571,
       "tier1_empirical_eb": {
         "1": {
-          "D_eb": 0.9037387075243218,
-          "prob_pos_eb": 0.6650199977517333,
+          "D_eb": 0.9035561431276486,
+          "prob_pos_eb": 0.6644149601202867,
           "zone_80": "insufficient_evidence",
           "zone_90": "insufficient_evidence"
         },
         "5": {
-          "D_eb": -5.128837628189057,
-          "prob_pos_eb": 0.3025234763206181,
+          "D_eb": -5.117607162742968,
+          "prob_pos_eb": 0.30350656532172127,
           "zone_80": "insufficient_evidence",
           "zone_90": "insufficient_evidence"
         },
         "10": {
-          "D_eb": -35.79684809476445,
-          "prob_pos_eb": 0.003807697358781181,
+          "D_eb": -35.74937673163746,
+          "prob_pos_eb": 0.00384458446416284,
           "zone_80": "certified_negative",
           "zone_90": "certified_negative"
         }
       },
       "tier2_structural_primary": {
         "1": {
-          "sfr_med": 0.6960814429189877,
-          "prob_pos": 0.9908333333333333,
+          "sfr_med": 0.7021948051039129,
+          "prob_pos": 0.9925,
           "zone_80": "certified_positive",
           "zone_90": "certified_positive"
         },
         "5": {
-          "sfr_med": 0.44940713793433174,
-          "prob_pos": 0.8741666666666666,
+          "sfr_med": 0.458327000589776,
+          "prob_pos": 0.8866666666666667,
           "zone_80": "certified_positive",
           "zone_90": "insufficient_evidence"
         },
         "10": {
-          "sfr_med": 0.3329166344944745,
-          "prob_pos": 0.7716666666666667,
+          "sfr_med": 0.3350165923791779,
+          "prob_pos": 0.7791666666666667,
           "zone_80": "insufficient_evidence",
           "zone_90": "insufficient_evidence"
         },
         "30": {
-          "sfr_med": 0.310813545174345,
-          "prob_pos": 0.7308333333333333,
+          "sfr_med": 0.3069469131897924,
+          "prob_pos": 0.735,
           "zone_80": "insufficient_evidence",
           "zone_90": "insufficient_evidence"
         }
       },
       "tier3_core_T10": {
         "bounds": [
-          0.5758333333333333,
-          0.95
+          0.5716666666666667,
+          0.9533333333333334
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_core_param_T30": {
         "bounds": [
-          0.5933333333333333,
-          0.7966666666666666
+          0.5875,
+          0.8141666666666667
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_wide_param_T30": {
         "bounds": [
-          0.5933333333333333,
-          0.7966666666666666
+          0.5875,
+          0.8141666666666667
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_primary_cont_T30": {
         "bounds": [
-          0.61,
-          0.9233333333333333
+          0.6058333333333333,
+          0.9316666666666666
         ],
         "by_cont": {
-          "fast_mean_rev_hl5": 0.9233333333333333,
-          "slow_mean_rev_hl10": 0.8675,
-          "flat_permanent_level": 0.6883333333333334,
-          "continued_sluggish": 0.61,
-          "parametric_model": 0.7308333333333333
+          "fast_mean_rev_hl5": 0.9316666666666666,
+          "slow_mean_rev_hl10": 0.8725,
+          "flat_permanent_level": 0.6908333333333333,
+          "continued_sluggish": 0.6058333333333333,
+          "parametric_model": 0.735
         },
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_core_x_cont_T30": {
         "bounds": [
-          0.4483333333333333,
-          0.9925
+          0.4166666666666667,
+          0.9908333333333333
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_wide_x_cont_T30": {
         "bounds": [
-          0.4483333333333333,
-          0.9925
+          0.4166666666666667,
+          0.9908333333333333
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       }
     },
     "SWE": {
-      "tau_2023_pct": 41.708097,
+      "tau_2023_pct": 41.708097306505564,
       "tier1_empirical_eb": {
         "1": {
-          "D_eb": 3.524992814850335,
-          "prob_pos_eb": 0.8779152505294581,
+          "D_eb": 3.531554323927225,
+          "prob_pos_eb": 0.8777541276388967,
           "zone_80": "certified_positive",
           "zone_90": "insufficient_evidence"
         },
         "5": {
-          "D_eb": 8.084000409954202,
-          "prob_pos_eb": 0.6870736272430641,
+          "D_eb": 8.167593249956075,
+          "prob_pos_eb": 0.688117088739538,
           "zone_80": "insufficient_evidence",
           "zone_90": "insufficient_evidence"
         },
         "10": {
-          "D_eb": 18.449687089055793,
-          "prob_pos_eb": 0.7557015599485332,
+          "D_eb": 18.239870508038578,
+          "prob_pos_eb": 0.7544251677816223,
           "zone_80": "insufficient_evidence",
           "zone_90": "insufficient_evidence"
         }
       },
       "tier2_structural_primary": {
         "1": {
-          "sfr_med": 0.5181829301726892,
-          "prob_pos": 0.925,
+          "sfr_med": 0.5188412892496792,
+          "prob_pos": 0.9258333333333333,
           "zone_80": "certified_positive",
           "zone_90": "certified_positive"
         },
         "5": {
-          "sfr_med": 0.10439763003263972,
-          "prob_pos": 0.5775,
+          "sfr_med": 0.11533628152089467,
+          "prob_pos": 0.585,
           "zone_80": "insufficient_evidence",
           "zone_90": "insufficient_evidence"
         },
         "10": {
-          "sfr_med": -0.08822618083742831,
-          "prob_pos": 0.4391666666666667,
+          "sfr_med": -0.08846948540518407,
+          "prob_pos": 0.43999999999999995,
           "zone_80": "insufficient_evidence",
           "zone_90": "insufficient_evidence"
         },
         "30": {
-          "sfr_med": -0.13362159871363644,
-          "prob_pos": 0.42000000000000004,
+          "sfr_med": -0.15375976787691759,
+          "prob_pos": 0.41666666666666663,
           "zone_80": "insufficient_evidence",
           "zone_90": "insufficient_evidence"
         }
       },
       "tier3_core_T10": {
         "bounds": [
-          0.41833333333333333,
-          0.83
+          0.42000000000000004,
+          0.8158333333333333
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_core_param_T30": {
         "bounds": [
-          0.42000000000000004,
-          0.5491666666666667
+          0.41666666666666663,
+          0.5375
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_wide_param_T30": {
         "bounds": [
-          0.42000000000000004,
-          0.5549999999999999
+          0.41666666666666663,
+          0.5800000000000001
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_primary_cont_T30": {
         "bounds": [
-          0.2925,
-          0.6908333333333333
+          0.28583333333333333,
+          0.6883333333333334
         ],
         "by_cont": {
-          "fast_mean_rev_hl5": 0.6908333333333333,
-          "slow_mean_rev_hl10": 0.5733333333333334,
-          "flat_permanent_level": 0.36083333333333334,
-          "continued_sluggish": 0.2925,
-          "parametric_model": 0.42
+          "fast_mean_rev_hl5": 0.6883333333333334,
+          "slow_mean_rev_hl10": 0.5608333333333333,
+          "flat_permanent_level": 0.35333333333333333,
+          "continued_sluggish": 0.28583333333333333,
+          "parametric_model": 0.4166666666666667
         },
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_core_x_cont_T30": {
         "bounds": [
-          0.285,
-          0.94
+          0.28583333333333333,
+          0.9433333333333334
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       },
       "tier3_wide_x_cont_T30": {
         "bounds": [
-          0.285,
-          0.94
+          0.28583333333333333,
+          0.9433333333333334
         ],
         "zone_80": "insufficient_evidence",
         "zone_90": "insufficient_evidence"
       }
     },
     "USA": {
-      "tau_2023_pct": 25.633877,
+      "tau_2023_pct": 25.271491555099274,
       "tier1_empirical_eb": {
         "1": {
-          "D_eb": 2.0717122870537876,
-          "prob_pos_eb": 0.7558609832960568,
+          "D_eb": 2.0684862072762007,
+          "prob_pos_eb": 0.7549763752718297,
           "zone_80": "insufficient_evidence",
           "zone_90": "insufficient_evidence"
         },
         "5": {
-          "D_eb": -5.726517292742236,
-          "prob_pos_eb": 0.3368580126481996,
+          "D_eb": -5.741000458735533,
+          "prob_pos_eb": 0.3373112492043703,
           "zone_80": "insufficient_evidence",
           "zone_90": "insufficient_evidence"
         },
         "10": {
-          "D_eb": 30.98721589170859,
-          "prob_pos_eb": 0.9976378195073496,
+          "D_eb": 30.972753150783085,
+          "prob_pos_eb": 0.9978435059895447,
           "zone_80": "certified_positive",
           "zone_90": "certified_positive"
         }
       },
       "tier2_structural_primary": {
         "1": {
-          "sfr_med": 0.82328392778246,
+          "sfr_med": 0.8258977039376187,
           "prob_pos": 1.0,
           "zone_80": "certified_positive",
           "zone_90": "certified_positive"
         },
         "5": {
-          "sfr_med": 0.6744134934797088,
-          "prob_pos": 0.9891666666666666,
+          "sfr_med": 0.674742556273293,
+          "prob_pos": 0.9875,
           "zone_80": "certified_positive",
           "zone_90": "certified_positive"
         },
         "10": {
-          "sfr_med": 0.6049861680117745,
+          "sfr_med": 0.6033778404323249,
           "prob_pos": 0.9641666666666666,
           "zone_80": "certified_positive",
           "zone_90": "certified_positive"
         },
         "30": {
-          "sfr_med": 0.5868067909930842,
-          "prob_pos": 0.94,
+          "sfr_med": 0.5627994733987849,
+          "prob_pos": 0.9508333333333333,
           "zone_80": "certified_positive",
           "zone_90": "certified_positive"
         }
       },
       "tier3_core_T10": {
         "bounds": [
-          0.8366666666666667,
-          0.9966666666666667
+          0.8558333333333333,
+          0.9983333333333333
         ],
         "zone_80": "certified_positive",
         "zone_90": "insufficient_evidence"
       },
       "tier3_core_param_T30": {
         "bounds": [
-          0.8125,
-          0.9533333333333334
+          0.8366666666666667,
+          0.9508333333333333
         ],
         "zone_80": "certified_positive",
         "zone_90": "insufficient_evidence"
       },
       "tier3_wide_param_T30": {
         "bounds": [
-          0.8125,
-          0.9533333333333334
+          0.8366666666666667,
+          0.9508333333333333
         ],
         "zone_80": "certified_positive",
         "zone_90": "insufficient_evidence"
       },
       "tier3_primary_cont_T30": {
         "bounds": [
-          0.8941666666666667,
-          0.9941666666666666
+          0.9033333333333333,
+          0.995
         ],
         "by_cont": {
-          "fast_mean_rev_hl5": 0.9941666666666666,
-          "slow_mean_rev_hl10": 0.985,
-          "flat_permanent_level": 0.9275,
-          "continued_sluggish": 0.8941666666666667,
-          "parametric_model": 0.94
+          "fast_mean_rev_hl5": 0.995,
+          "slow_mean_rev_hl10": 0.9816666666666667,
+          "flat_permanent_level": 0.9333333333333333,
+          "continued_sluggish": 0.9033333333333333,
+          "parametric_model": 0.9508333333333333
         },
         "zone_80": "certified_positive",
-        "zone_90": "insufficient_evidence"
+        "zone_90": "certified_positive"
       },
       "tier3_core_x_cont_T30": {
         "bounds": [
-          0.7058333333333333,
+          0.7258333333333333,
           1.0
         ],
         "zone_80": "insufficient_evidence",
@@ -1994,7 +1994,7 @@
       },
       "tier3_wide_x_cont_T30": {
         "bounds": [
-          0.7058333333333333,
+          0.7258333333333333,
           1.0
         ],
         "zone_80": "insufficient_evidence",
@@ -2003,112 +2003,44 @@
     }
   },
   "boundary_shape_audit": {
+    "causal_aug_primary": {
+      "1": {
+        "n_at_80": 489,
+        "frac_at_80": 0.4075,
+        "frac_strict_mono_05_80": 1.0,
+        "frac_strict_mono_20_80": 1.0,
+        "frac_pos_slope_at_80": 1.0,
+        "frac_nonmonotone_bimodal": 0.0
+      },
+      "5": {
+        "n_at_80": 25,
+        "frac_at_80": 0.020833333333333332,
+        "frac_strict_mono_05_80": 1.0,
+        "frac_strict_mono_20_80": 1.0,
+        "frac_pos_slope_at_80": 1.0,
+        "frac_nonmonotone_bimodal": 0.0
+      },
+      "10": {
+        "n_at_80": 7,
+        "frac_at_80": 0.005833333333333334,
+        "frac_strict_mono_05_80": 1.0,
+        "frac_strict_mono_20_80": 1.0,
+        "frac_pos_slope_at_80": 1.0,
+        "frac_nonmonotone_bimodal": 0.0
+      },
+      "30": {
+        "n_at_80": 66,
+        "frac_at_80": 0.055,
+        "frac_strict_mono_05_80": 1.0,
+        "frac_strict_mono_20_80": 1.0,
+        "frac_pos_slope_at_80": 1.0,
+        "frac_nonmonotone_bimodal": 0.0
+      }
+    },
     "causal_aug_markov": {
       "1": {
-        "n_at_80": 845,
-        "frac_at_80": 0.7041666666666667,
-        "frac_strict_mono_05_80": 1.0,
-        "frac_strict_mono_20_80": 1.0,
-        "frac_pos_slope_at_80": 1.0,
-        "frac_nonmonotone_bimodal": 0.0
-      },
-      "5": {
-        "n_at_80": 485,
-        "frac_at_80": 0.4041666666666667,
-        "frac_strict_mono_05_80": 1.0,
-        "frac_strict_mono_20_80": 1.0,
-        "frac_pos_slope_at_80": 1.0,
-        "frac_nonmonotone_bimodal": 0.0
-      },
-      "10": {
-        "n_at_80": 283,
-        "frac_at_80": 0.23583333333333334,
-        "frac_strict_mono_05_80": 1.0,
-        "frac_strict_mono_20_80": 1.0,
-        "frac_pos_slope_at_80": 1.0,
-        "frac_nonmonotone_bimodal": 0.0
-      },
-      "30": {
-        "n_at_80": 121,
-        "frac_at_80": 0.10083333333333333,
-        "frac_strict_mono_05_80": 1.0,
-        "frac_strict_mono_20_80": 1.0,
-        "frac_pos_slope_at_80": 1.0,
-        "frac_nonmonotone_bimodal": 0.0
-      }
-    },
-    "causal_unantic": {
-      "1": {
-        "n_at_80": 495,
-        "frac_at_80": 0.4125,
-        "frac_strict_mono_05_80": 1.0,
-        "frac_strict_mono_20_80": 1.0,
-        "frac_pos_slope_at_80": 1.0,
-        "frac_nonmonotone_bimodal": 0.0
-      },
-      "5": {
-        "n_at_80": 31,
-        "frac_at_80": 0.025833333333333333,
-        "frac_strict_mono_05_80": 1.0,
-        "frac_strict_mono_20_80": 1.0,
-        "frac_pos_slope_at_80": 1.0,
-        "frac_nonmonotone_bimodal": 0.0
-      },
-      "10": {
-        "n_at_80": 13,
-        "frac_at_80": 0.010833333333333334,
-        "frac_strict_mono_05_80": 1.0,
-        "frac_strict_mono_20_80": 1.0,
-        "frac_pos_slope_at_80": 1.0,
-        "frac_nonmonotone_bimodal": 0.0
-      },
-      "30": {
-        "n_at_80": 75,
-        "frac_at_80": 0.0625,
-        "frac_strict_mono_05_80": 0.9866666666666667,
-        "frac_strict_mono_20_80": 0.9866666666666667,
-        "frac_pos_slope_at_80": 1.0,
-        "frac_nonmonotone_bimodal": 0.013333333333333334
-      }
-    },
-    "causal_imf_floored": {
-      "1": {
-        "n_at_80": 38,
-        "frac_at_80": 0.03166666666666667,
-        "frac_strict_mono_05_80": 1.0,
-        "frac_strict_mono_20_80": 1.0,
-        "frac_pos_slope_at_80": 1.0,
-        "frac_nonmonotone_bimodal": 0.0
-      },
-      "5": {
-        "n_at_80": 4,
-        "frac_at_80": 0.0033333333333333335,
-        "frac_strict_mono_05_80": 1.0,
-        "frac_strict_mono_20_80": 1.0,
-        "frac_pos_slope_at_80": 1.0,
-        "frac_nonmonotone_bimodal": 0.0
-      },
-      "10": {
-        "n_at_80": 5,
-        "frac_at_80": 0.004166666666666667,
-        "frac_strict_mono_05_80": 1.0,
-        "frac_strict_mono_20_80": 1.0,
-        "frac_pos_slope_at_80": 1.0,
-        "frac_nonmonotone_bimodal": 0.0
-      },
-      "30": {
-        "n_at_80": 121,
-        "frac_at_80": 0.10083333333333333,
-        "frac_strict_mono_05_80": 0.9834710743801653,
-        "frac_strict_mono_20_80": 0.9834710743801653,
-        "frac_pos_slope_at_80": 1.0,
-        "frac_nonmonotone_bimodal": 0.01652892561983471
-      }
-    },
-    "causal_us_rr": {
-      "1": {
-        "n_at_80": 857,
-        "frac_at_80": 0.7141666666666666,
+        "n_at_80": 816,
+        "frac_at_80": 0.68,
         "frac_strict_mono_05_80": 1.0,
         "frac_strict_mono_20_80": 1.0,
         "frac_pos_slope_at_80": 1.0,
@@ -2117,40 +2049,108 @@
       "5": {
         "n_at_80": 457,
         "frac_at_80": 0.38083333333333336,
-        "frac_strict_mono_05_80": 0.9846827133479212,
-        "frac_strict_mono_20_80": 0.9846827133479212,
+        "frac_strict_mono_05_80": 1.0,
+        "frac_strict_mono_20_80": 1.0,
         "frac_pos_slope_at_80": 1.0,
-        "frac_nonmonotone_bimodal": 0.015317286652078774
+        "frac_nonmonotone_bimodal": 0.0
       },
       "10": {
-        "n_at_80": 291,
-        "frac_at_80": 0.2425,
-        "frac_strict_mono_05_80": 0.9862542955326461,
-        "frac_strict_mono_20_80": 0.9862542955326461,
+        "n_at_80": 275,
+        "frac_at_80": 0.22916666666666666,
+        "frac_strict_mono_05_80": 1.0,
+        "frac_strict_mono_20_80": 1.0,
         "frac_pos_slope_at_80": 1.0,
-        "frac_nonmonotone_bimodal": 0.013745704467353952
+        "frac_nonmonotone_bimodal": 0.0
       },
       "30": {
-        "n_at_80": 303,
-        "frac_at_80": 0.2525,
-        "frac_strict_mono_05_80": 0.9867986798679867,
-        "frac_strict_mono_20_80": 0.9867986798679867,
+        "n_at_80": 113,
+        "frac_at_80": 0.09416666666666666,
+        "frac_strict_mono_05_80": 1.0,
+        "frac_strict_mono_20_80": 1.0,
         "frac_pos_slope_at_80": 1.0,
-        "frac_nonmonotone_bimodal": 0.013201320132013201
+        "frac_nonmonotone_bimodal": 0.0
       }
     },
     "causal_base_afg": {
       "1": {
-        "n_at_80": 322,
-        "frac_at_80": 0.2683333333333333,
+        "n_at_80": 336,
+        "frac_at_80": 0.28,
         "frac_strict_mono_05_80": 1.0,
         "frac_strict_mono_20_80": 1.0,
         "frac_pos_slope_at_80": 1.0,
         "frac_nonmonotone_bimodal": 0.0
       },
       "5": {
-        "n_at_80": 5,
-        "frac_at_80": 0.004166666666666667,
+        "n_at_80": 6,
+        "frac_at_80": 0.005,
+        "frac_strict_mono_05_80": 1.0,
+        "frac_strict_mono_20_80": 1.0,
+        "frac_pos_slope_at_80": 1.0,
+        "frac_nonmonotone_bimodal": 0.0
+      },
+      "10": {
+        "n_at_80": 1,
+        "frac_at_80": 0.0008333333333333334,
+        "frac_strict_mono_05_80": 1.0,
+        "frac_strict_mono_20_80": 1.0,
+        "frac_pos_slope_at_80": 1.0,
+        "frac_nonmonotone_bimodal": 0.0
+      },
+      "30": {
+        "n_at_80": 60,
+        "frac_at_80": 0.05,
+        "frac_strict_mono_05_80": 0.9833333333333333,
+        "frac_strict_mono_20_80": 0.9833333333333333,
+        "frac_pos_slope_at_80": 1.0,
+        "frac_nonmonotone_bimodal": 0.016666666666666666
+      }
+    },
+    "causal_unantic": {
+      "1": {
+        "n_at_80": 516,
+        "frac_at_80": 0.43,
+        "frac_strict_mono_05_80": 1.0,
+        "frac_strict_mono_20_80": 1.0,
+        "frac_pos_slope_at_80": 1.0,
+        "frac_nonmonotone_bimodal": 0.0
+      },
+      "5": {
+        "n_at_80": 28,
+        "frac_at_80": 0.023333333333333334,
+        "frac_strict_mono_05_80": 1.0,
+        "frac_strict_mono_20_80": 1.0,
+        "frac_pos_slope_at_80": 1.0,
+        "frac_nonmonotone_bimodal": 0.0
+      },
+      "10": {
+        "n_at_80": 7,
+        "frac_at_80": 0.005833333333333334,
+        "frac_strict_mono_05_80": 1.0,
+        "frac_strict_mono_20_80": 1.0,
+        "frac_pos_slope_at_80": 1.0,
+        "frac_nonmonotone_bimodal": 0.0
+      },
+      "30": {
+        "n_at_80": 75,
+        "frac_at_80": 0.0625,
+        "frac_strict_mono_05_80": 1.0,
+        "frac_strict_mono_20_80": 1.0,
+        "frac_pos_slope_at_80": 1.0,
+        "frac_nonmonotone_bimodal": 0.0
+      }
+    },
+    "causal_imf_floored": {
+      "1": {
+        "n_at_80": 33,
+        "frac_at_80": 0.0275,
+        "frac_strict_mono_05_80": 1.0,
+        "frac_strict_mono_20_80": 1.0,
+        "frac_pos_slope_at_80": 1.0,
+        "frac_nonmonotone_bimodal": 0.0
+      },
+      "5": {
+        "n_at_80": 2,
+        "frac_at_80": 0.0016666666666666668,
         "frac_strict_mono_05_80": 1.0,
         "frac_strict_mono_20_80": 1.0,
         "frac_pos_slope_at_80": 1.0,
@@ -2165,12 +2165,12 @@
         "frac_nonmonotone_bimodal": 0.0
       },
       "30": {
-        "n_at_80": 64,
-        "frac_at_80": 0.05333333333333334,
-        "frac_strict_mono_05_80": 0.984375,
-        "frac_strict_mono_20_80": 0.984375,
+        "n_at_80": 112,
+        "frac_at_80": 0.09333333333333334,
+        "frac_strict_mono_05_80": 0.9642857142857143,
+        "frac_strict_mono_20_80": 0.9642857142857143,
         "frac_pos_slope_at_80": 1.0,
-        "frac_nonmonotone_bimodal": 0.015625
+        "frac_nonmonotone_bimodal": 0.03571428571428571
       }
     },
     "causal_imf_ext": {
@@ -2183,62 +2183,62 @@
         "frac_nonmonotone_bimodal": 0.0
       },
       "5": {
-        "n_at_80": 13,
-        "frac_at_80": 0.010833333333333334,
+        "n_at_80": 9,
+        "frac_at_80": 0.0075,
         "frac_strict_mono_05_80": 1.0,
         "frac_strict_mono_20_80": 1.0,
         "frac_pos_slope_at_80": 1.0,
         "frac_nonmonotone_bimodal": 0.0
       },
       "10": {
-        "n_at_80": 11,
-        "frac_at_80": 0.009166666666666667,
+        "n_at_80": 9,
+        "frac_at_80": 0.0075,
         "frac_strict_mono_05_80": 1.0,
         "frac_strict_mono_20_80": 1.0,
         "frac_pos_slope_at_80": 1.0,
         "frac_nonmonotone_bimodal": 0.0
       },
       "30": {
-        "n_at_80": 126,
-        "frac_at_80": 0.105,
-        "frac_strict_mono_05_80": 0.9920634920634921,
-        "frac_strict_mono_20_80": 0.9920634920634921,
+        "n_at_80": 155,
+        "frac_at_80": 0.12916666666666668,
+        "frac_strict_mono_05_80": 0.9935483870967742,
+        "frac_strict_mono_20_80": 0.9935483870967742,
         "frac_pos_slope_at_80": 1.0,
-        "frac_nonmonotone_bimodal": 0.007936507936507936
+        "frac_nonmonotone_bimodal": 0.0064516129032258064
       }
     },
-    "causal_aug_primary": {
+    "causal_us_rr": {
       "1": {
-        "n_at_80": 469,
-        "frac_at_80": 0.3908333333333333,
+        "n_at_80": 856,
+        "frac_at_80": 0.7133333333333334,
         "frac_strict_mono_05_80": 1.0,
         "frac_strict_mono_20_80": 1.0,
         "frac_pos_slope_at_80": 1.0,
         "frac_nonmonotone_bimodal": 0.0
       },
       "5": {
-        "n_at_80": 35,
-        "frac_at_80": 0.029166666666666667,
+        "n_at_80": 422,
+        "frac_at_80": 0.3516666666666667,
         "frac_strict_mono_05_80": 1.0,
         "frac_strict_mono_20_80": 1.0,
         "frac_pos_slope_at_80": 1.0,
         "frac_nonmonotone_bimodal": 0.0
       },
       "10": {
-        "n_at_80": 13,
-        "frac_at_80": 0.010833333333333334,
-        "frac_strict_mono_05_80": 1.0,
-        "frac_strict_mono_20_80": 1.0,
+        "n_at_80": 265,
+        "frac_at_80": 0.22083333333333333,
+        "frac_strict_mono_05_80": 0.9660377358490566,
+        "frac_strict_mono_20_80": 0.9660377358490566,
         "frac_pos_slope_at_80": 1.0,
-        "frac_nonmonotone_bimodal": 0.0
+        "frac_nonmonotone_bimodal": 0.033962264150943396
       },
       "30": {
-        "n_at_80": 69,
-        "frac_at_80": 0.0575,
-        "frac_strict_mono_05_80": 0.9855072463768116,
-        "frac_strict_mono_20_80": 0.9855072463768116,
+        "n_at_80": 292,
+        "frac_at_80": 0.24333333333333335,
+        "frac_strict_mono_05_80": 0.9965753424657534,
+        "frac_strict_mono_20_80": 0.9965753424657534,
         "frac_pos_slope_at_80": 1.0,
-        "frac_nonmonotone_bimodal": 0.014492753623188406
+        "frac_nonmonotone_bimodal": 0.003424657534246575
       }
     }
   }

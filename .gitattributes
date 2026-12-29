@@ -1,0 +1,6 @@
+data/processed/* -text
+data/raw/afg2019/** -text
+results/*.json -text
+*.npz binary
+*.pdf binary
+*.png binary

@@ -1073,7 +1073,7 @@ def run_priority3_monte_carlo_benchmark() -> dict[str, Any]:
 
     jobs = [(nm, {**cfg, "n_mc": 80, "seed": 8600 + 37 * idx_s, "include_tight": True}) for idx_s, (nm, cfg) in enumerate(scenarios)]
     raw_res: dict[str, Any] = {}
-    with ProcessPoolExecutor(max_workers=min(14, os.cpu_count() or 4), mp_context=mp.get_context("spawn")) as ex:
+    with ProcessPoolExecutor(max_workers=min(int(os.environ.get("LAFFER_WORKERS","2")), min(14, os.cpu_count() or 4)), mp_context=mp.get_context("spawn")) as ex:
         for nm, r in ex.map(_mc_scenario_worker, jobs):
             raw_res[nm] = r
 
@@ -1127,7 +1127,7 @@ def run_priority3c_500rep_informativeness_benchmark() -> dict[str, Any]:
             ))
 
     chunk_out: dict[str, dict[str, Any]] = {}
-    with ProcessPoolExecutor(max_workers=min(24, os.cpu_count() or 4), mp_context=mp.get_context("spawn")) as ex:
+    with ProcessPoolExecutor(max_workers=min(int(os.environ.get("LAFFER_WORKERS","2")), min(24, os.cpu_count() or 4)), mp_context=mp.get_context("spawn")) as ex:
         for cnm, r in ex.map(_mc_scenario_worker, chunk_jobs):
             chunk_out[cnm] = r
 

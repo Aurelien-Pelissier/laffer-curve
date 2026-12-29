@@ -501,7 +501,7 @@ def run_22dim_small_cluster_experiment() -> dict[str, Any]:
             jobs.append((f"{dnm}__c{ci}", {**cfg, "n_mc": reps_per_chunk, "seed": 22000 + 1000 * idx_d + 73 * ci}))
 
     chunk_out: dict[str, dict[str, Any]] = {}
-    with ProcessPoolExecutor(max_workers=min(28, os.cpu_count() or 4), mp_context=mp.get_context("spawn")) as ex:
+    with ProcessPoolExecutor(max_workers=min(int(os.environ.get("LAFFER_WORKERS","2")), min(28, os.cpu_count() or 4)), mp_context=mp.get_context("spawn")) as ex:
         for cnm, res in ex.map(_eval_22dim_mc_chunk, jobs):
             chunk_out[cnm] = res
 

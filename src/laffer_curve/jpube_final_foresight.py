@@ -861,7 +861,7 @@ def run_priority2_foresight_and_structural(repo_root: Path) -> dict[str, Any]:
                 "r0_mean": r0_mean,
             })
 
-        with ProcessPoolExecutor(max_workers=min(6, os.cpu_count() or 4), mp_context=mp.get_context("spawn")) as ex:
+        with ProcessPoolExecutor(max_workers=min(int(os.environ.get("LAFFER_WORKERS","2")), min(6, os.cpu_count() or 4)), mp_context=mp.get_context("spawn")) as ex:
             futs = {ex.submit(_fit_one_foresight_model, j): j["name"] for j in jobs}
             for fut in as_completed(futs):
                 res_m = fut.result()

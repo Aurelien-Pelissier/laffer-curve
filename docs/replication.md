@@ -1,56 +1,41 @@
-# Replication guide
+# Replicating the paper
 
-Use a fresh checkout for each run. The scripts write to the same paths as the saved results. Install the dependencies and run the checks in the [README](../README.md). One test skips if the Adler workbook is missing.
+Version 1.0.0 uses the refreshed inputs throughout. The [table index](tables.csv) gives each table’s page, source line and result files. File names in the last column refer to JSON files in [results](../results/).
 
-## Re-estimate the revenue responses
+## Environment
 
-The [processed panels](../data/processed/) are included. Run **python scripts/fetch_phase1.py** from the repository root. It retrieves the [Penn World Table](https://dataverse.nl/api/access/datafile/554030), [EU fiscal series](https://raw.githubusercontent.com/heimbergecon/fiscalmacroEU/main/Replication%20V3/data/data_select.dta), four IMF DataMapper series and the two IMF archives below. It checks the five files against [manifest.json](../data/raw/manifest.json) before saving them.
-
-If IMF blocks scripted downloads, save both ZIPs in a folder and run **python scripts/fetch_phase1.py --inbox PATH_TO_FOLDER**. The script also accepts the extracted files under the names in the last column.
-
-| Download | File in archive | Save as |
-|---|---|---|
-| [IMF WP/24/210](https://www.imf.org/-/media/files/publications/wp/2024/datasets/wp24210.zip) | Table_A1_A2_An Updated Action-based Dataset of Fiscal Consolidation.xlsx | adler2024_wp24210.xlsx |
-| [IMF Global Fiscal Actions](https://data.imf.org/-/media/GFA/GFApubcsv.zip) | GFA_pub.csv | imf_gfa_2026.csv |
-
-Once all five checks pass, run the following from the repository root.
+Extract the archive to a short path. Run the commands below from the directory containing `replicate.py`. Use a fresh virtual environment with Python 3.13. The reference run used Python 3.13.12 on Windows with CPU JAX. After installation the analysis runs offline.
 
 ~~~sh
-python -m pytest -q
-python scripts/run_jpube_phase1.py
+python -m pip install -r requirements-tested.txt
+python replicate.py tests
+python replicate.py figures --work output
+python scripts/check_investment_iterations.py
 ~~~
 
-Inspect [jpube_phase1_attenuation.json](../results/jpube_phase1_attenuation.json) under **analysis_1a_attenuation**. Each specification reports estimates by horizon under **D_T**.
+The GitHub checkout includes the three panels, estimates and draws. One workbook test skips when the raw IMF file is absent. The figure command writes 15 PDFs under `output/figures`, a list of inputs, selected plot data and checks of the bounds and mixture calculations. See [figure details](../scripts/FIGURES.md) for fonts and data dependencies. The investment check compares iteration limits of 7, 24 and 80 on the same draws. The median peak is unchanged between the two longer runs, although the marginal revenue score still moves.
 
-## Rebuild the panels and run all stages
+## Full replication archive
 
-The three [manifests](../data/raw/) record the paper's raw files and checksums. For an exact replication use the original inputs. Live downloads can change both the samples and the estimates. The fetch scripts overwrite manifests, so keep a separate copy of the originals for comparison. For a new data vintage, start with the two IMF files above and the [IMF codebook](https://data.imf.org/-/media/GFA/gfa_codebook.xlsx), then run
+Use the full archive for the following commands. Use a new output directory each time. The estimates supplied with the paper are preserved.
 
 ~~~sh
-python scripts/fetch_data.py
-python scripts/fetch_welfare_data.py
-python scripts/fetch_jpube_data.py
+python replicate.py verify
+python replicate.py panels --work quick
+python replicate.py full --work refit
 ~~~
 
-Check for missing files, including the World Bank extracts **wdi_welfare_governance.csv** and **wgi_governance.csv**, which the welfare script expects locally. Once all inputs are available, run the following in order. The structural fits use JAX and NumPyro and can take many hours. For CPU runs, set XLA_FLAGS to `--xla_force_host_platform_device_count=4 --xla_cpu_multi_thread_eigen=false` and set OMP_NUM_THREADS and OPENBLAS_NUM_THREADS to 1.
+- `verify` checks the archive inventory and the 43 files in [inputs.csv](inputs.csv).
+- `panels` rebuilds the panels and data audit, then estimates the attenuation exercise in Table S5.
+- `full` starts from the inputs with an empty results directory. It builds the panels, runs all 14 analysis stages and the tests, compares results and redraws the figures. Allow several hours on a multicore CPU. The default is three workers. Set `LAFFER_WORKERS` to reduce parallelism if needed.
+- The new results are under `refit/laffer-curve/results`. Inspect `refit/comparison.csv` even if the process completed successfully. Run `python replicate.py compare --work refit` to repeat this comparison. It checks panel and audit files byte for byte and compares JSON values with absolute tolerance 1e-8 or relative tolerance 1e-7. Draw arrays are preserved separately. Differences in libraries and hardware may affect sampling, diagnostics and output bytes.
 
-~~~sh
-python scripts/build_panel.py
-python scripts/run_all.py
-python scripts/run_foundational_audits.py
-python scripts/run_imf_global_validation.py
-python scripts/run_final_consolidation.py
-python scripts/run_prosperity_welfare.py
-python scripts/run_jpube_phase1.py
-python scripts/run_jpube_phase3.py
-python scripts/run_jpube_phase4.py
-python scripts/run_jpube_phase5.py
-python scripts/run_jpube_final_global.py
-python scripts/run_jpube_final_foresight.py
-python scripts/run_jpube_final_partial_id.py
-python scripts/run_jpube_final_welfare_and_checks.py
-python scripts/run_jpube_submission_audit.py
-python -m pytest -q
-~~~
+## Manuscript
 
-These are the analysis stages. A clean run of the entire sequence against the original inputs remains unverified.
+Run `python replicate.py paper --work typeset` to draw all figures and compile `typeset/main.pdf` with pdfLaTeX and BibTeX. The paper directory also compiles directly with its included figures. Tables and prose are typeset in LaTeX. Compiling preserves their reported values. Check a new fit against the table index before substituting new results. In the full archive, `python support/check_tables.py` replays the edits to this version of the manuscript, including values entered explicitly and cells derived from result files.
+
+## Data versions and interpretation
+
+[Sources](sources.csv) records the release and original hashes for 39 source entries. The original manifests in `data/raw` describe the earlier downloads. For the present analysis, 24 files match those manifests. The 14 replacements cover eight OECD, one Tax Foundation and five World Bank files. Two World Bank extracts reconstruct the indicators used in the analysis, covering 15 of 17 original WDI series and one of five WGI series. Five extracted AFG files supply the last entry. The original ZIP was unavailable for verification. Use the frozen inputs for replication. Live downloads can change coverage and values.
+
+The full archive includes earlier estimates, checks of sample coverage, longer diagnostic chains and optional download tools under `support/`. The earlier estimates serve as a comparison. The 30-year primary median moved from 37.5% to 38.0% of GDP. The five core medians span 35% to 44%. All 64 classifications in Table 1 were unchanged. Table S5 uses the updated projections. Table S23 distinguishes the expanded welfare sample from the common sample. Four initial diagnostic fits exceeded a maximum R-hat of 1.01. Their longer runs were all below 1.003.

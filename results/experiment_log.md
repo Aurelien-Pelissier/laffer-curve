@@ -1,3 +1,5 @@
+> Historical notes from the earlier data release. See [the paper](../paper/main.pdf) for the refreshed estimates.
+
 # Experiment Log — Beyond the Static Laffer Curve
 
 ## Contribution (one sentence)

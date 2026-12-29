@@ -140,8 +140,8 @@
     "AUS": {
       "name": "Australia",
       "regime": "Anglo-Saxon",
-      "tax_total_2023": 29.87,
-      "tax_total_mean_1978_2023": 27.85,
+      "tax_total_2023": 29.77,
+      "tax_total_mean_1978_2023": 27.78,
       "debt_gdp_2023": 49.4,
       "rd_pct_gdp_recent": 1.68,
       "cofog_sh_prod_mean": 0.46,
@@ -164,7 +164,7 @@
     "BEL": {
       "name": "Belgium",
       "regime": "Continental",
-      "tax_total_2023": 41.89,
+      "tax_total_2023": 41.41,
       "tax_total_mean_1978_2023": 42.97,
       "debt_gdp_2023": 102.5,
       "rd_pct_gdp_recent": 3.24,
@@ -176,8 +176,8 @@
     "CAN": {
       "name": "Canada",
       "regime": "Anglo-Saxon",
-      "tax_total_2023": 34.79,
-      "tax_total_mean_1978_2023": 33.06,
+      "tax_total_2023": 34.11,
+      "tax_total_mean_1978_2023": 33.04,
       "debt_gdp_2023": 105.1,
       "rd_pct_gdp_recent": 1.94,
       "cofog_sh_prod_mean": null,
@@ -188,7 +188,7 @@
     "DEU": {
       "name": "Germany",
       "regime": "Continental",
-      "tax_total_2023": 37.29,
+      "tax_total_2023": 37.32,
       "tax_total_mean_1978_2023": 36.12,
       "debt_gdp_2023": 61.8,
       "rd_pct_gdp_recent": 3.13,
@@ -200,8 +200,8 @@
     "DNK": {
       "name": "Denmark",
       "regime": "Nordic",
-      "tax_total_2023": 43.99,
-      "tax_total_mean_1978_2023": 45.23,
+      "tax_total_2023": 44.16,
+      "tax_total_mean_1978_2023": 45.24,
       "debt_gdp_2023": 33.0,
       "rd_pct_gdp_recent": 3.07,
       "cofog_sh_prod_mean": 0.34,
@@ -212,7 +212,7 @@
     "ESP": {
       "name": "Spain",
       "regime": "Southern",
-      "tax_total_2023": 36.41,
+      "tax_total_2023": 36.44,
       "tax_total_mean_1978_2023": 31.33,
       "debt_gdp_2023": 105.2,
       "rd_pct_gdp_recent": 1.49,
@@ -224,7 +224,7 @@
     "FIN": {
       "name": "Finland",
       "regime": "Nordic",
-      "tax_total_2023": 42.76,
+      "tax_total_2023": 42.78,
       "tax_total_mean_1978_2023": 41.85,
       "debt_gdp_2023": 77.2,
       "rd_pct_gdp_recent": 3.09,
@@ -236,7 +236,7 @@
     "FRA": {
       "name": "France",
       "regime": "Continental",
-      "tax_total_2023": 43.85,
+      "tax_total_2023": 43.8,
       "tax_total_mean_1978_2023": 43.04,
       "debt_gdp_2023": 109.5,
       "rd_pct_gdp_recent": 2.18,
@@ -248,8 +248,8 @@
     "GBR": {
       "name": "United Kingdom",
       "regime": "Anglo-Saxon",
-      "tax_total_2023": 34.97,
-      "tax_total_mean_1978_2023": 32.55,
+      "tax_total_2023": 34.41,
+      "tax_total_mean_1978_2023": 32.42,
       "debt_gdp_2023": 98.3,
       "rd_pct_gdp_recent": 2.75,
       "cofog_sh_prod_mean": 0.363,
@@ -260,7 +260,7 @@
     "IRL": {
       "name": "Ireland",
       "regime": "Anglo-Saxon",
-      "tax_total_2023": 21.29,
+      "tax_total_2023": 21.45,
       "tax_total_mean_1978_2023": 29.08,
       "debt_gdp_2023": 42.1,
       "rd_pct_gdp_recent": 1.54,
@@ -272,8 +272,8 @@
     "ITA": {
       "name": "Italy",
       "regime": "Southern",
-      "tax_total_2023": 41.52,
-      "tax_total_mean_1978_2023": 38.36,
+      "tax_total_2023": 41.54,
+      "tax_total_mean_1978_2023": 38.38,
       "debt_gdp_2023": 133.9,
       "rd_pct_gdp_recent": 1.37,
       "cofog_sh_prod_mean": 0.308,
@@ -284,8 +284,8 @@
     "JPN": {
       "name": "Japan",
       "regime": "East Asian",
-      "tax_total_2023": 33.73,
-      "tax_total_mean_1978_2023": 27.22,
+      "tax_total_2023": 32.28,
+      "tax_total_mean_1978_2023": 26.71,
       "debt_gdp_2023": 220.1,
       "rd_pct_gdp_recent": 3.44,
       "cofog_sh_prod_mean": 0.386,
@@ -296,7 +296,7 @@
     "PRT": {
       "name": "Portugal",
       "regime": "Southern",
-      "tax_total_2023": 35.26,
+      "tax_total_2023": 35.28,
       "tax_total_mean_1978_2023": 29.54,
       "debt_gdp_2023": 96.9,
       "rd_pct_gdp_recent": 1.68,
@@ -320,8 +320,8 @@
     "USA": {
       "name": "United States",
       "regime": "Anglo-Saxon",
-      "tax_total_2023": 25.63,
-      "tax_total_mean_1978_2023": 25.72,
+      "tax_total_2023": 25.27,
+      "tax_total_mean_1978_2023": 25.71,
       "debt_gdp_2023": 120.0,
       "rd_pct_gdp_recent": 3.42,
       "cofog_sh_prod_mean": 0.428,

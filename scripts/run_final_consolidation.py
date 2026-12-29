@@ -69,24 +69,13 @@ def _deserialize_s1(s1: dict[str, Any]) -> dict[str, Any]:
 
 
 def _compact_laffer(ls: dict[str, Any]) -> dict[str, Any]:
-    pol_out = {}
-    for pk, pv in ls["pooled_policies"].items():
-        h_out = {}
-        for hk, hv in pv["horizons"].items():
-            h_out[hk] = {k: v for k, v in hv.items() if not k.startswith("curve_")}
-        pol_out[pk] = {
-            "label": pv.get("label", pk),
-            "phi_g": pv.get("phi_g", 0.0),
-            "horizons": h_out,
-            "prob_leftward_30_vs_1": pv.get("prob_leftward_30_vs_1"),
-            "prob_leftward_30_vs_5": pv.get("prob_leftward_30_vs_5"),
-        }
-    return {
-        "pooled_policies": pol_out,
-        "tau_grid": ls["tau_grid"],
-        "mean_pubinv_share": ls.get("mean_pubinv_share", 0.074),
-        "diagnostics": ls.get("diagnostics", {}),
-    }
+    policy = ls["pooled_policies"]["transfers_or_debt"]
+    keep = {"tau_star_median","tau_star_q05","tau_star_q25","tau_star_q75","tau_star_q95","frac_at_upper_bound"}
+    return {"beta":ls["beta"],"g0":ls["g0"],"mean_pubinv_share":ls["mean_pubinv_share"],
+            "pooled_policies":{"transfers_or_debt":{
+                **{k:policy[k] for k in ("tau0","phi_g","shift_30_vs_1")},
+                "horizons":{h:{k:v for k,v in vals.items() if k in keep}
+                            for h,vals in policy["horizons"].items()}}}}
 
 
 def _fit_one_stage2(job: dict[str, Any]) -> dict[str, Any]:
@@ -143,9 +132,9 @@ def _fit_one_stage2(job: dict[str, Any]) -> dict[str, Any]:
     out_npz = Path(job["draws_dir"]) / f"{name}.npz"
     np.savez_compressed(out_npz, **save_d)
 
-    diag = fit["diagnostics"]
+    diag = {**fit["diagnostics"], **{k:fit["config"][k] for k in ("n_cut_outer","n_diag_outer")}}
     out_compact = _compact_laffer(ls)
-    out_compact["diagnostics"] = diag
+    out_compact["diagnostics"] = {k:diag[k] for k in ("max_r_hat","n_divergences","n_cut_outer","n_diag_outer")}
     # Extract summary scalars
     p30 = ls["pooled_policies"]["transfers_or_debt"]["horizons"]["30"]
     p10 = ls["pooled_policies"]["transfers_or_debt"]["horizons"]["10"]
@@ -907,7 +896,9 @@ def main() -> None:
         rm = {r["h"]: r["coefs"][scol] for r in block["horizons"]}
         return {str(h): {"beta": round(rm[h]["beta"], 2), "se_dk": round(rm[h]["se_dk"], 2), "se_cl": round(rm[h]["se_cl"], 2)} for h in hs}
 
+    from laffer_curve.deposit_consolidation import matched_robustness, summarize
     matched_sample = {
+        **matched_robustness(df_lp, imf_ctrls),
         "sample": "Identical 16 core OECD countries, 1978-2019, identical pre-trend-augmented imf_ctrls",
         "corr_adler_tax_vs_ext_proxy": round(float(df_lp[df_lp["year"].between(1978, 2019)][["adler_tax", "ext_tax_shock"]].corr().iloc[0, 1]), 3),
         "n_nz_adler_tax_core16": int((df_lp[df_lp["year"].between(1978, 2019)]["adler_tax"] != 0).sum()),
@@ -916,8 +907,8 @@ def main() -> None:
         "proxy16_tax_gdp": _get_h(lp["headline_imf_ext"]["tax_gdp"], "ext_tax_shock"),
         "adler16_gdp_pc": _get_h(hl_adler["gdp_pc"], "adler_tax"),
         "proxy16_gdp_pc": _get_h(lp["headline_imf_ext"]["gdp_pc"], "ext_tax_shock"),
-        "adler16_direct_D_T": adler16_dt,
-        "proxy16_direct_D_T": proxy16_dt,
+        "adler16_direct_D_T_imf_ctrls": adler16_dt,
+        "proxy16_direct_D_T_imf_ctrls": proxy16_dt,
         "adler16_fieller": adler16_fieller,
         "proxy16_fieller": proxy16_fieller,
         "adler16_fs5_lw_shrinkage": round(float(jc_adler_35["lw_shrinkage_delta"]), 3),
@@ -931,7 +922,7 @@ def main() -> None:
     import tempfile
     scratch = Path(tempfile.mkdtemp(prefix="laffer_consol_"))
     scratch.mkdir(parents=True, exist_ok=True)
-    draws_dir = scratch / "draws"
+    draws_dir = RES_DIR / "draws"
     draws_dir.mkdir(exist_ok=True)
     lp_tmp = scratch / "lp_with_adler.json"
     lp_tmp.write_text(json.dumps(lp))
@@ -960,7 +951,7 @@ def main() -> None:
 
     import multiprocessing as mp
     fit_results = {}
-    with ProcessPoolExecutor(max_workers=6, mp_context=mp.get_context("spawn")) as ex:
+    with ProcessPoolExecutor(max_workers=min(int(os.environ.get("LAFFER_WORKERS","2")), 6), mp_context=mp.get_context("spawn")) as ex:
         futs = {ex.submit(_fit_one_stage2, jb): jb["name"] for jb in jobs}
         for fu in as_completed(futs):
             res = fu.result()
@@ -1009,14 +1000,7 @@ def main() -> None:
 
     payload = {
         "matched_sample_adler_vs_proxy_core16": matched_sample,
-        "structural_model_summaries": {nm: fit_results[nm]["summary"] for nm in sorted(fit_results)},
-        "causal_adler_exact_fs_post": {
-            "horizons": h_match,
-            "q50": [round(float(x), 3) for x in fit_results["causal_adler_exact"]["fs_post_q50"]],
-            "q05": [round(float(x), 3) for x in fit_results["causal_adler_exact"]["fs_post_q05"]],
-            "q95": [round(float(x), 3) for x in fit_results["causal_adler_exact"]["fs_post_q95"]],
-        },
-        "causal_adler_exact_diagnostics": fit_results["causal_adler_exact"]["diagnostics"],
+        **summarize(fit_results, lc, obs_full["diagnostics"]),
         "joint_tier3_dinkelbach": joint_t3,
         "mckay_wolf_webb_bootstrap": mw_boot,
         "global_revenue_harmonization": harm,

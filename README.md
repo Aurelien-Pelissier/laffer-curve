@@ -2,36 +2,26 @@
 
 ## Abstract
 
-The Laffer curve has long shaped debates over the limits of taxation by asking how far governments can raise taxes before revenue begins to fall. Yet the capacity to finance lasting public commitments depends on how economic activity adjusts over time and how governments use the resources they collect. We develop a dynamic framework for fiscal capacity that connects historical tax reforms to the long-run consequences of permanent taxation. Drawing on narrative evidence from 16 OECD economies, we find clear near-term revenue gains that become increasingly uncertain over a decade. Across five core structural models, median estimates of the revenue-maximizing tax burden over thirty years range from 35% to 44% of GDP. Crucially, governments can shape their own fiscal capacity through productive public investments that expand the future tax base. These findings call for a shift in fiscal policy from seeking the optimal level of taxation to jointly designing tax and expenditure policies that sustain economic growth and maximize social welfare.
+The Laffer curve relates tax rates to revenue. At its peak, erosion of the tax base offsets the mechanical gain from a higher rate. For governments financing long-term commitments, the timing of that erosion and the use of the proceeds both matter. We develop a dynamic framework linking the revenue effects of historical reforms to those of permanent changes in taxation. Narrative evidence from sixteen OECD economies shows that receipts rise in the first years after a tax increase. Over a decade, lower output absorbs most of the initial gain in the baseline estimates. Across five structural models, median estimates of the tax share that maximizes discounted revenue over thirty years range from 35% to 44% of GDP. Productive public investment can expand the future tax base even when the revenue-maximizing share changes little. These findings support evaluating tax instruments jointly with the expenditures they finance, with the aim of sustaining public services and improving social welfare over time.
 
-![Discounted receipts and the sign of marginal revenue under fast and slow adjustment](docs/figure-1.png)
+![Figure 1 from the paper](docs/figure-1.png)
 
-**Figure 1. Adjustment timing and the sign of marginal revenue.** Two economies have the same initial and long-run output losses. At a tax share of 38% of GDP, a tax increase raises ten-year discounted revenue in the slower-adjusting economy and lowers it in the faster-adjusting one.
+[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Table guide](docs/tables.csv) · [Replication notes](docs/replication.md)
 
-[Aurélien Pélissier · Manuscript and figures](https://github.com/Aurelien-Pelissier/laffer-curve-latex)
+## Repository
 
-## Repository guide
+- [Data](data/processed/) contains the three harmonized panels and the data audit. [Sources](docs/sources.csv) records the versions used.
+- [Analysis](src/laffer_curve/) and [scripts](scripts/) build the panels, fit the models and draw the figures.
+- [Results](results/) contains estimates, diagnostics and posterior draws. [Paper](paper/) contains the manuscript and all 15 figures.
 
-- [Data](data/) contains the [analysis panels](data/processed/) and [source manifests](data/raw/).
-- [Scripts](scripts/) run the analyses implemented in [src/laffer_curve](src/laffer_curve/).
-- [Results](results/) contains the estimates used in the paper. [Tests](tests/) check the data and results.
+## Reproduce
 
-## Reproduce the results
-
-From the repository root, with a Python 3.13 virtual environment active, check the saved results with
+Use Python 3.13 in a fresh environment. From the repository root, run
 
 ~~~sh
-python -m pip install -r requirements.txt
-python -m pytest -q
+python -m pip install -r requirements-tested.txt
+python replicate.py tests
+python replicate.py figures --work output
 ~~~
 
-To re-estimate the revenue responses from the saved panels, download the five required inputs and run the analysis.
-
-~~~sh
-python scripts/fetch_phase1.py
-python scripts/run_jpube_phase1.py
-~~~
-
-See the [replication guide](docs/replication.md) for the output, data sources and full workflow.
-
-Code is licensed under MIT. Third-party data retain their providers’ terms.
+To rerun the analysis from the frozen raw inputs, use the full replication archive and run `python replicate.py full --work refit`. See the [replication notes](docs/replication.md) for the data versions, runtime and paper build.
