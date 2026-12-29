@@ -1,30 +1,30 @@
 table,page,main_tex_line,labels,related_results_or_paths
-1,11,993,cert_summary,three_tier_certification certified_fiscal_space four_fiscal_optima
-2,16,1376,public_data_archives,See docs/sources.csv
-S1,34,3474,data_sources,See docs/sources.csv
-S2,36,3658,sample_design,See data/processed and scripts/build_panel.py
-S3,46,4543,s4_lp,local_projections econometric_audits
-S4,47,4608,s5_tier1_fieller revenue_summary,econometric_audits foundational_audits imf_global_validation final_consolidation
-S5,48,4683,s_phase1_attenuation,jpube_phase1_attenuation
-S6,49,4809,s_final_power_mht,jpube_final_welfare_and_checks
-S7,51,4970,s_final_foresight_models,jpube_final_foresight
-S8,52,5064,s8_imf_global,imf_global_validation
-S9,53,5174,s_phase3_weo_vat_global,jpube_phase3_identification
-S10,55,5305,s_final_global_norm,jpube_final_global
-S11,57,5497,certified_optima,certified_fiscal_space three_tier_certification four_fiscal_optima
-S12,58,5560,core_models,laffer_comparison model_summaries final_consolidation
-S13,58,5608,s1_params,model_summaries primary_irf_ppc
-S14,59,5663,s_all_models,model_summaries laffer_comparison final_consolidation
-S15,60,5746,s2_all_countries,primary_laffer_surfaces laffer_comparison certified_fiscal_space
-S16,61,5831,s3_oos,oos_validation
-S17,62,5910,s_phase4_partial_id,jpube_phase4_partial_id
-S18,65,6121,s_final_partial_id_sharpness,jpube_final_partial_id
-S19,66,6267,s_submission_small_cluster,jpube_submission_audit
-S20,67,6407,instruments,instrument_efficiency legislated_instruments joint_instrument_portfolios
-S21,69,6513,revenue_portfolios,joint_instrument_portfolios legislated_instruments
-S22,70,6562,s7_foundational_audits,foundational_audits
-S23,72,6727,s9_welfare_emp,prosperity_welfare
-S24,73,6805,s_phase5_audits,jpube_phase5_welfare
-S25,75,6924,s_final_welfare_checks,jpube_final_welfare_and_checks
-S26,76,7050,mvpf_breakeven,jpube_final_welfare_and_checks
-S27,76,7104,mvpf_extended,prosperity_welfare jpube_phase5_welfare
+1,12,1026,cert_summary,three_tier_certification certified_fiscal_space four_fiscal_optima
+2,17,1405,public_data_archives,See docs/sources.csv
+S1,36,3509,data_sources,See docs/sources.csv
+S2,38,3693,sample_design,See data/processed and scripts/build_panel.py
+S3,48,4578,s4_lp,local_projections econometric_audits
+S4,49,4643,s5_tier1_fieller revenue_summary,econometric_audits foundational_audits imf_global_validation final_consolidation
+S5,50,4745,s_phase1_attenuation,jpube_phase1_attenuation targeted/historical/paths.csv targeted/historical/estimates.csv targeted/historical/controls.csv
+S6,51,4889,s_final_power_mht,jpube_final_welfare_and_checks
+S7,53,5050,s_final_foresight_models,jpube_final_foresight
+S8,54,5144,s8_imf_global,imf_global_validation
+S9,55,5254,s_phase3_weo_vat_global,jpube_phase3_identification
+S10,57,5385,s_final_global_norm,jpube_final_global
+S11,59,5577,certified_optima,certified_fiscal_space three_tier_certification four_fiscal_optima
+S12,60,5640,core_models,laffer_comparison model_summaries final_consolidation targeted/robustness/horizons.csv targeted/robustness/published.csv
+S13,61,5713,s1_params,model_summaries primary_irf_ppc
+S14,62,5768,s_all_models,model_summaries laffer_comparison final_consolidation
+S15,62,5851,s2_all_countries,primary_laffer_surfaces laffer_comparison certified_fiscal_space
+S16,64,5936,s3_oos,oos_validation
+S17,65,6041,s_phase4_partial_id,jpube_phase4_partial_id targeted/validation/comparisons.csv targeted/validation/tests.csv targeted/validation/scenarios_30y.csv
+S18,68,6285,s_final_partial_id_sharpness,jpube_final_partial_id
+S19,70,6431,s_submission_small_cluster,jpube_submission_audit
+S20,71,6609,instruments,instrument_efficiency legislated_instruments joint_instrument_portfolios
+S21,73,6715,revenue_portfolios,joint_instrument_portfolios legislated_instruments
+S22,74,6764,s7_foundational_audits,foundational_audits
+S23,76,6945,s9_welfare_emp,prosperity_welfare
+S24,77,7023,s_phase5_audits,jpube_phase5_welfare
+S25,78,7142,s_final_welfare_checks,jpube_final_welfare_and_checks
+S26,79,7268,mvpf_breakeven,jpube_final_welfare_and_checks
+S27,80,7322,mvpf_extended,prosperity_welfare jpube_phase5_welfare

@@ -1,4 +1,4 @@
-"""Candidate figures for the targeted analyses. Does not write to paper/."""
+"""Standalone figures for the targeted analyses. Does not write to paper/."""
 from pathlib import Path
 
 import matplotlib

@@ -1,4 +1,4 @@
-"""Seven main figures for Beyond the Laffer Curve."""
+"""Original main figures for Beyond the Laffer Curve."""
 import numpy as np
 from scipy.optimize import linprog, brentq
 import matplotlib as mpl
@@ -60,11 +60,11 @@ def receipts():
     h,v,lo,hi=np.array([[int(t),d['D_cum_pct_rev0'],*d['ci90_webb_cum']] for t,d in z.items()]).T
     assert max(abs(cum[h.astype(int)]-v))<.001
     cum[h.astype(int)]=v
-    start(215)
+    start(400)
     panel(3,'A   Annual revenue response','Log changes × 100')
     panel(244,'B   Cumulative revenue gain','Percent of baseline annual tax receipts')
-    a=axes(22,201,58,34)
-    d=axes(266,194,58,34)
+    a=axes(22,201,58,235)
+    d=axes(266,194,58,235)
     rect(22,37,7,7,'#58A69E');text(33,40.5,'Tax share',8.55,GR)
     rect(87,37,7,7,'#E09C71');text(98,40.5,'Output',8.55,GR)
     rule(139,40.5,153,N,1.65);text(158,40.5,'Receipts',8.55,GR)
@@ -84,6 +84,8 @@ def receipts():
     for ax in [a,d]:
         zero(ax)
         ax.set(xticks=[0,2,4,6,8,10],xlabel='Years since implementation')
+    from .historical import fixed_samples
+    fixed_samples(cum)
     save('2')
 
 def forecasts():
@@ -329,7 +331,7 @@ def waterfall():
     note(a,-.38,4.6,'Balance less partial net financing',N,'left',9.1)
     note(a,-.38,3.5,f'{sign(gap)} percentage points',TE,'left',10.5)
     note(a,-.38,2.46,f'90% interval   [{lo:.2f}, {hi:.2f}]',GR,'left',8.7,False)
-    save('6')
+    save('7')
 
 def theory():
     z=load('theory_witness')['unit_area_memory_witness']
@@ -384,13 +386,13 @@ def theory():
     save('1')
 
 def welfare():
-    """Main Figure 7. Program value and the resources available for financing."""
+    """Main Figure 8. Program value and the resources available for financing."""
     from matplotlib.colors import to_rgb
     V='#69497F'
     def mix(c,k):
         return (1-k)*np.array(to_rgb('white'))+k*np.array(to_rgb(c))
     # The compact extract independently collects all 24 plotted frequencies.
-    freq=_data['7']
+    freq=_data['8']
     flows=load('jpube_final_welfare_and_checks')['priority4bc_budget_reconciliation_and_frontiers']['joint_uncertainty_welfare_frontiers']['afg_tax_total_imp']
     series=['gross_tax_rev_D','net_F_soc_and_int']
     early=[flows['1'][s] for s in series]
@@ -440,9 +442,9 @@ def welfare():
     for t in f.findobj(mpl.text.Text):
         if t.get_visible() and t.get_text():
             l,b,r,u=t.get_window_extent(renderer).extents
-            assert min(l,b,f.bbox.width-r,f.bbox.height-u)>-1.6,('fig7',t.get_text(),l,b,r,u)
+            assert min(l,b,f.bbox.width-r,f.bbox.height-u)>-1.6,('fig8',t.get_text(),l,b,r,u)
     # Preserve the accepted artwork's original PDF provenance and byte stream.
-    f.savefig(OUT/'fig7.pdf',metadata={'CreationDate':None,'Creator':'supplement.py'})
+    f.savefig(OUT/'fig8.pdf',metadata={'CreationDate':None,'Creator':'supplement.py'})
     plt.close(f)
 
 

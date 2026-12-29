@@ -2,7 +2,7 @@
 
 ## Abstract
 
-The Laffer curve relates tax rates to revenue. At its peak, erosion of the tax base offsets the mechanical gain from a higher rate. For governments financing long-term commitments, the timing of that erosion and the use of the proceeds both matter. We develop a dynamic framework linking the revenue effects of historical reforms to those of permanent changes in taxation. Narrative evidence from sixteen OECD economies shows that receipts rise in the first years after a tax increase. Over a decade, lower output absorbs most of the initial gain in the baseline estimates. Across five structural models, median estimates of the tax share that maximizes discounted revenue over thirty years range from 35% to 44% of GDP. Productive public investment can expand the future tax base even when the revenue-maximizing share changes little. These findings support evaluating tax instruments jointly with the expenditures they finance, with the aim of sustaining public services and improving social welfare over time.
+The Laffer curve describes how government revenue initially rises with tax rates but can eventually decline as higher taxation erodes the tax base. The extent to which this upper limit on fiscal capacity depends on the time horizon and the use of tax proceeds remains poorly understood. We develop a dynamic framework linking historical tax reforms to permanent changes in taxation and show that the timing of economic adjustment alone can reverse the fiscal return to a tax increase. In sixteen OECD economies, the estimated annual revenue gain is smaller on average in years two to ten than in the first two years, even when cumulative gains rise. At a tax share of 36% of GDP, each of five core models assigns a probability above 96% to a lower marginal fiscal return over thirty years than over one year. Productive public investment, however, can raise the revenue ceiling by expanding the future tax base, even when the revenue-maximizing tax share changes little. Our findings call for a shift in emphasis from identifying the revenue-maximizing tax burden to designing tax and expenditure policies that jointly sustain economic activity, finance public services and improve social welfare over time.
 
 ![Figure 1 from the paper](docs/figure-1.png)
 
@@ -12,7 +12,7 @@ The Laffer curve relates tax rates to revenue. At its peak, erosion of the tax b
 
 - [Data](data/processed/) contains the three harmonized panels and the data audit. [Sources](docs/sources.csv) records the versions used.
 - [Analysis](src/laffer_curve/) and [scripts](scripts/) build the panels, fit the models and draw the figures.
-- [Results](results/) contains estimates, diagnostics and posterior draws. [Paper](paper/) contains the manuscript and all 15 figures.
+- [Results](results/) contains estimates, diagnostics and posterior draws. [Paper](paper/) contains the manuscript and all 17 figures.
 
 ## Reproduce
 

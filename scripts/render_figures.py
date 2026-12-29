@@ -1,4 +1,4 @@
-"""Render the paper's seven main and eight supplementary figures from local results."""
+"""Render the paper's eight main and nine supplementary figures from local results."""
 
 import argparse
 import csv
@@ -23,7 +23,7 @@ RESULTS = (
     "theory_witness",
 )
 PANEL = "data/processed/causal_panel_16.csv"
-FIGURES = [f"fig{i}.pdf" for i in range(1, 8)] + [f"figS{i}.pdf" for i in range(1, 9)]
+FIGURES = [f"fig{i}.pdf" for i in range(1, 9)] + [f"figS{i}.pdf" for i in range(1, 10)]
 
 
 def load_inputs(repo, manifest):
@@ -42,6 +42,9 @@ def load_inputs(repo, manifest):
             return data
 
         files = {key: json.loads(read(f"results/{key}.json")) for key in RESULTS}
+        for key in ("historical/estimates", "historical/paths", "spending/all_draws",
+                    "validation/predictions", "robustness/horizons"):
+            files[key] = pd.read_csv(io.BytesIO(read(f"results/targeted/{key}.csv")))
         panel = pd.read_csv(io.BytesIO(read(PANEL)))
     return files, panel
 
@@ -80,7 +83,7 @@ def render(repo, destination):
     if not __debug__:
         raise RuntimeError("Run without -O to enable the figures' numerical checks.")
     sys.path.insert(0, str(repo / "src"))
-    from paper_figures import draw, extract_data, supplement
+    from paper_figures import draw, extract_data, supplement, investment, validation, horizons
 
     destination.mkdir(parents=True, exist_ok=True)
     # Keep previous figures in place if a check or plot fails.
@@ -97,6 +100,9 @@ def render(repo, destination):
         print(f"Figure font: {draw.font}")
         draw.render(files, plots, responses, figures)
         supplement.render(plots, figures)
+        investment.render(files["spending/all_draws"])
+        validation.render(files["validation/predictions"])
+        horizons.render(files["robustness/horizons"])
         for name in FIGURES:
             if not (figures / name).is_file():
                 raise RuntimeError(f"Missing figure {name}")

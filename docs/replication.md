@@ -1,6 +1,6 @@
 # Replicating the paper
 
-Version 1.0.0 uses the refreshed inputs throughout. The [table index](tables.csv) gives each table’s page, source line and result files. File names in the last column refer to JSON files in [results](../results/).
+Version 1.1.0 uses the same refreshed inputs as 1.0.0. The [additional analyses](targeted.md) now underpin Figures 2, 6, S5 and S9, Tables S5, S12 and S17, and the discussion of investment cuts in the appendix. The [table index](tables.csv) gives each table’s page, source line and result files. Paths in the last column are relative to [results](../results/) unless specified. Bare names denote JSON files.
 
 ## Environment
 
@@ -13,7 +13,7 @@ python replicate.py figures --work output
 python scripts/check_investment_iterations.py
 ~~~
 
-The GitHub checkout includes the three panels, estimates and draws. One workbook test skips when the raw IMF file is absent. The figure command writes 15 PDFs under `output/figures`, a list of inputs, selected plot data and checks of the bounds and mixture calculations. See [figure details](../scripts/FIGURES.md) for fonts and data dependencies. The investment check compares iteration limits of 7, 24 and 80 on the same draws. The median peak is unchanged between the two longer runs, although the marginal revenue score still moves.
+The GitHub checkout includes the three panels, estimates and draws. One workbook test skips when the raw IMF file is absent. The figure command writes 17 PDFs under `output/figures`, a list of inputs, selected plot data and checks of the bounds and mixture calculations. See [figure details](../scripts/FIGURES.md) for fonts and data dependencies. The investment check compares iteration limits of 7, 24 and 80 on the same draws. The median peak is unchanged between the two longer runs, although the marginal revenue score still moves.
 
 ## Full replication archive
 
@@ -27,12 +27,12 @@ python replicate.py full --work refit
 
 - `verify` checks the archive inventory and the 43 files in [inputs.csv](inputs.csv).
 - `panels` rebuilds the panels and data audit, then estimates the attenuation exercise in Table S5.
-- `full` starts from the inputs with an empty results directory. It builds the panels, runs all 14 analysis stages and the tests, compares results and redraws the figures. Allow several hours on a multicore CPU. The default is three workers. Set `LAFFER_WORKERS` to reduce parallelism if needed.
-- The new results are under `refit/laffer-curve/results`. Inspect `refit/comparison.csv` even if the process completed successfully. Run `python replicate.py compare --work refit` to repeat this comparison. It checks panel and audit files byte for byte and compares JSON values with absolute tolerance 1e-8 or relative tolerance 1e-7. Draw arrays are preserved separately. Differences in libraries and hardware may affect sampling, diagnostics and output bytes.
+- `full` starts from the inputs with an empty results directory. It builds the panels, runs the 14 original stages and nine additional scripts including six forecast model refits, runs the tests, compares results and redraws the figures. Allow several hours on a multicore CPU. The default is three workers. Set `LAFFER_WORKERS` to reduce parallelism if needed.
+- The new results are under `refit/laffer-curve/results`. Inspect `refit/comparison.csv` even if the process completed successfully. Run `python replicate.py compare --work refit` to repeat this comparison. It checks panel and audit files byte for byte and compares JSON values and numeric CSV cells with absolute tolerance 1e-8 or relative tolerance 1e-7. CSV headers and text are compared exactly. Draw arrays are preserved separately. Differences in libraries and hardware may affect sampling, diagnostics and output bytes.
 
 ## Manuscript
 
-Run `python replicate.py paper --work typeset` to draw all figures and compile `typeset/main.pdf` with pdfLaTeX and BibTeX. The paper directory also compiles directly with its included figures. Tables and prose are typeset in LaTeX. Compiling preserves their reported values. Check a new fit against the table index before substituting new results. In the full archive, `python support/check_tables.py` replays the edits to this version of the manuscript, including values entered explicitly and cells derived from result files.
+Run `python replicate.py paper --work typeset` to draw all figures and compile `typeset/main.pdf` with pdfLaTeX and BibTeX. The paper directory also compiles directly with its included figures. Tables and prose are typeset in LaTeX. Compiling preserves their reported values. Check a new fit against the table index before substituting new results. In the full archive, `python support/check_tables.py` reconstructs the previous source and applies the revision patch. This verifies the manuscript text. The check does not independently estimate each reported value.
 
 ## Data versions and interpretation
 

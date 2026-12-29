@@ -202,58 +202,6 @@ def countries():
     for x,s,c in [(136,'Positive',MINT),(233,'Negative',PEACH),(328,'Indeterminate',LT)]:key(x,285,s,c,'','box')
     finish(4)
 
-def holdout():
-    z=load('jpube_phase4_partial_id')['analysis_5c_extrapolation_validation']['out_of_horizon_validation']
-    names=['afg_full_1978_2014','adler_exact_oecd16','afg_early_1978_1998','afg_late_1999_2014']
-    samples=[z[name]['splits']['train_h0_5_eval_h6_10'] for name in names]
-    assert samples[0]['eval_detail']==data['S5']
-    def arrays(s):return np.array([[q[k] for q in s['eval_detail']] for k in ['h','obs_loss_pct','obs_se','pred_memory','box_lo','box_hi']])
-    h,y,se,mem,lo,hi=arrays(samples[0])
-    start(320)
-    panel(3,'A   Extrapolation from years 0–5','GDP loss (%)')
-    panel(244,'B   Sampling uncertainty in years 6–10','GDP loss (%)')
-    a=axis(25,194,58,170)
-    b=axis(270,191,58,170)
-    key(16,40,'Empirical estimate',N)
-    key(137,40,'Model forecast',OR,'s','--',op=True)
-    key(245,40,'Allowed paths','#A4D6C9','','box')
-    key(351,40,'90% interval','#D9E4F1','','box')
-    emp=np.array(z[names[0]]['empirical_gdp_loss_h0_10'])
-    assert np.allclose(emp[6:],y,atol=.001)
-    h2=np.r_[5,h]
-    a.fill_between(h2,np.r_[emp[5],lo],np.r_[emp[5],hi],fc='#A4D6C9',lw=0)
-    a.plot(np.arange(11),emp,'o-',color=N,ms=4.6,mec='white',mew=.55,lw=1.55,zorder=4)
-    a.plot(h,mem,'s--',mfc='white',color=OR,lw=1.55,ms=4.2,zorder=5)
-    a.axvline(5.5,c=GR,lw=.8,ls=':')
-    note(a,2.35,1.80,'Used in fit',GR,sz=8.3)
-    note(a,8,1.92,'Held out',N,sz=8.3)
-    a.set(xticks=range(0,11,2),xlim=(-.35,10.35),ylim=(0,2.05),yticks=[0,.5,1,1.5,2],xlabel='Years since implementation')
-    b.fill_between(h,y-1.645*se,y+1.645*se,fc='#D9E4F1',lw=0)
-    b.fill_between(h,lo,hi,fc='#A4D6C9',lw=0,zorder=2)
-    for line in [lo,hi]:b.plot(h,line,color=TE,lw=.85)
-    b.plot(h,y,'o-',color=N,ms=4.9,mec='white',mew=.55,lw=1.65,zorder=4)
-    zero(b);b.set(xlim=(5.82,10.18),xticks=h,ylim=(-1.03,3.55),yticks=[-1,0,1,2,3],xlabel='Years since implementation')
-    rule(3,207,467)
-    text(3,219,'C   Position of the held-out estimate relative to the allowed range',9.7,N,bold=True)
-    for x,s in [(3,'Estimation sample'),*[(152+i*47,'Year '+str(i+6)) for i in range(5)],(380,'Inside'),(439,'Overlap')]:
-        text(x,235,s,8.4,GR,'left' if x==3 else 'center',True)
-    for i,s in enumerate(samples):
-        h,y,se,mem,lo,hi=arrays(s)
-        inside=(y>=lo)&(y<=hi)
-        overlap=(y+1.645*se>=lo)&(y-1.645*se<=hi)
-        assert inside.mean()==s['box_point_coverage'] and overlap.mean()==s['box_ci90_intersection_coverage']
-        yp=249+15*i
-        text(3,yp,['AFG, 1978–2014','IMF, OECD-16','AFG, 1978–1998','AFG, 1999–2014'][i],8.65,INK)
-        for j,ok in enumerate(inside):
-            x=152+j*47
-            bg,c,lab=(MINT,TE,'Inside') if ok else ((PEACH,OR,'Above') if y[j]>hi[j] else (LAV,V,'Below'))
-            rect(x-23,yp-6.85,46,13.7,bg)
-            text(x,yp,lab+('' if overlap[j] else '*'),8.5,c,'center',True)
-        for xx,w in [(380,inside),(439,overlap)]:
-            text(xx,yp,f'{w.sum()} / 5',9,N,'center',True)
-    text(3,311,'* The empirical 90% interval also lies outside the allowed range.',8.4,GR)
-    finish(5)
-
 def coverage():
     z=load('jpube_submission_audit')['part1_mc_22dim_small_cluster']
     start(212)
@@ -385,7 +333,6 @@ def render(plots, output):
     diffs()
     weights()
     countries()
-    holdout()
     coverage()
     vat()
     incomes()

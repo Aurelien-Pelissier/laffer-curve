@@ -21,6 +21,10 @@ STAGES = ("all", "foundational_audits", "imf_global_validation", "final_consolid
           "prosperity_welfare", "jpube_phase1", "jpube_phase3", "jpube_phase4", "jpube_phase5",
           "jpube_final_global", "jpube_final_foresight", "jpube_final_partial_id",
           "jpube_final_welfare_and_checks", "jpube_submission_audit")
+# The foresight stage saves summaries. The refit exports all six sets of
+# paired draws consumed by robustness and productivity in the new work tree.
+TARGETED = ("historical", "composition", "validation", "spending", "all_draws",
+            "refit", "robustness", "productivity", "figures")
 
 
 def verify():
@@ -58,6 +62,8 @@ def fit(repo, panels_only):
     for stage in (("jpube_phase1",) if panels_only else STAGES):
         run(repo, sys.executable, f"scripts/run_{stage}.py")
     if not panels_only:
+        for stage in TARGETED:
+            run(repo, sys.executable, f"scripts/targeted_{stage}.py")
         run(repo, sys.executable, "-m", "pytest", "-q")
 
 
@@ -80,7 +86,7 @@ def compile_pdf(work):
         raise RuntimeError("Check references in main.log")
 
 def compare(repo, panels_only=False):
-    """Compare numeric and non-numeric JSON leaves, ignoring object key order."""
+    """Compare frozen panels bytewise, JSON by key and result CSVs by cell."""
     import math
     def flatten(obj, key=()):
         if isinstance(obj, dict):
@@ -91,6 +97,20 @@ def compare(repo, panels_only=False):
                 yield from flatten(item, key+(str(index),))
         else:
             yield key, obj
+    def items(path):
+        if path.suffix == ".json":
+            return dict(flatten(json.loads(path.read_bytes())))
+        cells = {}
+        with path.open(encoding="utf-8-sig", newline="") as f:
+            for i, row in enumerate(csv.reader(f)):
+                for j, value in enumerate(row):
+                    if i:  # Keep header names, blanks and text exact.
+                        try:
+                            value = float(value)
+                        except ValueError:
+                            pass
+                    cells[i, j] = value
+        return cells
     def same(a, b):
         if isinstance(a, (int, float)) and isinstance(b, (int, float)):
             return math.isclose(a, b, rel_tol=1e-7, abs_tol=1e-8) or (math.isnan(a) and math.isnan(b))
@@ -99,14 +119,18 @@ def compare(repo, panels_only=False):
     for src in sorted((ROOT/"data/processed").glob("*.*")):
         target = repo/"data/processed"/src.name
         rows.append((src.name, 1, int(not target.exists() or src.read_bytes() != target.read_bytes())))
-    for src in sorted((ROOT/"results").glob("*.json")):
+    results = ROOT/"results"
+    for src in sorted(results.rglob("*")):
+        if src.suffix not in (".json", ".csv") or not src.is_file():
+            continue
         if panels_only and not src.name.startswith("jpube_phase1"):
             continue
-        target = repo/"results"/src.name
-        ref = dict(flatten(json.loads(src.read_bytes())))
-        new = dict(flatten(json.loads(target.read_bytes()))) if target.exists() else {}
+        name = src.relative_to(results)
+        target = repo/"results"/name
+        ref = items(src)
+        new = items(target) if target.is_file() else {}
         n = sum(not same(ref[k], new[k]) for k in ref.keys() & new.keys()) + len(ref.keys() ^ new.keys())
-        rows.append((src.name, len(ref), n))
+        rows.append((name.as_posix(), len(ref), n))
     out = repo.parent/"comparison.csv"
     with out.open("w", encoding="utf8", newline="") as f:
         csv.writer(f).writerows([("file", "reference_items", "different_or_missing"), *rows])

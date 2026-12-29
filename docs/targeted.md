@@ -1,6 +1,6 @@
 # Additional analyses of fiscal capacity
 
-These exercises use the refreshed v1.0.0 inputs. They accompany the [paper](../paper/main.pdf) and are stored separately from its tables, figures and replication outputs.
+The [paper](../paper/main.pdf) uses all five analyses. Version 1.1.0 retains the frozen inputs from 1.0.0. The [table guide](tables.csv) locates the estimates and the links below give the sensitivity checks.
 
 | Question | Main finding | Evidence |
 |---|---|---|
@@ -10,14 +10,14 @@ These exercises use the refreshed v1.0.0 inputs. They accompany the [paper](../p
 | Does the horizon result survive changes of model? | The decline in the marginal return at 36% is more consistent across specifications than the ordering of the two peak rates. Many peak estimates reach the grid ceiling. | [Paired draws and grid limits](targeted_robustness.md) |
 | Do annual receipts fall on a fixed sample? | The estimated annual response falls by 2.09 log points with strict forecast timing. Evidence is sensitive to small-sample inference. Cumulative receipts can still rise. | [Historical comparisons](targeted_historical.md) |
 
-## Candidate figures
+## Manuscript figures and standalone comparisons
 
-| Use | Preview | Vector |
+| Manuscript | Standalone preview | Standalone PDF |
 |---|---|---|
-| New main figure between the historical results and the welfare analysis | [Investing the proceeds](../results/targeted/figures/spending.png) | [PDF](../results/targeted/figures/spending.pdf) |
-| Comparison for Figure 2B and Table S5 | [Changing and fixed samples](../results/targeted/figures/historical.png) | [PDF](../results/targeted/figures/historical.pdf) |
-| Companion to Table S12 and the forecast estimates | [Horizon comparisons](../results/targeted/figures/horizons.png) | [PDF](../results/targeted/figures/horizons.pdf) |
-| Revision of Figure S5 alongside Table S17 | [Held-out output losses](../results/targeted/figures/holdout.png) | [PDF](../results/targeted/figures/holdout.pdf) |
+| [Figure 6](../paper/figures/fig6.pdf) | [Investing the proceeds](../results/targeted/figures/spending.png) | [PDF](../results/targeted/figures/spending.pdf) |
+| [Figure 2C–D](../paper/figures/fig2.pdf) and Table S5 | [Changing and fixed samples](../results/targeted/figures/historical.png) | [PDF](../results/targeted/figures/historical.pdf) |
+| [Figure S9](../paper/figures/figS9.pdf) and Table S12 | [Horizon comparisons](../results/targeted/figures/horizons.png) | [PDF](../results/targeted/figures/horizons.pdf) |
+| [Figure S5](../paper/figures/figS5.pdf) and Table S17 | [Held-out output losses](../results/targeted/figures/holdout.png) | [PDF](../results/targeted/figures/holdout.pdf) |
 
 Use the expenditure calculation as a conditional illustration. Gross revenue, money left after spending and welfare are distinct outcomes. The small number of comparable announcements limits what historical data can say about the policy experiment.
 
@@ -35,7 +35,7 @@ python scripts/targeted_figures.py
 python -m pytest -q
 ~~~
 
-To rebuild the historical estimates and the six forecast posteriors, place the original v1.0.0 archive's frozen `data/raw/` inputs in the same location under this checkout. Check [the inventory](inputs.csv) before running. The last command below runs six Bayesian fits on CPU and is optional when using the included [forecast draws](../results/targeted/forecast_draws/). Set `LAFFER_WORKERS=1` for sequential estimation on a smaller machine. The default is three workers for the targeted refit.
+To rebuild the historical estimates and the six forecast posteriors, place the replication archive's frozen `data/raw/` inputs in the same location under this checkout. Check [the inventory](inputs.csv) before running. The last command below runs six Bayesian fits on CPU and is optional when using the included [forecast draws](../results/targeted/forecast_draws/). Set `LAFFER_WORKERS=1` for sequential estimation on a smaller machine. The default is three workers for the targeted refit.
 
 ~~~sh
 python scripts/targeted_historical.py
@@ -44,4 +44,4 @@ python scripts/targeted_validation.py
 python scripts/targeted_refit.py
 ~~~
 
-After a refit, rerun the robustness, productivity, figure and test commands. All new outputs live under [results/targeted](../results/targeted/). The optional draw export in the foresight module is disabled in the standard paper pipeline. Counts in the reports use different units, including draws, country-years, announcements, implementation spells and evaluation horizons. They should not be pooled as independent observations.
+After a refit, rerun the robustness, productivity, figure and test commands. All new outputs live under [results/targeted](../results/targeted/). The full replication command runs all nine scripts in dependency order. It exports paired draws in a separate refit after the original foresight stage. Run `python replicate.py figures --work output` to draw the manuscript figures from the resulting files. Counts in the reports use different units, including draws, country-years, announcements, implementation spells and evaluation horizons. They should not be pooled as independent observations.
