@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "laffer-curve"
-version = "1.1.0"
+version = "1.1.1"
 description = "Beyond the Laffer Curve: How Governments Shape Their Fiscal Capacity"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -13,6 +13,8 @@ authors = [
 ]
 license = { text = "MIT" }
 dependencies = [
+  "PyMuPDF==1.26.6",
+  "reportlab==4.4.10",
   "numpy>=1.26",
   "scipy>=1.12",
   "pandas>=2.1",

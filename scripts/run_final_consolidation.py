@@ -26,13 +26,11 @@ Saves ``results/final_consolidation.json`` and appends ``causal_adler_exact`` in
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -44,14 +42,6 @@ RAW_DIR = REPO_ROOT / "data" / "raw"
 PROC_DIR = REPO_ROOT / "data" / "processed"
 RES_DIR = REPO_ROOT / "results"
 sys.path.insert(0, str(REPO_ROOT / "src"))
-
-
-def _sha256(p: Path) -> str:
-    h = hashlib.sha256()
-    with p.open("rb") as f:
-        for ch in iter(lambda: f.read(1 << 20), b""):
-            h.update(ch)
-    return h.hexdigest()
 
 
 def _serialize_s1(s1: dict[str, Any]) -> dict[str, Any]:
@@ -816,22 +806,6 @@ def main() -> None:
     core_df = pd.read_csv(PROC_DIR / "causal_panel_16.csv")
     oecd38_df = pd.read_csv(PROC_DIR / "oecd_macro_panel.csv")
     lp = json.loads((RES_DIR / "local_projections.json").read_text())
-
-    # Update manifest with wdi_global_tax_and_rents.csv
-    wdi_p = RAW_DIR / "wdi_global_tax_and_rents.csv"
-    if wdi_p.exists():
-        mp = RAW_DIR / "manifest.json"
-        man = json.loads(mp.read_text())
-        man["sources"]["wdi_global_tax_and_rents"] = {
-            "file": "data/raw/wdi_global_tax_and_rents.csv",
-            "url": "https://api.worldbank.org/v2/country/all/indicator/{GC.TAX.TOTL.GD.ZS,GC.REV.XGRT.GD.ZS,NY.GDP.TOTL.RT.ZS}",
-            "bytes": wdi_p.stat().st_size,
-            "sha256": _sha256(wdi_p),
-            "fetched_utc": datetime.now(timezone.utc).isoformat(),
-            "status": "downloaded",
-            "citation": "World Bank WDI API v2 global central-government tax revenue & natural-resource rents (% GDP, 1970-2023)",
-        }
-        mp.write_text(json.dumps(man, indent=2) + "\n")
 
     # 1. Exact matched-sample comparison (IDENTICAL core-16 countries, 1978-2019!)
     print("=== [1/6] Exact matched-sample LP: Adler WP/24/210 exact Tax vs. imf_ext proxy (core-16, 1978-2019) ===", flush=True)

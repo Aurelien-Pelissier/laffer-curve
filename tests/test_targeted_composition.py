@@ -54,7 +54,7 @@ def test_classification_and_gross_reconciliation():
         np.testing.assert_allclose(b[name + "_gross"], b[f"afg_{name}_plan"], atol=tc.EPS)
 
 
-@skipUnless((tc.OUT / "contrasts.csv").exists(), "run targeted_composition.py first")
+@skipUnless((tc.OUT / "events.csv").exists() and (tc.OUT / "contrasts.csv").exists(), "run targeted_composition.py first")
 def test_support_and_independent_ols_from_exports():
     e = pd.read_csv(tc.OUT / "events.csv")
     f = e[e.weo_available]

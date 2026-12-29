@@ -1,4 +1,4 @@
-"""Incremental public investment. See docs/targeted_spending.md."""
+"""Incremental public investment."""
 from __future__ import annotations
 
 import json

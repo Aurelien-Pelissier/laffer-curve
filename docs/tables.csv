@@ -1,30 +1,30 @@
 table,page,main_tex_line,labels,related_results_or_paths
-1,12,1026,cert_summary,three_tier_certification certified_fiscal_space four_fiscal_optima
-2,17,1405,public_data_archives,See docs/sources.csv
-S1,36,3509,data_sources,See docs/sources.csv
-S2,38,3693,sample_design,See data/processed and scripts/build_panel.py
-S3,48,4578,s4_lp,local_projections econometric_audits
-S4,49,4643,s5_tier1_fieller revenue_summary,econometric_audits foundational_audits imf_global_validation final_consolidation
-S5,50,4745,s_phase1_attenuation,jpube_phase1_attenuation targeted/historical/paths.csv targeted/historical/estimates.csv targeted/historical/controls.csv
-S6,51,4889,s_final_power_mht,jpube_final_welfare_and_checks
-S7,53,5050,s_final_foresight_models,jpube_final_foresight
-S8,54,5144,s8_imf_global,imf_global_validation
-S9,55,5254,s_phase3_weo_vat_global,jpube_phase3_identification
-S10,57,5385,s_final_global_norm,jpube_final_global
-S11,59,5577,certified_optima,certified_fiscal_space three_tier_certification four_fiscal_optima
-S12,60,5640,core_models,laffer_comparison model_summaries final_consolidation targeted/robustness/horizons.csv targeted/robustness/published.csv
-S13,61,5713,s1_params,model_summaries primary_irf_ppc
-S14,62,5768,s_all_models,model_summaries laffer_comparison final_consolidation
-S15,62,5851,s2_all_countries,primary_laffer_surfaces laffer_comparison certified_fiscal_space
-S16,64,5936,s3_oos,oos_validation
-S17,65,6041,s_phase4_partial_id,jpube_phase4_partial_id targeted/validation/comparisons.csv targeted/validation/tests.csv targeted/validation/scenarios_30y.csv
-S18,68,6285,s_final_partial_id_sharpness,jpube_final_partial_id
-S19,70,6431,s_submission_small_cluster,jpube_submission_audit
-S20,71,6609,instruments,instrument_efficiency legislated_instruments joint_instrument_portfolios
-S21,73,6715,revenue_portfolios,joint_instrument_portfolios legislated_instruments
-S22,74,6764,s7_foundational_audits,foundational_audits
-S23,76,6945,s9_welfare_emp,prosperity_welfare
-S24,77,7023,s_phase5_audits,jpube_phase5_welfare
-S25,78,7142,s_final_welfare_checks,jpube_final_welfare_and_checks
-S26,79,7268,mvpf_breakeven,jpube_final_welfare_and_checks
-S27,80,7322,mvpf_extended,prosperity_welfare jpube_phase5_welfare
+1,11,993,cert_summary,three_tier_certification certified_fiscal_space four_fiscal_optima
+2,16,1345,public_data_archives,See docs/rights.csv
+S1,34,3452,data_sources,See docs/rights.csv
+S2,36,3636,sample_design,See data/processed and scripts/build_panel.py
+S3,46,4529,s4_lp,local_projections econometric_audits
+S4,47,4595,s5_tier1_fieller revenue_summary,econometric_audits foundational_audits imf_global_validation final_consolidation
+S5,48,4723,s_phase1_attenuation,jpube_phase1_attenuation targeted/historical/paths.csv targeted/historical/estimates.csv targeted/historical/controls.csv
+S6,49,4866,s_final_power_mht,jpube_final_welfare_and_checks
+S7,51,5027,s_final_foresight_models,jpube_final_foresight
+S8,52,5121,s8_imf_global,imf_global_validation
+S9,54,5231,s_phase3_weo_vat_global,jpube_phase3_identification
+S10,56,5362,s_final_global_norm,jpube_final_global
+S11,57,5567,certified_optima,certified_fiscal_space three_tier_certification four_fiscal_optima
+S12,58,5629,core_models,laffer_comparison model_summaries final_consolidation targeted/robustness/horizons.csv targeted/robustness/published.csv
+S13,59,5698,s1_params,model_summaries primary_irf_ppc
+S14,60,5753,s_all_models,model_summaries laffer_comparison final_consolidation
+S15,60,5836,s2_all_countries,primary_laffer_surfaces laffer_comparison certified_fiscal_space
+S16,62,5921,s3_oos,oos_validation
+S17,63,6038,s_phase4_partial_id,jpube_phase4_partial_id targeted/validation/comparisons.csv targeted/validation/tests.csv targeted/validation/scenarios_30y.csv
+S18,66,6303,s_final_partial_id_sharpness,jpube_final_partial_id
+S19,68,6449,s_submission_small_cluster,jpube_submission_audit
+S20,70,6663,instruments,instrument_efficiency legislated_instruments joint_instrument_portfolios
+S21,71,6769,revenue_portfolios,joint_instrument_portfolios legislated_instruments
+S22,72,6818,s7_foundational_audits,foundational_audits
+S23,74,7005,s9_welfare_emp,prosperity_welfare
+S24,75,7083,s_phase5_audits,jpube_phase5_welfare
+S25,76,7199,s_final_welfare_checks,jpube_final_welfare_and_checks
+S26,77,7329,mvpf_breakeven,jpube_final_welfare_and_checks
+S27,78,7383,mvpf_extended,prosperity_welfare jpube_phase5_welfare

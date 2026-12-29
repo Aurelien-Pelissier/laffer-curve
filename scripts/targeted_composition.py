@@ -1,7 +1,7 @@
 """Composition of newly announced AFG consolidations. Descriptive, not causal.
 
 Run from any directory with Python 3.11+ and the repository requirements.
-See docs/targeted_composition.md. No simulation or stochastic estimation.
+No simulation or stochastic estimation.
 """
 from __future__ import annotations
 

@@ -5115,62 +5115,6 @@
       "n_strict_preann_origin": 375,
       "pct_strict_preann_origin": 97.66,
       "n_fallback_rows": 9,
-      "fallback_rows": [
-        {
-          "iso3": "CAN",
-          "year": 1991,
-          "t_ann": 1987,
-          "used_orig": 1990
-        },
-        {
-          "iso3": "CAN",
-          "year": 1992,
-          "t_ann": 1987,
-          "used_orig": 1990
-        },
-        {
-          "iso3": "CAN",
-          "year": 1993,
-          "t_ann": 1990,
-          "used_orig": 1990
-        },
-        {
-          "iso3": "USA",
-          "year": 1991,
-          "t_ann": 1990,
-          "used_orig": 1990
-        },
-        {
-          "iso3": "USA",
-          "year": 1992,
-          "t_ann": 1990,
-          "used_orig": 1990
-        },
-        {
-          "iso3": "USA",
-          "year": 1993,
-          "t_ann": 1990,
-          "used_orig": 1990
-        },
-        {
-          "iso3": "USA",
-          "year": 1994,
-          "t_ann": 1990,
-          "used_orig": 1990
-        },
-        {
-          "iso3": "USA",
-          "year": 1995,
-          "t_ann": 1990,
-          "used_orig": 1990
-        },
-        {
-          "iso3": "USA",
-          "year": 1998,
-          "t_ann": 1993,
-          "used_orig": 1993
-        }
-      ],
       "full_matched_N384": {
         "base": {
           "beta": -0.674,
@@ -5205,7 +5149,8 @@
           "beta": -0.418,
           "se_cl": 0.326
         }
-      }
+      },
+      "fallback_rows_count": 9
     },
     "check2_fiscal_accounting_observed_vs_residual": {
       "directly_observed_institutional_series": [

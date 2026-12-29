@@ -24,7 +24,7 @@ STAGES = ("all", "foundational_audits", "imf_global_validation", "final_consolid
 # The foresight stage saves summaries. The refit exports all six sets of
 # paired draws consumed by robustness and productivity in the new work tree.
 TARGETED = ("historical", "composition", "validation", "spending", "all_draws",
-            "refit", "robustness", "productivity", "figures")
+            "refit", "robustness", "productivity")
 
 
 def verify():
@@ -38,12 +38,12 @@ def verify():
 
 
 def check_inputs():
-    with (ROOT/"docs/inputs.csv").open(encoding="utf8", newline="") as f:
-        rows = list(csv.DictReader(f))
+    with (ROOT/"docs/rights.csv").open(encoding="utf8", newline="") as f:
+        rows = [r for r in csv.DictReader(f) if r["use"] != "optional"]
     bad = [r["path"] for r in rows if not (ROOT/r["path"]).is_file()
            or hashlib.sha256((ROOT/r["path"]).read_bytes()).hexdigest() != r["sha256"]]
     if bad:
-        raise SystemExit("Use the full replication archive. Missing or different inputs\n" + "\n".join(bad))
+        raise SystemExit("Run python restore_inputs.py --download or use --from-dir with authorized files. Missing or different inputs\n" + "\n".join(bad))
     print(f"Verified {len(rows)} analysis inputs.", flush=True)
 
 
@@ -99,7 +99,16 @@ def compare(repo, panels_only=False):
             yield key, obj
     def items(path):
         if path.suffix == ".json":
-            return dict(flatten(json.loads(path.read_bytes())))
+            obj = json.loads(path.read_bytes())
+            excluded = json.loads((ROOT/"docs/omitted-rows.json").read_bytes())
+            for key in excluded.get("results/"+path.name, []):
+                node = obj
+                for step in key.split("/")[:-1]:
+                    node = node.get(step, {})
+                last = key.split("/")[-1]
+                if last in node:
+                    node[last+"_count"] = len(node.pop(last))
+            return dict(flatten(obj))
         cells = {}
         with path.open(encoding="utf-8-sig", newline="") as f:
             for i, row in enumerate(csv.reader(f)):
@@ -119,6 +128,13 @@ def compare(repo, panels_only=False):
     for src in sorted((ROOT/"data/processed").glob("*.*")):
         target = repo/"data/processed"/src.name
         rows.append((src.name, 1, int(not target.exists() or src.read_bytes() != target.read_bytes())))
+    with (ROOT/"docs/regenerated.csv").open(encoding="utf8", newline="") as f:
+        for item in csv.DictReader(f):
+            if panels_only and not item["path"].startswith("data/"):
+                continue
+            target = repo/item["path"]
+            different = not target.is_file() or hashlib.sha256(target.read_bytes()).hexdigest() != item["sha256"]
+            rows.append((item["path"], 1, int(different)))
     results = ROOT/"results"
     for src in sorted(results.rglob("*")):
         if src.suffix not in (".json", ".csv") or not src.is_file():
@@ -146,7 +162,10 @@ def main():
     if args.action in ("verify", "panels", "full"):
         if (ROOT/"SHA256SUMS").exists():
             verify()
-        check_inputs()
+        if args.action != "verify":
+            check_inputs()
+        else:
+            print("Public package only. Run python restore_inputs.py to check refit inputs.")
     if args.action == "verify":
         return
     if args.action == "tests":

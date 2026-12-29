@@ -192,7 +192,11 @@ def test_priority4_and_6_afg_accounting_and_tost():
     d = json.loads((RES_DIR / "jpube_final_welfare_and_checks.json").read_text())
     ver = d["priority4a_liability_verification"]["incremental_accounting_verification"]
     assert ver["corr_f1_t_vs_at_tplus1"] > 0.99
-    assert len(d["priority4a_liability_verification"]["manual_10_plan_audit"]) == 10
+    audit = d["priority4a_liability_verification"]
+    if "manual_10_plan_audit" in audit:
+        assert len(audit["manual_10_plan_audit"]) == 10
+    else:
+        assert audit["manual_10_plan_audit_count"] == 10
     # Exact common-sample budget accounting identity gaps must be 0.0000 across all horizons!
     bud_tot = d["priority4bc_budget_reconciliation_and_frontiers"]["budget_balance_reconciliation"]["afg_tax_total_imp"]
     for T in ("1", "5", "10"):

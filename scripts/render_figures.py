@@ -1,4 +1,4 @@
-"""Render the paper's eight main and nine supplementary figures from local results."""
+"""Render the paper's eight main and ten supplementary figures from local results."""
 
 import argparse
 import csv
@@ -23,7 +23,7 @@ RESULTS = (
     "theory_witness",
 )
 PANEL = "data/processed/causal_panel_16.csv"
-FIGURES = [f"fig{i}.pdf" for i in range(1, 9)] + [f"figS{i}.pdf" for i in range(1, 10)]
+FIGURES = [f"fig{i}.pdf" for i in range(1, 9)] + [f"figS{i}.pdf" for i in range(1, 11)]
 
 
 def load_inputs(repo, manifest):
@@ -45,7 +45,11 @@ def load_inputs(repo, manifest):
         for key in ("historical/estimates", "historical/paths", "spending/all_draws",
                     "validation/predictions", "robustness/horizons"):
             files[key] = pd.read_csv(io.BytesIO(read(f"results/targeted/{key}.csv")))
-        panel = pd.read_csv(io.BytesIO(read(PANEL)))
+        panel = None
+        if (repo / PANEL).exists():
+            panel = pd.read_csv(io.BytesIO(read(PANEL)))
+        else:
+            files["responses"] = json.loads(read("docs/figure4-responses.json"))
     return files, panel
 
 
@@ -58,19 +62,23 @@ def exact_responses(panel, files):
         prepare_lp_controls,
     )
 
-    fit = compute_joint_irf_covariance(
-        prepare_lp_controls(panel),
-        [("tax_total", 1.0, "tax_gdp"), ("log_y_pc", 100.0, "gdp_pc")],
-        ["afg_tax_total_imp", "afg_spend_total_imp"],
-        "afg_tax_total_imp",
-        horizons=list(range(11)),
-        control_cols=AUG_CTRLS,
-        shock_year_min=1978,
-        shock_year_max=2014,
-        outcome_year_max=2019,
-    )
+    if panel is None:
+        r = files["responses"]
+        responses = np.asarray(r["tax_gdp"] + r["gdp_pc"], dtype=float)
+    else:
+        fit = compute_joint_irf_covariance(
+            prepare_lp_controls(panel),
+            [("tax_total", 1.0, "tax_gdp"), ("log_y_pc", 100.0, "gdp_pc")],
+            ["afg_tax_total_imp", "afg_spend_total_imp"],
+            "afg_tax_total_imp",
+            horizons=list(range(11)),
+            control_cols=AUG_CTRLS,
+            shock_year_min=1978,
+            shock_year_max=2014,
+            outcome_year_max=2019,
+        )
+        responses = np.asarray(fit["beta"], dtype=float)
     z = files["jpube_phase4_partial_id"]["analysis_5a_partial_id_lp"]
-    responses = np.asarray(fit["beta"], dtype=float)
     # Phase IV reports only four decimals in its JSON file. Rounding the input
     # before solving the programs can change a bound at the reported precision.
     np.testing.assert_allclose(
@@ -83,7 +91,7 @@ def render(repo, destination):
     if not __debug__:
         raise RuntimeError("Run without -O to enable the figures' numerical checks.")
     sys.path.insert(0, str(repo / "src"))
-    from paper_figures import draw, extract_data, supplement, investment, validation, horizons
+    from paper_figures import draw, extract_data, supplement, investment, headers, revenue, horizons
 
     destination.mkdir(parents=True, exist_ok=True)
     # Keep previous figures in place if a check or plot fails.
@@ -101,8 +109,10 @@ def render(repo, destination):
         draw.render(files, plots, responses, figures)
         supplement.render(plots, figures)
         investment.render(files["spending/all_draws"])
-        validation.render(files["validation/predictions"])
-        horizons.render(files["robustness/horizons"])
+        headers.apply(figures)
+        fonts = revenue.font_paths()
+        revenue.render(files, figures, fonts)
+        horizons.render(files["robustness/horizons"], figures / "figS9.pdf", fonts)
         for name in FIGURES:
             if not (figures / name).is_file():
                 raise RuntimeError(f"Missing figure {name}")

@@ -11,16 +11,15 @@ build/
 .DS_Store
 *.log
 *.tmp
-# The full replication archive supplies the frozen raw inputs. See docs/inputs.csv.
-data/raw/*.dta
-data/raw/*.xlsx
-data/raw/*.zip
-data/raw/*.csv
-!data/raw/manifest.json
-!data/raw/manifest_welfare.json
-!data/raw/manifest_jpube.json
 
+/data/raw/**
+/data/processed/
+/local-inputs/
 /work-*/
 /output/
 /refit/
 /typeset/
+/results/targeted/composition/audit.csv
+/results/targeted/composition/events.csv
+/results/targeted/historical/samples.csv
+/results/targeted/historical/forecast_audit.csv

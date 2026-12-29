@@ -1,7 +1,7 @@
 """Refit short-horizon structural responses, test h=6..10, stress-test h=30.
 
 Run with python scripts/targeted_validation.py. Only the supplied data and
-results are read. See docs/targeted_validation.md for methods and limitations.
+results are read.
 """
 from __future__ import annotations
 

@@ -1,0 +1,12 @@
+{
+  "results/jpube_final_welfare_and_checks.json": [
+    "priority4a_liability_verification/incremental_accounting_verification/sample_revisions",
+    "priority4a_liability_verification/manual_10_plan_audit"
+  ],
+  "results/jpube_phase3_identification.json": [
+    "analysis_6_global_harmonized/6d_stratified_120_quote_audit/sample_audited_quotes"
+  ],
+  "results/jpube_submission_audit.json": [
+    "part3_eight_verification_checks/check1_forecast_timing/fallback_rows"
+  ]
+}

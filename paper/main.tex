@@ -159,7 +159,7 @@
 \vspace{-0.2cm}
 
 \noindent\lettrineabstract{%
-The Laffer curve describes how government revenue initially rises with tax rates but can eventually decline as higher taxation erodes the tax base. The extent to which this upper limit on fiscal capacity depends on the time horizon and the use of tax proceeds remains poorly understood. We develop a dynamic framework linking historical tax reforms to permanent changes in taxation and show that the timing of economic adjustment alone can reverse the fiscal return to a tax increase. In sixteen OECD economies, the estimated annual revenue gain is smaller on average in years two to ten than in the first two years, even when cumulative gains rise. At a tax share of 36\% of GDP, each of five core models assigns a probability above 96\% to a lower marginal fiscal return over thirty years than over one year. Productive public investment, however, can raise the revenue ceiling by expanding the future tax base, even when the revenue-maximizing tax share changes little. Our findings call for a shift in emphasis from identifying the revenue-maximizing tax burden to designing tax and expenditure policies that jointly sustain economic activity, finance public services and improve social welfare over time.}
+The Laffer curve describes how government revenue initially rises with tax rates but can eventually decline as higher taxation erodes the tax base. The extent to which this upper limit on fiscal capacity depends on the time horizon and the use of tax proceeds remains poorly understood. We develop a dynamic framework linking historical tax reforms to permanent changes in taxation and show that the timing of economic adjustment alone can reverse the fiscal return to a tax increase. In our baseline estimates for sixteen OECD economies, lower output absorbs most of the initial revenue gains within a decade. Our models consistently place the revenue-maximizing tax share lower over thirty years than over one year. Productive public investment, however, can raise the revenue ceiling by expanding the future tax base, even when the revenue-maximizing tax share changes little. Our findings call for a shift in emphasis from identifying the revenue-maximizing tax burden to designing tax and expenditure policies that jointly sustain economic activity, finance public services and improve social welfare over time.}
 
 \vspace{8pt}
 \noindent{\small\textbf{Keywords:} Taxation; Fiscal capacity; Narrative identification; Partial identification; Public expenditure; Social welfare.\par
@@ -241,39 +241,38 @@ opposite revenue effects from the same tax increase over a common
 horizon. The difference arises entirely from the speed at which
 the tax base adjusts.
 
-Drawing on narrative records for sixteen OECD economies and
-complementary evidence covering up to 142 countries, we extend
-previous work on revenue-to-GDP responses\cite{amaglobeli2022cross}
-by estimating cumulative discounted real receipts. In the OECD
-sample, receipts rise in the first years after a tax increase.
-In our baseline estimates, lower output absorbs most of this gain
-within a decade. When we restrict the analysis to reforms with a
-full decade of follow-up, the cumulative gain rises slightly, but
-the average gain per discounted year still falls. In both cases,
-extrapolating the initial annual gain overstates the estimated
-resources available for recurring commitments.
+We estimate the annual and cumulative gains in real receipts
+from narrative records for sixteen OECD economies, extending
+earlier work on the ratio of revenue to GDP\cite{amaglobeli2022cross}.
+The estimated annual gain is largest soon after a tax increase
+and diminishes as output falls. Over a decade, cumulative gains
+decline in the baseline estimates but rise slightly when we
+follow the same reforms throughout. An international archive
+covering 142 economies allows a broader comparison. In the 96
+economies with matched tax data, the apparent advantage of
+low-tax economies diminishes when we express revenue gains
+relative to GDP.
 
-We then use the historical responses to estimate how the Laffer
-curve changes with the horizon. In each of the five core models,
-the revenue peak typically occurs at a lower tax share over thirty
-years than over one year.
-The precise location of the thirty-year peak depends on the sample
-of reforms and on how we account for economic conditions anticipated
-before announcement. Using partial identification, we show that
-different paths of adjustment consistent with the historical
-evidence can imply opposite revenue effects at a country's current
-tax share.
+For permanent tax increases, the fiscal return depends on how
+long the contraction of the tax base persists.
+In each of our five core models, discounted revenue typically
+peaks at a lower tax share over thirty years than over one.
+The location of the peak is more sensitive to the sample and
+to the economic conditions governments anticipated when they
+announced the reforms. Our partial-identification analysis shows
+that adjustment paths consistent with the same historical evidence
+can imply opposite revenue effects at a country's current tax share.
 
-Finally, we examine how governments can use the proceeds of a
-reform. In our simulations, investing additional receipts as they
-accrue can raise output while leaving the revenue-maximizing tax
-share nearly unchanged. The scope for new investment depends on
-how much revenue remains after other obligations. In the OECD
-consolidations, the estimated budget balance improves largely
-because other primary spending falls. We separate these savings
-from the funds generated by taxation and estimate the social benefit
-per unit of new spending required to cover the costs borne by
-households.
+Governments can also influence the tax base through the use of
+the proceeds. In our simulations, productive investment raises
+attainable revenue with little change in the maximizing tax share,
+yet the extra receipts often fall short of the investment cost.
+The distinction matters for public services. In the OECD
+consolidations, much of the estimated improvement in the budget
+balance came from lower spending elsewhere. We separate those
+savings from the funds generated by taxation and estimate the
+benefit per unit of new spending required to cover the costs
+borne by households.
 
 \section{The economics of dynamic fiscal capacity}
 \label{sec:framework}\label{subsec:theory}
@@ -529,10 +528,9 @@ with sixteen country clusters.
 \subsection{Measuring the durability of additional receipts}
 \label{subsec:revenue_durability}
 
-A temporary gain in receipts can help finance a one-time expense.
-A recurring commitment depends on the flow of receipts in subsequent
-years. We measure both the cumulative gain in receipts and the average
-gain per discounted year.
+The cumulative gain measures the resources a reform generates
+over a given period. For a recurring commitment, the annual flow
+of receipts matters as well.
 
 Let $\beta_h^{\mathrm{rev}}$ be the estimated percentage response of
 real tax receipts at horizon $h$ per unit of legislated reform. With annual discount factor $\beta$
@@ -542,21 +540,20 @@ equation~\eqref{eq:historical_revenue} is
  \DT=\sum_{h=0}^T(\beta e^{g_0})^h\beta_h^{\mathrm{rev}}.
  \label{eq:direct_DT}
 \end{equation}
-The growth adjustment expresses gains in each year relative to
-baseline annual receipts. We compare cumulative gains through years
-one and ten and also compare the average gain per discounted year.
-The average can decline while cumulative receipts continue to rise.
-We use the same country-level bootstrap draws at every horizon to
-preserve dependence across estimates.
+The growth adjustment expresses each year's gain relative to
+baseline annual receipts. We compare cumulative gains through
+years one and ten. To measure persistence, we compare the average
+annual gain during implementation and the following year with
+the average in years two to ten.
 
-Longer horizons also leave fewer reforms with complete follow-up.
-We therefore repeat the comparison on a common set of country-years
-using both revenue levels and logarithms. Equivalence tests assess
-whether the estimates are precise enough to rule out economically
-meaningful gains and losses. Finally, the identity $R=\tau Y$ separates
-the contribution of a changing tax share from that of changing output.
-Appendix~\ref{supp:historical_receipts} gives the contrasts, the
-common-sample estimator and the historical break-even calculation.
+Fewer reforms have a full decade of follow-up. We therefore
+repeat the comparison on common observations, using both levels
+and logarithms of receipts. Equivalence tests assess whether the
+evidence rules out economically meaningful gains or losses.
+The identity $R=\tau Y$ separates the contributions of the tax
+share and output. Appendix~\ref{supp:historical_receipts} gives
+the weights, the common-sample estimator and the historical
+break-even calculation.
 
 \subsection{Inferring the effects of permanent taxation}
 \label{subsec:policy_identification}
@@ -647,24 +644,24 @@ leaves the total weight on past tax changes fixed. Because productivity is measu
 as a residual, the decomposition alone cannot establish the causal
 contribution of each factor.
 
-We estimate the model in two stages\cite{christiano2010dsge,plummer2015cuts}.
-We first estimate baseline dynamics from the country panel. For each draw
-of those dynamics, we fit the tax responses jointly to the historical
-paths of the tax share and the four productive factors. This procedure
-propagates uncertainty about baseline dynamics into the estimated
-effects of taxation while preserving the first-stage distribution.
-The initial response of the tax share can take either sign. Appendix~\ref{supp:structural_fit} presents the state
-equations, the estimation procedure and the forecast comparisons.
+We estimate baseline dynamics from the country panel and, for
+each draw of those dynamics, fit the tax responses jointly to the
+historical paths of the tax share and the four productive
+factors\cite{christiano2010dsge,plummer2015cuts}. This procedure
+propagates uncertainty about baseline dynamics while preserving
+the first-stage distribution. The initial tax-share response can
+have either sign. As a check on extrapolation, we also fit the
+model through year five and compare its projections with the
+withheld responses in years six to ten (Appendix~\ref{supp:structural_fit}
+and Supplementary Table~\ref{tab:s_phase4_partial_id}, Panels~C and~D).
 
-For each country, we evaluate a small permanent increase from its
-2023 tax share, holding the tax mix fixed. We compare the posterior probability of a gain in
-discounted revenue across five core models, alternative paths beyond year ten and
-assumptions about direct effects. A wider comparison adds a model
-based on U.S. narrative evidence. The structural calculation allows the output weights in
-equation~\eqref{eq:elasticity_score} to change with the tax share.
-We fit responses through year five and compare projections for
-years six to ten with the withheld estimates (Supplementary
-Table~\ref{tab:s_phase4_partial_id}, Panels~C and~D).
+For each country, we evaluate a small permanent increase from
+its 2023 tax share, holding the tax mix fixed. The output weights
+in equation~\eqref{eq:elasticity_score} vary with the tax share.
+We compare the probability of a revenue gain across five core
+models, allowing for alternative output paths after year ten and
+direct effects of reform. A wider comparison adds a model based
+on U.S.\ narrative evidence.
 
 We report the range of probabilities across the specifications
 under consideration. A lower bound of at least 80\% supports a
@@ -685,11 +682,10 @@ comparisons in Section~\ref{subsec:results_certification}.
 \section{Revenue gains from historical tax reforms}
 \label{sec:results}
 
-In the OECD reforms, a higher tax share initially more than offsets
-the decline in output. Over the following decade, the estimated
-gain per discounted year falls. For a government financing a
-recurring commitment, this decline matters even if cumulative
-receipts continue to rise.
+In the OECD consolidations, receipts initially rise even as
+output falls. We trace the subsequent change in the annual gain
+and assess how the selection of reforms and the information
+available to governments affect that comparison.
 
 \subsection{From legislative plans to realized receipts}
 \label{subsec:main_data}
@@ -712,65 +708,47 @@ policy changes captured by each source.
 \subsection{The durability of the initial revenue gain}
 \label{subsec:results_empirical}
 
-For a legislated tax increase of 1\% of pre-reform GDP, we estimate
-a cumulative gain through year one of 1.96\% of baseline annual
-tax receipts (Fig.~\ref{fig:durability}). By year ten, the estimated
-gain is close to zero. The 90\% interval at that horizon extends
-from a loss of 10.3\% to a gain of 11.3\% of baseline annual receipts.
+The estimated tax share remains above baseline for a decade
+after a legislated tax increase of 1\% of pre-reform GDP.
+Through year two, the rise in the tax share more than offsets
+the fall in output. From years three to eight, the output loss
+dominates and estimated annual receipts fall below baseline
+(Fig.~\ref{fig:durability}, Panel~A). We find little evidence
+that subsequent legislation reversed the tax increases.
 
-The estimated tax share remains above baseline at each reported
-horizon, while output remains below baseline (Panel~A).
-Through year two, the rise in the tax share more
-than offsets the decline in output. From years three to eight, the
-estimated output loss dominates and annual receipts fall below
-baseline. These shortfalls absorb most of the initial gain
-in the cumulative estimate (Panel~B), even though subsequent
-legislation shows no systematic reversal of the tax increases.
+Fewer reforms contribute to the estimates at longer horizons.
+We therefore compare annual gains in two periods using the same
+observations and controls. For the 496 country-years with ten
+years of follow-up, the estimated average annual response falls
+from 1.19 log points in years zero and one to 0.13 in years two
+to ten (Panel~B). The later estimate is smaller in all five
+specifications, although the size of the decline depends on
+the sample and forecast controls.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.96\linewidth]{fig2.pdf}
-\caption[Dynamic revenue responses to legislated tax increases]{\textbf{Dynamic revenue responses to legislated tax increases.}
-Estimates for 16 OECD economies correspond to a tax increase of
-1\% of pre-reform GDP.
-\textbf{A,}~The bars decompose the annual log response of real tax
-receipts per capita into contributions from the tax share and real
-GDP per capita.
-\textbf{B,}~Cumulative discounted gains as a percentage of baseline
-annual receipts. Shading connects pointwise 90\% confidence intervals
-from a wild-cluster bootstrap at the five marked horizons.
-\textbf{C,}~The same cumulative estimate with a varying sample
-(576 to 496 country-years) and a fixed sample (496).
-\textbf{D,}~Differences between discounted annual averages,
-holding the sample and controls fixed across years. The matched
-sample uses the forecast timing of Supplementary Table~\ref{tab:s_final_foresight_models}.
-The strict sample requires both growth forecasts before announcement.
-Bars give country-clustered 90\% CR2 intervals.}
+\caption[Annual revenue gains after a tax increase]{\textbf{Annual revenue gains after a tax increase.}
+Estimates cover a legislated increase of 1\% of pre-reform GDP in 16 OECD economies.
+\textbf{A,}~The bars decompose the annual log response of real receipts
+per capita (line) into tax share and output contributions.
+\textbf{B,}~Each pair compares discounted annual averages for the
+same country-years (counts in parentheses). The matched sample
+requires growth forecasts. The strict sample requires both before
+announcement. Indented rows add forecast controls. All five
+90\% CR2 intervals for the change include zero
+(Supplementary Fig.~\ref{fig:durability_checks}, Panel~C).}
 \label{fig:durability}
 \end{figure}
 
-The comparison across horizons also reflects which reforms we can
-follow for a full decade. When we use the same 496 country-years at
-every horizon, the estimated cumulative gain rises slightly between
-years one and ten in both levels and logs (Panel~C). In logs the gain
-rises from 2.16\% to 2.23\% of baseline annual receipts.
-
-To compare the annual gains directly, we also hold the controls
-fixed across horizons (Panel~D). The estimated average response
-falls from 1.19 log points in years zero and one to 0.13 in years
-two to ten. For the 291 observations with both growth forecasts
-dated before announcement, controlling for those forecasts gives
-a decline of 2.09 log points. The evidence depends on how we
-account for the small number of countries ($p=0.063$ with a wild
-bootstrap and $p=0.115$ with a CR2 correction). The estimated
-decline is smaller in the expanded IMF sample.
-
-The estimates leave open how much of the initial cumulative gain
-survives after a decade. They do suggest that budgeting for a
-recurring program on the basis of the early annual gains can
-overstate the funds available to sustain it
-(Supplementary Tables~\ref{tab:revenue_summary}
-and~\ref{tab:s_phase1_attenuation}).
+A smaller annual gain can still add to cumulative receipts.
+Using all available reforms at each horizon, we estimate that
+the cumulative gain falls from 1.96\% of baseline annual receipts
+through year one to 0.29\% through year ten. Following the same
+reforms throughout yields a small increase instead (Supplementary
+Fig.~\ref{fig:durability_checks}, Panels~A and~B). In both samples,
+a government that committed the early gain to recurring expenditure
+would risk a subsequent shortfall.
 
 \FloatBarrier
 \subsection{Fiscal foresight and the estimated output loss}
@@ -867,29 +845,23 @@ the tax base adjusts.
 \section{Long-run fiscal capacity}
 \label{subsec:results_certification}
 
-The timing of the output loss determines how much of it enters
-the revenue calculation at each horizon. In our five core models,
-extending the horizon from one year to thirty generally shifts the
-revenue peak toward a lower tax share. The implications for a
-particular country depend on how much of the historical output
-loss can be attributed to taxation and how long that loss persists.
+For a permanent tax increase, the fiscal return depends on how
+much of the historical output loss taxation caused and how long
+that loss persists. The first decade of evidence helps distinguish
+these two sources of uncertainty.
 
 \subsection{From historical output losses to permanent tax increases}
 
-We first consider a small permanent increase from a tax share of
-36\% of GDP, within the range observed in the OECD sample. We
-hold the tax mix fixed and limit the calculation to the first
-decade so that we can assess the evidence before making assumptions
-about subsequent adjustment.
+Consider a small permanent increase from a tax share of 36\% of
+GDP, within the observed OECD range. We hold the tax mix fixed
+and evaluate the first decade before projecting beyond it.
 
-Figure~\ref{fig:feasible} separates two sources of uncertainty.
-The first concerns the cause of the output loss. Panel~A holds
-the estimated paths of output and the tax share fixed. If the reform
-affects output entirely through the realized tax share, the loss
-of revenue from lower output slightly exceeds the mechanical gain.
-Some of the output loss could instead reflect a change in financing
-costs when the plan was announced. Allowing even a small direct
-effect of this kind makes a net revenue gain possible at the same
+Figure~\ref{fig:feasible}, Panel~A, holds the historical responses
+fixed. If the reform affects output entirely through the tax share,
+the loss of receipts from lower output slightly exceeds the
+mechanical gain. An announcement could also affect output through
+financing costs. Attributing even a small part of the loss to
+this direct effect makes a revenue gain possible at the same
 initial tax share.
 
 \begin{figure}[!htbp]
@@ -907,57 +879,47 @@ operate through the tax share.}
 \label{fig:feasible}
 \end{figure}
 
-The second source is sampling uncertainty. Panel~B assumes that
-the entire effect on output operates through the tax share.
-Under this assumption, exact knowledge of the historical responses
-would determine a unique adjustment path over the decade
-(Proposition~\ref{prop:identification}). The data, however, admit
-both a path with negligible output losses and one with substantial
-losses. The two imply opposite revenue effects throughout the
-observed range of tax shares.
+Sampling uncertainty alone can also leave the sign unresolved.
+If the entire effect operates through the tax share, exact
+knowledge of the historical responses would determine a unique
+adjustment path (Proposition~\ref{prop:identification}). Panel~B
+shows two paths consistent with the data. Output losses are
+negligible along one path and substantial along the other. The
+two paths imply opposite revenue effects throughout the observed
+range of tax shares.
 
 \subsection{The revenue peak over one year and thirty years}
 \label{subsec:conditional_benchmark}
 
-In the primary model, output losses build over several years as
-capital, productivity and labor adjust. The one-year revenue curve
-captures only the initial effects of this adjustment. Over thirty
-years, the contraction of the tax base weighs more heavily on
-discounted receipts.
+To extend the analysis beyond the first decade, we use the
+structural models to project the path of the tax base. In the
+primary model, losses build over several years as capital,
+productivity and labor adjust. The one-year revenue curve
+captures only the initial effects of this adjustment.
 
-We first hold reinvestment at zero and compare the two horizons
-within each posterior draw. The probability that revenue peaks at
-a lower tax share over thirty years than over one year ranges from
-89.8\% to 94.8\% across the five core models (Supplementary
-Table~\ref{tab:core_models}). The peak need not fall at every
-intermediate horizon.
-In the model estimated from IMF tax measures, for example, the
-median peak moves back toward a higher tax share after year twenty
+We compare the two horizons within each posterior draw, holding
+the tax mix fixed and assuming no reinvestment. In each of the
+five core models, the revenue-maximizing tax share is lower over
+thirty years than over one in roughly nine out of ten draws
+(Supplementary Table~\ref{tab:core_models}).
+The decline need not be monotonic. In the model based on IMF
+tax measures, the median peak rises again after year twenty
 (Supplementary Table~\ref{tab:s_all_models}).
 
-We can also compare returns at the same tax share in both periods.
-At 36\% of GDP, the median marginal return in the primary model
-falls from 0.60 to 0.06 per unit of mechanical revenue. Across
-the five core models the return falls in 96.3--98.2\% of paired
-draws. This comparison remains informative even when the two
-peaks coincide at the upper limit of the search (Supplementary
-Fig.~\ref{fig:horizons}).
+The models agree more closely on the direction of the shift than
+on the location of the peak. Across the five models, median
+estimates of the tax share maximizing thirty-year discounted
+receipts range from 35\% to 44\% of GDP. In four models, the
+90\% credible interval extends to the highest tax share examined.
 
-The direction of the shift between one and thirty years is easier
-to establish than the location of the thirty-year peak. Across the
-five models, median estimates of the tax share maximizing discounted
-receipts over thirty years range from 35\% to 44\% of GDP. In four
-models, the upper end of the 90\% credible interval reaches the
-highest tax share examined.
-
-The choice of sample alone can move the estimated peak by more
-than the spread across these five medians. In the primary model,
-restricting the sample to years with matched forecasts shifts the
-median peak above the range of tax shares observed in the data.
-On that same sample, accounting for economic weakness anticipated
-before announcement reduces the estimated output loss and shifts
-the peak further to the right (Section~\ref{subsec:results_foresight}
-and Supplementary Table~\ref{tab:s_final_foresight_models}, Panel~B).
+Sample selection alone can move the peak by more than the spread
+across these medians. Restricting the primary model to years with
+matched forecasts places the median peak above the observed range
+of tax shares. On the same sample, controlling for economic weakness
+anticipated before announcement reduces the estimated output loss
+and shifts the peak further to the right
+(Section~\ref{subsec:results_foresight} and Supplementary
+Table~\ref{tab:s_final_foresight_models}, Panel~B).
 
 \begin{figure}[!htbp]
 \centering
@@ -975,48 +937,53 @@ and alternative output paths after year ten.}
 \label{fig:vintages}
 \end{figure}
 
-Using forecasts issued just before implementation reduces the
-estimated output loss further. In more than half of the posterior
-draws, revenue then peaks at the upper limit of the search
-(Fig.~\ref{fig:vintages}, Panel~A).
-We therefore cannot locate an interior median peak in this case.
-Forecasts made after announcement may already incorporate some of
-the reform's effects, so the apparent increase in fiscal capacity
-could partly reflect the choice of forecast date
-(Appendix~\ref{supp:structural_results}).
+With forecasts issued shortly before implementation, the estimated
+loss shrinks further and the peak reaches the upper limit in more
+than half the draws (Fig.~\ref{fig:vintages}, Panel~A). The grid
+then leaves the median peak unresolved. Since these forecasts may
+already reflect the announced measures, part of the apparent gain
+in fiscal capacity may arise from the choice of forecast date.
 
-Extrapolation beyond the first decade is a further source of
-uncertainty. When fitted only through year five, a restricted
-version of the four-factor model understates output losses in
-years six to ten in both OECD samples. The errors are strongly
-correlated and a joint test does not reject zero errors
-($p=0.373$, Supplementary Fig.~\ref{fig:holdout} and
-Table~\ref{tab:s_phase4_partial_id}).
+A further source of uncertainty is the persistence of output
+losses. When fitted through year five, the restricted four-factor
+model understates the estimated loss in each of the next five
+years in both OECD samples. The errors are strongly correlated
+across years (Supplementary Fig.~\ref{fig:holdout} and
+Table~\ref{tab:s_phase4_partial_id}, Panel~D).
+Appendix~\ref{supp:structural_results} shows how the fiscal
+return changes if the discrepancy persists beyond year ten.
 
 \subsection{The return to a tax increase at observed tax shares}
 
-A country's position relative to the range of model medians
-cannot establish whether a small tax increase would raise revenue.
-For this purpose, the relevant quantity is the local slope of the
-revenue curve. We estimate it at each economy's 2023 tax share,
-holding the tax mix fixed and discounting receipts over thirty
-years.
+For a government considering a small tax increase, the relevant
+quantity is the slope of the revenue curve at its current tax
+share. That slope can change even when both estimated peaks
+coincide at the upper limit of the search. At a common tax share
+of 36\% of GDP, the median return per unit of mechanical revenue
+in the primary model falls from 0.60 over one year to 0.06 over
+thirty. Both medians are positive, but over the longer horizon
+the contraction of the tax base absorbs nearly all of the
+mechanical gain.
 
-With the fitted output paths, adding pre-announcement forecasts
-raises Canada's probability of a revenue gain from just below
-the 80\% threshold to 86\%
-(Fig.~\ref{fig:vintages}, Panels~B and~C). France and Japan
-already exceed 80\% before the adjustment. Once we allow
-alternative paths after year ten, none of the three qualifies.
-The same five economies meet the criterion with or without
-pre-announcement forecasts.
+Across the five models, the marginal return falls in 96.3--98.2\%
+of paired draws. In each model this decline is more frequent
+than a decline in the maximizing share
+(Supplementary Fig.~\ref{fig:horizons}, Panel~A).
 
-Table~\ref{tab:cert_summary} compares the country classifications
-across models in the full sample. The primary model
-indicates a revenue loss in Austria and Belgium. Neither result
-holds across the five core models. All four positive classifications
-survive the change of model, but only Australia retains a positive
-classification when we also vary the path of output after year ten.
+At each country's 2023 tax share, we evaluate a small permanent
+increase over thirty years with the tax mix fixed. On the matched
+sample with fitted output paths, pre-announcement forecasts raise
+Canada's probability of a gain from just below the 80\% threshold
+to 86\%. France and Japan already exceed the threshold. Allowing
+alternative paths after year ten leaves all three below the
+criterion. The same five countries qualify with or without these
+forecast controls (Fig.~\ref{fig:vintages}, Panels~B and~C).
+
+In the full sample, all four gains in the primary model survive
+across the five core models with fitted paths. The losses in
+Austria and Belgium become indeterminate. Only Australia retains
+a gain across alternative output paths (Table~\ref{tab:cert_summary}
+and Supplementary Fig.~\ref{fig:countries}).
 
 \begin{table}[!htbp]
 \centering
@@ -1045,44 +1012,38 @@ appear in Supplementary Table~\ref{tab:certified_optima}.
 \end{tablenotes}
 \end{table}
 
-With alternative output paths, including the model based on U.S.\ tax reforms leaves the direction
-of the revenue change unresolved in all sixteen economies.
-A separate analysis allowing for direct effects and pre-existing
-trends yields the same conclusion (Appendix~\ref{supp:structural_results}).
-These comparisons show how assumptions about output beyond the
-first decade can change the fiscal assessment of a reform even
-when the initial tax share is known.
+Adding the model based on U.S.\ tax reforms to this last comparison
+leaves the direction of the revenue change unresolved in all sixteen
+countries. Allowing for direct effects and pre-existing trends in
+a separate analysis gives the same result
+(Appendix~\ref{supp:structural_results}).
 
 \subsection{Financing public investment from additional receipts}
 \label{subsec:results_mechanisms}
 
-So far we have held the use of additional receipts fixed. A
-government that invests part of those receipts in productive public
-capital can collect more at the same tax share as the tax base
-expands (Section~\ref{subsec:productive_expenditure}). The amount
-it can invest in each year depends in turn on the revenue the
-reform generates.
+Governments can influence the path of output by investing part
+of the proceeds in public capital. Committing the mechanical yield
+of a tax increase to investment can leave a funding gap if output
+falls (Section~\ref{subsec:productive_expenditure}). We therefore
+let new investment depend on the additional receipts the government
+actually collects, protecting existing investment during shortfalls.
 
-We first ask how much the government can collect. Suppose it invests
-half of each year's positive additional receipts, protects existing
-investment during shortfalls and can use new capital immediately.
-Holding the output elasticity of public capital at 0.156, the median
-increase in maximum discounted receipts over thirty years is 1.84\%
-in the primary model. The median change in the maximizing tax share
-is zero. At the new revenue peak, however, the median change in
-receipts after investment costs is $-0.55\%$ of the original maximum
+Suppose the government invests half of each year's positive
+increment and the capital becomes productive immediately. With
+the output elasticity of public capital held fixed, maximum
+discounted receipts over thirty years rise by a median of 1.84\%
+in the primary model. The median change in the maximizing tax share is
+zero. The government collects more at the peak, although after
+investment costs it has slightly less for other uses
 (Appendix~\ref{supp:financing_results}).
 
-Next we hold the tax increase fixed, from 36\% to 37\% of GDP,
-and allow investment productivity to vary across draws.
-With immediate installation, investing all positive additional
-receipts reduces the median cumulative output loss from 2.64\%
-to 1.91\% of baseline output. Relative to unchanged taxation,
-the median gain in discounted receipts rises from 0.69\% to
-5.72\% of initial GDP (Fig.~\ref{fig:reinvestment}, Panels~A and~B).
-Once the government spends every positive increment, only
-shortfalls remain for the rest of the budget. The median change
-after investment costs is then $-0.44\%$ of initial GDP.
+Figure~\ref{fig:reinvestment} holds the tax increase fixed, from
+36\% to 37\% of GDP, and allows investment productivity to vary
+across draws. With immediate installation, reinvesting all positive
+increments reduces the median cumulative output loss from 2.64\%
+to 1.91\% of baseline output (Panel~A). Gross receipts rise, but
+every positive increment goes to the project and the rest of the
+budget absorbs any shortfall (Panel~B).
 
 \begin{figure}[!htbp]
 \centering
@@ -1100,40 +1061,38 @@ is with the same tax increase without reinvestment.}
 \label{fig:reinvestment}
 \end{figure}
 
-Does the investment pay for itself? To isolate the
-receipts it generates, we compare two governments that both
-raise the tax share to 37\%. Only one invests the proceeds.
-Under full immediate reinvestment, the extra receipts attributable
-to investment cover its costs at some point in 29.2\% of draws
-and cover them at year thirty in 23.2\%. A five-year delay
-reduces the latter share to 17.0\% (Panel~C). These comparisons
-exclude any benefits to households beyond the tax receipts
-the project generates.
+To isolate the fiscal return to investment, we compare the same
+tax increase with and without reinvestment. When the government
+invests all additional receipts and can use the capital immediately,
+the extra receipts attributable to investment cover its costs at
+year thirty in fewer than one-quarter of draws. A five-year delay
+reduces that share further (Panel~C). Investment can still improve
+welfare through benefits to households that generate little
+additional tax revenue.
 
 \FloatBarrier
 \section{Financing public services and household welfare}
 \label{subsec:results_prosperity}
 
-A government can improve its budget balance even when a tax reform
-leaves little revenue for new services. If expanding one program
-requires cuts to another, households that lose access to the
-displaced service bear part of the cost. We therefore distinguish
-the funds generated by taxation from savings on other spending.
+The welfare implications of a public investment depend on the
+services it provides and on what households give up to finance it.
+A tax increase may cover part of the cost, with the remainder
+coming from cuts to existing services. The OECD consolidations
+allow us to distinguish these sources of funds.
 
 \subsection{From tax receipts to resources for new spending}
 
-We estimate the response of each budget item using the same
-country-years at each horizon. From the additional tax receipts
-we deduct changes in cash transfers and interest payments. The
-remainder, which we call \emph{partial net financing}, measures the
-funds available for new spending before changes in other outlays
-or non-tax revenue.
+To measure the resources available for new spending, we estimate
+each budget response on the same country-years at each horizon.
+We deduct changes in cash transfers and interest payments from
+additional tax receipts. The remainder, which we call
+\emph{partial net financing}, measures the funds available before
+changes in other outlays or non-tax revenue.
 
-Figure~\ref{fig:financing} reconciles partial net financing with
-the overall balance. Over the decade following a legislated
-tax increase of 1\% of pre-reform GDP, the estimated gain in tax
-receipts is small. Higher cash transfers and interest payments
-more than absorb it. Yet the estimated budget balance improves.
+Over the decade following a legislated tax increase of 1\% of
+pre-reform GDP, higher cash transfers and interest payments more
+than absorb the small estimated gain in receipts. The overall
+budget balance nevertheless improves (Fig.~\ref{fig:financing}).
 
 \begin{figure}[!htbp]
 \centering
@@ -1283,82 +1242,70 @@ the location of its peak matters especially for long-term
 commitments, since the costs of taxation and the returns to
 public investment may materialize years apart.
 
-The timing of adjustment matters even when the immediate and
-eventual effects of taxation on output are known. If firms reduce
-investment gradually, the government collects taxes on a larger
-base during the transition than if firms make the same adjustment
-immediately. The difference in receipts during those intervening
-years can be large enough to reverse the fiscal return to a tax
-increase. Long-run elasticities alone cannot capture this effect.
+Infrastructure that complements private capital can
+raise productivity and generate additional tax
+receipts\cite{barro1990government,bom2014learned,
+fournier2016effect,ramey2021macroeconomic}. Only the receipts
+attributable to the investment itself count toward recovering its
+cost. In our simulation with full immediate reinvestment, they
+cover that cost at year thirty in fewer than one in four draws.
+A government that commits the entire mechanical yield of a tax
+increase faces a further risk. If the tax base contracts, it must
+find other funds to honor the commitment.
 
-The distinction between cumulative receipts and the annual
-flow of funds is especially important for recurring commitments.
-In our baseline OECD estimates, lower output absorbs most of the
-initial revenue gain within a decade. When we restrict the sample
-to reforms with a full decade of follow-up,
-the estimated cumulative gain grows modestly between years one
-and ten. The average gain per discounted year falls in both cases.
-A government that uses the first year's revenue gain to set a
-permanent spending commitment may therefore face a shortfall
-even as cumulative gains continue to rise.
+The timing of private adjustment determines how much the government
+can collect in the meantime. Two economies with identical immediate
+and eventual output losses can experience opposite revenue effects
+over the same horizon. Where firms reduce investment gradually, the
+tax base remains larger during the transition. Long-run elasticities
+alone leave the value of these intervening receipts undetermined.
 
-The cost of a program also provides a common basis for comparing
-revenue gains across countries. Where the initial tax share is
-low, a modest addition to public resources can represent a large
-proportional increase in receipts. The apparent advantage of
-low-tax economies diminishes considerably when we express the
-gain relative to national income, the measure relevant to a
-program costing a given share of GDP.
+For the OECD reforms, the estimated annual gain diminishes even
+on a fixed sample for which cumulative gains rise slightly.
+The baseline estimates, which draw on more reforms in the early
+years, suggest that lower output absorbs most of the initial
+gain within a decade. Both findings caution against using the
+first year's receipts to set a permanent spending commitment.
+The appropriate comparison also depends on the scale of the
+commitment. A small addition to public resources can represent a
+large proportional gain where taxes are initially low. Much of
+the apparent advantage of low-tax economies disappears when we
+express the gain relative to national income, the relevant measure
+for a program costing a given share of GDP.
 
-The interpretation of the historical evidence depends in turn
-on why governments raised taxes. Accounting for economic weakness anticipated before
-announcement reduces the estimated short-run output loss. Later
-forecasts may already incorporate the effects of the announced
-reform. Linking each legislative measure to the forecasts
-available when policymakers made their decisions would help
-distinguish these two sources of variation in output.
-
+Extending this evidence to permanent tax policy requires care.
 The reforms in our core sample were predominantly tax increases
-adopted to reduce deficits in sixteen OECD economies. Inferring
-the effects of permanent taxation from these episodes requires
-assumptions about how households and firms respond under different
-policy regimes and how output evolves beyond the first decade\cite{lucas1976econometric,mckay2023time,
-manski2011choosing}. Our models give a clearer indication of how the
-peak moves with the horizon than of where any individual economy
-lies on the curve. In each of the five core models without
-reinvestment, revenue is likely to peak at a lower tax share over
-thirty years than over one. When we allow for a wider set of
-models and alternative paths for output after year ten, the
-direction of the thirty-year revenue effect of a small permanent
-tax increase remains unresolved in all sixteen economies.
+adopted to reduce deficits in sixteen OECD economies. Controlling
+for economic weakness anticipated before announcement reduces
+the estimated short-run output loss. Later forecasts may also
+incorporate the effects of the reform itself. Linking legislation
+to forecasts available at the time of the decision would help
+separate these influences.
 
-The choice of how to spend additional receipts gives governments
-a means of influencing the path of the tax base. Public investment
-can complement private capital and raise its productivity\cite{barro1990government,bom2014learned,
-fournier2016effect,ramey2021macroeconomic}. The investment must
-first be financed, however, and a plan based on the mechanical
-yield of a tax increase leaves a funding gap if output falls.
-In our simulation with diminishing returns, investing additional
-receipts as they accrue produces little change in the
-revenue-maximizing tax share. Assessing the fiscal return to the project
-requires comparing the present value of the additional receipts
-it generates with the present value of its costs.
-In the simulation with full immediate reinvestment, these receipts
-cover the costs at year thirty in fewer than one in four draws.
+Even with that information, the long-run comparison depends on
+how behavior changes across policy regimes and how output evolves
+beyond the first decade\cite{lucas1976econometric,mckay2023time,
+manski2011choosing}. Without reinvestment, all five core models
+favor a lower revenue-maximizing tax share over thirty years than
+over one. This common direction provides little guidance on the
+return to a tax increase in any one country. Across the wider set
+of models and alternative output paths after year ten, the sign
+of that return over thirty years remains unresolved in all
+sixteen economies.
 
-The return to households can differ substantially from the return
-to the treasury. A health program may improve welfare even if
-it generates little additional tax revenue. Conversely, a stronger budget
-balance can come at a cost to households.
-In the OECD consolidations, much of the estimated improvement
-reflects lower primary spending outside cash transfers. If those
-savings finance a new service, its benefits must be weighed
-against the value of the services displaced. Our welfare
-analysis estimates the benefit per unit of spending needed to
-cover the cost borne by taxpayers under alternative assumptions
-about financing and incidence. Assessing a specific program
-requires independent evidence on its effects and on who bears
-the costs\cite{chetty2009sufficient,kleven2021sufficient,
+The value of a public program to households can exceed the revenue
+it returns to the treasury. Better access to health care, for example,
+can improve well-being while generating little additional tax revenue. The
+reverse concern arises when a stronger budget balance reflects
+cuts to services that households value. Lower primary spending
+outside cash transfers accounts for much of the estimated budget
+improvement in the OECD consolidations. If those savings finance
+a new service, the value of the displaced services enters its
+social cost. Our welfare analysis estimates the benefit per unit
+spent required to cover the burden on taxpayers under alternative
+financing and incidence assumptions. Assessing a particular
+program requires independent evidence on its benefits and on
+who bears the costs\cite{chetty2009sufficient,kleven2021sufficient,
 saez2016generalized,hendren2020unified,finkelstein2020welfare}.
 
 \needspace{12\baselineskip}
@@ -1391,13 +1338,6 @@ summarizes the principal data sources and provides direct links to the
 corresponding archives. Supplementary Table~\ref{tab:data_sources}
 reports the geographical and temporal coverage of individual series,
 together with their missingness across the core estimation sample.
-Data construction, harmonization, imputation procedures and access
-restrictions are documented in Appendix~\ref{app:extended_methods}.
-The replication package fixes the input versions used here and
-retains the earlier estimates for comparison. With the updated data,
-the primary thirty-year median rises from 37.5\% to 38.0\% of GDP.
-All 64 classifications in Table~\ref{tab:cert_summary} remain
-unchanged.
 
 \begin{table}[t]
 \centering
@@ -1535,9 +1475,12 @@ World Bank indicators
 
 \section*{Code availability}
 
-The replication package includes the analysis code, harmonized
-panels, model draws, results and tests. The code repository is at
+All code for model implementation, empirical analysis and reproduction
+of the figures and tables is publicly available at
 \url{https://github.com/Aurelien-Pelissier/laffer-curve}.
+The complete replication package, including all datasets for which
+redistribution is permitted, is archived on Zenodo
+(\doi{10.5281/zenodo.XXXXXXX}).
 
 
 \section*{Competing interests}
@@ -1547,9 +1490,9 @@ The author declares no competing interests.
 OpenAI's GPT-6 Astra and Google DeepMind's Gemini 4 Carbon were used under the author's direction to assist with literature synthesis, theoretical development, experimental implementation, and manuscript preparation. The author reviewed and verified the scientific content, mathematical derivations and computational results, and retains full responsibility for the correctness and integrity of all theoretical and empirical results.
 
 {\normalsize
-\setlength{\bibsep}{1pt}
+\setlength{\bibsep}{0.5pt plus 0.3pt minus 0.2pt}
 % The project uses BibTeX. A frozen bibliography supports a flat download
-% containing only main.tex and the seventeen figure files.
+% containing only main.tex and the eighteen figure files.
 \ifexternalbib
 \bibliographystyle{unsrtnat}
 \bibliography{references}
@@ -4107,10 +4050,19 @@ with the initial average through year one, we use
  -\frac{\mathcal D_1}{1+\tilde\beta}.
  \label{eq:annualized_gain}
 \end{equation}
-Both totals include the implementation year ($h=0$). Later gains
-can add to cumulative resources while reducing the annual average.
-We synchronize country-level bootstrap draws across horizons
-to preserve the dependence between the two estimates.
+Both totals include the implementation year ($h=0$).
+Figure~\ref{fig:durability}, Panel~B, compares two disjoint
+periods. The early average is $\mathcal D_1/(1+\tilde\beta)$
+and the later average is $A_{10,1}/\sum_{h=2}^{10}\tilde\beta^h$.
+Normalizing the weights within each period allows us to compare
+annual gains across periods of different lengths.
+
+With the sample and controls held fixed, the average through
+year ten is a weighted mean of the two period averages. Thus a
+positive later gain smaller than the early gain raises the
+cumulative total while reducing the annual average. We use the
+same country-level bootstrap draws at every horizon to retain the
+covariance between estimates.
 
 \paragraph{Common observations and revenue accounting.}
 Longer horizons can change which reforms enter the sample. We
@@ -4518,24 +4470,24 @@ program financed from its proceeds (Section~\ref{subsec:results_prosperity}).
 \subsection{Adjustment of the tax base after a reform}
 \label{supp:historical_results}
 
-In the Alesina--Favero--Giavazzi (AFG) sample, tax receipts rise
-initially even as output falls. The estimated gain over a decade
-is much smaller. We examine whether the pattern reflects changes
-in the tax base, the composition of reforms with long follow-up,
-or the measurement of legislation.
+In the Alesina--Favero--Giavazzi (AFG) sample, annual receipts
+rise soon after a tax increase and the gain subsequently
+diminishes. Two features of the data affect how we interpret
+this pattern. Output may already be weakening when governments
+legislate the reform, and only the earlier reforms contribute
+to the estimates at the longest horizons.
 
 \paragraph{Fiscal conditions before implementation.}
-A government expecting a deterioration in its fiscal position
-may raise taxes before that deterioration is fully apparent.
-To examine this possibility, we measure trends before the period
-used to construct the regression controls. We use the same 576
-country-years as in the estimates at implementation.
-After a small rise in
-year $-6$, the tax share and real receipts per capita fall in
-years $-5$ and $-4$. Their cumulative declines are 0.62 percentage
+A government may raise taxes in anticipation of a fiscal
+deterioration. We examine the years preceding the window used
+to construct the regression controls, retaining the same 576
+country-years as at implementation. After a small rise in year
+$-6$, the tax share and real receipts per capita fall in years
+$-5$ and $-4$. Their cumulative declines are 0.62 percentage
 points and 1.53\%, respectively (Fig.~\ref{fig:prewindow}).
-Appendix~\ref{supp:historical_forecasts} examines the forecasts
-available when the government announced the reform.
+Appendix~\ref{supp:historical_forecasts} uses forecasts at
+announcement to examine how much of the deterioration governments
+could anticipate.
 
 \begin{figure}[!htbp]
 \centering
@@ -4552,22 +4504,21 @@ approximation with Driscoll--Kraay standard errors.}
 \end{figure}
 
 \paragraph{Output and annual receipts.}
-The rise in the tax share initially more than compensates for
-the loss of output. As hours worked remain below baseline and
-the capital stock adjusts, that advantage dissipates. Total
-factor productivity gradually recovers (Table~\ref{tab:s4_lp}).
-Since we measure productivity as a residual, the factor responses
-alone cannot identify the causes of the output decline.
+The contribution of the higher tax share initially exceeds the
+loss of receipts associated with lower output. As hours worked
+remain below baseline and the capital stock adjusts, that
+advantage dissipates. Total factor productivity gradually recovers
+(Table~\ref{tab:s4_lp}). Its measurement as a residual limits
+the causal interpretation of this decomposition.
 
-By year ten the estimated annual gain in receipts is close to
-zero. Subsequent legislation shows little evidence of repeal.
-The estimated responses of subsequent tax measures at years
-one, three and ten are $+0.11$, $-0.07$ and $-0.13$ percentage points of GDP.
-Over the decade the contribution of the higher tax share
-to the discounted log response almost exactly offsets that of
-lower output (Table~\ref{tab:s_phase1_attenuation}, Panel~C).
-This decomposition accounts for the change in receipts regardless
-of the extent to which the reform caused the output loss.
+By year ten the estimated annual gain is close to zero, with
+little evidence of legislative reversal. The responses of
+subsequent tax measures at years one, three and ten are $+0.11$,
+$-0.07$ and $-0.13$ percentage points of GDP. Over the decade,
+the tax share and output contributions to the discounted log
+response almost exactly offset each other
+(Table~\ref{tab:s_phase1_attenuation}, Panel~C). This accounting
+holds regardless of how much of the output loss the reform caused.
 
 \begin{table}[!htbp]
 \centering
@@ -4605,8 +4556,9 @@ Real long yield (pp) & $+0.25$ (0.28) & $+0.23$ (0.31) & $+0.56$ (0.30) & $+0.77
 \end{tabular}
 \end{uniformtable}
 \begin{tablenotes}
-Direct and indirect refer to the tax instrument. Figure~\ref{fig:durability}
-uses 576 country-years through year five and 496 at year ten.
+Direct and indirect refer to the tax instrument. The annual responses
+in Fig.~\ref{fig:durability}, Panel~A, use 576 country-years through
+year five and 496 at year ten.
 Parentheses give Driscoll--Kraay standard errors. Brackets give
 $p$-values from 2,000 Webb bootstrap draws clustered by country\cite{webb2023reworking}.
 \end{tablenotes}
@@ -4691,57 +4643,83 @@ the ten-year set for total consolidation is $[-54.1,37.0]\%$
 \end{tablenotes}
 \end{table}
 
-\paragraph{Receipts after the first year.}
-Reforms implemented late in the sample contribute to the short-run
-estimates but lack a full decade of follow-up. Restricting all
-horizons to the same country-years changes the estimated gain
-over years two through ten from negative to slightly positive.
-The gain amounts to 0.48\% of baseline annual receipts
-(90\% interval $[-10.4,11.8]\%$, $p_w=0.943$), compared with
-a loss of 3.17\% in the balanced IMF sample ($p_w=0.7465$).
+\paragraph{The effect of following the same reforms.}
+With all available reforms, estimated receipts in years two to
+ten offset much of the early gain. When we follow the same
+496 country-years throughout, the later contribution turns
+slightly positive. Fixing the indicators for breaks in the
+national accounts as well increases the estimated contribution
+further. The comparison below uses the log approximation and
+expresses cumulative gains as percentages of baseline annual
+receipts.
+
+\begin{center}
+\begin{uniformtable}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Estimation sample and controls & Through year one & Through year ten \\
+\midrule
+All available observations at each horizon & $1.96$ & $0.29$ \\
+Same observations at all horizons & $2.16$ & $2.23$ \\
+Same observations and break indicators & $2.35$ & $3.38$ \\
+\bottomrule
+\end{tabular}
+\end{uniformtable}
+\end{center}
+
+The ten-year baseline interval spans both substantial losses and
+gains (90\% interval $[-10.3,11.3]\%$, Fig.~\ref{fig:durability_checks},
+Panels~A and~B, and Table~\ref{tab:revenue_summary}).
 On common observations, direct estimates and summed responses
-agree to three decimals (Table~\ref{tab:s_phase1_attenuation}).
-In logs, fixing the sample alone gives cumulative gains of 2.16\%
-through year one and 2.23\% through year ten. Using the same
-break indicators over the full window at every horizon gives
-2.35\% and 3.38\%, respectively (Panel~B).
+agree to three decimals. In levels, the gain after year one is
+0.48\% of baseline annual receipts in the balanced AFG sample
+(90\% interval $[-10.4,11.8]\%$, $p_w=0.943$) and the loss is
+3.17\% in the balanced IMF sample ($p_w=0.7465$,
+Table~\ref{tab:s_phase1_attenuation}, Panel~B).
 
-The distinction matters for recurrent spending. Even when later
-receipts add to the initial gain, the average gain per discounted
-year can decline (Appendix~\ref{supp:historical_receipts}).
-That average falls in both AFG samples. The decline is more
-precisely estimated for unanticipated measures alone. In the
-17-country IMF sample the evidence also weakens when all horizons
-use the same observations (Table~\ref{tab:s_final_power_mht}).
+\paragraph{Persistence of the annual gain.}
+The average gain per discounted year is smaller over ten years
+than over one in both the varying and fixed AFG samples. The decline is more precisely estimated
+for unanticipated measures alone. In the 17-country IMF sample,
+holding the observations fixed weakens the evidence for a decline
+(Table~\ref{tab:s_final_power_mht}).
 
-\paragraph{Annual gains in years zero to one and two to ten.}
-Panel~D compares two nonoverlapping periods. For each country-year
-we average the log responses of real receipts per capita within
-each period, normalizing the weights $(\beta e^{g_0})^h$ to sum
-to one within that period. We regress the later average minus
-the earlier average on the tax and spending measures, using
-the full-window break indicators from Panel~B, country and year
-fixed effects and the controls for each sample.
-This direct test retains the covariance between the two averages.
+For the direct comparison in Fig.~\ref{fig:durability}, Panel~B,
+we compute each country-year's average log response of real receipts
+per capita in years zero to one and years two to ten, normalizing
+$(\beta e^{g_0})^h$ within each period. Regressing the later
+average minus the earlier average on the tax and spending measures
+retains the covariance between the averages. We use common
+break indicators for the full window, country and year fixed
+effects and the controls for each sample.
 
-Of the 384 AFG country-years with matched forecasts, 304 have
-ten years of follow-up. For measures announced in advance, we
-require a traceable announcement year. Otherwise we use year $t$.
-We require forecasts for $t$ and $t+1$ from the preceding autumn.
-These criteria exclude 13 observations, all with nonzero
-tax changes. On the remaining 291 observations, adding forecasts
-changes the estimated difference by $-0.52$ percentage points
-(paired 90\% interval $[-1.16,0.12]$). The decline of 2.09 points
-has a 90\% CR2 interval of $[-4.29,0.11]$. The later return
-itself remains uncertain (90\% Webb interval $[-3.16,1.22]$).
-The IMF estimate of the decline is similar on the same observations
-but smaller in the broader 17-country sample.
+Of the 384 country-years with matched forecasts, 304 have ten
+years of follow-up. For measures announced in advance we require
+a traceable announcement year. Otherwise we use year $t$.
+Requiring forecasts for $t$ and $t+1$ from the autumn before
+announcement excludes 13 observations, all with nonzero tax
+changes. On the remaining 291 observations, adding these controls
+changes the estimated difference by $-0.52$ log points (paired
+90\% interval $[-1.16,0.12]$).
+
+Inference for the resulting difference of $-2.09$ log points
+depends on the treatment of the small number of countries.
+The two-sided wild-bootstrap test gives $p=0.063$ and the CR2
+test gives $p=0.115$. Figure~\ref{fig:durability_checks}, Panel~C,
+reports the country-clustered CR2 interval $[-4.29,0.11]$.
+The later annual response in this AFG sample remains imprecise
+(90\% Webb interval $[-3.16,1.22]$).
+Table~\ref{tab:s_phase1_attenuation}, Panel~D, gives the Webb
+percentile intervals for the differences. The IMF estimates show
+a similar decline on the same 291 observations and a smaller one
+in the broader 17-country sample.
 
 \begin{table}[!htbp]
 \centering
 \caption[Revenue gains after the first year]{\textbf{Revenue gains after the first year.}
-Gains are percentages of baseline annual receipts. Cumulative
-totals include the implementation year.}
+Cumulative gains are percentages of baseline annual receipts and
+include the implementation year. Panel~D compares annual responses
+in log points.}
 \label{tab:s_phase1_attenuation}
 \begin{uniformtable}
 \setlength{\tabcolsep}{3.0pt}
@@ -4819,16 +4797,15 @@ Both use 9,999 draws clustered by country.
 \end{table}
 
 \paragraph{Precision at long horizons.}
-The ten-year estimate is close to zero, but the data cannot
-establish that the true response is small. With 80\% power,
-the smallest detectable change in cumulative receipts exceeds
-17\% of baseline annual receipts at this horizon. Restricting
-the sample to reforms with complete follow-up raises the threshold
-further. The equivalence tests in Table~\ref{tab:s_final_power_mht}
-place the year-one gain within 5\% of baseline receipts in either
-direction. At year ten, equivalence fails at margins of 5\% and
-10\% but holds at 15\%. Widening the margin from 10\% to 15\%
-lowers the test's $p$-value from 0.082 to 0.021.
+A ten-year estimate near zero is compatible with large changes
+in either direction. At 80\% power the smallest detectable change
+exceeds 17\% of baseline annual receipts, and restricting the
+sample to reforms with complete follow-up raises this threshold.
+The equivalence tests place the year-one response within 5\%
+of baseline receipts in either direction. At year ten the tests
+fail at margins of 5\% and 10\% and establish equivalence only
+at 15\%. Widening the margin from 10\% to 15\% reduces the
+$p$-value from 0.082 to 0.021 (Table~\ref{tab:s_final_power_mht}).
 
 \paragraph{Differences across countries and reforms.}
 The five-year GDP responses vary across countries ($I^2=69.0\%$,
@@ -5203,7 +5180,6 @@ conflicting signs. Other horizons use corrected signs.\par
 \end{tablenotes}
 \end{table}
 
-\FloatBarrier
 \paragraph{From reform intensity to budgeted yield.}
 To assess whether a unit of narrative intensity corresponds to
 a common fiscal intervention, we match reforms to their budget
@@ -5245,6 +5221,7 @@ used in Fig.~\ref{fig:international}. The statutory VAT comparison
 in the same table uses a separate sample and scales rate changes
 by their expected yield (Appendix~\ref{supp:financing_results}).
 
+\FloatBarrier
 \begin{table}[!htbp]
 \centering
 \caption[Comparing reform measures across data sources]{\textbf{Comparing reform measures across data sources.}
@@ -5480,77 +5457,90 @@ negative ($-6.11$, $p=0.031$).
 \FloatBarrier
 \subsection{Structural revenue peaks and country comparisons}
 \label{supp:structural_results}
-The revenue peak depends on when output adjusts to a tax increase.
-A country can collect more revenue in the first few years even if
-the subsequent contraction of the tax base eventually outweighs
-those gains. We first examine this timing in the pooled model and
-then evaluate the marginal return at each country's 2023 tax share.
+A longer horizon gives more weight to the contraction of the
+tax base. The consequences for a particular economy depend on
+the slope of its revenue curve at the prevailing tax share.
+We compare the two horizons within each model before examining
+how much the country estimates depend on the information used
+to fit that model.
 
 \paragraph{The horizon and the initial tax share.}
-In the primary AFG model, the estimated output loss per additional
+In the primary AFG model, the output loss per additional
 percentage point of taxation reaches 3.16\% around year nine and
-remains at 2.29\% in year thirty. Extending the horizon therefore
-gives substantial weight to years with a smaller tax base. The
-median revenue peak falls from 75.0\% at one year to 38.0\% at
-thirty years. The short-horizon peak lies well outside the observed
-range of 20--48\% of GDP.
+remains at 2.29\% in year thirty. The median revenue-maximizing
+share falls from 75.0\% of GDP over one year to 38.0\% over thirty.
+The short-horizon estimate requires substantial extrapolation
+beyond the observed range of 20--48\%.
 
-Even at the same initial tax share, earlier reforms can still affect
-output through their delayed effects on capital, productivity and
-labor. In the illustration with an initial share of 36\%, reaching
-that share through a three-point increase or a three-point decrease
-places the ten-year peaks 12.5 percentage points apart.
+The initial tax share alone also leaves the effects of earlier
+reforms undetermined. In the illustration with a starting share
+of 36\%, a three-point increase and a three-point decrease that
+bring taxation to that same share imply ten-year peaks 12.5
+percentage points apart. The difference reflects ongoing
+adjustment in capital, productivity and labor.
 
-\paragraph{Information available at the time of reform.}
-To separate sample selection from the effect of forecast controls,
-we first restrict estimation to the 384 country-years in 1990--2014
-with matched forecasts. This restriction alone raises the median
-thirty-year peak to 54.5\%. Controlling for forecasts available
-before announcement raises it to 59.0\%. Forecasts issued shortly
-before implementation can already reflect the reform. With these
-forecasts, more than half the draws reach the upper grid limit of
-80\%, so the search leaves the median peak right-censored
-(Table~\ref{tab:s_final_foresight_models}).
+\paragraph{The peak and the marginal return.}
+Without reinvestment, the probability of a lower peak tax share
+over thirty years than over one ranges from 89.8\% to 94.8\%
+across the core models (Table~\ref{tab:core_models}). The
+marginal return at 36\% of GDP falls in 96.3--98.2\% of paired
+draws. The latter comparison remains informative when both
+maxima lie at the same endpoint of the grid.
 
-The choice of information also affects the estimated return at
-observed tax shares. For reforms budgeted to raise 1\% of GDP,
-smaller estimated output losses in the first year coincide with
-more countries meeting the probability threshold for a thirty-year
-gain (Fig.~\ref{fig:vintages}). At a 90\% threshold, the count rises
-from four to five with pre-announcement forecasts and to eleven with
-pre-implementation forecasts. Requiring a gain across all admissible
-output paths after year ten within each model at an 80\% threshold
-gives five, five and ten countries, respectively.
-Panel~C orders countries by their probability of a gain under
-the fitted path without forecast controls.
+For Fig.~\ref{fig:horizons}, Panel~A, we hold the parameters fixed
+across horizons and approximate the marginal return by the slope
+of discounted receipts between tax shares of 35.5\% and 36.5\%,
+divided by discounted trend output. Refitting the six specifications
+that vary sample selection or forecast controls yields paired draws
+and reproduces all 24 median peaks without reinvestment to the
+nearest half percentage point. Except in the primary model,
+these draws differ from those used for $p_{\rm peak}$ in
+Table~\ref{tab:core_models}, so the frequencies can differ slightly.
+
+\paragraph{Sample selection and forecast timing.}
+Restricting estimation to the 384 country-years in 1990--2014
+with matched forecasts raises the median thirty-year peak to
+54.5\%. Adding forecasts available before announcement raises it
+to 59.0\%. With forecasts issued just before implementation,
+more than half the draws reach the 80\% upper limit, leaving the
+median right-censored (Table~\ref{tab:s_final_foresight_models}).
+These later forecasts may already reflect the announced reform.
+
+For reforms budgeted to raise 1\% of GDP, smaller estimated
+first-year output losses coincide with more countries meeting
+the probability threshold for a thirty-year gain
+(Fig.~\ref{fig:vintages}). At the 90\% threshold, four countries
+qualify without forecasts, five with pre-announcement forecasts
+and eleven with pre-implementation forecasts. Requiring at least
+80\% probability under every admissible path after year ten within
+each model yields five, five and ten countries, respectively.
+Panel~C orders countries by their probability of a gain under the
+fitted path without forecast controls.
 
 \paragraph{Country comparisons on the full sample.}
-For Fig.~\ref{fig:countries} we use 1,200 matched draws, exclude
-direct effects and retain the fitted output paths unless we
-explicitly vary them after year ten. We classify a gain or a loss
-across models only when every model meets the corresponding
-probability threshold. At 80\%, the primary model indicates a
-gain in Australia, Spain, the United Kingdom and the United States
-and a loss in Austria and Belgium. All four gains survive across
-the five core models with fitted output paths. Both losses become
-indeterminate (Fig.~\ref{fig:countries}).
+Figure~\ref{fig:countries} uses 1,200 matched draws and excludes
+direct effects. A country qualifies for a gain or loss across a
+set of models only if every model meets the corresponding
+probability threshold. At 80\%, the primary model with fitted
+paths indicates a gain in Australia, Spain, the United Kingdom
+and the United States and a loss in Austria and Belgium. All four
+gains persist across the five core models. Both losses become
+indeterminate.
 
-The scope for recovery after year ten determines whether these
-conclusions extend to other output paths. For Spain, the lower
-probability bound drops to 75.9\%, just below the cutoff. Only
-Australia still qualifies. Adding the model estimated from U.S.\
-tax reforms lowers Australia's bound from 87.3\% to 65.2\%.
-With fitted paths alone, the United States is the only economy
-that qualifies across this wider set of models
-(probability range $[0.842,0.943]$).
+Allowing output to follow alternative paths after year ten lowers
+Spain's minimum probability of a gain to 75.9\%, leaving Australia
+as the only country above the cutoff. Adding the U.S.\ narrative
+model lowers Australia's bound from 87.3\% to 65.2\%. With fitted
+paths alone, the United States is the only country to qualify
+across this wider set (probability range $[0.842,0.943]$).
 Table~\ref{tab:cert_summary} summarizes the classifications and
 Table~\ref{tab:certified_optima} gives the underlying probabilities.
 
 With alternative paths, no country meets the 90\% threshold across
 the core models or either threshold across the wider set. Allowing
-direct effects raises the upper probability bounds. They reach one
-in every country when the direct share can be as high as 50\%.
-The lower bounds occur at zero direct effects.
+direct effects raises the upper probability bounds to one in every
+country when the direct share can reach 50\%. The lower bounds
+occur at zero direct effects.
 
 \begin{figure}[!htbp]
 \centering
@@ -5619,17 +5609,16 @@ $^{\ddagger}$\,With alternative paths, Australia's range is $[0.873,1.000]$.
 \end{table}
 
 \paragraph{Sensitivity to the estimated path of taxation.}
-The five core models place the median thirty-year peak within
-a relatively narrow range. Its lower endpoint, 35.0\%, comes
-from the separate IMF tax series and the upper endpoint, 44.0\%,
-from excluding the memory terms. Yet four of the five credible
-intervals reach the upper grid limit (Table~\ref{tab:core_models}).
-The response of the realized tax share to a legislative change
-matters in particular. In the U.S.\ specification the median peak
-is 43.0\%, with substantial mass at the upper grid limit.
-With historical investment, varying the discount factor between
-0.94 and 0.99 moves the median peak by at most 1.5 percentage
-points across the reported horizons.
+Variation across model medians understates the uncertainty within
+each model. The separate IMF tax series gives the lowest median
+thirty-year peak among the core models (35.0\% of GDP) and
+excluding the memory terms gives the highest (44.0\%). Four
+credible intervals reach the upper grid limit
+(Table~\ref{tab:core_models}). The U.S.\ specification also places
+substantial mass at that limit despite a median of 43.0\%.
+The discount factor has a smaller influence. With historical
+investment, varying it from 0.94 to 0.99 moves the median peak by
+at most 1.5 percentage points across the reported horizons.
 
 \begin{table}[!htbp]
 \centering
@@ -5674,35 +5663,31 @@ with 2,000 retained draws per chain in place of 500.
 \end{tablenotes}
 \end{table}
 
-\paragraph{Comparing returns at a common tax share.}
-We approximate the slope of discounted receipts between tax
-shares of 35.5\% and 36.5\% and divide by discounted trend output.
-Using the same parameters at both horizons gives a direct count
-of declines even when the maximizing share is unresolved
-(Fig.~\ref{fig:horizons}). For six specifications with different
-samples and forecast controls, we refit the models to recover
-paired draws. The refits reproduce all 24 reported median peaks
-without reinvestment to the nearest half point.
+\paragraph{Ties at the limits of the tax grid.}
+The difference between a change in the peak and a change in the
+local slope is largest in some of the forecast specifications.
+With fiscal stress controls, 74.2\% of draws reach the 80\%
+ceiling at year thirty. Only 25.3\% place the thirty-year peak
+strictly below the one-year peak. In a further 72.0\%, both
+maxima lie at the same grid endpoint, leaving their ordering
+unresolved (Fig.~\ref{fig:horizons}, Panel~B).
 
-In the specification with fiscal stress controls, 74.2\% of draws
-reach the 80\% ceiling at year thirty. The peak falls in 25.3\%
-of draws and the two maxima coincide at a grid endpoint in 72.0\%.
 Moving the ceiling to 70\% or 95\% gives strict declines in
-21.2\% or 29.8\% of draws, respectively, compared with 92.8\%
-or 94.5\% in the primary model. The marginal return falls in
-58.8\% of draws with fiscal stress controls. The strength of the
-evidence therefore depends on the sample and controls even away
-from the ceiling.
+21.2\% or 29.8\% of draws, respectively, compared with 92.8\% or
+94.5\% in the primary model. The choice of controls also matters
+well inside the grid. At a tax share of 36\%, the marginal
+return falls in 58.8\% of draws with fiscal stress controls.
 
 \paragraph{Sources of uncertainty in the projections.}
-The primary model estimates baseline factor dynamics from the
-panel and tax responses from legislative reforms. The tax-share
-response is positive on impact, but its credible interval spans
-zero by year ten (Table~\ref{tab:s1_params}). This widening matters
-when we use past reforms to infer the output cost of maintaining
-a higher tax share. Table~\ref{tab:s_all_models} separates variation
-in the policy measure from variation in the restrictions on
-adjustment and the weight placed on the narrative evidence.
+To infer the output cost of sustaining a higher tax share,
+we need to know how much a legislative change raises that share
+over time. In the primary model, the response is positive on
+impact and its credible interval spans zero by year ten
+(Table~\ref{tab:s1_params}). We estimate baseline factor dynamics
+from the panel and tax responses from legislative reforms.
+Table~\ref{tab:s_all_models} separates the effects of changing
+the policy measure, the restrictions on adjustment and the
+weight given to the narrative evidence.
 
 \begin{table}[!htbp]
 \centering
@@ -5886,47 +5871,47 @@ $^{\dagger}$\,Canada uses the mean spending shares of its peers
 
 \FloatBarrier
 \paragraph{Approximating a permanent tax increase.}
-An alternative to extrapolating a single reform is to combine
-historical shocks so that their tax-share responses approximate a
-permanent increase\cite{mckay2023time}. At a ridge penalty of
-$\lambda=0.01$ the fitted path tracks the target closely
-($R^2=0.899$, root mean squared error of 0.32 percentage points).
-The ten-year linearized break-even share varies only from 36.7\%
-to 37.7\% across penalties. This stability can conceal substantial
+Combining historical shocks offers a way to approximate a
+permanent increase in the tax share\cite{mckay2023time}.
+At a ridge penalty of $\lambda=0.01$, the fitted path closely
+tracks the target ($R^2=0.899$, root mean squared error of
+0.32 percentage points). The linearized ten-year break-even
+share ranges from 36.7\% to 37.7\% across penalties.
+
+The stability of these point estimates conceals substantial
 sampling uncertainty. At the smallest penalty the conditional
 90\% bootstrap interval spans 18.6--282.5\%
-(Table~\ref{tab:s7_foundational_audits}). Its upper endpoint
-exceeds the feasible range because the calculation inverts a local
-slope without constraining the resulting ratio. Raising the penalty
-to 0.10 leaves the point estimate at 37.5\% and the bootstrap median
-at 47.7\%, with a conditional 90\% interval of $[18.6,251.3]\%$.
+(Table~\ref{tab:s7_foundational_audits}). At a penalty of 0.10
+the point estimate is 37.5\% and the bootstrap median is 47.7\%,
+with a conditional 90\% interval of $[18.6,251.3]\%$. The upper
+endpoints exceed the feasible range because the calculation
+inverts a local slope without constraining the resulting ratio.
 
-\paragraph{Predicting the effects of past reforms.}
-We first compare the primary model's simulated receipts with
-the historical responses to the same reforms. The estimates agree
-closely at one year. By year ten the model predicts a larger gain
-than the historical estimate, and agreement on the country-level
-sign falls from 15 of 16 to 10 of 15. Portugal illustrates this
-divergence (Tables~\ref{tab:certified_optima}
+\paragraph{Predictions for historical reforms.}
+The primary model closely reproduces the estimated revenue gain
+at one year. By year ten it predicts a larger gain than the
+historical estimate. Agreement on the direction of the revenue
+change falls from 15 of 16 countries to 10 of 15. Portugal
+illustrates the divergence (Tables~\ref{tab:certified_optima}
 and~\ref{tab:s7_foundational_audits}).
 
-A separate exercise uses only information available before the
-evaluation period. When we select the prior for delayed adjustment
-on the basis of three-year forecast errors in 2000--2007, the
-preferred scale is 50\% of its original value. We then fix the
-scale and re-estimate the model through 2007. In 2008--2019
-this choice reduces absolute demeaned bias relative to the primary
-model at all three horizons. Omitting the memory terms gives smaller
-errors for individual episodes at one and three years
+To evaluate predictions using only information available before
+the evaluation period, we select the prior scale for delayed
+adjustment using three-year forecast errors in 2000--2007.
+The preferred scale is 50\% of its original value. We fix it
+and re-estimate the model through 2007. In 2008--2019 this
+choice reduces absolute demeaned bias at all three horizons
+relative to the primary model. For individual episodes, omitting
+the memory terms yields smaller errors at one and three years
 (Table~\ref{tab:s3_oos}).
 
 For U.S.\ reforms, the root mean squared error through year five
-is 1.19\% for the primary model and 1.17\% with minimal controls.
-Excluding the United States from estimation changes the GDP
-responses by at most 0.18 percentage points.
-These comparisons assess predictions for historical policies.
-The stability assumptions needed for a permanent change in policy
-remain untested (Section~\ref{subsec:policy_identification}).
+is 1.19\% in the primary model and 1.17\% with minimal controls.
+Excluding the United States from estimation changes GDP responses
+by at most 0.18 percentage points. These exercises assess
+predictions for historical policies. The stability assumptions
+needed for permanent taxation remain untested
+(Section~\ref{subsec:policy_identification}).
 
 \begin{table}[!htbp]
 \centering
@@ -5994,44 +5979,56 @@ Dashes indicate unreported values.
 \end{tablenotes}
 \end{table}
 
+\paragraph{Projecting beyond year five.}
+The main risk in extrapolating the tax base is that output losses
+persist longer than the fitted model implies. To examine this
+risk within the observed decade, we fit the models through year
+five and withhold the responses in years six to ten. The same
+reforms can contribute to estimation and evaluation.
+
+In both the full AFG and IMF OECD-16 samples, the local projection
+of the output loss exceeds the upper continuation bound in every
+withheld year except year nine. All ten pointwise 90\% confidence
+intervals overlap the range of admissible paths
+(Fig.~\ref{fig:holdout}). Splitting the AFG sample by period
+gives one disjoint interval, at year seven in the later period.
+The green region in the figure describes the assumed limits on
+adjustment. The intervals measure uncertainty about the response
+against which we assess those limits.
+
+Table~\ref{tab:s_phase4_partial_id} compares a scalar fit to GDP
+losses (Panel~C) with a restricted four-factor model (Panel~D).
+For the latter we fit the pooled tax equations at the posterior
+mode using the responses of the tax share and the four factors
+in years zero to five and their joint covariance. We re-estimate
+persistence and convergence, omit investment, tax-share interaction
+and country-specific moments, and hold pass-through at its fitted
+year-five value thereafter.
+
 \FloatBarrier
-\paragraph{Projecting beyond the observed response.}
-We withhold years six to ten of each response. The same reforms
-can contribute to both estimation and evaluation. In both the full
-AFG and IMF OECD-16 samples, the estimated loss exceeds the upper
-bound in every year except year nine (Fig.~\ref{fig:holdout}).
-All five pointwise 90\% intervals overlap the continuation range in
-each sample. Splitting the AFG sample by period gives one disjoint
-interval, at year seven in the later period.
+\paragraph{Forecast errors and their dependence.}
+The four-factor model with memory understates all ten estimated
+losses. Holding the observed year-five loss fixed gives a lower
+root mean squared error in both samples. The errors are strongly
+correlated across horizons. To retain dependence across horizons
+and samples, we omit each of the 16 countries from both samples
+in turn and refit the local projections and models. This jackknife
+accounts for estimation error on both sides of the comparison.
 
-Table~\ref{tab:s_phase4_partial_id} distinguishes a scalar fit to
-GDP losses (Panel~C) from a restricted version of the four-factor
-model (Panel~D). For each sample we fit the pooled tax equations
-at the posterior mode using only the responses of the tax share
-and four factors at years zero to five and their joint covariance.
-We re-estimate persistence and convergence, omit the investment,
-tax-share interaction and country-specific moments, and hold
-pass-through at its fitted year-five value thereafter.
+The mean error is $1.04$ log points (95\% interval $[-0.66,2.74]$).
+The paired difference in mean squared error relative to the flat
+path is $1.08$ (95\% interval $[-1.44,3.59]$). A joint test of
+ten zero errors gives $p=0.373$.
 
-The four-factor model with memory understates all ten estimated losses.
-Holding the observed year-five loss fixed gives a lower RMSE in
-both samples, although the paired difference in mean squared error
-is imprecise ($1.08$, 95\% interval $[-1.44,3.59]$). We delete
-each of the 16 countries from both samples together and refit the
-local projections and models. The resulting jackknife covariance
-accounts for estimation error on both sides of the comparison and
-dependence across horizons and samples. The mean error with memory is $1.04$
-(95\% interval $[-0.66,2.74]$). The joint test of ten zero errors gives
-$p=0.373$.
-
-A one-sided test of the largest standardized error gives $p=0.034$
-for the memory model and $p=0.463$ for exceedances of the upper
-bound. We enumerate all $2^{16}$ sign assignments to the centered
-jackknife contributions, using one sign per country. Shifting the
-model path to match the observed year-five loss reduces the mean
-error to $0.47$ and raises the maximum-test $p$-value to $0.253$.
-Part of the discrepancy thus precedes extrapolation. With only
-16 clusters these tests are exploratory.
+A one-sided test concentrates on the largest standardized error.
+We enumerate all $2^{16}$ sign assignments to the centered
+jackknife contributions, using one sign per country. The test
+gives $p=0.034$ for the memory model and $p=0.463$ for
+exceedances of the upper bound. Matching the observed year-five
+loss before extrapolating reduces the mean error to $0.47$ and
+raises the maximum-test $p$-value to $0.253$. Part of the
+discrepancy therefore predates the projection period. With 16
+clusters these tests are exploratory.
 
 \begin{table}[!htbp]
 \centering
@@ -6110,38 +6107,59 @@ and a Hotelling approximation ($F_{10,6}$) for the joint test.
 \centering
 \includegraphics[width=0.96\linewidth]{figS5.pdf}
 \caption[Testing projections of output losses beyond year five]{\textbf{Testing projections of output losses beyond year five.}
-Losses in GDP per capita follow a legislated tax increase of
-1\% of GDP in the full Alesina--Favero--Giavazzi sample
-(\textbf{A}) and the IMF OECD-16 sample (\textbf{B}). We compare
-local projections for years six to ten with the scalar fit, the
-restricted four-factor model with memory and a flat path at the
-year-five loss. The continuation bounds start at the observed
-year-five loss and allow recovery with a five-year half-life or
-further losses with successive increments declining by 18\% a year.}
+Following a legislated tax increase of 1\% of pre-reform GDP,
+we compare losses in real GDP per capita in the full
+Alesina--Favero--Giavazzi sample (\textbf{A}) and the IMF sample
+of 16 OECD economies (\textbf{B}). Circles and vertical bars show
+local projections and pointwise 90\% confidence intervals.
+We fit the scalar and four-factor memory models through year five.
+The green region spans two paths from the observed year-five loss.
+One allows recovery with a five-year half-life. The other allows
+further losses with annual increments shrinking by 18\% each year.}
 \label{fig:holdout}
 \end{figure}
 
-\paragraph{Sensitivity to persistent forecast errors.}
-Suppose a permanent increase of one percentage point in the tax
-share causes an additional loss $d$ from year six onward. By
-convolution, the extra loss at horizon $h\geq6$ after a legislated
-reform is
-$d\,p_{h-6}$, where $p_j$ is fitted pass-through at year $j$.
-Regressing the ten memory-model errors on these exposures without an
-intercept gives
-$\hat d=2.10$ (95\% jackknife interval $[-1.20,5.40]$).
+\paragraph{Consequences of a persistent projection error.}
+The withheld responses cannot establish whether the discrepancy
+continues beyond year ten. We quantify the consequences if it
+does. Suppose a permanent increase of one percentage point in
+the tax share causes an additional output loss $d$ from year
+six onward. By convolution, the extra loss at horizon $h\geq6$
+after a legislated reform is $d\,p_{h-6}$, where $p_j$ is fitted
+pass-through at year $j$. Regressing the ten memory-model errors
+on these exposures without an intercept gives $\hat d=2.10$
+(95\% jackknife interval $[-1.20,5.40]$).
 
-We leave the first decade of the primary model unchanged. Adding
-$\hat d$ to the loss kernel in years 11--30 in each of 2,000 draws
-without reinvestment lowers the median thirty-year
-revenue peak from 38.0\% to 27.5\% and the median
-$\SFR_{30}(36\%)$ from $+0.055$ to $-0.362$. Adding half as much
-gives a peak of 32.0\%, and adding $\hat d\,2^{-(h-10)/5}$ gives
-33.5\%. Matching the year-five loss before estimating the shift
-gives $\hat d=0.97$ and a peak of 32.25\% under persistence.
-These scenarios condition on a fixed shift. The withheld responses
-cannot establish that the discrepancy persists beyond year ten.
+\needspace{15\baselineskip}
+We preserve the first decade of the primary model and vary the
+additional loss in years 11--30 across the following scenarios.
+Each uses the same 2,000 draws without reinvestment. The last
+row matches the year-five loss before estimating the shift.
 
+\begin{center}
+\begin{uniformtable}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Addition to the loss kernel after year ten & Median thirty-year peak (\% of GDP) \\
+\midrule
+No additional loss & 38.0 \\
+Persistent loss of $\hat d$ & 27.5 \\
+Persistent loss of $\hat d/2$ & 32.0 \\
+Diminishing loss of $\hat d\,2^{-(h-10)/5}$ & 33.5 \\
+Persistent loss after matching at year five ($\hat d=0.97$) & 32.25 \\
+\bottomrule
+\end{tabular}
+\end{uniformtable}
+\end{center}
+
+Imposing the full persistent shift also reverses the median
+marginal return at a tax share of 36\%. The median
+$\SFR_{30}(36\%)$ falls from $+0.055$ to $-0.362$.
+Each scenario conditions on a fixed shift. The resulting
+differences measure the sensitivity of the fiscal comparison
+to the assumed persistence of the error.
+
+\FloatBarrier
 \subsection{Identification over the first decade and joint coverage}
 \label{supp:sign_evidence}
 Two distinct assumptions can change the inferred return to a
@@ -6508,97 +6526,133 @@ Fig.~\ref{fig:holdout} illustrate.
 \subsection{Financing public investment and choosing tax instruments}
 \label{supp:financing_results}
 
-The amount a reform can finance depends on the response of the
-tax base and on the spending commitments that accompany it.
-We first examine how investment commitments, installation delays
-and costs affect the budget. We then compare tax instruments
-with the same budgeted yield, allowing the response of output
-and receipts to vary.
+The investment a government can finance depends on how it
+commits the proceeds of a tax increase. Its effect on future
+receipts depends in turn on the productivity of public capital
+and the time required to put it to use. We separate these
+considerations before comparing instruments with the same
+budgeted yield.
 
-\paragraph{Investment commitments and realized receipts.}
-Committing a share of the mechanical yield to public investment
-implicitly guarantees funding even if the tax base contracts.
-When we apply the estimated investment response directly, this
-rule raises the median thirty-year revenue peak from 38.0\%
-to 67.0\% of GDP. In the separate simulation where investment
-tracks additional receipts as they accrue, the median rises
-from 37.0\% to 37.5\% of GDP with the baseline limit of seven
-iterations. Raising the limit to 24 or 80 iterations gives a
-peak of 38.0\% under full reinvestment.
-The second simulation allows investment to fall during shortfalls.
-It calibrates a public-capital elasticity to the five-year response
-and imposes diminishing returns. The comparison therefore reflects
-both the financing rule and the model of investment returns.
+\paragraph{The source of funds.}
+A commitment based on the mechanical yield guarantees funds for
+investment even if the tax base contracts. Applying the estimated
+investment response directly under this rule raises the median
+thirty-year revenue peak from 38.0\% to 67.0\% of GDP.
 
-\paragraph{Protecting existing investment.}
-For Fig.~\ref{fig:reinvestment}, new investment in year $t$ is
-$\phiG\max\{\Delta R_t,0\}$, where $\Delta R_t$ measures receipts
-above the path with an unchanged tax share of 36\%.
-We charge the cost immediately. Capital enters production after
-zero, two or five years and then depreciates at 5\% annually.
-We solve for receipts and investment jointly when installation
-is immediate. For each of 4,096 draws we calibrate the elasticity
-to the five-year investment response divided by the implied log
-change in public capital, restricting the elasticity to $[0,0.25]$
-(median 0.159). We discount fiscal flows at 0.96 per year. We measure cumulative
-output relative to the undiscounted baseline.
+A separate simulation lets investment track additional receipts
+as they accrue, including reductions during shortfalls. It
+calibrates the public-capital elasticity to the five-year response
+and imposes diminishing returns. Under full reinvestment the
+median peak rises from 37.0\% to 37.5\% of GDP with the baseline
+limit of seven iterations. Raising the limit to 24 or 80 iterations
+gives 38.0\%. Both the financing rule and the assumed returns to
+public capital differ across the two simulations.
 
-With full immediate reinvestment, the median increase in discounted
-receipts relative to the same tax rise without investment is 4.17\%
-of initial GDP. After costs, the median difference is $-1.75\%$.
-These are medians of paired differences. Of 4,096 draws, 1,195
-first recover the cost within thirty years, with a median recovery
-time of twelve years among those draws. Later spending can undo
-that recovery. Delaying installation by five years reduces the
-median gain in receipts to 1.70\% of initial GDP.
+\paragraph{The height and location of the revenue peak.}
+In Section~\ref{subsec:results_mechanisms}, the government protects
+existing investment during shortfalls and invests half of each
+year's positive increment in receipts. Capital enters production
+immediately. With the output elasticity of public capital fixed
+at 0.156 across the five models, we locate the gross revenue
+maximum on the 5--80\% grid for each draw. The median proportional
+increase in maximum receipts ranges from 1.52\% to 3.95\%
+across models.
 
-We also ask how productive investment must be to prevent a loss
-of output over thirty years. Among the 4,086 draws with a loss
-absent investment, 2,565 reach this threshold by an elasticity
-of 0.25 under full immediate reinvestment. Counting the remaining
-thresholds as above 0.25 gives a median threshold of 0.217.
-The calibrated elasticity suffices in 30.6\% of loss draws with
-immediate installation, 18.5\% with a two-year delay and 8.2\% with
-a five-year delay.
+In the primary model, maximum discounted receipts rise by a
+median of 1.84\% with a median change of zero in the maximizing
+tax share. Deducting investment costs at the new gross revenue
+peak gives a median change of $-0.55\%$ of the original maximum
+in funds available for other uses.
 
-For the separate comparison of revenue maxima in
-Section~\ref{subsec:results_mechanisms}, we fix the elasticity
-at 0.156 in all five models and invest half the positive increment.
-On the 5--80\% grid, the median proportional gain in maximum
-receipts ranges from 1.52\% to 3.95\% across the five models.
-We deduct investment costs at the gross revenue peak before
-comparing the funds left for other programs.
+A minimum commitment may require additional funding in some
+years. Equation~\eqref{eq:investment_rule} identifies the tax
+shares at which realized receipts can finance it every year.
+Appendix~\ref{supp:proof_recycling} reports these intervals and
+locates the peak for the median adjustment path. This differs
+from taking the median of the peaks located separately for each
+draw. With more productive capital and a larger investment share,
+the sensitivity exercise in that appendix shifts the peak from
+43.6\% to 48.6\% of GDP.
 
-A minimum investment commitment can also require outside funding.
-We use equation~\eqref{eq:investment_rule} to identify the tax
-shares at which the government can meet that commitment from
-realized receipts in every year. Appendix~\ref{supp:proof_recycling}
-reports the resulting intervals and locates the revenue peak
-for the median adjustment path. The main comparison instead
-locates the peak for each draw before taking the median. With
-more productive capital and a larger share of revenue devoted
-to investment, the separate sensitivity exercise in that appendix
-gives a shift from 43.6\% to 48.6\% of GDP.
+\paragraph{Output and receipts at a fixed tax increase.}
+Figure~\ref{fig:reinvestment} holds the increase in the tax share
+fixed, from 36\% to 37\% of GDP, and allows productivity to vary.
+New investment in year $t$ is $\phiG\max\{\Delta R_t,0\}$, where
+$\Delta R_t$ measures receipts above the path at an unchanged tax
+share of 36\%. We charge the cost immediately. Capital enters
+production after zero, two or five years and depreciates at 5\%
+annually. With immediate installation, we solve jointly for
+investment and receipts.
+
+For each of 4,096 draws, we divide the five-year investment
+response by the implied log change in public capital and restrict
+the resulting elasticity to $[0,0.25]$ (median 0.159). We discount
+fiscal flows at 0.96 per year and compare cumulative output with
+the undiscounted baseline. The following medians compare the same
+tax increase under two investment rules with unchanged taxation
+over thirty years. New capital is available immediately.
+
+\begin{center}
+\begin{uniformtable}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Change relative to unchanged taxation & No reinvestment & Full reinvestment \\
+\midrule
+Cumulative output (\% of baseline output) & $-2.64$ & $-1.91$ \\
+Discounted gross receipts (\% of initial GDP) & $+0.69$ & $+5.72$ \\
+Receipts after investment costs (\% of initial GDP) & $+0.69$ & $-0.44$ \\
+\bottomrule
+\end{tabular}
+\end{uniformtable}
+\end{center}
+
+\paragraph{Recovery of investment costs.}
+To isolate the receipts generated by investment, we compare the
+two rules within each draw. The median paired gain under full
+immediate reinvestment is 4.17\% of initial GDP before costs and
+$-1.75\%$ after costs. Taking the median after differencing
+explains why these figures differ from the differences between
+the column medians above. A five-year delay reduces the median
+gross gain to 1.70\% of initial GDP.
+
+An investment can recover its costs during the period and then
+incur further outlays. With full immediate reinvestment, 1,195
+of 4,096 draws (29.2\%) reach cost recovery at least once within
+thirty years. Among these draws, the median time to first recovery
+is twelve years. At year thirty, receipts attributable to investment
+cover costs in 23.2\% of investing draws. Delaying installation
+by five years lowers this share to 17.0\%
+(Fig.~\ref{fig:reinvestment}, Panel~C).
+
+\paragraph{Productivity required to offset the output loss.}
+The output comparison uses the 4,086 draws in which taxation
+alone reduces cumulative output. Under full immediate reinvestment,
+an elasticity of 0.25 or less suffices to offset the loss in
+2,565 draws. Treating the remaining thresholds as above 0.25 gives
+a median required elasticity of 0.217. With the elasticity
+calibrated separately for each draw, investment offsets the loss
+in 30.6\% of cases with immediate installation, 18.5\%
+with a two-year delay and 8.2\% with a five-year delay.
 
 \paragraph{Debt under alternative spending rules.}
-A decline in output raises the GDP share of a fixed level of real
-expenditure. A rule that fixes expenditure as a share of GDP allows
-real spending to fall with output. This difference changes even the
-direction of the simulated debt response. With fixed real outlays,
-a permanent four-point increase in the tax share lowers the U.S.\
-debt ratio after twenty years from 240.7\% to 206.4\% of GDP, but
-raises it in France and Italy. With a fixed spending share, debt
-ratios fall in all three countries. These comparisons condition on
-a spending rule and leave the debt-stabilizing tax share undetermined.
+The spending rule also determines how a contraction in output
+affects debt. Maintaining real expenditure raises its share of GDP
+as output falls. With this rule, a permanent four-point increase
+in the tax share lowers the U.S.\ debt ratio after twenty years
+from 240.7\% to 206.4\% of GDP and raises it in France and Italy.
+Holding the spending share fixed allows real outlays to fall with
+output, and debt ratios then decline in all three countries.
+The simulations leave the debt-stabilizing tax share undetermined.
 The narrative estimates of sovereign rates provide a separate
 historical comparison.
 
 \paragraph{Comparing instruments at a common yield.}
-Direct and indirect measures budgeted to raise 1\% of GDP produce
-similar estimated increases in the aggregate tax share. Their
-output responses differ more sharply. The estimated five-year
-loss averages 0.32\% for direct taxes and 3.18\% for indirect
-taxes. The intervals for real receipts overlap
+Holding the budgeted yield fixed isolates a different source of
+variation, the choice of tax instrument. Direct and indirect
+measures budgeted to raise 1\% of GDP produce similar estimated
+increases in the aggregate tax share. The five-year output loss
+averages 0.32\% for direct taxes and 3.18\% for indirect taxes,
+while the intervals for real receipts overlap
 (Table~\ref{tab:instruments}).
 
 \begin{table}[!htbp]
@@ -6885,56 +6939,62 @@ confidence intervals. Diamonds mark intervals entirely above zero.}
 \label{fig:household}
 \end{figure}
 
-\paragraph{Public capital and service outcomes.}
-A measure of public capital must capture the stock of assets
-available to produce services. We accumulate past investment
-net of depreciation and compare the implied public share with
-the share in official fixed-asset accounts. The estimates move
-together across the 466 overlapping observations (correlation
-0.758), although the constructed share is systematically lower
-at the median (10.23\% versus 16.53\%).
+\paragraph{Measuring public capital.}
+The value of services recorded in household accounts depends in
+part on the stock of public assets available to produce them.
+We accumulate investment net of depreciation and compare the
+implied public share with official fixed-asset accounts. The
+series move together across the 466 overlapping observations
+(correlation 0.758). The median constructed share is lower than
+the official measure (10.23\% versus 16.53\%).
 
-Interpreting the correlation between capital and output as a
-productivity effect requires an independent source of variation
-in investment. With country and year effects, the estimated
-output elasticity is 0.270 (SE 0.042). Using lagged capital as
-an instrument gives 0.317 (SE 0.148). Both estimates remain
-observational. The legislated measures provide little independent
-variation in capital at longer horizons. The first-stage statistic
-falls from 3.97 after two years to 0.64 after five.
+Identifying the effect of capital on productivity requires
+independent variation in investment. The estimated output
+elasticity is 0.270 (SE 0.042) with country and year effects
+and 0.317 (SE 0.148) when we instrument with lagged capital.
+Both estimates remain observational. The legislated measures
+provide little independent variation at longer horizons. The
+first-stage statistic falls from 3.97 after two years to 0.64
+after five.
 
-We can also infer an output response to higher investment by
-reversing the sign of the estimated response to investment cuts.
-This gives $+1.47\%$ after one year ($p_{\mathrm{DK}}=0.057$,
-$p_w=0.1025$) and $+2.11\%$
-after three. The calculation depends on symmetry between increases
-and cuts, an assumption the consolidation sample cannot establish.
+\paragraph{Investment cuts within consolidation plans.}
+Inferring the effect of higher investment from cuts in consolidation
+plans requires a symmetry assumption. Reversing the sign of the
+estimated response to a cut implies output gains of $+1.47\%$ after one
+year ($p_{\mathrm{DK}}=0.057$, $p_w=0.1025$) and $+2.11\%$ after
+three. The sample offers little scope to test this assumption.
 
-A direct comparison of consolidation plans also has limited
-support. Of 109 new announcements combining tax increases and
-spending cuts, 32 include a net investment cut. Of the 83 with
-forecasts, 24 include a cut. Only two of the 24 have a close
-comparison in the same country without a net investment cut. We require the tax
-and spending changes each to agree within 0.5 percentage points
-of GDP, lagged and forecast growth within one point and debt
-within twenty points of GDP. None of the thirty starts of
-implementation spells with forecasts meets these conditions.
-The estimated five-year difference in real GDP per capita
-between plans with and without investment cuts changes from
-$-1.34$ to $+1.90$ log points when we restrict the sample to
-observations with forecasts (46 rather than 80), before adding
-the forecasts as controls. We therefore draw no causal inference about spending
-composition from this comparison.
+An alternative is to compare similar consolidations that differ
+in whether they reduce investment. Of 109 new announcements
+combining tax increases and spending cuts, 32 include a net
+investment cut. Among the 83 with forecasts, 24 include such a
+cut. Only two of these 24 have a close comparison in the same
+country without an investment cut. We require tax and spending
+changes each to agree within 0.5 percentage points of GDP,
+lagged and forecast growth within one point and debt within
+twenty points of GDP. None of the thirty starts of implementation
+spells with forecasts meets these conditions.
 
+Sample selection alone reverses the estimated five-year
+difference in real GDP per capita between plans with and without
+investment cuts. Restricting the 80 observations to the 46 with
+forecasts changes the estimate from $-1.34$ to $+1.90$ log points
+before any forecast controls enter the regression. The scarcity
+of comparable plans precludes a causal interpretation of this
+difference.
+
+\paragraph{Spending and service outcomes.}
 The health, education and safety comparisons in
-Table~\ref{tab:s9_welfare_emp}, Panel~B, illustrate a further
-difficulty. Governments may spend more in response to deteriorating
-outcomes. The interaction of education spending with government
-effectiveness in the tertiary enrollment regression is $-0.514$
-($p=0.055$) across 586 country-years. On the 319 country-years
-common to both WDI vintages, we obtain $-1.157$ with the current
-series and $-1.162$ with the November 2026 series (both $p<0.001$).
-Of the 267 additional observations, 259 predate 2000. We therefore exclude these associations from the
+Table~\ref{tab:s9_welfare_emp}, Panel~B, face a related problem.
+Governments may raise spending in response to deteriorating
+outcomes. The education estimates also depend on the period
+covered. Across 586 country-years, the interaction between education
+spending and government effectiveness in the tertiary enrollment
+regression is $-0.514$ ($p=0.055$). On the 319 country-years common
+to both WDI vintages, the estimates are nearly identical at
+$-1.157$ with the current series and $-1.162$ with the November
+2026 series (both $p<0.001$). Of the 267 additional observations,
+259 predate 2000. We exclude these associations from the
 calibration of service productivity.
 
 \begin{table}[!htbp]
@@ -7075,18 +7135,14 @@ than under the flat schedule.
 \end{tablenotes}
 \end{table}
 
-\FloatBarrier
-
 \subsection{From the budget balance to the value of a public program}
 \label{supp:budget_results}
 
-A fiscal consolidation can improve the budget balance while
-leaving little additional revenue for new services. To evaluate
-a program financed by a reform, we compare the private cost of the
-legislated tax payments with the resources the reform makes
-available. The first calculation follows the provisions of each
-bill. The second follows the receipts and payments in the
-government accounts.
+The private cost of a reform depends on the liabilities households
+incur under each bill. The resources available to finance a new
+service depend on how receipts and other public payments change.
+We reconstruct both over the same horizon to estimate the value
+the service must deliver per unit of expenditure.
 
 \paragraph{Reconstructing the liability of each bill.}
 A tax increase can enter the AFG records when announced and
@@ -7113,27 +7169,28 @@ to 1.125. Counting it once and allowing liabilities to erode by
 Table~\ref{tab:s_phase5_audits} reports the frequency of scheduled
 expirations by tax category.
 
+\needspace{13\baselineskip}
 \paragraph{Reconciling receipts and the budget balance.}
-At each horizon we estimate all budget components on the same
-country-years. Figure~\ref{fig:financing} shows the ten-year comparison. Subtracting the responses of
-cash transfers and interest payments from the response of gross
-tax receipts gives partial net financing
-(equation~\eqref{eq:net_financing}). This estimate is positive
-through year one. By year five, the estimated rise in transfers
-exceeds the combined gain from higher tax receipts and lower
-interest payments (Table~\ref{tab:s_final_welfare_checks}, Panel~B).
+The resources available for a new program change as other budget
+items adjust. At each horizon we estimate all components on
+the same country-years. Deducting the changes in cash transfers
+and interest payments from additional receipts gives partial
+net financing (equation~\eqref{eq:net_financing}). This estimate
+is positive through year one. By year five, the rise in transfers
+exceeds the combined gain from higher receipts and lower interest
+payments (Table~\ref{tab:s_final_welfare_checks}, Panel~B).
 
 Over ten years, the estimated overall balance improves while
-partial net financing declines. The 90\% intervals for each
-response include zero. The paired difference is more precisely
-estimated because the two measures share the same revenue and
-payment flows. The gap reaches 7.07\% of pre-reform GDP
-(90\% interval $[2.71,11.34]\%$). Lower spending on other primary
-outlays accounts for the improvement, partly offset by a fall in
-non-tax receipts. Counting the entire improvement as new funding
-would leave the cost of the displaced services out of the
-welfare comparison.
+partial net financing declines (Fig.~\ref{fig:financing}). Both
+90\% intervals include zero. Their common revenue and payment
+flows cancel in the difference, which we estimate more precisely
+at 7.07\% of pre-reform GDP (90\% interval $[2.71,11.34]\%$).
+Lower primary outlays outside cash transfers account for the
+improvement, partly offset by a fall in non-tax receipts. Financing
+a program from these savings entails the additional cost of the
+services displaced.
 
+\FloatBarrier
 \begin{table}[!htbp]
 \centering
 \caption[From scheduled tax changes to the budget balance]{\textbf{From scheduled tax changes to the budget balance.}
@@ -7237,15 +7294,19 @@ Partial net financing & 0.596 & 2.24 & 38.30\% & 1.85\% \\
 \end{uniformtable}
 \end{center}
 
-The break-even value divides the same private cost by each
-funding estimate. The last two columns give the fraction of draws
-in which benefits exceed costs (Fig.~\ref{fig:values}, Panel~B).
-Each draw varies fiscal flows, reconstructed liabilities and
-incidence jointly in equation~\eqref{eq:mvpf_linear}. Raising $v$ to 5 increases the year-one shares to 100\%
-under gross funding and 89.7\% under partial net financing. These
-frequencies describe sensitivity to the assumptions in
-Appendix~\ref{supp:welfare_accounting}. They do not estimate the
-posterior probability that a particular program improves welfare.
+The first two columns show why the same program can meet the
+break-even criterion under one financing measure and fall short
+under the other. The private cost is fixed, so a smaller funding
+estimate raises the required benefit per unit spent. The last
+two columns allow fiscal flows, reconstructed liabilities and
+incidence to vary jointly in equation~\eqref{eq:mvpf_linear}
+(Fig.~\ref{fig:values}, Panel~B). At $v=5$, the year-one share
+of draws in which benefits exceed costs rises to 100\% under gross
+funding and 89.7\% under partial net financing. These frequencies
+measure sensitivity to the assumptions in
+Appendix~\ref{supp:welfare_accounting}. Estimating the probability
+of a welfare gain for a specific program would require independent
+evidence on its benefits.
 
 \paragraph{Comparisons across instruments.}
 Using gross receipts, property, corporate and pooled direct taxes
@@ -7378,25 +7439,39 @@ of services delivered over its lifetime with the cost of raising
 funds over the same period. When financing also requires cuts
 elsewhere, the value of the displaced services enters that
 comparison alongside the burden of the tax.
-\FloatBarrier
+\clearpage
 
-\begin{figure}[!htbp]
+% Match the width of the two supplementary comparisons on the closing page.
+\begin{figure}[!p]
 \centering
-\includegraphics[width=0.98\linewidth]{figS9.pdf}
-\caption[Horizon comparisons across models and samples]{\textbf{Horizon comparisons across models and samples.}
-Both panels compare years one and thirty without reinvestment
-using 2,000 paired draws for the primary model and 1,200 for each
-other model. Outside the primary model the draw selection differs
-from that for $p_{\rm peak}$ in Table~\ref{tab:core_models},
-so the frequencies can differ slightly.
-\textbf{A,}~Filled points give the share with a strictly lower
-revenue-maximizing tax share at year thirty on the 5--80\% grid.
-Open points assign every tie at a common grid endpoint to a
-decline. The lines show sensitivity to this assignment.
-\textbf{B,}~Share with a lower marginal fiscal return at a tax
-share of 36\% of GDP. The final six rows use refits with different
-samples and forecast controls.}
+\captionsetup{skip=4pt}
+\includegraphics[width=0.84\linewidth]{figS9.pdf}
+\caption[Fiscal returns and revenue peaks over one and thirty years]{\textbf{Fiscal returns and revenue peaks over one and thirty years.}
+\textbf{A,}~Shares of draws with a lower peak tax share (circles)
+or a lower marginal return at 36\% of GDP (squares) over thirty years
+than over one.
+\textbf{B,}~Labels combine strict declines in the peak tax share (navy)
+and ties at a common endpoint of the 5--80\% grid (green).
+We use 2,000 paired draws for the primary model and 1,200 for each
+other specification, all without reinvestment.}
 \label{fig:horizons}
+\end{figure}
+
+\begin{figure}[!p]
+\centering
+\captionsetup{skip=4pt}
+\includegraphics[width=0.84\linewidth]{figS10.pdf}
+\caption[Cumulative receipts and changes in annual revenue gains]{\textbf{Cumulative receipts and changes in annual revenue gains.}
+\textbf{A,}~Discounted gains after the tax increase in Fig.~\ref{fig:durability}.
+Shading connects pointwise 90\% wild-cluster bootstrap intervals
+at five horizons.
+\textbf{B,}~The sample declines from 576 to 496 country-years
+(circles) or remains fixed at 496 (squares).
+\textbf{C,}~Differences between the annual averages in
+Fig.~\ref{fig:durability}, Panel~B, with country-clustered 90\%
+CR2 intervals. Table~\ref{tab:s_phase1_attenuation}, Panel~D,
+reports Webb percentile intervals.}
+\label{fig:durability_checks}
 \end{figure}
 
 \end{document}
