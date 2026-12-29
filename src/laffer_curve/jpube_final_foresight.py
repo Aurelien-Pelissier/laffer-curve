@@ -646,6 +646,15 @@ def _fit_one_foresight_model(job: dict[str, Any]) -> dict[str, Any]:
     )
 
     smp = fit["samples"]
+    if job.get("targeted_dir") is not None:
+        # Keep exactly the joint draws used above, so comparisons pair the two horizons.
+        keep = np.random.default_rng(job["seed"] + 100).choice(
+            len(smp["gamma"]), size=1200, replace=False
+        )
+        keys = ("gamma", "phi_ar", "lam_conv", "rho", "theta_imp", "theta_mem",
+                "theta_lvl", "gamma_imp", "gamma_mem")
+        np.savez_compressed(Path(job["targeted_dir"]) / f"{name}.npz",
+                            **{k: np.asarray(smp[k])[keep] for k in keys})
     rng = np.random.default_rng(job["seed"] + 300)
     n_tot = len(smp["gamma"])
     idx = rng.choice(n_tot, size=min(1200, n_tot), replace=False)
@@ -792,7 +801,7 @@ def _fit_one_foresight_model(job: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def run_priority2_foresight_and_structural(repo_root: Path) -> dict[str, Any]:
+def run_priority2_foresight_and_structural(repo_root: Path, *, targeted_dir: Path | None = None) -> dict[str, Any]:
     """Execute complete Priority 2 foresight timing + 4 directly comparable structural NUTS models (A, B, C, D + C_unantic)."""
     raw_dir = repo_root / "data" / "raw"
     proc_dir = repo_root / "data" / "processed"
@@ -849,6 +858,7 @@ def run_priority2_foresight_and_structural(repo_root: Path) -> dict[str, Any]:
             jobs.append({
                 "name": nm,
                 "label": lbl,
+                "targeted_dir": targeted_dir,
                 "repo_root": str(repo_root),
                 "lp_path": str(lp_p),
                 "jc22_path": str(jc_p),
@@ -874,6 +884,8 @@ def run_priority2_foresight_and_structural(repo_root: Path) -> dict[str, Any]:
         "part_a_foresight_timing": part_a,
         "part_b_structural_models_ABCD": ordered_models,
     }
+    if targeted_dir is not None:
+        return out  # Preserve the original release summaries.
     res_path = res_dir / "jpube_final_foresight.json"
     res_path.write_text(json.dumps(out, indent=2) + "\n")
     print(f"Saved Priority 2 foresight & structural results to {res_path}")

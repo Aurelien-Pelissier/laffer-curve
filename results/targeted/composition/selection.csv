@@ -1,0 +1,13 @@
+measure,n
+implementation_spells,65
+implementation_years,199
+new_plan_flag,184
+gross_u_plus_future_mixed,130
+gross_mixed_without_new_plan_flag,10
+positive_tax_news_new_plan,140
+eligible,109
+eligible_at_spell_start,42
+eligible_schedule_gaps,2
+eligible_investment_future_only,5
+eligible_unallocated_spend,20
+eligible_forecasts,83

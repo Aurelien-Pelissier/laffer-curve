@@ -6,7 +6,7 @@ The Laffer curve relates tax rates to revenue. At its peak, erosion of the tax b
 
 ![Figure 1 from the paper](docs/figure-1.png)
 
-[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Table guide](docs/tables.csv) · [Replication notes](docs/replication.md)
+[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Table guide](docs/tables.csv) · [Replication notes](docs/replication.md) · [Additional analyses](docs/targeted.md)
 
 ## Repository
 

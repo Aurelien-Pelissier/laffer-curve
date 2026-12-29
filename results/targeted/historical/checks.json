@@ -1,0 +1,179 @@
+{
+  "seed": 20261229,
+  "webb_draws": 9999,
+  "comparisons": {
+    "S7.matched": {
+      "value": 384.0,
+      "reference": 384.0
+    },
+    "afg_aug.S5A.1": {
+      "value": 1.9595734758926455,
+      "reference": 1.9596
+    },
+    "afg_aug.S5A.5": {
+      "value": 0.8233215715583988,
+      "reference": 0.8233
+    },
+    "afg_aug.S5A.10": {
+      "value": 0.29034801168058183,
+      "reference": 0.2903
+    },
+    "afg_aug.S5B.N": {
+      "value": 496.0,
+      "reference": 496.0
+    },
+    "afg_aug.S5B.nonzero": {
+      "value": 145.0,
+      "reference": 145.0
+    },
+    "afg_aug.S5B.Q_log_beta_eg0.1": {
+      "value": 2.3545822713603606,
+      "reference": 2.3545822713603606
+    },
+    "afg_aug.S5B.Q_log_beta_eg0.10": {
+      "value": 3.379362241110475,
+      "reference": 3.3793622411104707
+    },
+    "afg_aug.S6.Abar_log_gr_10_1": {
+      "value": -0.8440993104178014,
+      "reference": -0.844099310417801
+    },
+    "afg_aug.S5B.Q_level_beta096.1": {
+      "value": 2.4145343912911734,
+      "reference": 2.4145343912911748
+    },
+    "afg_aug.S5B.Q_level_beta096.10": {
+      "value": 2.8942724540467575,
+      "reference": 2.8942724540467424
+    },
+    "afg_aug.S6.Abar_lvl_beta_10_1": {
+      "value": -0.9118846141387851,
+      "reference": -0.9118846141387853
+    },
+    "S7.base.1": {
+      "value": 1.651965518202257,
+      "reference": 1.652
+    },
+    "S7.base.5": {
+      "value": 0.513554413375201,
+      "reference": 0.514
+    },
+    "S7.base.10": {
+      "value": -2.738518286591693,
+      "reference": -2.739
+    },
+    "S7.t_minus_1.1": {
+      "value": 2.530411655745649,
+      "reference": 2.53
+    },
+    "S7.t_minus_1.5": {
+      "value": 2.000193129213791,
+      "reference": 2.0
+    },
+    "S7.t_minus_1.10": {
+      "value": -0.9786591899703062,
+      "reference": -0.979
+    },
+    "S7.S7_preann.1": {
+      "value": 1.951120442985244,
+      "reference": 1.951
+    },
+    "S7.S7_preann.5": {
+      "value": 0.952192777614356,
+      "reference": 0.952
+    },
+    "S7.S7_preann.10": {
+      "value": -2.509981153005389,
+      "reference": -2.51
+    },
+    "adler_oecd16.S5A.1": {
+      "value": 1.8336861744849347,
+      "reference": 1.8337
+    },
+    "adler_oecd16.S5A.5": {
+      "value": 0.7228256132543474,
+      "reference": 0.7228
+    },
+    "adler_oecd16.S5A.10": {
+      "value": -0.3429602086757921,
+      "reference": -0.343
+    },
+    "adler_oecd16.S5B.N": {
+      "value": 496.0,
+      "reference": 496.0
+    },
+    "adler_oecd16.S5B.nonzero": {
+      "value": 141.0,
+      "reference": 141.0
+    },
+    "adler_oecd16.S5B.Q_log_beta_eg0.1": {
+      "value": 2.452927026950464,
+      "reference": 2.452927026950465
+    },
+    "adler_oecd16.S5B.Q_log_beta_eg0.10": {
+      "value": 4.1607431756827875,
+      "reference": 4.160743175682793
+    },
+    "adler_oecd16.S6.Abar_log_gr_10_1": {
+      "value": -0.8133510596415232,
+      "reference": -0.8133510596415239
+    },
+    "adler_oecd16.S5B.Q_level_beta096.1": {
+      "value": 2.5093359450887265,
+      "reference": 2.5093359450887265
+    },
+    "adler_oecd16.S5B.Q_level_beta096.10": {
+      "value": 3.8622646153549787,
+      "reference": 3.862264615354956
+    },
+    "adler_oecd16.S6.Abar_lvl_beta_10_1": {
+      "value": -0.8532215320255917,
+      "reference": -0.853221532025591
+    },
+    "adler_oecd17.S5A.1": {
+      "value": 1.5921856480358965,
+      "reference": 1.5922
+    },
+    "adler_oecd17.S5A.5": {
+      "value": -1.3728380093439059,
+      "reference": -1.3728
+    },
+    "adler_oecd17.S5A.10": {
+      "value": -4.649100950796249,
+      "reference": -4.6491
+    },
+    "adler_oecd17.S5B.N": {
+      "value": 527.0,
+      "reference": 527.0
+    },
+    "adler_oecd17.S5B.nonzero": {
+      "value": 150.0,
+      "reference": 150.0
+    },
+    "adler_oecd17.S5B.Q_log_beta_eg0.1": {
+      "value": 2.103831472424063,
+      "reference": 2.103831472424062
+    },
+    "adler_oecd17.S5B.Q_log_beta_eg0.10": {
+      "value": -0.1073991555493281,
+      "reference": -0.10739915554933299
+    },
+    "adler_oecd17.S6.Abar_log_gr_10_1": {
+      "value": -1.076568439969665,
+      "reference": -1.0765684399696653
+    },
+    "adler_oecd17.S5B.Q_level_beta096.1": {
+      "value": 2.146187883324416,
+      "reference": 2.146187883324416
+    },
+    "adler_oecd17.S5B.Q_level_beta096.10": {
+      "value": -1.0254793863337115,
+      "reference": -1.0254793863337102
+    },
+    "adler_oecd17.S6.Abar_lvl_beta_10_1": {
+      "value": -1.2083814218103268,
+      "reference": -1.2083814218103273
+    }
+  },
+  "IMF16_native_and_matched_max_abs_input_difference": 0.0
+}

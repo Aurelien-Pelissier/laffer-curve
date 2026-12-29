@@ -1,0 +1,9 @@
+sample,contrast,n,countries,treated,comparison,same_country_treated,same_country_comparison,same_country_countries,same_country_size_treated,same_country_size_comparison,same_country_size_countries,same_country_size_conditions_treated,same_country_size_conditions_comparison,same_country_size_conditions_countries
+all,cut,109,16,32,77,25,55,10,16,26,9,8,9,5
+all,current_led,77,14,37,40,34,35,11,15,11,6,5,4,4
+forecast,cut,83,16,24,59,17,29,7,9,10,4,2,3,2
+forecast,current_led,59,13,28,31,26,25,9,11,10,6,2,1,1
+spell_starts,cut,42,15,12,30,9,17,7,3,3,3,1,1,1
+spell_starts,current_led,30,13,12,18,7,9,5,1,1,1,0,0,0
+forecast_spell_starts,cut,30,14,10,20,7,10,6,1,1,1,0,0,0
+forecast_spell_starts,current_led,20,12,8,12,5,5,4,0,0,0,0,0,0
