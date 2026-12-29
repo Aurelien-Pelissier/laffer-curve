@@ -1,14 +1,19 @@
 # Beyond the Laffer Curve: How Governments Shape Their Fiscal Capacity
 
-[![Zenodo DOI for all versions](https://zenodo.org/badge/DOI/10.5281/zenodo.25772621.svg)](https://doi.org/10.5281/zenodo.25772621)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/main.pdf)
+[![Zenodo DOI for all versions](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25772621-1666A4.svg)](https://doi.org/10.5281/zenodo.25772621)
+[![Figures: 8 main and 10 supplementary](https://img.shields.io/badge/Figures-8_main_%2B_10_supplementary-087f8c.svg)](paper/figures/)
+[![Tables: 2 main and 27 supplementary](https://img.shields.io/badge/Tables-2_main_%2B_27_supplementary-217346.svg)](docs/tables.csv)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3572a5.svg)](pyproject.toml)
+[![MIT licensed code](https://img.shields.io/badge/Code-MIT-30914c.svg)](LICENSE-code.txt)
+
+**Aurélien Pélissier** · [Paper PDF](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Data and code on Zenodo](https://doi.org/10.5281/zenodo.25772621) · [Reproduce the results](docs/replication.md)
 
 ## Abstract
 
 The Laffer curve describes how government revenue initially rises with tax rates but can eventually decline as higher taxation erodes the tax base. The extent to which this upper limit on fiscal capacity depends on the time horizon and the use of tax proceeds remains poorly understood. We develop a dynamic framework linking historical tax reforms to permanent changes in taxation and show that the timing of economic adjustment alone can reverse the fiscal return to a tax increase. In our baseline estimates for sixteen OECD economies, lower output absorbs most of the initial revenue gains within a decade. Our models consistently place the revenue-maximizing tax share lower over thirty years than over one year. Productive public investment, however, can raise the revenue ceiling by expanding the future tax base, even when the revenue-maximizing tax share changes little. Our findings call for a shift in emphasis from identifying the revenue-maximizing tax burden to designing tax and expenditure policies that jointly sustain economic activity, finance public services and improve social welfare over time.
 
-![Figure 1 from the paper](docs/figure-1.png)
-
-[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Table guide](docs/tables.csv) · [Replication notes](docs/replication.md)
+[![Figure 1. The effect of adjustment timing on the Laffer curve](docs/figure-1.png)](paper/figures/fig1.pdf)
 
 ## Repository
 
